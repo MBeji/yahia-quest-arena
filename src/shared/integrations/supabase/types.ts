@@ -1268,27 +1268,33 @@ export type Database = {
       };
       exercise_sessions: {
         Row: {
+          away_seconds: number;
           completed_at: string | null;
           created_at: string;
           exercise_id: string;
+          focus_losses: number;
           id: string;
           started_at: string;
           user_id: string;
           variant: string;
         };
         Insert: {
+          away_seconds?: number;
           completed_at?: string | null;
           created_at?: string;
           exercise_id: string;
+          focus_losses?: number;
           id?: string;
           started_at?: string;
           user_id: string;
           variant?: string;
         };
         Update: {
+          away_seconds?: number;
           completed_at?: string | null;
           created_at?: string;
           exercise_id?: string;
+          focus_losses?: number;
           id?: string;
           started_at?: string;
           user_id?: string;
@@ -4543,6 +4549,13 @@ export type Database = {
           p_surface: string;
         };
         Returns: number;
+      };
+      record_session_departure: {
+        Args: { p_away_seconds: number; p_session_id: string };
+        Returns: {
+          away_seconds: number;
+          focus_losses: number;
+        }[];
       };
       record_tutor_explanation_serving: {
         Args: { p_explanation: string; p_message_ix: number; p_thread: string };

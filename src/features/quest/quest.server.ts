@@ -92,6 +92,8 @@ type AtomicSubmitResponse = {
    */
   speedBonus: number;
   tooFast: boolean;
+  /** Garde d'exercice : trop de sorties de fenêtre, la partie ne rapporte rien. */
+  leftWindow: boolean;
   improved: boolean;
   profile: ProfileSnapshot | null;
   unlockedBadges: UnlockedBadge[];
@@ -169,6 +171,8 @@ function parseAtomicSubmitResponse(payload: unknown): AtomicSubmitResponse {
     // « aucune prime », est exactement ce qu'elle faisait.
     speedBonus: Number(row.speedBonus ?? 1),
     tooFast: row.tooFast === true,
+    // Une RPC antérieure à 20261129100000 ne rend pas le champ : aucune sanction.
+    leftWindow: row.leftWindow === true,
     improved: row.improved === true,
     profile:
       row.profile && typeof row.profile === "object" ? (row.profile as ProfileSnapshot) : null,
@@ -766,6 +770,7 @@ export const submitAttempt = createServerFn({ method: "POST" })
       durationSeconds: atomic.durationSeconds,
       speedBonus: atomic.speedBonus,
       tooFast: atomic.tooFast,
+      leftWindow: atomic.leftWindow,
       improved: atomic.improved,
       profile: atomic.profile,
       review,

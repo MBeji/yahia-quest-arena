@@ -16,6 +16,7 @@ export type { ExerciseParcours } from "./quest.parcours.server";
 // Module ÉTROIT (comme `quest.training`) : le verdict par question ne doit pas
 // tirer tout `quest.server` dans le chunk qui l'importe.
 export { checkQuestion } from "./quest.check.server";
+export { reportSessionDeparture } from "./quest.guard.server";
 // Zero-import module — importing these plain strings must NOT pull the server
 // module into the client `index` chunk (bundle-budget regression, étude 17).
 export { RECALL_LOCKED_MESSAGE, RECALL_NOT_ELIGIBLE_MESSAGE } from "./recall-messages";

@@ -89,6 +89,16 @@ export type QuestLabels = {
   feedbackAnswerIs: string;
   feedbackContinue: string;
   feedbackFinish: string;
+  // Garde d'exercice (`ExerciseGuardZone`) — la question masquée hors de la fenêtre,
+  // puis ce que la sortie coûte. `{n}` = sorties comptées, `{max}` = seuil.
+  guardAwayTitle: string;
+  guardAwayBody: string;
+  guardNoticeTitle: string;
+  guardNoticeStay: string;
+  guardNoticeCount: string;
+  guardNoticeLast: string;
+  guardNoticeNoReward: string;
+  guardResume: string;
 };
 
 export function buildQuestLabels(qlang: QuestContentLang): QuestLabels {
@@ -284,6 +294,46 @@ export function buildQuestLabels(qlang: QuestContentLang): QuestLabels {
       ar: "إنهاء المهمة",
       fr: "Terminer la quête",
       en: "Finish the quest",
+    }[qlang],
+    guardAwayTitle: {
+      ar: "السؤال مخفيّ",
+      fr: "Question masquée",
+      en: "Question hidden",
+    }[qlang],
+    guardAwayBody: {
+      ar: "عُد إلى هذه النافذة لمواصلة التمرين.",
+      fr: "Reviens sur cette fenêtre pour continuer l'exercice.",
+      en: "Come back to this window to continue the exercise.",
+    }[qlang],
+    guardNoticeTitle: {
+      ar: "لقد غادرت نافذة التمرين",
+      fr: "Tu as quitté la fenêtre de l'exercice",
+      en: "You left the exercise window",
+    }[qlang],
+    guardNoticeStay: {
+      ar: "أثناء التمرين، ابقَ في هذه الصفحة: يُخفى السؤال حالما تغادرها.",
+      fr: "Pendant un exercice, reste sur cette page : la question est masquée dès que tu en sors.",
+      en: "During an exercise, stay on this page: the question is hidden as soon as you leave it.",
+    }[qlang],
+    guardNoticeCount: {
+      ar: "خروج رقم {n} — عند الخروج رقم {max} لن تمنحك هذه المحاولة نقاط خبرة ولا قطعًا.",
+      fr: "Sortie n° {n} — à la sortie n° {max}, cette partie ne rapporte plus ni XP ni pièces.",
+      en: "Exit {n} — at exit {max}, this run stops earning XP and coins.",
+    }[qlang],
+    guardNoticeLast: {
+      ar: "خروج رقم {n} — خروج آخر ولن تمنحك هذه المحاولة نقاط خبرة ولا قطعًا.",
+      fr: "Sortie n° {n} — encore une, et cette partie ne rapportera ni XP ni pièces.",
+      en: "Exit {n} — one more and this run will earn no XP or coins.",
+    }[qlang],
+    guardNoticeNoReward: {
+      ar: "خروج رقم {n} — لم تعد هذه المحاولة تمنح نقاط خبرة ولا قطعًا. يمكنك إكمالها للتدرّب.",
+      fr: "Sortie n° {n} — cette partie ne rapporte plus ni XP ni pièces. Tu peux la terminer pour t'entraîner.",
+      en: "Exit {n} — this run no longer earns XP or coins. You can finish it for practice.",
+    }[qlang],
+    guardResume: {
+      ar: "متابعة التمرين",
+      fr: "Reprendre l'exercice",
+      en: "Resume the exercise",
     }[qlang],
   };
 }

@@ -695,3 +695,87 @@ describe("ExercisePlayer — accès de test (compte admin)", () => {
     ]);
   });
 });
+
+describe("ExercisePlayer — garde d'exercice (sorties de fenêtre)", () => {
+  let hasFocus = true;
+
+  beforeEach(() => {
+    hasFocus = true;
+    mockGetExercise.mockReset().mockResolvedValue(exerciseData());
+    mockGetSubject.mockReset().mockResolvedValue({ chapters: [], exercises: [] });
+    vi.spyOn(document, "hasFocus").mockImplementation(() => hasFocus);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  const rewards = {
+    rewards: true,
+    hints: false,
+    boss: false,
+    next: false,
+    instantFeedback: false,
+  };
+
+  it("masque la question hors de la fenêtre, déclare la sortie au retour et attend la reprise", async () => {
+    const reportDeparture = vi.fn().mockResolvedValue(1);
+    renderPlayer(anonStrategy({ capabilities: rewards, reportDeparture }));
+    await screen.findByText("1 + 1 ?");
+
+    const left = Date.now();
+    const now = vi.spyOn(Date, "now").mockReturnValue(left);
+    hasFocus = false;
+    act(() => {
+      window.dispatchEvent(new Event("blur"));
+    });
+    expect(screen.getByTestId("exercise-guard-mask")).toBeInTheDocument();
+    expect(screen.getByText("1 + 1 ?").closest("[inert]")).not.toBeNull();
+
+    // Huit secondes plus tard, l'élève revient.
+    now.mockReturnValue(left + 8_000);
+    hasFocus = true;
+    act(() => {
+      window.dispatchEvent(new Event("focus"));
+    });
+
+    expect(reportDeparture).toHaveBeenCalledWith({ sessionId: "anon", awaySeconds: 8 });
+    // La question reste masquée tant que l'avis n'est pas acquitté.
+    expect(screen.getByTestId("exercise-guard-consequence")).toHaveTextContent("Sortie n° 1");
+    expect(screen.getByText("1 + 1 ?").closest("[inert]")).not.toBeNull();
+
+    fireEvent.click(screen.getByTestId("exercise-guard-resume"));
+    expect(screen.queryByTestId("exercise-guard-mask")).toBeNull();
+    expect(screen.getByText("1 + 1 ?").closest("[inert]")).toBeNull();
+  });
+
+  it("bloque la copie pendant la partie, plus après le résultat", async () => {
+    renderPlayer(anonStrategy());
+    await screen.findByText("1 + 1 ?");
+
+    const during = new Event("copy", { cancelable: true, bubbles: true });
+    document.body.dispatchEvent(during);
+    expect(during.defaultPrevented).toBe(true);
+
+    fireEvent.click(screen.getByText("2"));
+    fireEvent.click(screen.getByTestId("quest-submit"));
+    await screen.findByTestId("quest-score");
+
+    const after = new Event("copy", { cancelable: true, bubbles: true });
+    document.body.dispatchEvent(after);
+    expect(after.defaultPrevented).toBe(false);
+  });
+
+  it("dit pourquoi une partie aux sorties trop nombreuses ne rapporte rien", async () => {
+    const strategy = anonStrategy({
+      capabilities: rewards,
+      submit: vi.fn().mockResolvedValue({ ...neutralResult, leftWindow: true }),
+    });
+    renderPlayer(strategy);
+
+    fireEvent.click(await screen.findByText("2"));
+    fireEvent.click(screen.getByTestId("quest-submit"));
+
+    expect(await screen.findByText(/Trop de sorties de la fenêtre/)).toBeInTheDocument();
+  });
+});
