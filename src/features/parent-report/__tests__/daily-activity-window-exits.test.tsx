@@ -23,13 +23,10 @@ describe("suivi quotidien — sorties de fenêtre", () => {
     expect(screen.queryByTestId("run-window-exits")).toBeNull();
   });
 
-  it("dit le nombre de sorties, au singulier puis au pluriel", () => {
+  it("dit le nombre de sorties de chaque partie", () => {
     renderRuns([1, 3]);
     const lines = screen.getAllByTestId("run-window-exits").map((el) => el.textContent);
-    expect(lines).toEqual([
-      "1 sortie de fenêtre pendant cet exercice",
-      "3 sorties de fenêtre pendant cet exercice",
-    ]);
+    expect(lines).toEqual(["1 sortie(s) de fenêtre", "3 sortie(s) de fenêtre"]);
   });
 
   it("le dit sans couleur d'alerte", () => {

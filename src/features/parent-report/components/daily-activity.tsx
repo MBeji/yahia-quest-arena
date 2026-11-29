@@ -202,7 +202,7 @@ function ExerciseRow({
           {/* Garde d'exercice : un fait, sans jugement — ni couleur d'alerte, ni verdict. */}
           {run.focusLosses > 0 && (
             <div data-testid="run-window-exits" className="mt-1 text-2xs text-muted-foreground">
-              {windowExitsLabel(t, run.focusLosses)}
+              {t.parentDaily.windowExits.replace("{n}", String(run.focusLosses))}
             </div>
           )}
         </div>
@@ -224,13 +224,6 @@ function ExerciseRow({
       </button>
     </li>
   );
-}
-
-/** « 1 sortie de fenêtre » / « n sorties de fenêtre » pendant la partie. */
-function windowExitsLabel(t: ReturnType<typeof useParentT>, n: number): string {
-  return n === 1
-    ? t.parentDaily.windowExitsOne
-    : t.parentDaily.windowExitsMany.replace("{n}", String(n));
 }
 
 function MoreButton({
