@@ -1,0 +1,79 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { GUARD_NO_REWARD_DEPARTURES } from "@/shared/constants/gamification";
+import type { ExerciseGuardState } from "@/shared/lib/exercise-guard";
+import { buildQuestLabels } from "@/shared/lib/quest-labels";
+import { ExerciseGuardZone } from "../exercise-guard";
+
+const labels = buildQuestLabels("fr");
+
+function guard(over: Partial<ExerciseGuardState> = {}): ExerciseGuardState {
+  return { away: false, departures: 0, notice: false, acknowledge: vi.fn(), ...over };
+}
+
+function renderZone(state: ExerciseGuardState, sanction = true) {
+  return render(
+    <ExerciseGuardZone guard={state} labels={labels} sanction={sanction}>
+      <p>Énoncé de la question</p>
+    </ExerciseGuardZone>,
+  );
+}
+
+describe("ExerciseGuardZone", () => {
+  it("montre la question, sans sélection possible, hors de l'impression", () => {
+    renderZone(guard());
+    expect(screen.getByText("Énoncé de la question")).toBeVisible();
+    expect(screen.queryByTestId("exercise-guard-mask")).toBeNull();
+    const zone = screen.getByTestId("exercise-guard-zone");
+    expect(zone.className).toContain("select-none");
+    expect(zone.className).toContain("print:hidden");
+  });
+
+  it("masque la question dès que la fenêtre est quittée", () => {
+    renderZone(guard({ away: true }));
+    const content = screen.getByText("Énoncé de la question").parentElement!;
+    expect(content.className).toContain("invisible");
+    expect(content).toHaveAttribute("aria-hidden", "true");
+    expect(content).toHaveAttribute("inert");
+    expect(screen.getByText(labels.guardAwayTitle)).toBeInTheDocument();
+    expect(screen.queryByTestId("exercise-guard-resume")).toBeNull();
+  });
+
+  it("au retour d'une sortie comptée, dit ce qu'elle coûte et attend la reprise", () => {
+    const state = guard({ notice: true, departures: 1 });
+    renderZone(state);
+    expect(screen.getByText(labels.guardNoticeTitle)).toBeInTheDocument();
+    expect(screen.getByTestId("exercise-guard-consequence")).toHaveTextContent(
+      `Sortie n° 1 — à la sortie n° ${GUARD_NO_REWARD_DEPARTURES}`,
+    );
+    const resume = screen.getByTestId("exercise-guard-resume");
+    expect(resume).toHaveFocus();
+    fireEvent.click(resume);
+    expect(state.acknowledge).toHaveBeenCalledTimes(1);
+  });
+
+  it("prévient à la dernière sortie tolérée, puis annonce la sanction", () => {
+    const { unmount } = renderZone(
+      guard({ notice: true, departures: GUARD_NO_REWARD_DEPARTURES - 1 }),
+    );
+    expect(screen.getByTestId("exercise-guard-consequence")).toHaveTextContent("encore une");
+    unmount();
+
+    renderZone(guard({ notice: true, departures: GUARD_NO_REWARD_DEPARTURES }));
+    expect(screen.getByTestId("exercise-guard-consequence")).toHaveTextContent(
+      "ne rapporte plus ni XP ni pièces",
+    );
+  });
+
+  it("sans récompense en jeu, ne menace de rien", () => {
+    renderZone(guard({ notice: true, departures: 2 }), false);
+    expect(screen.getByText(labels.guardNoticeStay)).toBeInTheDocument();
+    expect(screen.queryByTestId("exercise-guard-consequence")).toBeNull();
+  });
+
+  it("tant que la fenêtre est quittée, le masque d'absence prime sur l'avis", () => {
+    renderZone(guard({ away: true, notice: true, departures: 1 }));
+    expect(screen.getByText(labels.guardAwayTitle)).toBeInTheDocument();
+    expect(screen.queryByTestId("exercise-guard-resume")).toBeNull();
+  });
+});

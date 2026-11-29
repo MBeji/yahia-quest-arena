@@ -10,6 +10,7 @@ import { isValidAnswerFormat } from "@/shared/lib/answer-formats";
 import { userFacingError } from "@/shared/lib/error-message";
 import { RichField } from "@/components/ui/svg-figure";
 import { QuestionInput, type McqOptionRender } from "@/components/game/question-input";
+import { ExerciseGuardZone } from "@/components/game/exercise-guard";
 import { QuestResultScreen } from "@/features/quest/components/quest-result-screen";
 import { QuestHintButton } from "@/features/quest/components/quest-hint-button";
 import { QuestSessionError } from "@/features/quest/components/quest-session-error";
@@ -26,6 +27,7 @@ import { LoadError } from "@/components/ui/load-error";
 import { WaitingForNetwork, isWaitingForNetwork } from "@/components/ui/query-wait-state";
 import { PageShell } from "@/components/ui/page-shell";
 import { questionSlide, useEntrance } from "@/shared/lib/motion";
+import { useExerciseGuard } from "@/shared/lib/exercise-guard";
 import { useQuestPulse } from "@/features/quest/quest-pulse";
 import { useQuestionMaps } from "@/features/quest/question-maps";
 import { useSound } from "@/lib/sound";
@@ -147,6 +149,12 @@ export type ExercisePlayerStrategy = {
    * ne voyait que sa fin — relevé « première visite » du 2026-11-12, §7).
    */
   onFirstAnswer?: (ctx: { exerciseId: string; isQuiz: boolean }) => void;
+  /**
+   * Garde d'exercice — déclare une sortie de fenêtre comptée et rend le total que le
+   * serveur retient pour la partie (`null` s'il ne le sait pas). Optionnelle : le
+   * registre anonyme n'a pas de session au serveur, son compte reste local.
+   */
+  reportDeparture?: (args: { sessionId: string; awaySeconds: number }) => Promise<number | null>;
   /** Premium paywall (connected only). */
   renderPremiumLock?: (ctx: {
     message: string;
@@ -628,8 +636,22 @@ export function ExercisePlayer({
     data?.exercise?.mode,
   ]);
 
+  // Garde d'exercice : copie neutralisée, question masquée hors de la fenêtre, sorties
+  // comptées. Hors partie (résultat rendu, session absente) elle ne pose rien ; le
+  // compte de test n'y est pas soumis — c'est l'outil du test humain.
+  const reportDeparture = strategy.reportDeparture;
+  const guard = useExerciseGuard({
+    active: Boolean(sessionId) && !result && !unrestricted,
+    sessionKey: sessionId,
+    onDeparture:
+      reportDeparture && sessionId
+        ? (awaySeconds) => reportDeparture({ sessionId, awaySeconds })
+        : undefined,
+  });
+
   useQuestKeyboard({
-    active: !result,
+    // Question masquée : aucun raccourci ne doit répondre à l'aveugle.
+    active: !result && !guard.away && !guard.notice,
     feedbackShown: Boolean(feedback),
     options: current ? (optionsById.get(current.id) ?? []) : [],
     onContinue: continueAfterFeedback,
@@ -797,103 +819,107 @@ export function ExercisePlayer({
         <ComboStrip streak={comboStreak} encouragement={encouragement} entrance={scaleIn} />
       )}
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current.id}
-          // Stable e2e hook — it must live HERE, on the animated card, not on
-          // the progress counter outside AnimatePresence: `setIdx` flips that
-          // counter in ~16ms while this card is only swapped once its 0.3s exit
-          // finishes (~430ms). A spec that treats the counter as "the question
-          // advanced" acts on the OUTGOING card — reading its stale checkbox,
-          // clicking its stale submit — and then stalls on the real one.
-          data-question-id={current.id}
-          {...questionSlide(reduced)}
-          className={`rounded-3xl border p-4 backdrop-blur-xl sm:p-8 ${bossMode ? "border-destructive/30 bg-destructive/5" : "border-border/50 bg-surface-3"}`}
-        >
-          {/* `lang` = langue du CONTENU (WCAG 3.1.2) : l'énoncé, puis les choix et leurs
+      <ExerciseGuardZone guard={guard} labels={QL} sanction={capabilities.rewards}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            // Stable e2e hook — it must live HERE, on the animated card, not on
+            // the progress counter outside AnimatePresence: `setIdx` flips that
+            // counter in ~16ms while this card is only swapped once its 0.3s exit
+            // finishes (~430ms). A spec that treats the counter as "the question
+            // advanced" acts on the OUTGOING card — reading its stale checkbox,
+            // clicking its stale submit — and then stalls on the real one.
+            data-question-id={current.id}
+            {...questionSlide(reduced)}
+            className={`rounded-3xl border p-4 backdrop-blur-xl sm:p-8 ${bossMode ? "border-destructive/30 bg-destructive/5" : "border-border/50 bg-surface-3"}`}
+          >
+            {/* `lang` = langue du CONTENU (WCAG 3.1.2) : l'énoncé, puis les choix et leurs
               libellés (`QL`, déjà dans la langue de la matière). `contents` : le
               conteneur ne crée pas de boîte, la mise en page ne bouge pas. */}
-          <div lang={qlang} className="contents">
-            <RichField
-              raw={current.prompt}
-              as="h2"
-              className="font-display text-xl font-semibold sm:text-2xl"
-            />
-          </div>
-          <p className="mt-1.5 text-xs text-muted-foreground sm:mt-2 sm:text-sm">
-            {bossMode ? t.quest.bossStrike : isQuiz ? QL.quizRecorded : t.quest.feedbackMsg}
-          </p>
-          <div lang={qlang} className="contents">
-            <QuestionInput
-              questionType={currentType}
-              variant={variant}
-              prompt={current.prompt}
-              options={options}
-              value={selected}
-              onChange={handleSelect}
-              onSubmit={validate}
-              rtl={isRtlSubject}
-              labels={QL}
-              recallChars={RECALL_CHAR_BAR[qlang]}
-              recallKeypadRows={KEYPAD_BY_LANG[qlang]}
-              disabled={Boolean(feedback) || feedbackChecking}
-              optionClassName={(state: McqOptionRender) =>
-                optionClassNameFor(feedback, bossMode, state)
-              }
-              optionTrailing={(state: McqOptionRender) => (
-                <OptionVerdictMark feedback={feedback} state={state} labels={t.quest} />
-              )}
-            />
-          </div>
-
-          {feedback && (
-            <QuestionVerdictPanel
-              feedback={feedback}
-              labels={QL}
-              showAnswerInText={!feedback.isCorrect && currentType !== "mcq"}
-              answerText={
-                feedback.correctChoice ? getDisplayChoice(current.id, feedback.correctChoice) : null
-              }
-              rtl={isRtlSubject}
-            />
-          )}
-
-          {currentType === "mcq" && !isRecall && (
-            <div className="mt-3 text-center text-xs text-muted-foreground hidden sm:block">
-              {t.quest.keyboardHint.replace("{keys1}", "1-4").replace("{keys2}", "A-D")}
+            <div lang={qlang} className="contents">
+              <RichField
+                raw={current.prompt}
+                as="h2"
+                className="font-display text-xl font-semibold sm:text-2xl"
+              />
             </div>
-          )}
+            <p className="mt-1.5 text-xs text-muted-foreground sm:mt-2 sm:text-sm">
+              {bossMode ? t.quest.bossStrike : isQuiz ? QL.quizRecorded : t.quest.feedbackMsg}
+            </p>
+            <div lang={qlang} className="contents">
+              <QuestionInput
+                questionType={currentType}
+                variant={variant}
+                prompt={current.prompt}
+                options={options}
+                value={selected}
+                onChange={handleSelect}
+                onSubmit={validate}
+                rtl={isRtlSubject}
+                labels={QL}
+                recallChars={RECALL_CHAR_BAR[qlang]}
+                recallKeypadRows={KEYPAD_BY_LANG[qlang]}
+                disabled={Boolean(feedback) || feedbackChecking}
+                optionClassName={(state: McqOptionRender) =>
+                  optionClassNameFor(feedback, bossMode, state)
+                }
+                optionTrailing={(state: McqOptionRender) => (
+                  <OptionVerdictMark feedback={feedback} state={state} labels={t.quest} />
+                )}
+              />
+            </div>
 
-          {canUseHints && current && (
-            <QuestHintButton
-              remaining={hints.remaining}
-              revealed={hints.revealed[current.id]}
-              isRevealed={currentHintRevealed}
-              isPending={hints.isPending}
-              onReveal={() => {
-                if (currentHintRevealed) return;
-                hints.reveal(current.id);
-              }}
-            />
-          )}
+            {feedback && (
+              <QuestionVerdictPanel
+                feedback={feedback}
+                labels={QL}
+                showAnswerInText={!feedback.isCorrect && currentType !== "mcq"}
+                answerText={
+                  feedback.correctChoice
+                    ? getDisplayChoice(current.id, feedback.correctChoice)
+                    : null
+                }
+                rtl={isRtlSubject}
+              />
+            )}
 
-          <div className="mt-4 flex justify-end sm:mt-6">
-            <QuestSubmitButton
-              feedbackShown={Boolean(feedback)}
-              disabled={
-                feedback
-                  ? mutation.isPending
-                  : !canValidate || feedbackChecking || mutation.isPending || session.isPending
-              }
-              busy={mutation.isPending || session.isPending || feedbackChecking}
-              bossMode={bossMode}
-              isLast={idx + 1 >= total}
-              labels={QL}
-              onClick={feedback ? continueAfterFeedback : validate}
-            />
-          </div>
-        </motion.div>
-      </AnimatePresence>
+            {currentType === "mcq" && !isRecall && (
+              <div className="mt-3 text-center text-xs text-muted-foreground hidden sm:block">
+                {t.quest.keyboardHint.replace("{keys1}", "1-4").replace("{keys2}", "A-D")}
+              </div>
+            )}
+
+            {canUseHints && current && (
+              <QuestHintButton
+                remaining={hints.remaining}
+                revealed={hints.revealed[current.id]}
+                isRevealed={currentHintRevealed}
+                isPending={hints.isPending}
+                onReveal={() => {
+                  if (currentHintRevealed) return;
+                  hints.reveal(current.id);
+                }}
+              />
+            )}
+
+            <div className="mt-4 flex justify-end sm:mt-6">
+              <QuestSubmitButton
+                feedbackShown={Boolean(feedback)}
+                disabled={
+                  feedback
+                    ? mutation.isPending
+                    : !canValidate || feedbackChecking || mutation.isPending || session.isPending
+                }
+                busy={mutation.isPending || session.isPending || feedbackChecking}
+                bossMode={bossMode}
+                isLast={idx + 1 >= total}
+                labels={QL}
+                onClick={feedback ? continueAfterFeedback : validate}
+              />
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </ExerciseGuardZone>
     </PageShell>
   );
 }
