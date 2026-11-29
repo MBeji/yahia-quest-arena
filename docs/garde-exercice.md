@@ -42,7 +42,7 @@ boucle de révision. La garde retire une récompense, elle ne réécrit pas ce q
 | Morceau                                               | Fichier                                                                                                               |
 | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Écoute du document, compte local, seuils              | `src/shared/lib/exercise-guard.ts` (`useExerciseGuard`)                                                               |
-| Zone gardée, masque, avis de retour                   | `src/components/game/exercise-guard.tsx` (`ExerciseGuardZone`)                                                        |
+| Zone gardée, masque, avis de retour                   | `src/components/game/exercise-guard.tsx` (`ExerciseGuardZone`, `GuardedQuestionZone`)                                 |
 | Libellés (langue du contenu, FR / EN / AR)            | `src/shared/lib/quest-labels.ts` (`guard*`)                                                                           |
 | Déclaration d'une sortie                              | `src/features/quest/quest.guard.server.ts` (`reportSessionDeparture`)                                                 |
 | Compte au serveur, borne d'horloge, porte de sanction | `supabase/migrations/20261129100000_exercise_guard_departures.sql`                                                    |
@@ -51,12 +51,19 @@ boucle de révision. La garde retire une récompense, elle ne réécrit pas ce q
 
 ## Périmètre
 
-- **Couvert** : le lecteur d'exercice (`ExercisePlayer`) — missions, combats de boss, quiz de
-  compréhension, Rappel, et le registre sans compte (`/exercice`), où la garde masque et compte
-  localement mais ne sanctionne rien (il n'y a rien à perdre).
-- **Hors garde** : le compte de test (rôle `admin`), outil du test humain.
-- **Pas encore couvert** : donjon, examen blanc, duel et test de niveau, qui ont chacun leur
-  propre écran de question.
+| Écran                                                              | Copie neutralisée, question masquée, sortie dite | Compte au serveur, sanction |
+| ------------------------------------------------------------------ | ------------------------------------------------ | --------------------------- |
+| Lecteur d'exercice (missions, boss, quiz de compréhension, Rappel) | oui                                              | oui — 3 sorties             |
+| Registre sans compte (`/exercice`)                                 | oui                                              | non — rien à perdre         |
+| Donjon, examen blanc, duel, test de niveau                         | oui (`GuardedQuestionZone`)                      | non — pas encore            |
+
+- **Hors garde** : le compte de test (rôle `admin`), outil du test humain ; et la correction de
+  fin de partie, où les réponses sont déjà données.
+- **Le filet** : `src/components/game/__tests__/exercise-guard-coverage.test.ts` échoue dès qu'un
+  fichier rend `<QuestionInput>` sans être servi dans une zone gardée (ou exempté avec sa raison).
+  Un nouvel écran de question ne peut plus oublier la garde.
+- **Pas encore fait** : compter au serveur les sorties du donjon, de l'examen blanc et du duel,
+  et en tirer une conséquence — chacun a sa propre RPC de fin de partie.
 
 ## Honnêteté sur la portée
 

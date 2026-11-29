@@ -1,7 +1,7 @@
 import { EyeOff, ShieldAlert } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { GUARD_NO_REWARD_DEPARTURES } from "@/shared/constants/gamification";
-import { guardStage, type ExerciseGuardState } from "@/shared/lib/exercise-guard";
+import { guardStage, useExerciseGuard, type ExerciseGuardState } from "@/shared/lib/exercise-guard";
 
 /** Libellés de la garde — dans la langue du CONTENU, comme le reste de l'écran de jeu. */
 export interface ExerciseGuardLabels {
@@ -64,10 +64,12 @@ export function ExerciseGuardZone({
   return (
     <div
       data-testid="exercise-guard-zone"
-      className="relative select-none [-webkit-touch-callout:none] print:hidden [&_input]:select-text [&_textarea]:select-text"
+      // Grille à une cellule : la question et le masque s'y superposent, et la cellule prend la
+      // hauteur du plus grand des deux — un avis plus haut qu'une question courte ne déborde pas.
+      className="grid grid-cols-1 select-none [-webkit-touch-callout:none] print:hidden [&_input]:select-text [&_textarea]:select-text"
     >
       <div
-        className={masked ? "invisible" : undefined}
+        className={`col-start-1 row-start-1 min-w-0${masked ? " invisible" : ""}`}
         aria-hidden={masked || undefined}
         inert={masked}
       >
@@ -77,44 +79,74 @@ export function ExerciseGuardZone({
         <div
           role="alert"
           data-testid="exercise-guard-mask"
-          className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 rounded-3xl border border-gold/30 bg-surface-3 p-6 text-center"
+          className="z-10 col-start-1 row-start-1 flex min-w-0 flex-col justify-center rounded-3xl border border-gold/30 bg-surface-3 p-6"
         >
-          {showNotice ? (
-            <>
-              <ShieldAlert className="h-10 w-10 text-gold" aria-hidden />
-              <h2 className="font-display text-lg font-semibold sm:text-xl">
-                {labels.guardNoticeTitle}
-              </h2>
-              <p className="max-w-sm text-sm text-muted-foreground">{labels.guardNoticeStay}</p>
-              {sanction && (
-                <p
-                  data-testid="exercise-guard-consequence"
-                  className="max-w-sm text-sm font-bold text-gold"
+          {/* Collant des deux côtés : sur une zone plus haute que l'écran (les N questions
+              d'un examen), le message reste dans la fenêtre au lieu de se centrer hors champ. */}
+          <div className="sticky top-24 bottom-24 flex flex-col items-center gap-3 text-center">
+            {showNotice ? (
+              <>
+                <ShieldAlert className="h-10 w-10 text-gold" aria-hidden />
+                <h2 className="font-display text-lg font-semibold sm:text-xl">
+                  {labels.guardNoticeTitle}
+                </h2>
+                <p className="max-w-sm text-sm text-muted-foreground">{labels.guardNoticeStay}</p>
+                {sanction && (
+                  <p
+                    data-testid="exercise-guard-consequence"
+                    className="max-w-sm text-sm font-bold text-gold"
+                  >
+                    {consequence(labels, guard.departures)}
+                  </p>
+                )}
+                <button
+                  ref={resumeRef}
+                  type="button"
+                  data-testid="exercise-guard-resume"
+                  onClick={guard.acknowledge}
+                  className="mt-2 inline-flex min-h-11 items-center rounded-lg bg-[image:var(--gradient-gold)] px-6 text-sm font-bold text-primary-foreground shadow-gold transition"
                 >
-                  {consequence(labels, guard.departures)}
-                </p>
-              )}
-              <button
-                ref={resumeRef}
-                type="button"
-                data-testid="exercise-guard-resume"
-                onClick={guard.acknowledge}
-                className="mt-2 inline-flex min-h-11 items-center rounded-lg bg-[image:var(--gradient-gold)] px-6 text-sm font-bold text-primary-foreground shadow-gold transition"
-              >
-                {labels.guardResume}
-              </button>
-            </>
-          ) : (
-            <>
-              <EyeOff className="h-10 w-10 text-muted-foreground" aria-hidden />
-              <h2 className="font-display text-lg font-semibold sm:text-xl">
-                {labels.guardAwayTitle}
-              </h2>
-              <p className="max-w-sm text-sm text-muted-foreground">{labels.guardAwayBody}</p>
-            </>
-          )}
+                  {labels.guardResume}
+                </button>
+              </>
+            ) : (
+              <>
+                <EyeOff className="h-10 w-10 text-muted-foreground" aria-hidden />
+                <h2 className="font-display text-lg font-semibold sm:text-xl">
+                  {labels.guardAwayTitle}
+                </h2>
+                <p className="max-w-sm text-sm text-muted-foreground">{labels.guardAwayBody}</p>
+              </>
+            )}
+          </div>
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * La garde SANS sanction, pour les écrans de question qui ne sont pas le lecteur
+ * d'exercice : donjon, examen blanc, duel, test de niveau. Même friction — copie
+ * neutralisée, question masquée hors de la fenêtre, sortie dite au retour — mais rien
+ * n'est retiré : ces modes n'ont pas de compte de sorties au serveur. `sessionKey` est
+ * l'identité de la partie (descente, épreuve, duel, passation).
+ */
+export function GuardedQuestionZone({
+  active,
+  sessionKey,
+  labels,
+  children,
+}: {
+  active: boolean;
+  sessionKey: string | null;
+  labels: ExerciseGuardLabels;
+  children: ReactNode;
+}) {
+  const guard = useExerciseGuard({ active, sessionKey });
+  return (
+    <ExerciseGuardZone guard={guard} labels={labels} sanction={false}>
+      {children}
+    </ExerciseGuardZone>
   );
 }

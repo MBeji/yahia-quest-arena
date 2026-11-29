@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { GuardedQuestionZone } from "@/components/game/exercise-guard";
 import { GoldProgress } from "@/components/game/gold-progress";
 import { QuestionInput, type McqOptionRender } from "@/components/game/question-input";
 import { RichField } from "@/components/ui/svg-figure";
@@ -165,34 +166,36 @@ export function PlacementRunner({
         </p>
       )}
 
-      <article
-        className="rounded-2xl border border-border bg-card p-5 sm:p-6"
-        dir={rtl ? "rtl" : undefined}
-      >
-        <p
-          className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+      <GuardedQuestionZone active={!finishing} sessionKey={sessionId} labels={labels}>
+        <article
+          className="rounded-2xl border border-border bg-card p-5 sm:p-6"
           dir={rtl ? "rtl" : undefined}
         >
-          {current.chapterTitle}
-        </p>
-        <RichField
-          raw={current.prompt}
-          as="h2"
-          className="mt-2 font-display text-lg font-bold leading-snug sm:text-xl"
-        />
-        <QuestionInput
-          questionType={type}
-          prompt={current.prompt}
-          options={optionsByQuestion.get(current.id) ?? []}
-          value={selected}
-          onChange={select}
-          onSubmit={next}
-          disabled={finishing}
-          rtl={rtl}
-          labels={labels}
-          optionClassName={optionClassName}
-        />
-      </article>
+          <p
+            className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+            dir={rtl ? "rtl" : undefined}
+          >
+            {current.chapterTitle}
+          </p>
+          <RichField
+            raw={current.prompt}
+            as="h2"
+            className="mt-2 font-display text-lg font-bold leading-snug sm:text-xl"
+          />
+          <QuestionInput
+            questionType={type}
+            prompt={current.prompt}
+            options={optionsByQuestion.get(current.id) ?? []}
+            value={selected}
+            onChange={select}
+            onSubmit={next}
+            disabled={finishing}
+            rtl={rtl}
+            labels={labels}
+            optionClassName={optionClassName}
+          />
+        </article>
+      </GuardedQuestionZone>
 
       <p className="text-center text-xs text-muted-foreground">
         {t.placement.runner.noFeedbackHint}
