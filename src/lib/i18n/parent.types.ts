@@ -231,6 +231,8 @@ export type ParentTranslations = {
     exercisesSubtitle: string;
     exercisesEmpty: string;
     attemptNo: string;
+    /** Garde d'exercice — `{n}` = sorties de fenêtre pendant la partie. */
+    windowExits: string;
     rightWrong: string;
     showMore: string;
     modePractice: string;

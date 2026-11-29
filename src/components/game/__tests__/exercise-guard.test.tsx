@@ -8,7 +8,15 @@ import { ExerciseGuardZone, GuardedQuestionZone } from "../exercise-guard";
 const labels = buildQuestLabels("fr");
 
 function guard(over: Partial<ExerciseGuardState> = {}): ExerciseGuardState {
-  return { away: false, departures: 0, notice: false, acknowledge: vi.fn(), ...over };
+  return {
+    away: false,
+    departures: 0,
+    notice: false,
+    acknowledge: vi.fn(),
+    needsFullscreen: false,
+    enterFullscreen: vi.fn(),
+    ...over,
+  };
 }
 
 function renderZone(state: ExerciseGuardState, sanction = true) {
@@ -61,7 +69,7 @@ describe("ExerciseGuardZone", () => {
 
     renderZone(guard({ notice: true, departures: GUARD_NO_REWARD_DEPARTURES }));
     expect(screen.getByTestId("exercise-guard-consequence")).toHaveTextContent(
-      "ne rapporte plus ni XP ni pièces",
+      /ne compte plus\s: ni XP, ni pièces, ni étoile, ni quiz validé/,
     );
   });
 
@@ -69,6 +77,20 @@ describe("ExerciseGuardZone", () => {
     renderZone(guard({ notice: true, departures: 2 }), false);
     expect(screen.getByText(labels.guardNoticeStay)).toBeInTheDocument();
     expect(screen.queryByTestId("exercise-guard-consequence")).toBeNull();
+  });
+
+  it("plein écran quitté : masque la question, dit ce que la sortie coûte, propose d'y revenir", () => {
+    const state = guard({ needsFullscreen: true, notice: true, departures: 1 });
+    renderZone(state);
+    expect(screen.getByText(labels.guardFullscreenTitle)).toBeInTheDocument();
+    expect(screen.getByText("Énoncé de la question").closest("[inert]")).not.toBeNull();
+    expect(screen.getByTestId("exercise-guard-consequence")).toHaveTextContent("Sortie n° 1");
+    // L'avis ordinaire n'est pas montré en même temps : un seul bouton, celui du plein écran.
+    expect(screen.queryByTestId("exercise-guard-resume")).toBeNull();
+    const back = screen.getByTestId("exercise-guard-fullscreen");
+    expect(back).toHaveFocus();
+    fireEvent.click(back);
+    expect(state.enterFullscreen).toHaveBeenCalledTimes(1);
   });
 
   it("tant que la fenêtre est quittée, le masque d'absence prime sur l'avis", () => {

@@ -74,6 +74,7 @@ export function makeRun(overrides: Partial<ExerciseRun> = {}): ExerciseRun {
     subjectName: "Mathématiques",
     gradeName: "6ème",
     durationSeconds: 300,
+    focusLosses: 0,
     scorePct: 70,
     correct: 7,
     wrong: 3,

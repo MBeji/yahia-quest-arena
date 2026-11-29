@@ -21,7 +21,11 @@ import { readLocal, writeLocal } from "@/shared/lib/safe-storage";
 //      côte ne se lisent plus en même temps ;
 //   3. compter les sorties et le dire — à l'élève à son retour, au serveur pour que
 //      le compte survive au rechargement (`record_session_departure`), et à la note :
-//      à partir de `GUARD_NO_REWARD_DEPARTURES` sorties la partie ne rapporte plus rien.
+//      à partir de `GUARD_NO_REWARD_DEPARTURES` sorties la partie ne rapporte plus rien ;
+//   4. imposer le plein écran — demandé au premier geste de l'élève dans la partie
+//      (un navigateur ne l'accorde qu'à un geste), et en sortir est une sortie comptée.
+//      Là où l'API n'existe pas (iPhone) ou est refusée, la garde vit sans : on ne
+//      bloque jamais un élève pour un appareil qui ne sait pas faire.
 //
 // Tout ce qui vit ici est contournable par un client modifié : c'est une friction
 // honnête pour l'élève qui utilise l'application telle qu'elle est servie, pas un
@@ -90,6 +94,18 @@ export function isCountedPageLeave(awayMs: number): boolean {
   return awayMs >= GUARD_MIN_PAGE_LEAVE_MS;
 }
 
+/**
+ * Le plein écran est-il possible ici ? L'API standard seulement : Safari sur iPhone ne
+ * l'offre pas aux pages, et sans elle la garde se passe du plein écran.
+ */
+export function fullscreenSupported(): boolean {
+  return (
+    typeof document !== "undefined" &&
+    document.fullscreenEnabled === true &&
+    typeof document.documentElement.requestFullscreen === "function"
+  );
+}
+
 /** Où en est la partie, vu du seuil de sanction — pilote le message du retour. */
 export type GuardStage = "clean" | "warned" | "last-warning" | "no-reward";
 
@@ -120,6 +136,10 @@ export interface ExerciseGuardState {
   /** Une sortie vient d'être comptée et l'élève ne l'a pas encore acquittée. */
   notice: boolean;
   acknowledge: () => void;
+  /** L'élève a quitté le plein écran : la question est masquée jusqu'à ce qu'il y revienne. */
+  needsFullscreen: boolean;
+  /** Rentre en plein écran (à appeler depuis un geste : un clic sur le bouton du masque). */
+  enterFullscreen: () => void;
 }
 
 /**
@@ -136,7 +156,13 @@ export function useExerciseGuard({
   const [away, setAway] = useState(false);
   const [departures, setDepartures] = useState(0);
   const [notice, setNotice] = useState(false);
+  const [needsFullscreen, setNeedsFullscreen] = useState(false);
   const awaySinceRef = useRef<number | null>(null);
+  // La partie est-elle déjà passée en plein écran ? Seule une SORTIE compte, pas l'attente
+  // du premier geste.
+  const enteredFullscreenRef = useRef(false);
+  // Le navigateur a refusé le plein écran (cadre sans permission, réglage) : on n'insiste pas.
+  const fullscreenRefusedRef = useRef(false);
   const onDepartureRef = useRef(onDeparture);
   onDepartureRef.current = onDeparture;
 
@@ -146,7 +172,17 @@ export function useExerciseGuard({
     setAway(false);
     setDepartures(0);
     setNotice(false);
+    setNeedsFullscreen(false);
   }, [sessionKey]);
+
+  const requestFullscreen = useCallback(() => {
+    if (!fullscreenSupported() || fullscreenRefusedRef.current) return;
+    if (document.fullscreenElement) return;
+    void document.documentElement.requestFullscreen().catch(() => {
+      fullscreenRefusedRef.current = true;
+      setNeedsFullscreen(false);
+    });
+  }, []);
 
   const countDeparture = useCallback((awayMs: number) => {
     setDepartures((n) => n + 1);
@@ -205,6 +241,25 @@ export function useExerciseGuard({
       if (document.visibilityState === "visible") endAway();
     };
 
+    // Le plein écran : demandé au premier geste de la partie, puis gardé. En sortir
+    // (Échap, F11, bouton du navigateur) masque la question et compte une sortie — sauf
+    // si la fenêtre est déjà quittée : cette absence-là est comptée à son retour.
+    const fullscreen = fullscreenSupported() && !fullscreenRefusedRef.current;
+    if (fullscreen && document.fullscreenElement) enteredFullscreenRef.current = true;
+    const onFirstGesture = () => {
+      if (!enteredFullscreenRef.current) requestFullscreen();
+    };
+    const onFullscreenChange = () => {
+      if (document.fullscreenElement) {
+        enteredFullscreenRef.current = true;
+        setNeedsFullscreen(false);
+        return;
+      }
+      if (!enteredFullscreenRef.current) return;
+      if (awaySinceRef.current === null) countDeparture(0);
+      setNeedsFullscreen(true);
+    };
+
     const block = (event: Event) => event.preventDefault();
     const onKeyDown = (event: KeyboardEvent) => {
       if (isBlockedShortcut(event)) event.preventDefault();
@@ -224,6 +279,11 @@ export function useExerciseGuard({
     document.addEventListener("dragstart", block);
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("keyup", onKeyUp);
+    if (fullscreen) {
+      document.addEventListener("fullscreenchange", onFullscreenChange);
+      document.addEventListener("click", onFirstGesture);
+      document.addEventListener("keydown", onFirstGesture);
+    }
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("blur", onBlur);
@@ -235,14 +295,29 @@ export function useExerciseGuard({
       document.removeEventListener("dragstart", block);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("keyup", onKeyUp);
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+      document.removeEventListener("click", onFirstGesture);
+      document.removeEventListener("keydown", onFirstGesture);
+      // Fin de partie : on rend l'écran normal (l'écouteur est déjà retiré, rien n'est compté).
+      if (enteredFullscreenRef.current && document.fullscreenElement) {
+        void document.exitFullscreen().catch(() => undefined);
+      }
+      enteredFullscreenRef.current = false;
+      setNeedsFullscreen(false);
       // La partie se termine pendant une absence : rien à compter, rien à masquer.
       if (awaySinceRef.current !== null && sessionKey) writeLocal(GUARD_AWAY_KEY, "");
       awaySinceRef.current = null;
       setAway(false);
     };
-  }, [active, sessionKey, countDeparture]);
+  }, [active, sessionKey, countDeparture, requestFullscreen]);
 
   const acknowledge = useCallback(() => setNotice(false), []);
 
-  return { away, departures, notice, acknowledge };
+  // Le bouton du masque : revenir en plein écran vaut acquittement de la sortie.
+  const enterFullscreen = useCallback(() => {
+    setNotice(false);
+    requestFullscreen();
+  }, [requestFullscreen]);
+
+  return { away, departures, notice, acknowledge, needsFullscreen, enterFullscreen };
 }

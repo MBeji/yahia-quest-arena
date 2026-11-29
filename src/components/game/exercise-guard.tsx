@@ -1,4 +1,4 @@
-import { EyeOff, ShieldAlert } from "lucide-react";
+import { EyeOff, Maximize, ShieldAlert } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { GUARD_NO_REWARD_DEPARTURES } from "@/shared/constants/gamification";
 import { guardStage, useExerciseGuard, type ExerciseGuardState } from "@/shared/lib/exercise-guard";
@@ -14,6 +14,9 @@ export interface ExerciseGuardLabels {
   guardNoticeLast: string;
   guardNoticeNoReward: string;
   guardResume: string;
+  guardFullscreenTitle: string;
+  guardFullscreenBody: string;
+  guardFullscreenResume: string;
 }
 
 /** La phrase du retour : ce que la sortie coûte, selon le nombre déjà compté. */
@@ -35,7 +38,9 @@ function consequence(labels: ExerciseGuardLabels, departures: number): string {
 //   - `away`   : la fenêtre n'a plus le focus — l'énoncé ne se lit pas depuis la
 //                fenêtre voisine ;
 //   - `notice` : l'élève revient d'une sortie comptée — il lit ce qu'elle coûte
-//                et reprend lui-même (aucune réponse ne part pendant ce temps).
+//                et reprend lui-même (aucune réponse ne part pendant ce temps) ;
+//   - `needsFullscreen` : l'élève a quitté le plein écran — la question revient
+//                quand il y revient, d'un clic sur le bouton du masque.
 // La zone coupe aussi la sélection de texte (les champs de saisie la gardent) et
 // disparaît de l'impression. Le contenu reste MONTÉ, masqué : l'état de la
 // question, sa saisie en cours et ses animations ne sont pas perdus.
@@ -52,14 +57,16 @@ export function ExerciseGuardZone({
   sanction: boolean;
   children: ReactNode;
 }) {
-  const masked = guard.away || guard.notice;
+  const masked = guard.away || guard.notice || guard.needsFullscreen;
   const resumeRef = useRef<HTMLButtonElement>(null);
-  const showNotice = guard.notice && !guard.away;
+  // Priorité : fenêtre quittée, puis plein écran quitté, puis avis de retour.
+  const showFullscreen = guard.needsFullscreen && !guard.away;
+  const showNotice = guard.notice && !guard.away && !guard.needsFullscreen;
 
   // Le clavier doit pouvoir reprendre sans chercher le bouton.
   useEffect(() => {
-    if (showNotice) resumeRef.current?.focus();
-  }, [showNotice]);
+    if (showNotice || showFullscreen) resumeRef.current?.focus();
+  }, [showNotice, showFullscreen]);
 
   return (
     <div
@@ -84,7 +91,34 @@ export function ExerciseGuardZone({
           {/* Collant des deux côtés : sur une zone plus haute que l'écran (les N questions
               d'un examen), le message reste dans la fenêtre au lieu de se centrer hors champ. */}
           <div className="sticky top-24 bottom-24 flex flex-col items-center gap-3 text-center">
-            {showNotice ? (
+            {showFullscreen ? (
+              <>
+                <Maximize className="h-10 w-10 text-gold" aria-hidden />
+                <h2 className="font-display text-lg font-semibold sm:text-xl">
+                  {labels.guardFullscreenTitle}
+                </h2>
+                <p className="max-w-sm text-sm text-muted-foreground">
+                  {labels.guardFullscreenBody}
+                </p>
+                {sanction && guard.departures > 0 && (
+                  <p
+                    data-testid="exercise-guard-consequence"
+                    className="max-w-sm text-sm font-bold text-gold"
+                  >
+                    {consequence(labels, guard.departures)}
+                  </p>
+                )}
+                <button
+                  ref={resumeRef}
+                  type="button"
+                  data-testid="exercise-guard-fullscreen"
+                  onClick={guard.enterFullscreen}
+                  className="mt-2 inline-flex min-h-11 items-center rounded-lg bg-[image:var(--gradient-gold)] px-6 text-sm font-bold text-primary-foreground shadow-gold transition"
+                >
+                  {labels.guardFullscreenResume}
+                </button>
+              </>
+            ) : showNotice ? (
               <>
                 <ShieldAlert className="h-10 w-10 text-gold" aria-hidden />
                 <h2 className="font-display text-lg font-semibold sm:text-xl">

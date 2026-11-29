@@ -79,6 +79,8 @@ const exerciseRunSchema = z.object({
   subjectName: text,
   gradeName: nullableText,
   durationSeconds: numberish,
+  /** Garde d'exercice : sorties de fenêtre pendant la partie (0 sur un rapport plus ancien). */
+  focusLosses: numberish,
   scorePct: numberish,
   correct: numberish,
   wrong: numberish,

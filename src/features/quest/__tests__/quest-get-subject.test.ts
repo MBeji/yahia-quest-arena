@@ -333,6 +333,32 @@ describe("gamification.quest — getSubject", () => {
     expect(tables).toContain("attempts");
   });
 
+  // Garde d'exercice (20261129130000) : un quiz réussi avec 3 sorties de fenêtre ou plus
+  // n'ouvre pas le chapitre — miroir de `chapter_quiz_cleared`.
+  it.each([
+    [2, true],
+    [3, false],
+  ])("quiz réussi avec %i sortie(s) de fenêtre : chapitre ouvert = %s", async (losses, open) => {
+    const tables: string[] = [];
+    mockSchoolWorld(tables);
+    const school = mockFrom.getMockImplementation()!;
+    mockFrom.mockImplementation((table: string) =>
+      table === "attempts"
+        ? mockQuery([
+            { exercise_id: "ex-1", duration_seconds: 120, total_count: 10, focus_losses: losses },
+          ])
+        : school(table),
+    );
+    mockRpcs(false);
+
+    const { getSubject } = await import("@/features/quest");
+    const result = (await (getSubject as unknown as (d: unknown) => Promise<unknown>)({
+      subjectId: "subj-1",
+    })) as HubView;
+
+    expect(result.quizPassedByChapter).toEqual({ "ch-1": open });
+  });
+
   // Audit perf rt-04 (2026-11-12). La disponibilité des Rappels et l'ancre de parcours
   // attendaient la fin des lectures de contenu, puis l'une l'autre : quatre vagues en
   // série pour une page publique. Elles partent maintenant AVEC le contenu. Le test

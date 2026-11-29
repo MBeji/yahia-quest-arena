@@ -207,6 +207,7 @@ export const frParent: ParentTranslations = {
     exercisesSubtitle: "{passed} réussis sur {total}. Touchez un exercice pour voir les réponses.",
     exercisesEmpty: "Aucun exercice terminé sur cette période.",
     attemptNo: "tentative n° {n}",
+    windowExits: "{n} sortie(s) de fenêtre",
     rightWrong: "{right} justes · {wrong} fausses",
     showMore: "Voir {n} de plus",
     modePractice: "Entraînement",
