@@ -198,6 +198,8 @@ export const arParent: ParentTranslations = {
     exercisesSubtitle: "{passed} ناجحة من أصل {total}. اضغط على تمرين لرؤية الإجابات.",
     exercisesEmpty: "لم يُنجَز أيّ تمرين في هذه الفترة.",
     attemptNo: "المحاولة رقم {n}",
+    windowExitsOne: "خروج واحد من النافذة أثناء هذا التمرين",
+    windowExitsMany: "{n} مرّات خروج من النافذة أثناء هذا التمرين",
     rightWrong: "{right} صحيحة · {wrong} خاطئة",
     showMore: "عرض {n} إضافية",
     modePractice: "تدريب",

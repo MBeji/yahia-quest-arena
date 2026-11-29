@@ -99,6 +99,9 @@ export type QuestLabels = {
   guardNoticeLast: string;
   guardNoticeNoReward: string;
   guardResume: string;
+  guardFullscreenTitle: string;
+  guardFullscreenBody: string;
+  guardFullscreenResume: string;
 };
 
 export function buildQuestLabels(qlang: QuestContentLang): QuestLabels {
@@ -316,24 +319,39 @@ export function buildQuestLabels(qlang: QuestContentLang): QuestLabels {
       en: "During an exercise, stay on this page: the question is hidden as soon as you leave it.",
     }[qlang],
     guardNoticeCount: {
-      ar: "خروج رقم {n} — عند الخروج رقم {max} لن تمنحك هذه المحاولة نقاط خبرة ولا قطعًا.",
-      fr: "Sortie n° {n} — à la sortie n° {max}, cette partie ne rapporte plus ni XP ni pièces.",
-      en: "Exit {n} — at exit {max}, this run stops earning XP and coins.",
+      ar: "خروج رقم {n} — عند الخروج رقم {max} لن تُحتسب هذه المحاولة: لا نقاط خبرة ولا قطع ولا نجمة ولا نجاح في الاختبار.",
+      fr: "Sortie n° {n} — à la sortie n° {max}, cette partie ne compte plus : ni XP, ni pièces, ni étoile, ni quiz validé.",
+      en: "Exit {n} — at exit {max}, this run stops counting: no XP, no coins, no star, no quiz passed.",
     }[qlang],
     guardNoticeLast: {
-      ar: "خروج رقم {n} — خروج آخر ولن تمنحك هذه المحاولة نقاط خبرة ولا قطعًا.",
-      fr: "Sortie n° {n} — encore une, et cette partie ne rapportera ni XP ni pièces.",
-      en: "Exit {n} — one more and this run will earn no XP or coins.",
+      ar: "خروج رقم {n} — خروج آخر ولن تُحتسب هذه المحاولة: لا نقاط خبرة ولا قطع ولا نجمة ولا نجاح في الاختبار.",
+      fr: "Sortie n° {n} — encore une, et cette partie ne comptera plus : ni XP, ni pièces, ni étoile, ni quiz validé.",
+      en: "Exit {n} — one more and this run stops counting: no XP, no coins, no star, no quiz passed.",
     }[qlang],
     guardNoticeNoReward: {
-      ar: "خروج رقم {n} — لم تعد هذه المحاولة تمنح نقاط خبرة ولا قطعًا. يمكنك إكمالها للتدرّب.",
-      fr: "Sortie n° {n} — cette partie ne rapporte plus ni XP ni pièces. Tu peux la terminer pour t'entraîner.",
-      en: "Exit {n} — this run no longer earns XP or coins. You can finish it for practice.",
+      ar: "خروج رقم {n} — لم تعد هذه المحاولة تُحتسب: لا نقاط خبرة ولا قطع ولا نجمة ولا نجاح في الاختبار. يمكنك إكمالها للتدرّب.",
+      fr: "Sortie n° {n} — cette partie ne compte plus : ni XP, ni pièces, ni étoile, ni quiz validé. Tu peux la terminer pour t'entraîner.",
+      en: "Exit {n} — this run no longer counts: no XP, no coins, no star, no quiz passed. You can finish it for practice.",
     }[qlang],
     guardResume: {
       ar: "متابعة التمرين",
       fr: "Reprendre l'exercice",
       en: "Resume the exercise",
+    }[qlang],
+    guardFullscreenTitle: {
+      ar: "لقد غادرت وضع ملء الشاشة",
+      fr: "Tu as quitté le plein écran",
+      en: "You left full screen",
+    }[qlang],
+    guardFullscreenBody: {
+      ar: "أثناء التمرين، لا يظهر السؤال إلا في وضع ملء الشاشة. مغادرته تُحتسب خروجًا.",
+      fr: "Pendant un exercice, la question ne s'affiche qu'en plein écran. En sortir compte comme une sortie.",
+      en: "During an exercise, the question only shows in full screen. Leaving it counts as an exit.",
+    }[qlang],
+    guardFullscreenResume: {
+      ar: "العودة إلى ملء الشاشة",
+      fr: "Revenir en plein écran",
+      en: "Back to full screen",
     }[qlang],
   };
 }

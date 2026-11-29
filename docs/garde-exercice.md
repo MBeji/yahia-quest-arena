@@ -8,7 +8,7 @@
 
 Un navigateur ne permet **pas** d'interdire l'ouverture d'une autre fenêtre, d'un autre onglet
 ou d'une autre application. Il ne voit pas un téléphone posé à côté de l'écran, et ne bloque pas
-une capture d'écran. La garde ne prétend rien de tout cela. Elle fait quatre choses :
+une capture d'écran. La garde ne prétend rien de tout cela. Elle fait cinq choses :
 
 1. **Rendre la copie coûteuse.** Pendant une partie, copier, couper, coller, le menu contextuel,
    le glisser-déposer, l'impression et les raccourcis associés (`Ctrl/⌘ + P/S/U`, `Ctrl/⌘ + A`
@@ -26,16 +26,41 @@ une capture d'écran. La garde ne prétend rien de tout cela. Elle fait quatre c
    l'appareil retient donc « partie + instant du départ » (`GUARD_AWAY_KEY`, une seule clé,
    jamais envoyée) ; la page qui rouvre la **même** partie compte la sortie, à partir de
    `GUARD_MIN_PAGE_LEAVE_MS` (10 s — un simple rechargement, même lent, ne coûte rien).
+5. **Imposer le plein écran.** Un navigateur n'accorde le plein écran qu'à un geste : il est
+   demandé au **premier clic ou à la première touche** de la partie, puis gardé. En sortir
+   (Échap, F11, bouton du navigateur) **masque la question et compte une sortie** ; un bouton
+   du masque y ramène. Si la fenêtre est déjà quittée, cette absence est comptée à son
+   retour — jamais deux fois. Là où l'API n'existe pas (**Safari sur iPhone**) ou est refusée,
+   la garde vit sans plein écran : on ne bloque jamais un élève pour son appareil. En fin de
+   partie, l'écran redevient normal.
 
 ## La sanction
 
-À partir de `GUARD_NO_REWARD_DEPARTURES` (3) sorties comptées, la partie ne rapporte **ni XP ni
-pièces** — exactement comme une partie « trop rapide ». C'est `submit_exercise_attempt` qui en
-décide, en lisant `exercise_sessions.focus_losses` ; le résultat porte `leftWindow` et
-`focusLosses`, et l'écran de résultat en donne la raison (`noXpReason`).
+À partir de `GUARD_NO_REWARD_DEPARTURES` (3) sorties comptées, la partie **ne compte plus** :
 
-Ce que la sanction ne touche **pas** : le score, la correction, les étoiles de chapitre et la
-boucle de révision. La garde retire une récompense, elle ne réécrit pas ce que l'élève a répondu.
+- **ni XP ni pièces** — exactement comme une partie « trop rapide ». C'est
+  `submit_exercise_attempt` qui en décide, en lisant `exercise_sessions.focus_losses` ; le
+  résultat porte `leftWindow` et `focusLosses`, et l'écran de résultat en donne la raison
+  (`noXpReason`) ;
+- **ni étoile de chapitre** — `mission_is_counted` exclut la tentative (20261129130000) ;
+- **ni quiz de compréhension franchi** — `chapter_quiz_cleared` l'exclut aussi, et son miroir
+  client (`quizPassedByChapter`, `quest.server.ts`) avec lui.
+
+Les sorties sont gelées sur la tentative (`attempts.focus_losses`, recopiées de la session par
+un déclencheur à l'insertion) : c'est ce qui permet aux deux définitions ci-dessus — et au
+parent — de les lire.
+
+Ce que la sanction ne touche **pas** : le score, la correction, la boucle de révision, et ce qui
+est **déjà inscrit** au grand livre des étoiles (R-6, [`etoiles-et-sceaux.md`](./etoiles-et-sceaux.md)) :
+la garde retient un gain, elle n'en reprend aucun.
+
+## Le parent le voit
+
+Chaque ligne d'exercice du suivi quotidien (parent connecté ou lien de suivi par code) porte,
+quand il y en a eu, « **3 sorties de fenêtre pendant cet exercice** » — un fait, sans couleur
+d'alerte ni verdict. C'est le seul levier contre ce qu'aucun navigateur ne voit : un téléphone
+posé à côté. Source : `_student_daily_report_json` (`focusLosses`), rendu par
+`daily-activity.tsx`.
 
 ## Où vit chaque morceau
 
@@ -47,15 +72,16 @@ boucle de révision. La garde retire une récompense, elle ne réécrit pas ce q
 | Déclaration d'une sortie                              | `src/features/quest/quest.guard.server.ts` (`reportSessionDeparture`)                                                 |
 | Compte au serveur, borne d'horloge, porte de sanction | `supabase/migrations/20261129100000_exercise_guard_departures.sql`                                                    |
 | Preuve SQL                                            | `supabase/tests/110_exercise_guard_departures.test.sql`                                                               |
+| Étoiles, quiz, suivi parental                         | `supabase/migrations/20261129130000_exercise_guard_stars_and_parent.sql`, preuve `supabase/tests/117_…`               |
 | Seuils                                                | `src/shared/constants/gamification.ts` (`GUARD_MIN_AWAY_MS`, `GUARD_MIN_PAGE_LEAVE_MS`, `GUARD_NO_REWARD_DEPARTURES`) |
 
 ## Périmètre
 
 | Écran                                                              | Copie neutralisée, question masquée, sortie dite | Compte au serveur, sanction |
 | ------------------------------------------------------------------ | ------------------------------------------------ | --------------------------- |
-| Lecteur d'exercice (missions, boss, quiz de compréhension, Rappel) | oui                                              | oui — 3 sorties             |
+| Lecteur d'exercice (missions, boss, quiz de compréhension, Rappel) | oui, plein écran compris                         | oui — 3 sorties             |
 | Registre sans compte (`/exercice`)                                 | oui                                              | non — rien à perdre         |
-| Donjon, examen blanc, duel, test de niveau                         | oui (`GuardedQuestionZone`)                      | non — pas encore            |
+| Donjon, examen blanc, duel, test de niveau                         | oui, plein écran compris (`GuardedQuestionZone`) | non — pas encore            |
 
 - **Hors garde** : le compte de test (rôle `admin`), outil du test humain ; et la correction de
   fin de partie, où les réponses sont déjà données.

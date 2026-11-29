@@ -352,3 +352,130 @@ describe("useExerciseGuard", () => {
     expect(result.current.notice).toBe(false);
   });
 });
+
+describe("useExerciseGuard — plein écran imposé", () => {
+  // jsdom n'a pas d'API plein écran : on en pose une, fidèle au contrat du navigateur
+  // (la promesse se résout, `fullscreenElement` change, `fullscreenchange` part du document).
+  let fullscreenElement: Element | null = null;
+  let refuse = false;
+  const requestFullscreen = vi.fn();
+  const exitFullscreen = vi.fn();
+
+  const setFullscreen = (el: Element | null) => {
+    fullscreenElement = el;
+    act(() => {
+      document.dispatchEvent(new Event("fullscreenchange"));
+    });
+  };
+
+  beforeEach(() => {
+    window.localStorage.clear();
+    fullscreenElement = null;
+    refuse = false;
+    vi.spyOn(document, "hasFocus").mockImplementation(() => true);
+    Object.defineProperty(document, "fullscreenEnabled", { configurable: true, value: true });
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      get: () => fullscreenElement,
+    });
+    requestFullscreen
+      .mockReset()
+      .mockImplementation(() => (refuse ? Promise.reject(new Error("refusé")) : Promise.resolve()));
+    exitFullscreen.mockReset().mockResolvedValue(undefined);
+    Object.defineProperty(document.documentElement, "requestFullscreen", {
+      configurable: true,
+      value: requestFullscreen,
+    });
+    Object.defineProperty(document, "exitFullscreen", {
+      configurable: true,
+      value: exitFullscreen,
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    // Rendre à jsdom son document sans API plein écran (les autres suites n'en ont pas).
+    for (const key of ["fullscreenEnabled", "fullscreenElement", "exitFullscreen"]) {
+      Reflect.deleteProperty(document, key);
+    }
+    Reflect.deleteProperty(document.documentElement, "requestFullscreen");
+  });
+
+  const click = () =>
+    act(() => {
+      document.body.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+
+  it("demande le plein écran au premier geste de la partie, une seule fois", () => {
+    renderHook(() => useExerciseGuard({ active: true, sessionKey: "s1" }));
+    expect(requestFullscreen).not.toHaveBeenCalled();
+    click();
+    expect(requestFullscreen).toHaveBeenCalledTimes(1);
+    setFullscreen(document.documentElement);
+    click();
+    expect(requestFullscreen).toHaveBeenCalledTimes(1);
+  });
+
+  it("en sortir compte une sortie, masque la question, et y revenir la rend", async () => {
+    const onDeparture = vi.fn().mockResolvedValue(null);
+    const { result } = renderHook(() =>
+      useExerciseGuard({ active: true, sessionKey: "s1", onDeparture }),
+    );
+    click();
+    setFullscreen(document.documentElement);
+    expect(result.current.needsFullscreen).toBe(false);
+
+    setFullscreen(null);
+    expect(result.current.needsFullscreen).toBe(true);
+    expect(result.current.departures).toBe(1);
+    expect(onDeparture).toHaveBeenCalledWith(0);
+
+    act(() => result.current.enterFullscreen());
+    expect(requestFullscreen).toHaveBeenCalledTimes(2);
+    expect(result.current.notice).toBe(false);
+    setFullscreen(document.documentElement);
+    expect(result.current.needsFullscreen).toBe(false);
+  });
+
+  it("l'attente du premier geste n'est pas une sortie", () => {
+    const { result } = renderHook(() => useExerciseGuard({ active: true, sessionKey: "s1" }));
+    setFullscreen(null);
+    expect(result.current.departures).toBe(0);
+    expect(result.current.needsFullscreen).toBe(false);
+  });
+
+  it("un plein écran refusé par le navigateur ne bloque jamais l'élève", async () => {
+    refuse = true;
+    const { result } = renderHook(() => useExerciseGuard({ active: true, sessionKey: "s1" }));
+    click();
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(result.current.needsFullscreen).toBe(false);
+    click();
+    expect(requestFullscreen).toHaveBeenCalledTimes(1);
+  });
+
+  it("fin de partie : rend l'écran normal sans compter de sortie", () => {
+    const onDeparture = vi.fn().mockResolvedValue(null);
+    const { rerender, result } = renderHook(
+      ({ active }) => useExerciseGuard({ active, sessionKey: "s1", onDeparture }),
+      { initialProps: { active: true } },
+    );
+    click();
+    setFullscreen(document.documentElement);
+    rerender({ active: false });
+    expect(exitFullscreen).toHaveBeenCalledTimes(1);
+    setFullscreen(null);
+    expect(onDeparture).not.toHaveBeenCalled();
+    expect(result.current.needsFullscreen).toBe(false);
+  });
+
+  it("sans API plein écran (iPhone), rien n'est demandé ni masqué", () => {
+    Object.defineProperty(document, "fullscreenEnabled", { configurable: true, value: false });
+    const { result } = renderHook(() => useExerciseGuard({ active: true, sessionKey: "s1" }));
+    click();
+    expect(requestFullscreen).not.toHaveBeenCalled();
+    expect(result.current.needsFullscreen).toBe(false);
+  });
+});

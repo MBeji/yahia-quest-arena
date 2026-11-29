@@ -22,7 +22,7 @@ export function noXpReason(result: NoXpResult): string {
     return "⏱️ Trop rapide — aucune XP. Prends le temps de lire et de comprendre chaque question.";
   }
   if (result.leftWindow) {
-    return "🚪 Trop de sorties de la fenêtre — aucune XP. Reste sur la page de l'exercice du début à la fin.";
+    return "🚪 Trop de sorties de la fenêtre — aucune XP, et cette partie ne compte ni pour les étoiles ni pour valider le quiz. Reste sur la page de l'exercice du début à la fin.";
   }
   if (result.scorePct < PASS_THRESHOLD_PCT) {
     return "🎯 Sous 60 % — aucune XP. Répondre au hasard ne rapporte rien : vise la compréhension.";

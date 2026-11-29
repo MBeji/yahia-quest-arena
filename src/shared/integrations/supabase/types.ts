@@ -513,6 +513,7 @@ export type Database = {
           correct_count: number;
           duration_seconds: number;
           exercise_id: string;
+          focus_losses: number;
           id: string;
           score_pct: number;
           session_id: string | null;
@@ -527,6 +528,7 @@ export type Database = {
           correct_count: number;
           duration_seconds: number;
           exercise_id: string;
+          focus_losses?: number;
           id?: string;
           score_pct: number;
           session_id?: string | null;
@@ -541,6 +543,7 @@ export type Database = {
           correct_count?: number;
           duration_seconds?: number;
           exercise_id?: string;
+          focus_losses?: number;
           id?: string;
           score_pct?: number;
           session_id?: string | null;
@@ -3311,6 +3314,7 @@ export type Database = {
           correct_count: number;
           duration_seconds: number;
           exercise_id: string;
+          focus_losses: number;
           id: string;
           score_pct: number;
           session_id: string | null;
