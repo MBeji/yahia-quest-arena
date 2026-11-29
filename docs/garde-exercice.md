@@ -57,7 +57,7 @@ la garde retient un gain, elle n'en reprend aucun.
 ## Le parent le voit
 
 Chaque ligne d'exercice du suivi quotidien (parent connecté ou lien de suivi par code) porte,
-quand il y en a eu, « **3 sorties de fenêtre pendant cet exercice** » — un fait, sans couleur
+quand il y en a eu, « **3 sortie(s) de fenêtre** » — un fait, sans couleur
 d'alerte ni verdict. C'est le seul levier contre ce qu'aucun navigateur ne voit : un téléphone
 posé à côté. Source : `_student_daily_report_json` (`focusLosses`), rendu par
 `daily-activity.tsx`.
