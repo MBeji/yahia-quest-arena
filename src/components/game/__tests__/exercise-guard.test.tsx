@@ -1,9 +1,9 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-import { GUARD_NO_REWARD_DEPARTURES } from "@/shared/constants/gamification";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { GUARD_MIN_AWAY_MS, GUARD_NO_REWARD_DEPARTURES } from "@/shared/constants/gamification";
 import type { ExerciseGuardState } from "@/shared/lib/exercise-guard";
 import { buildQuestLabels } from "@/shared/lib/quest-labels";
-import { ExerciseGuardZone } from "../exercise-guard";
+import { ExerciseGuardZone, GuardedQuestionZone } from "../exercise-guard";
 
 const labels = buildQuestLabels("fr");
 
@@ -75,5 +75,73 @@ describe("ExerciseGuardZone", () => {
     renderZone(guard({ away: true, notice: true, departures: 1 }));
     expect(screen.getByText(labels.guardAwayTitle)).toBeInTheDocument();
     expect(screen.queryByTestId("exercise-guard-resume")).toBeNull();
+  });
+});
+
+describe("GuardedQuestionZone (donjon, examen blanc, duel, test de niveau)", () => {
+  let hasFocus = true;
+
+  beforeEach(() => {
+    window.localStorage.clear();
+    vi.useFakeTimers();
+    hasFocus = true;
+    vi.spyOn(document, "hasFocus").mockImplementation(() => hasFocus);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  const copy = () => {
+    const event = new Event("copy", { cancelable: true, bubbles: true });
+    document.body.dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+  const setFocus = (focused: boolean) => {
+    hasFocus = focused;
+    act(() => {
+      window.dispatchEvent(new Event(focused ? "focus" : "blur"));
+    });
+  };
+
+  function renderGuarded(active: boolean) {
+    return render(
+      <GuardedQuestionZone active={active} sessionKey="run-1" labels={labels}>
+        <p>Énoncé de la question</p>
+      </GuardedQuestionZone>,
+    );
+  }
+
+  it("neutralise la copie et masque la question hors de la fenêtre", () => {
+    renderGuarded(true);
+    expect(copy()).toBe(true);
+
+    setFocus(false);
+    expect(screen.getByText(labels.guardAwayTitle)).toBeInTheDocument();
+    expect(screen.getByText("Énoncé de la question").closest("[inert]")).not.toBeNull();
+  });
+
+  it("au retour d'une sortie comptée, le dit sans menacer d'une sanction qui n'existe pas", () => {
+    renderGuarded(true);
+    setFocus(false);
+    act(() => {
+      vi.advanceTimersByTime(GUARD_MIN_AWAY_MS);
+    });
+    setFocus(true);
+
+    expect(screen.getByText(labels.guardNoticeTitle)).toBeInTheDocument();
+    expect(screen.queryByTestId("exercise-guard-consequence")).toBeNull();
+
+    fireEvent.click(screen.getByTestId("exercise-guard-resume"));
+    expect(screen.queryByTestId("exercise-guard-mask")).toBeNull();
+    expect(screen.getByText("Énoncé de la question").closest("[inert]")).toBeNull();
+  });
+
+  it("ne garde rien hors partie", () => {
+    renderGuarded(false);
+    expect(copy()).toBe(false);
+    setFocus(false);
+    expect(screen.queryByTestId("exercise-guard-mask")).toBeNull();
   });
 });

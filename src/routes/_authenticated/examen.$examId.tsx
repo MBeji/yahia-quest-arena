@@ -16,6 +16,7 @@ import { pageTitle } from "@/lib/i18n/head";
 // modules de cette route.
 import { buildQuestLabels } from "@/shared/lib/quest-labels";
 import { ExamCountdown } from "@/features/exam/components/exam-countdown";
+import { GuardedQuestionZone } from "@/components/game/exercise-guard";
 import { ExamQuestionCard } from "@/features/exam/components/exam-question-card";
 import { ExamResults } from "@/features/exam/components/exam-results";
 import {
@@ -306,62 +307,64 @@ function ExamRunner({ examId, kind }: { examId: string; kind: "ranked" | "practi
       </nav>
 
       {paper ? (
-        <section className="flex flex-col gap-5">
-          <p className="text-sm text-muted-foreground">
-            {paperLabel} ·{" "}
-            {t.exam.coefficient.replace(
-              "{n}",
-              Number.isInteger(paper.points / 10)
-                ? String(paper.points / 10)
-                : (paper.points / 10).toFixed(1),
-            )}
-          </p>
+        <GuardedQuestionZone active sessionKey={sessionId} labels={questLabels}>
+          <section className="flex flex-col gap-5">
+            <p className="text-sm text-muted-foreground">
+              {paperLabel} ·{" "}
+              {t.exam.coefficient.replace(
+                "{n}",
+                Number.isInteger(paper.points / 10)
+                  ? String(paper.points / 10)
+                  : (paper.points / 10).toFixed(1),
+              )}
+            </p>
 
-          {/* Carte mémoïsée : une coche ne re-rend que la question touchée
+            {/* Carte mémoïsée : une coche ne re-rend que la question touchée
               (props stables — `optionsByQuestion`, `questLabels`,
               `answerQuestion`), pas les N articles de l'épreuve. */}
-          {paper.questions.map((q, i) => (
-            <ExamQuestionCard
-              key={q.id}
-              question={q}
-              heading={t.exam.questionOf
-                .replace("{i}", String(i + 1))
-                .replace("{n}", String(paper.questions.length))}
-              options={optionsByQuestion.get(q.id) ?? EMPTY_OPTIONS}
-              value={answers[q.id] ?? null}
-              onAnswer={answerQuestion}
-              rtl={rtl}
-              labels={questLabels}
-            />
-          ))}
+            {paper.questions.map((q, i) => (
+              <ExamQuestionCard
+                key={q.id}
+                question={q}
+                heading={t.exam.questionOf
+                  .replace("{i}", String(i + 1))
+                  .replace("{n}", String(paper.questions.length))}
+                options={optionsByQuestion.get(q.id) ?? EMPTY_OPTIONS}
+                value={answers[q.id] ?? null}
+                onAnswer={answerQuestion}
+                rtl={rtl}
+                labels={questLabels}
+              />
+            ))}
 
-          <div className="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              disabled={paperIndex === 0}
-              onClick={() => {
-                void flush();
-                setPaperIndex((i) => Math.max(0, i - 1));
-              }}
-              className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm disabled:opacity-40"
-            >
-              <ChevronLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-              {t.exam.previous}
-            </button>
-            <button
-              type="button"
-              disabled={paperIndex >= payload.papers.length - 1}
-              onClick={() => {
-                void flush();
-                setPaperIndex((i) => Math.min(payload.papers.length - 1, i + 1));
-              }}
-              className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm disabled:opacity-40"
-            >
-              {t.exam.next}
-              <ChevronRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-            </button>
-          </div>
-        </section>
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                disabled={paperIndex === 0}
+                onClick={() => {
+                  void flush();
+                  setPaperIndex((i) => Math.max(0, i - 1));
+                }}
+                className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm disabled:opacity-40"
+              >
+                <ChevronLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+                {t.exam.previous}
+              </button>
+              <button
+                type="button"
+                disabled={paperIndex >= payload.papers.length - 1}
+                onClick={() => {
+                  void flush();
+                  setPaperIndex((i) => Math.min(payload.papers.length - 1, i + 1));
+                }}
+                className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm disabled:opacity-40"
+              >
+                {t.exam.next}
+                <ChevronRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+              </button>
+            </div>
+          </section>
+        </GuardedQuestionZone>
       ) : null}
 
       {/* Barre de rendu, toujours atteignable. */}

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Swords } from "lucide-react";
+import { GuardedQuestionZone } from "@/components/game/exercise-guard";
 import { BackLink } from "@/components/ui/back-link";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LoadingState } from "@/components/ui/loading-state";
@@ -119,6 +120,7 @@ function DuelPlayPage() {
       ? Math.max(channel.liveOpponentAnswered, state.opponentAnswered)
       : state.opponentAnswered;
   const opponentOnline = channel.realtimeActive ? channel.opponentOnline : undefined;
+  const questLabels = buildQuestLabels(locale);
 
   return (
     <PageShell width="narrow" className="space-y-4">
@@ -142,26 +144,28 @@ function DuelPlayPage() {
           />
         </div>
       ) : (
-        <DuelArena
-          question={currentQuestion}
-          questionIndex={state.myAnswered}
-          total={state.total}
-          rtl={rtl}
-          questLabels={buildQuestLabels(locale)}
-          labels={t.duel}
-          submitting={answerMutation.isPending}
-          tooFast={answerMutation.data?.tooFast === true}
-          onSubmit={(choice) => answerMutation.mutate(choice)}
-          opponent={
-            <OpponentProgress
-              answered={opponentAnswered}
-              total={state.total}
-              finished={state.opponentFinished}
-              online={opponentOnline}
-              labels={t.duel}
-            />
-          }
-        />
+        <GuardedQuestionZone active sessionKey={duelId} labels={questLabels}>
+          <DuelArena
+            question={currentQuestion}
+            questionIndex={state.myAnswered}
+            total={state.total}
+            rtl={rtl}
+            questLabels={questLabels}
+            labels={t.duel}
+            submitting={answerMutation.isPending}
+            tooFast={answerMutation.data?.tooFast === true}
+            onSubmit={(choice) => answerMutation.mutate(choice)}
+            opponent={
+              <OpponentProgress
+                answered={opponentAnswered}
+                total={state.total}
+                finished={state.opponentFinished}
+                online={opponentOnline}
+                labels={t.duel}
+              />
+            }
+          />
+        </GuardedQuestionZone>
       )}
     </PageShell>
   );
