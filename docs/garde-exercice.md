@@ -81,15 +81,16 @@ posé à côté. Source : `_student_daily_report_json` (`focusLosses`), rendu pa
 | ------------------------------------------------------------------ | ------------------------------------------------ | --------------------------- |
 | Lecteur d'exercice (missions, boss, quiz de compréhension, Rappel) | oui, plein écran compris                         | oui — 3 sorties             |
 | Registre sans compte (`/exercice`)                                 | oui                                              | non — rien à perdre         |
-| Donjon, examen blanc, duel, test de niveau                         | oui, plein écran compris (`GuardedQuestionZone`) | non — pas encore            |
+| Donjon, examen blanc, duel, test de niveau                         | oui, plein écran compris (`GuardedQuestionZone`) | non — décidé ainsi          |
 
 - **Hors garde** : le compte de test (rôle `admin`), outil du test humain ; et la correction de
   fin de partie, où les réponses sont déjà données.
 - **Le filet** : `src/components/game/__tests__/exercise-guard-coverage.test.ts` échoue dès qu'un
   fichier rend `<QuestionInput>` sans être servi dans une zone gardée (ou exempté avec sa raison).
   Un nouvel écran de question ne peut plus oublier la garde.
-- **Pas encore fait** : compter au serveur les sorties du donjon, de l'examen blanc et du duel,
-  et en tirer une conséquence — chacun a sa propre RPC de fin de partie.
+- **Décision du propriétaire (2026-11-29)** : pas de sanction sur le donjon, l'examen blanc ni
+  le duel. Ces écrans gardent la friction (copie neutralisée, question masquée, plein écran,
+  sortie dite) ; seul le lecteur d'exercice retire XP, pièces, étoile et quiz.
 
 ## Honnêteté sur la portée
 
