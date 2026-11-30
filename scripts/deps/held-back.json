@@ -23,7 +23,7 @@
       "packages": ["react", "react-dom", "@types/react", "@types/react-dom"],
       "since": "2026-11-30",
       "reason": "react 19.3.1 seul, mesuré sur main 9ef8a53 (perf:budget, profil téléphone) : / passe de 320,9 à 328,2 Ko transférés (plafond 328) et de 254,5 à 261,8 Ko de JS ; /programme de 322,9 à 330,2 Ko (plafond 327) et de 259,7 à 267,0 Ko de JS (plafond 263). vendor-react passe de 188,68 à 213,79 kB pour un plafond de 213 (build:check). Lots rouges : #1305, #1347, #1368, #1376 (issue #1369)",
-      "liftWhen": "les plafonds runtime de / et /programme et le plafond vendor-react- sont ré-arbitrés pour react 19.3 (le poids vient de react-dom-client en amont, il ne peut pas sortir du premier rendu), ou la page rend ailleurs les ~7 Ko de JS que react 19.3 ajoute"
+      "liftWhen": "décision du propriétaire du 2026-11-30 : on reste en react 19.2, les plafonds ne sont pas relevés pour 19.3 (docs/journal-decisions.md). L'écart se lève seulement sur une nouvelle décision, ou quand une version de react ne fait plus déborder ces plafonds"
     },
     {
       "packages": ["tailwind-merge"],

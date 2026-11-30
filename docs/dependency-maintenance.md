@@ -241,6 +241,9 @@ publiques (`perf:budget`), un gate que le lot ne rejouait pas. Mesure faite sur 
 est celui de `react-dom-client` en amont, et aucune page ne peut l'éviter au premier rendu. Le lever
 demande donc de relever ces plafonds, chiffres en main, ou de rendre ailleurs les ~7 Ko de JS.
 Depuis, le gate du lot rejoue aussi `smoke:shell` et `perf:budget`, comme le check `verify`.
+Le propriétaire a tranché le même jour : **on reste en 19.2**, les plafonds ne sont pas relevés
+([`journal-decisions.md`](./journal-decisions.md)). L'écart ne se lève que sur une nouvelle décision,
+ou quand une version de `react` tient dans les plafonds actuels.
 
 **Écarté le 2026-11-30 : `tailwind-merge` 3.7.1.** Sans `react`, le lot #1376 restait rouge sur
 `build:check` : la version 3.7.1 (un patch) ajoute 1,24 kB au chunk d'entrée, à imports inchangés.
