@@ -277,7 +277,7 @@ export const arParent: ParentTranslations = {
     scopeClassHint: "(قسمه)",
     scopeAll: "الكلّ",
     scopeExcluded:
-      "خارج قسمه في هذه الفترة: {time} و{exercises} تمرينًا — مراجعات مستويات أخرى، وإضافات، وزنزانة ومبارزات. بدّل إلى «الكلّ» لإدراجها.",
+      "خارج قسمه في هذه الفترة: {time} و{exercises} تمرينًا — مراجعات مستويات أخرى، وإضافات، والقبو والمبارزات. بدّل إلى «الكلّ» لإدراجها.",
     coverageAria: "{done} فصلًا مُنجزًا من أصل {total}",
     coverageMastered: "{done} متقَنا من {total}",
     coverageNew: "✨ {n} فصلا جديدا",
