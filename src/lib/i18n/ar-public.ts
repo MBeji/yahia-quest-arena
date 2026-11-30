@@ -38,6 +38,9 @@ export const arPublic: TranslationKeys["public"] = {
     extras: "إضافات · لغات، ثقافة عامة، منطق",
     suivi: "متابعة طفلي",
     auth: "انضمّ إلى الأكاديمية",
+    subject: "المادة",
+    level: "المستوى الدراسي",
+    practice: "تمرين",
   },
   landing: {
     freeBadge: "مجاني 100٪ · بدون تسجيل",

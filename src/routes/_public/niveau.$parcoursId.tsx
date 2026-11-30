@@ -1,4 +1,5 @@
 import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
+import { pageTitle } from "@/lib/i18n/head";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -33,7 +34,8 @@ export const Route = createFileRoute("/_public/niveau/$parcoursId")({
   // propre requête réponde. Derrière `import.meta.env.SSR`, ce code (et son
   // `<head>`) sort du bundle client — le loader y rend `null`.
   loader: ({ params }) => (import.meta.env.SSR ? seedNiveau(params.parcoursId) : null),
-  head: ({ loaderData }) => loaderData?.head ?? { meta: [{ title: "Niveau · Na9ra Nal3ab" }] },
+  head: ({ loaderData }) =>
+    loaderData?.head ?? { meta: [{ title: pageTitle((t) => t.public.titles.level) }] },
   component: NiveauPage,
   // Un niveau qui n'existe pas : HTTP 404 dans la coquille publique (voir
   // `seedNiveau`), pas un écran « introuvable » servi en 200.

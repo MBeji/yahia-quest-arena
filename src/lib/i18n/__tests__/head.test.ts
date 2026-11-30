@@ -31,6 +31,17 @@ describe("pageTitle", () => {
     expect(headCatalogue()).toBe(ar);
     expect(pageTitle((t) => t.common.leaderboard)).toBe(`${ar.common.leaderboard} · نقرا نلعب`);
     expect(pageTitle((t) => t.common.leaderboard)).not.toContain("Classement");
+    // Les titres de secours des pages de contenu, lus à chaque navigation client.
+    expect(pageTitle((t) => t.public.titles.subject)).toBe("المادة · نقرا نلعب");
+    expect(pageTitle((t) => t.public.titles.practice)).toBe("تمرين · نقرا نلعب");
+  });
+
+  it("sans cookie : les titres de secours gardent leur libellé français", async () => {
+    const { pageTitle } = await import("../head");
+    expect(pageTitle((t) => t.public.titles.subject)).toBe("Matière · Na9ra Nal3ab");
+    expect(pageTitle((t) => t.public.titles.level)).toBe("Niveau · Na9ra Nal3ab");
+    expect(pageTitle((t) => t.public.titles.practice)).toBe("Entraînement · Na9ra Nal3ab");
+    expect(pageTitle((t) => t.settings.helpTerms)).toBe("Conditions d'utilisation · Na9ra Nal3ab");
   });
 
   it("cookie anglais : libellé anglais, marque latine", async () => {

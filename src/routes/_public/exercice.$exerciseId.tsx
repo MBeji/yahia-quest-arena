@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { pageTitle } from "@/lib/i18n/head";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useMemo, useRef } from "react";
 import { ArrowRight, Dumbbell, RotateCcw, Sparkles, Zap } from "lucide-react";
@@ -45,7 +46,7 @@ export const Route = createFileRoute("/_public/exercice/$exerciseId")({
   // Derrière `import.meta.env.SSR`, ce code sort du bundle client.
   loader: ({ params }) => (import.meta.env.SSR ? seedExercice(params.exerciseId) : null),
   head: ({ loaderData }) =>
-    loaderData?.head ?? { meta: [{ title: "Entraînement · Na9ra Nal3ab" }] },
+    loaderData?.head ?? { meta: [{ title: pageTitle((t) => t.public.titles.practice) }] },
   component: ExercicePage,
   // Un exercice qui n'existe pas (ou n'est pas public) : HTTP 404 dans la coquille
   // publique (voir `seedExercice`), pas un lecteur en erreur servi en 200.
