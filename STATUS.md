@@ -2,7 +2,7 @@
 
 <!-- roadmap-sync: since-pr=1098 -->
 
-> **Instantané daté du 2026-11-30** (`main` à **#<!--status-sync:main-pr-->1380<!--/status-sync-->** ;
+> **Instantané daté du 2026-11-30** (`main` à **#<!--status-sync:main-pr-->1383<!--/status-sync-->** ;
 > exécution V1 « Apprendre & maîtriser » de la doctrine verticale, é26). **Document unique** pour
 > savoir où en est le projet ET ce qui reste à faire : phase, décisions qui gouvernent, état réel
 > des features et des études, **feuille de route (§6)**. Depuis le 2026-09-23 il n'y a plus de
@@ -342,22 +342,21 @@ e-mails d'authentification en anglais ; dossier INPDP monté en interne.
 
 ### 6.4 Issues ouvertes au moteur (re-sondé le 2026-11-30 — à re-sonder avant d'y croire)
 
-| Issue     | Quoi                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **#1369** | Les lots patch/minor rougissent sur le budget runtime des pages publiques (`perf:budget`) : quatre lots (#1305, #1347, #1368, #1376). Cause mesurée le 2026-11-30 : `react` 19.3.1, seul, ajoute ~7 Ko de JS à `/` et `/programme` (plafond de `/programme` dépassé de 4 Ko), et `vendor-react-` passe de 188,68 à 213,79 kB (plafond 213). `react` est de nouveau écarté dans `scripts/deps/held-back.json`, et le gate du lot rejoue désormais `smoke:shell` et `perf:budget`. Le lever demande de relever ces plafonds : c'est un arbitrage, pas un correctif |
-| **#1228** | Audit d'affichage du 2026-10-31 : un constat majeur (corps rendu en français avant la bascule de langue) et 29 mineurs restent ouverts ; quatre majeurs corrigés le 2026-11-11                                                                                                                                                                                                                                                                                                                                                                                   |
-| **#1087** | 🤖 Relevé du pilote IA (é29 §1.4), tenu chaque lundi par `ai-pilot-report.yml`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| **#1002** | Identifiants hors dépôt : `GH_AUTOMATION_PAT` renouvelé sans expiration le 2026-09-23 (#1078 close par sa garde) ; `CLAUDE_CODE_OAUTH_TOKEN` non daté, sa mort sera constatée, pas prévenue. Reste un arbitrage : porter les trois gardes agent en routines, ou garder le statu quo                                                                                                                                                                                                                                                                              |
-| **#962**  | 📈 Relevé d'engagement hebdo (é31) — informatif                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| **#937**  | Gates orphelins : la classe est fermée par une garde ; reste le prix du rachat de série (A16, §6.2)                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| **#660**  | Major `typescript` v7 — voir §6.3                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Issue     | Quoi                                                                                                                                                                                                                                                                                |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **#1087** | 🤖 Relevé du pilote IA (é29 §1.4), tenu chaque lundi par `ai-pilot-report.yml`                                                                                                                                                                                                      |
+| **#1002** | Identifiants hors dépôt : `GH_AUTOMATION_PAT` renouvelé sans expiration le 2026-09-23 (#1078 close par sa garde) ; `CLAUDE_CODE_OAUTH_TOKEN` non daté, sa mort sera constatée, pas prévenue. Reste un arbitrage : porter les trois gardes agent en routines, ou garder le statu quo |
+| **#962**  | 📈 Relevé d'engagement hebdo (é31) — informatif                                                                                                                                                                                                                                     |
+| **#937**  | Gates orphelins : la classe est fermée par une garde ; reste le prix du rachat de série (A16, §6.2)                                                                                                                                                                                 |
+| **#660**  | Major `typescript` v7 — voir §6.3                                                                                                                                                                                                                                                   |
 
-Closes depuis le relevé du 2026-11-11 : **#1219** (nightly public, refermée seule le 2026-11-12) et
-**#1250** (chunk d'entrée découpé, voir `scripts/check-bundle-budget.mjs` ; ce qui retient encore
-`react` 19.3 est porté par #1369).
+Closes depuis le relevé du 2026-11-11 : **#1219** (nightly public, refermée seule le 2026-11-12),
+**#1250** (chunk d'entrée découpé, voir `scripts/check-bundle-budget.mjs`), **#1369** (lots rouges sur
+`perf:budget` : `react` 19.3 écarté, et le propriétaire décide le 2026-11-30 de rester en 19.2 —
+journal des décisions) et **#1228** (audit d'affichage clos par #1383 ; restent à arbitrer la langue
+d'un visiteur sans cookie et la traduction des textes SEO).
 
-PR ouvertes au moteur : les quatre lots de dépendances rouges de #1369, à fermer une fois l'écart de
-`react` en place (le lot suivant les remplace). Branches distantes sans PR : du ménage, pas un
+Aucune PR ouverte au moteur (les quatre lots rouges de #1369 sont fermés le 2026-11-30). Branches distantes sans PR : du ménage, pas un
 backlog ; une session cloud ne peut pas en supprimer (#1094).
 
 ---
