@@ -233,6 +233,15 @@ est découpé », est remplie : trois sorties (#1251, #1253, #1254) ont ramené 
 et `react` 19.3.1 y a été mesuré à **440,95 kB** (issue #1250). Le prochain lot patch/minor le
 monte ; c'est son gate qui juge la montée, pas cette levée.
 
+**Écart rétabli le 2026-11-30 : `react` 19.3** (issue #1369). Le gate a jugé, et il a refusé :
+quatre lots de suite (#1305, #1347, #1368, #1376) sont restés rouges sur le budget runtime des pages
+publiques (`perf:budget`), un gate que le lot ne rejouait pas. Mesure faite sur `main` (9ef8a53),
+`react` et `react-dom` 19.3.1 montés seuls : `/` passe de 254,5 à 261,8 Ko de JS, `/programme` de
+259,7 à 267,0 Ko (plafond 263), et `vendor-react-` de 188,68 à 213,79 kB (plafond 213). Ce poids
+est celui de `react-dom-client` en amont, et aucune page ne peut l'éviter au premier rendu. Le lever
+demande donc de relever ces plafonds, chiffres en main, ou de rendre ailleurs les ~7 Ko de JS.
+Depuis, le gate du lot rejoue aussi `smoke:shell` et `perf:budget`, comme le check `verify`.
+
 **Une préversion ne passe plus par accident.** Le script rejoue la règle A1 sur le lot qu'il vient
 d'appliquer ; si une préversion entre, il remonte le lockfile jusqu'au paquet du lot qui la **tire**
 (`dependencies` et `optionalDependencies`, jamais les peers — presque tout l'outillage a `vite` en
