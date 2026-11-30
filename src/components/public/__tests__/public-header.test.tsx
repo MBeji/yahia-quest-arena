@@ -80,7 +80,8 @@ describe("PublicHeader", () => {
     // portait deux boutons distincts (langue, thème). Ciblé par testid : son
     // aria-label est traduit, et le défaut est le français (GAP-010).
     await userEvent.click(screen.getByTestId("settings-trigger"));
-    for (const label of ["English", "Français", "العربية"]) {
+    // Le nom commence par le code visible (WCAG 2.5.3, audit #1228), puis le nom natif.
+    for (const label of ["EN English", "FR Français", "AR العربية"]) {
       expect(screen.getByRole("radio", { name: label })).toBeInTheDocument();
     }
   });
