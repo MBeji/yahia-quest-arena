@@ -38,7 +38,7 @@ export function SubscriptionPaywall() {
 
       <Link
         to="/dashboard"
-        className="mt-5 inline-flex items-center gap-1.5 rounded-lg border border-border/50 px-4 py-2 text-sm font-semibold text-foreground hover:bg-card/60"
+        className="mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border/50 px-4 py-2 text-sm font-semibold text-foreground hover:bg-card/60"
       >
         {t.common.backToHall}
       </Link>

@@ -1,8 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useState } from "react";
-import { ArrowLeft, Crown } from "lucide-react";
+import { Crown } from "lucide-react";
 import { toast } from "sonner";
 import {
   RECALL_LOCKED_MESSAGE,
@@ -20,6 +20,7 @@ import {
 // les mêmes, pas des copies — que la route lui passe.
 import { claimWelcomePack, setCurrentParcours, useAuth, useMyRole } from "@/features/auth";
 import { ParcoursQuickPick } from "@/components/game/parcours-quick-pick";
+import { BackLink } from "@/components/ui/back-link";
 import { PageShell } from "@/components/ui/page-shell";
 import { NudgeSlot } from "@/components/public/nudge-slot";
 import { usePushVictoryCandidate } from "@/features/notifications";
@@ -153,13 +154,9 @@ function QuestPage() {
               <p className="mt-3 text-sm text-muted-foreground">{message}</p>
               <SubscriptionPaywall />
               {subjectId && (
-                <Link
-                  to="/matiere/$subjectId"
-                  params={{ subjectId }}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-                >
-                  <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" /> {QL.back}
-                </Link>
+                <BackLink to="/matiere/$subjectId" params={{ subjectId }} className="mt-5 mb-0">
+                  {QL.back}
+                </BackLink>
               )}
             </div>
           </div>

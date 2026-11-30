@@ -209,13 +209,9 @@ function ExamRunner({ examId, kind }: { examId: string; kind: "ranked" | "practi
           tone="error"
           title={startQuery.error instanceof Error ? startQuery.error.message : t.exam.notFound}
           action={
-            <button
-              type="button"
-              onClick={() => navigate({ to: "/examens" })}
-              className="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface-2 px-4 text-sm font-medium hover:bg-surface-3"
-            >
+            <BackLink to="/examens" className="mb-0">
               {t.exam.back}
-            </button>
+            </BackLink>
           }
         />
       </PageShell>
@@ -380,7 +376,7 @@ function ExamRunner({ examId, kind }: { examId: string; kind: "ranked" | "practi
             type="button"
             onClick={() => submit()}
             disabled={submitMutation.isPending}
-            className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-60"
+            className="inline-flex min-h-11 items-center rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-60"
           >
             {submitMutation.isPending ? t.exam.saving : t.exam.submit}
           </button>

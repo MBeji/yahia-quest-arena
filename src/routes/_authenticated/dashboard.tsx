@@ -595,7 +595,7 @@ function Dashboard() {
                 (profile.yahia_coins ?? 0) < STREAK_RECOVERY_COST
               }
               onClick={() => streakRecoveryMutation.mutate()}
-              className="shrink-0 rounded-lg bg-[color:var(--flame)] px-4 py-2 text-sm font-bold text-primary-foreground transition hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-[color:var(--flame)] px-4 py-2 text-sm font-bold text-primary-foreground transition hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {streakRecoveryMutation.isPending ? "..." : t.dashboard.streakRecover}
             </button>

@@ -441,7 +441,6 @@ export const ar: TranslationKeys = {
     failedStartRun: "تعذر بدء الجولة",
     failedValidateAnswer: "تعذر التحقق من الإجابة",
     loadAccessError: "تعذّر التحقق من الوصول إلى القبو. تحقق من اتصالك وأعد المحاولة.",
-    enterDungeonAria: "ادخل وضع القبو اللانهائي",
     locked: "القبو مقفلة",
     dailyLimitReached: "بلغت الحدّ اليومي ({max}/يوم). عُد غدًا.",
     levelLocked: "ارتقِ في المستوى لفتح القبو.",

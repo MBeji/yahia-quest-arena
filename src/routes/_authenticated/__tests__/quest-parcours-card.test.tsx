@@ -25,6 +25,12 @@ vi.mock("@tanstack/react-router", () => ({
     useSearch: () => ({}),
   }),
   Link: ({ children }: { children?: React.ReactNode }) => <a>{children}</a>,
+  // `BackLink` (verrou de la quête) se construit avec `createLink`.
+  createLink:
+    (Comp: React.ElementType) =>
+    ({ to, params: _params, ...rest }: { to: string; params?: unknown }) => (
+      <Comp {...rest} href={to} />
+    ),
 }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 

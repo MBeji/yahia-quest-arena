@@ -477,7 +477,6 @@ export type TranslationKeys = {
     failedStartRun: string;
     failedValidateAnswer: string;
     loadAccessError: string;
-    enterDungeonAria: string;
     locked: string;
     dailyLimitReached: string;
     levelLocked: string;

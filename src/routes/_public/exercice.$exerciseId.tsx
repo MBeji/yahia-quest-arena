@@ -281,7 +281,7 @@ function ExercicePage() {
             <button
               type="button"
               onClick={onReplay}
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-primary/60"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-primary/60"
             >
               <RotateCcw className="h-4 w-4" /> {t.public.practice.restart}
             </button>
@@ -289,7 +289,7 @@ function ExercicePage() {
               <Link
                 to="/matiere/$subjectId"
                 params={{ subjectId }}
-                className="inline-flex items-center rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-primary/60"
+                className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-primary/60"
               >
                 {t.public.practice.back}
               </Link>
@@ -339,7 +339,7 @@ function ExercicePage() {
                     rememberCurrentPage();
                     trackProductEvent("account_invite_clicked", { surface: "practice" });
                   }}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+                  className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
                 >
                   {t.public.practice.inviteCta}
                 </Link>

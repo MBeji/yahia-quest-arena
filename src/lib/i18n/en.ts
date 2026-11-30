@@ -443,7 +443,6 @@ export const en: TranslationKeys = {
     failedStartRun: "Failed to start the dungeon run",
     failedValidateAnswer: "Failed to validate the answer",
     loadAccessError: "Couldn't check Dungeon access. Check your connection and try again.",
-    enterDungeonAria: "Enter the infinite dungeon mode",
     locked: "Dungeon locked",
     dailyLimitReached: "Daily limit reached ({max}/day). Come back tomorrow.",
     levelLocked: "Level up to unlock the Dungeon.",

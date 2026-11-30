@@ -37,16 +37,18 @@ export const LOCALES: { code: Locale; label: string; short: string }[] = [
  * `menuitemradio` est un rôle orphelin (axe `aria-required-parent`). Le groupe
  * porte donc tout le contrat du motif : un seul arrêt de tabulation (le choix
  * actif), et les flèches déplacent le choix.
+ *
+ * Son nom se LIT sur son contenu, sans `aria-label` : celui-ci remplaçait « AR » par
+ * « العربية », et une commande vocale qui vise le texte affiché ne trouvait rien
+ * (WCAG 2.5.3, audit #1228).
  */
 function Choice({
   active,
   onClick,
-  label,
   children,
 }: {
   active: boolean;
   onClick: () => void;
-  label: string;
   children: ReactNode;
 }) {
   return (
@@ -54,7 +56,6 @@ function Choice({
       type="button"
       role="radio"
       aria-checked={active}
-      aria-label={label}
       tabIndex={active ? 0 : -1}
       onClick={onClick}
       className={`flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-bold transition ${
@@ -123,13 +124,8 @@ export function ThemeChoice() {
       {THEMES.map((value) => {
         const Icon = THEME_ICONS[value];
         return (
-          <Choice
-            key={value}
-            active={value === theme}
-            onClick={() => setTheme(value)}
-            label={t.theme[value]}
-          >
-            <Icon className="h-3.5 w-3.5 shrink-0" />
+          <Choice key={value} active={value === theme} onClick={() => setTheme(value)}>
+            <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{t.theme[value]}</span>
           </Choice>
         );
@@ -145,13 +141,13 @@ export function LocaleChoice() {
   return (
     <Field label={t.settings.languageLabel}>
       {LOCALES.map((l) => (
-        <Choice
-          key={l.code}
-          active={l.code === locale}
-          onClick={() => setLocale(l.code)}
-          label={l.label}
-        >
-          {l.short}
+        <Choice key={l.code} active={l.code === locale} onClick={() => setLocale(l.code)}>
+          {/* Le code affiché d'abord, puis le nom natif pour le lecteur d'écran : le nom
+              accessible (« AR العربية ») contient le texte visible. */}
+          {l.short}{" "}
+          <span className="sr-only" lang={l.code}>
+            {l.label}
+          </span>
         </Choice>
       ))}
     </Field>

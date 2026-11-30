@@ -386,7 +386,7 @@ function DungeonPage() {
                 )}
                 <Link
                   to="/dashboard"
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-border/50 px-4 py-2 text-sm font-semibold text-foreground hover:bg-surface-3"
+                  className="mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border/50 px-4 py-2 text-sm font-semibold text-foreground hover:bg-surface-3"
                 >
                   {t.dungeon.keepTraining}
                 </Link>
@@ -397,10 +397,11 @@ function DungeonPage() {
                   type="button"
                   data-testid="dungeon-enter"
                   onClick={startDungeon}
-                  aria-label={t.dungeon.enterDungeonAria}
+                  // Pas d'`aria-label` : il disait « … mode donjon infini » au lieu du texte
+                  // affiché, que la commande vocale vise (WCAG 2.5.3, audit #1228).
                   className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[image:var(--gradient-gold)] px-8 py-3.5 text-base font-bold text-primary-foreground shadow-gold transition-transform hover:scale-105"
                 >
-                  <Skull className="h-5 w-5" /> {t.dungeon.enterDungeon}
+                  <Skull className="h-5 w-5" aria-hidden="true" /> {t.dungeon.enterDungeon}
                 </button>
                 <div className="mt-3 text-xs text-muted-foreground">
                   {t.dungeon.runsToday
@@ -494,7 +495,7 @@ function DungeonPage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 to="/dashboard"
-                className="inline-flex items-center rounded-lg border border-border bg-background/50 px-5 py-2.5 text-sm font-semibold hover:bg-background/80 [@media(pointer:coarse)]:min-h-11"
+                className="inline-flex min-h-11 items-center rounded-lg border border-border bg-background/50 px-5 py-2.5 text-sm font-semibold hover:bg-background/80"
               >
                 {t.dungeon.backToHall}
               </Link>
