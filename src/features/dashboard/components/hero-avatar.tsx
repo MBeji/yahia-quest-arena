@@ -48,7 +48,7 @@ export function HeroAvatar({
         className={`grid size-14 place-items-center rounded-2xl bg-[image:var(--gradient-gold)] shadow-gold animate-pulse-neon sm:size-20 ${ring}`}
       >
         {emoji ? (
-          <span className="text-4xl leading-none" role="img" aria-label={avatarSlug ?? "avatar"}>
+          <span className="text-4xl leading-none" role="img" aria-label={t.settings.avatar}>
             {emoji}
           </span>
         ) : (

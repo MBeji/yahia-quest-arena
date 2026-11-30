@@ -90,6 +90,9 @@ describe("HeroAvatar — le palier et le cadre, enfin visibles", () => {
   it("laisse l'avatar choisi passer devant la marque", () => {
     render(<HeroAvatar avatarSlug="ninja" avatarTier={1} />);
     expect(screen.queryByTestId("brand-crown")).not.toBeInTheDocument();
+    // Nommé par le catalogue, pas par le slug anglais « ninja » (audit #1228).
+    expect(screen.getByRole("img", { name: "Avatar" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("ninja")).not.toBeInTheDocument();
   });
 
   it("borne le palier — `award_xp` le plafonne à 6, l'écran ne dépasse pas non plus", () => {
