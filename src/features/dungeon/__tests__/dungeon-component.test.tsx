@@ -211,7 +211,6 @@ function DungeonTestHarness({
         <div data-testid="reward-coins">10</div>
         <div data-testid="reward-life">1</div>
         <button
-          aria-label="Enter the infinite dungeon mode"
           onClick={() => {
             onStart();
             setState("playing");
@@ -346,9 +345,7 @@ describe("DungeonPage Component", () => {
     it("shows the enter button", () => {
       const Wrapper = createWrapper();
       render(React.createElement(Wrapper, null, React.createElement(DungeonTestHarness)));
-      expect(
-        screen.getByRole("button", { name: /enter the infinite dungeon mode/i }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /^enter the dungeon$/i })).toBeInTheDocument();
     });
 
     it("transitions to playing state on enter", () => {
@@ -357,7 +354,7 @@ describe("DungeonPage Component", () => {
       render(
         React.createElement(Wrapper, null, React.createElement(DungeonTestHarness, { onStart })),
       );
-      fireEvent.click(screen.getByRole("button", { name: /enter the infinite dungeon/i }));
+      fireEvent.click(screen.getByRole("button", { name: /^enter the dungeon$/i }));
       expect(onStart).toHaveBeenCalledTimes(1);
       expect(screen.getByTestId("dungeon-playing")).toBeInTheDocument();
     });

@@ -222,6 +222,7 @@ export type TranslationKeys = {
     competencyTitle: string;
     competencyEmpty: string;
     competencyEvaluating: string;
+    competencyTrendDown: string;
     competencyBlockersTitle: string;
     competencyBlockersTitleGeneric: string;
     competencyTrainCta: string;
@@ -476,7 +477,6 @@ export type TranslationKeys = {
     failedStartRun: string;
     failedValidateAnswer: string;
     loadAccessError: string;
-    enterDungeonAria: string;
     locked: string;
     dailyLimitReached: string;
     levelLocked: string;
@@ -1145,7 +1145,15 @@ export type TranslationKeys = {
       logique: string;
     };
     /** Titres d'onglet des pages publiques (`pageTitle`, `src/lib/i18n/head.ts`) — le français est celui que lisent les robots. */
-    titles: { programme: string; extras: string; suivi: string; auth: string };
+    titles: {
+      programme: string;
+      extras: string;
+      suivi: string;
+      auth: string;
+      subject: string;
+      level: string;
+      practice: string;
+    };
     landing: {
       freeBadge: string;
       heroTitle: string;

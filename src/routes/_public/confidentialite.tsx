@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/ui/page-shell";
+import { pageTitle } from "@/lib/i18n/head";
 
 /**
  * Politique de confidentialité — GAP-024, et le prérequis de GAP-003
@@ -32,7 +33,7 @@ import { PageShell } from "@/components/ui/page-shell";
 export const Route = createFileRoute("/_public/confidentialite")({
   head: () => ({
     meta: [
-      { title: "Politique de confidentialité · Na9ra Nal3ab" },
+      { title: pageTitle((t) => t.settings.helpPrivacy) },
       {
         name: "description",
         content:

@@ -72,6 +72,25 @@ describe("texte rendu", () => {
     expect(names("/**\n * `a` → `b`\n */\nexport const x = 1;")).toEqual([]);
   });
 
+  it("voit une icône fléchée que rien ne retourne en RTL", () => {
+    expect(names('<ChevronLeft className="h-4 w-4" /> {t.common.back}')).toEqual([
+      "icône directionnelle non retournée",
+    ]);
+    expect(names('<ArrowRight\n  className="h-4 w-4"\n/>')).toEqual([
+      "icône directionnelle non retournée",
+    ]);
+  });
+
+  it("laisse une icône fléchée retournée, sur sa ligne ou sur les suivantes", () => {
+    expect(names('<ChevronRight className="h-5 w-5 rtl:-scale-x-100" />')).toEqual([]);
+    expect(
+      names('<ArrowRight\n  className="h-4 w-4 rtl:-scale-x-100"\n  aria-hidden="true"\n/>'),
+    ).toEqual([]);
+    expect(names('<ChevronLeft className="rtl:rotate-180" />')).toEqual([]);
+    // Ni une touche du clavier, ni une icône non fléchée.
+    expect(names('const NEXT = ["ArrowRight", "ArrowDown"];\n<ChevronDown />')).toEqual([]);
+  });
+
   it("voit un signe collé à un nombre interpolé", () => {
     expect(names("<span>+{xp} XP</span>")).toEqual(["signe collé à un nombre interpolé"]);
     expect(names("const v = `+${coins}`;")).toEqual(["signe collé à un nombre interpolé"]);

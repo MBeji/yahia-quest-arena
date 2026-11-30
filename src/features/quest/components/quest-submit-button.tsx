@@ -45,7 +45,7 @@ export function QuestSubmitButton({
       data-testid="quest-submit"
       disabled={disabled}
       onClick={onClick}
-      className={`inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-bold shadow-gold transition disabled:opacity-40 ${
+      className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-bold shadow-gold transition disabled:opacity-40 ${
         bossMode
           ? "bg-linear-to-r from-destructive to-gold text-primary-foreground"
           : "bg-[image:var(--gradient-gold)] text-primary-foreground"

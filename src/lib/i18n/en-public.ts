@@ -38,6 +38,9 @@ export const enPublic: TranslationKeys["public"] = {
     extras: "Extras · languages, general knowledge, logic",
     suivi: "My child's progress",
     auth: "Join the Academy",
+    subject: "Subject",
+    level: "Grade",
+    practice: "Practice",
   },
   landing: {
     freeBadge: "100% free · no sign-up",

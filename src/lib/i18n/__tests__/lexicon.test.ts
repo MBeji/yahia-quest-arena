@@ -47,8 +47,8 @@ function offenders(locale: "fr" | "en" | "ar", banned: RegExp): string[] {
 }
 
 describe("lexique — arabe", () => {
-  it("« الزنزانة » (cellule de prison) est banni : le donjon est « القبو »", () => {
-    expect(offenders("ar", /الزنزانة/)).toEqual([]);
+  it("« زنزانة » (cellule de prison), avec ou sans article, est banni : le donjon est « القبو »", () => {
+    expect(offenders("ar", /زنزانة/)).toEqual([]);
   });
 
   it("le classement est « الترتيب », jamais « لوحة المتصدرين »", () => {

@@ -162,7 +162,8 @@ export function DashboardRadarInventory({
           <Avatar className="h-9 w-9 border border-[color:var(--gold)]/40">
             <AvatarFallback
               className="bg-[image:var(--gradient-gold)] text-base text-primary-foreground"
-              aria-label={avatarEmoji ? (avatarSlug ?? "avatar") : "avatar"}
+              role="img"
+              aria-label={t.settings.avatar}
             >
               {avatarEmoji ?? initials}
             </AvatarFallback>

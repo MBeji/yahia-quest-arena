@@ -18,6 +18,7 @@ import { ForgeEntry } from "@/features/ai/components/forge-entry";
 // Même raison, même précaution : import direct du seul composant utilisé.
 import { TutorChatPanel } from "@/features/tutor/components/tutor-chat-panel";
 import { PageShell } from "@/components/ui/page-shell";
+import { pageTitle } from "@/lib/i18n/head";
 import { LessonReader } from "@/features/quest/components/lesson-reader";
 import { SITE_URL } from "@/shared/constants/site";
 import { dropLastChapter, rememberLastChapter } from "@/shared/lib/anon-continuity";
@@ -52,7 +53,8 @@ export const Route = createFileRoute("/_public/chapitre/$chapterId")({
   // propre requête réponde. Derrière `import.meta.env.SSR`, ce code (et son
   // `<head>`) sort du bundle client — le loader y rend `null`.
   loader: ({ params }) => (import.meta.env.SSR ? seedChapitre(params.chapterId) : null),
-  head: ({ loaderData }) => loaderData?.head ?? { meta: [{ title: "Cours · Na9ra Nal3ab" }] },
+  head: ({ loaderData }) =>
+    loaderData?.head ?? { meta: [{ title: pageTitle((t) => t.public.reader.defaultSubject) }] },
   component: ChapitrePage,
   // Un chapitre qui n'existe pas : HTTP 404 dans la coquille publique (voir
   // `seedChapitre`), pas un écran d'erreur servi en 200.

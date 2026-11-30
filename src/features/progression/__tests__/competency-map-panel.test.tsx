@@ -100,10 +100,21 @@ describe("CompetencyMapPanel", () => {
         blockedSlug={null}
       />,
     );
-    expect(screen.getByLabelText("up")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "ça s'améliore" })).toBeInTheDocument();
   });
 
-  it("n'affiche aucune tendance quand le mouvement est dans la marge morte ou inconnu", () => {
+  it("compose la tendance ▼ quand la réussite récente passe sous la maîtrise", () => {
+    render(
+      <CompetencyMapPanel
+        map={[row({ mastery: 80, recent_result: 40 })]}
+        blockers={[]}
+        blockedSlug={null}
+      />,
+    );
+    expect(screen.getByRole("img", { name: "en baisse" })).toBeInTheDocument();
+  });
+
+  it("n'affiche ni ▲ ni ▼ quand le mouvement est dans la marge morte ou inconnu", () => {
     render(
       <CompetencyMapPanel
         map={[
@@ -114,8 +125,27 @@ describe("CompetencyMapPanel", () => {
         blockedSlug={null}
       />,
     );
-    expect(screen.queryByLabelText("up")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText("down")).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "ça s'améliore" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "en baisse" })).not.toBeInTheDocument();
+    // Dans la marge morte : la flèche plate, une seule (la ligne sans réussite récente n'en a pas).
+    expect(screen.getAllByRole("img", { name: "stable" })).toHaveLength(1);
+  });
+
+  it("nomme la tendance dans la langue de l'interface, jamais en anglais en dur (audit #1228)", () => {
+    mockLocale = "ar";
+    try {
+      render(
+        <CompetencyMapPanel
+          map={[row({ mastery: 80, recent_result: 40 })]}
+          blockers={[]}
+          blockedSlug={null}
+        />,
+      );
+      expect(screen.getByRole("img", { name: "في تراجع" })).toBeInTheDocument();
+      expect(screen.queryByLabelText("down")).not.toBeInTheDocument();
+    } finally {
+      mockLocale = "fr";
+    }
   });
 
   it("invite au lieu de reprocher quand la carte est vide", () => {

@@ -60,6 +60,18 @@ describe("SettingsMenu — le point d'entrée unique des réglages", () => {
     for (const group of groups) expect(group).toHaveAccessibleName();
   });
 
+  // Audit #1228 (`accessible-names-label-in-name`, WCAG 2.5.3) : un `aria-label`
+  // « العربية » remplaçait le « AR » affiché — la commande vocale ne le trouvait pas.
+  it("le nom de chaque choix contient son texte visible", async () => {
+    renderMenu();
+    await open();
+    expect(screen.getByRole("radio", { name: /^AR العربية$/ })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: /^FR Français$/ })).toBeInTheDocument();
+    for (const radio of screen.getAllByRole("radio")) {
+      expect(radio).not.toHaveAttribute("aria-label");
+    }
+  });
+
   it("chaque groupe n'offre qu'un arrêt de tabulation, et les flèches déplacent le choix", async () => {
     renderMenu();
     await open();

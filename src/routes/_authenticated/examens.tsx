@@ -142,7 +142,7 @@ function ExamCard({
         to="/examen/$examId"
         params={{ examId: exam.id }}
         search={{ kind: ctaKind as "ranked" | "practice" }}
-        className="mt-3 inline-block rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-primary-foreground"
+        className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-primary-foreground"
       >
         {ctaLabel}
       </Link>

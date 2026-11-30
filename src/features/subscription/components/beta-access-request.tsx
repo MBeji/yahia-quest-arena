@@ -99,7 +99,7 @@ export function BetaAccessRequest() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[color:var(--neon-gold)]/50 bg-[color:var(--neon-gold)]/10 px-4 py-2.5 text-sm font-bold text-[color:var(--neon-gold)] transition hover:bg-[color:var(--neon-gold)]/20"
+        className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[color:var(--neon-gold)]/50 bg-[color:var(--neon-gold)]/10 px-4 py-2.5 text-sm font-bold text-[color:var(--neon-gold)] transition hover:bg-[color:var(--neon-gold)]/20"
       >
         <Sparkles className="h-4 w-4" /> {t.betaAccess.cta}
       </button>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/ui/page-shell";
+import { pageTitle } from "@/lib/i18n/head";
 
 /**
  * Conditions d'utilisation — le second volet de GAP-024.
@@ -16,7 +17,7 @@ import { PageShell } from "@/components/ui/page-shell";
 export const Route = createFileRoute("/_public/conditions")({
   head: () => ({
     meta: [
-      { title: "Conditions d'utilisation · Na9ra Nal3ab" },
+      { title: pageTitle((t) => t.settings.helpTerms) },
       {
         name: "description",
         content:

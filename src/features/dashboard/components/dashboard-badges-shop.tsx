@@ -106,7 +106,7 @@ export function DashboardBadgesShop({
                       <Avatar className="h-10 w-10 border border-gold/40">
                         <AvatarFallback
                           className="bg-[image:var(--gradient-gold)] text-lg text-primary-foreground"
-                          aria-label={item.avatarSlug ?? "avatar"}
+                          aria-hidden="true"
                         >
                           {skinEmoji}
                         </AvatarFallback>

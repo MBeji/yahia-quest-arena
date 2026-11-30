@@ -16,6 +16,10 @@ describe("equipped skin rendering", () => {
       />,
     );
     expect(screen.getByText("🐲")).toBeInTheDocument();
+    // Le nom accessible vient du catalogue, jamais du slug technique en anglais
+    // (audit #1228, `hardcoded-english-accessible-names`).
+    expect(screen.getByRole("img", { name: "Avatar" })).toHaveTextContent("🐲");
+    expect(screen.queryByLabelText("dragon")).not.toBeInTheDocument();
   });
 
   it("falls back to initials when no skin is equipped", () => {
@@ -62,6 +66,8 @@ describe("equipped skin rendering", () => {
       />,
     );
     expect(screen.getByText("👑")).toBeInTheDocument();
+    // Le glyphe est décoratif : le nom de l'objet est écrit juste à côté.
+    expect(screen.queryByLabelText("pharaoh")).not.toBeInTheDocument();
   });
 });
 

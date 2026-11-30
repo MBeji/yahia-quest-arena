@@ -10,6 +10,7 @@ import { getSubject, getSubjectParcours } from "@/features/quest";
 import { useAuth } from "@/features/auth";
 import { SubjectHub } from "@/features/quest/components/subject-hub";
 import { PageShell } from "@/components/ui/page-shell";
+import { pageTitle } from "@/lib/i18n/head";
 import { isRtlText } from "@/shared/lib/utils";
 import {
   breadcrumbJsonLd,
@@ -32,7 +33,8 @@ export const Route = createFileRoute("/_public/matiere/$subjectId")({
   // propre requête réponde. Derrière `import.meta.env.SSR`, ce code (et son
   // `<head>`) sort du bundle client — le loader y rend `null`.
   loader: ({ params }) => (import.meta.env.SSR ? seedMatiere(params.subjectId) : null),
-  head: ({ loaderData }) => loaderData?.head ?? { meta: [{ title: "Matière · Na9ra Nal3ab" }] },
+  head: ({ loaderData }) =>
+    loaderData?.head ?? { meta: [{ title: pageTitle((t) => t.public.titles.subject) }] },
   component: MatierePage,
   // Une matière qui n'existe pas : HTTP 404 dans la coquille publique (voir
   // `seedMatiere`), pas un écran d'erreur servi en 200.

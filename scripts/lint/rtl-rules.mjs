@@ -8,7 +8,8 @@
  * (variante devant la classe), ni `float-left`, ni un style en ligne
  * (`marginLeft`), ni `src/components/ui`, ni la feuille de style, ni une flèche
  * écrite en dur, ni un « + » collé à un nombre. Chacun de ces trous avait laissé
- * passer un défaut réel, visible en arabe.
+ * passer un défaut réel, visible en arabe. Le 2026-11-30, même constat : une icône
+ * fléchée de lucide (`<ChevronLeft />`) sans `rtl:-scale-x-100` passait encore.
  */
 
 /** Classes Tailwind physiques. `[\s"'`:!]` devant : début de classe OU variante (`sm:`, `rtl:`). */
@@ -87,6 +88,16 @@ export const TEXT_RULES = [
     fix: 'une icône ou `<span className="inline-block rtl:-scale-x-100">→</span>`',
   },
   {
+    name: "icône directionnelle non retournée",
+    // `<ChevronLeft />`, `<ArrowRight …>` (lucide) : le dessin ne se retourne pas en
+    // arabe — le « Retour » de l'accueil pointait vers l'avant. La classe peut être sur
+    // la ligne de la balise ou sur les suivantes (balise écrite sur plusieurs lignes).
+    re: /<(?:Chevrons?|Arrow|ArrowBig|Move)(?:Left|Right)(?=[\s/>]|$)/,
+    unless: /rtl:(?:-scale-x-100|rotate-180)/,
+    around: [0, 3],
+    fix: "`rtl:-scale-x-100` dans la classe de l'icône",
+  },
+  {
     name: "signe collé à un nombre interpolé",
     // `+{n}` dans du JSX, `+${n}` dans un gabarit : le signe se détache en RTL.
     re: /(?:^|[\s>"'`(·:])[+−]\$?\{/,
@@ -160,6 +171,21 @@ export function blankComments(source) {
   return out;
 }
 
+/**
+ * `unless` (texte ou motif) présent dans la fenêtre de la règle — `around` :
+ * [lignes au-dessus, lignes au-dessous], [2, 0] par défaut.
+ */
+function exempted(rule, raw, i) {
+  const [before, after] = rule.around ?? [2, 0];
+  for (let k = Math.max(0, i - before); k <= i + after && k < raw.length; k++) {
+    const line = raw[k];
+    if (typeof rule.unless === "string" ? line.includes(rule.unless) : rule.unless.test(line)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function matches(rule, line) {
   const match = rule.re.exec(line);
   return match !== null && (rule.test ? rule.test(match) : true);
@@ -186,7 +212,7 @@ export function findRtlViolations(source, kind) {
       if (raw[i - back]?.includes(EXCEPTION)) return;
     }
     for (const rule of rules) {
-      if (rule.unless && [0, 1, 2].some((back) => raw[i - back]?.includes(rule.unless))) continue;
+      if (rule.unless && exempted(rule, raw, i)) continue;
       if (matches(rule, line)) {
         violations.push({ line: i + 1, rule: rule.name, fix: rule.fix, text: raw[i].trim() });
       }

@@ -1,4 +1,5 @@
 import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
+import { pageTitle } from "@/lib/i18n/head";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CloudOff } from "lucide-react";
@@ -49,7 +50,7 @@ export const Route = createFileRoute("/_public/programme_/lycee/$annee")({
   // « Lycée · Na9ra Nal3ab », sans description propre.
   head: ({ params }) => {
     const year = YEAR_HEAD[params.annee as Year];
-    if (!year) return { meta: [{ title: "Lycée · Na9ra Nal3ab" }] };
+    if (!year) return { meta: [{ title: pageTitle((t) => t.public.cycles.lycee) }] };
     return publicPageHead({
       title: `${year} — toutes les sections du lycée`,
       description: `${year} du lycée tunisien, section par section : cours, résumés et exercices corrigés, gratuits et sans inscription.`,
