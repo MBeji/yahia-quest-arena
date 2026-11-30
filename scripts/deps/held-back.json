@@ -18,6 +18,18 @@
       "since": "2026-11-11",
       "reason": "lucide-react 1.72 fait passer vendor-icons de 30,78 à 37,42 kB pour un budget de 32 (build:check), à imports inchangés",
       "liftWhen": "le surcoût par icône est expliqué et réduit, ou le budget `vendor-icons-` est ré-arbitré"
+    },
+    {
+      "packages": ["react", "react-dom", "@types/react", "@types/react-dom"],
+      "since": "2026-11-30",
+      "reason": "react 19.3.1 fait passer vendor-react de 49,6 à 56,8 Ko brotli (+7,2 Ko, react-dom-client) sur le chemin de toutes les pages : perf:budget rouge, / à 262,5 Ko de JS pour 262 et /programme à 267,8 pour 263 (lot du 2026-11-27, mesuré le 2026-11-30 ; sans react 19.3 : 255,2 et 260,5)",
+      "liftWhen": "le premier rendu des pages publiques rend au moins 5 Ko de JavaScript brotli (sortie de premier rendu, perf/runtime/budget.mjs), ou une PR dédiée ré-arbitre les plafonds de perf/runtime/budget.mjs avec la ligne qui dit pourquoi ce poids ne peut pas être différé"
+    },
+    {
+      "packages": ["tailwind-merge"],
+      "since": "2026-11-30",
+      "reason": "tailwind-merge 3.7.1 (patch) ajoute 1,24 kB bruts au chunk d'entrée (27 362 → 28 633 octets de tailwind-merge dans index-) : index- passe de 242,58 à 243,82 kB pour un budget de 243 (build:check), à imports inchangés",
+      "liftWhen": "le chunk d'entrée rend au moins 1,3 kB (une sortie de index-), ou une version de tailwind-merge revient sous ce poids"
     }
   ]
 }

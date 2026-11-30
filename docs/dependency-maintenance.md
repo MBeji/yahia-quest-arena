@@ -233,6 +233,12 @@ est découpé », est remplie : trois sorties (#1251, #1253, #1254) ont ramené 
 et `react` 19.3.1 y a été mesuré à **440,95 kB** (issue #1250). Le prochain lot patch/minor le
 monte ; c'est son gate qui juge la montée, pas cette levée.
 
+**Ré-écarté le 2026-11-30, par ce gate-là** (lot du 2026-11-27, PR #1376). Le chunk d'entrée
+tenait ; c'est le budget **runtime** (`perf:budget`) qui a refusé : `vendor-react` passe de 49,6 à
+56,8 Ko brotli, et `/programme` monte à 267,8 Ko de JavaScript pour un plafond de 263 (`/` à
+262,5 pour 262). Le même lot écarte `tailwind-merge` 3.7.1 : +1,24 kB bruts dans `index-`
+(242,58 → 243,82 kB, budget 243). Les deux entrées de `held-back.json` disent ce qui les lèvera.
+
 **Une préversion ne passe plus par accident.** Le script rejoue la règle A1 sur le lot qu'il vient
 d'appliquer ; si une préversion entre, il remonte le lockfile jusqu'au paquet du lot qui la **tire**
 (`dependencies` et `optionalDependencies`, jamais les peers — presque tout l'outillage a `vite` en
