@@ -453,7 +453,7 @@ function ParcoursStep({
           className="min-h-11 gap-2"
           disabled={isSaving}
         >
-          <ChevronLeft className="h-4 w-4" /> {t.common.back}
+          <ChevronLeft className="h-4 w-4 rtl:-scale-x-100" /> {t.common.back}
         </Button>
         {isSaving && (
           <span className="ms-auto self-center text-sm text-muted-foreground">
