@@ -242,6 +242,11 @@ est celui de `react-dom-client` en amont, et aucune page ne peut l'éviter au pr
 demande donc de relever ces plafonds, chiffres en main, ou de rendre ailleurs les ~7 Ko de JS.
 Depuis, le gate du lot rejoue aussi `smoke:shell` et `perf:budget`, comme le check `verify`.
 
+**Écarté le 2026-11-30 : `tailwind-merge` 3.7.1.** Sans `react`, le lot #1376 restait rouge sur
+`build:check` : la version 3.7.1 (un patch) ajoute 1,24 kB au chunk d'entrée, à imports inchangés.
+Mesure sur `main` (39a8685), le paquet monté seul : `index-` passe de 242,45 à 243,69 kB pour un
+budget de 243.
+
 **Une préversion ne passe plus par accident.** Le script rejoue la règle A1 sur le lot qu'il vient
 d'appliquer ; si une préversion entre, il remonte le lockfile jusqu'au paquet du lot qui la **tire**
 (`dependencies` et `optionalDependencies`, jamais les peers — presque tout l'outillage a `vite` en
