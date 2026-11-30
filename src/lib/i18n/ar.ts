@@ -187,6 +187,7 @@ export const ar: TranslationKeys = {
     competencyTitle: "خريطة كفاءاتك",
     competencyEmpty: "أنجز بعض التمارين وستُضيء خريطة كفاءاتك هنا.",
     competencyEvaluating: "قيد التقييم",
+    competencyTrendDown: "في تراجع",
     competencyBlockersTitle: "ما الذي يعيقك في {competency}",
     competencyBlockersTitleGeneric: "ما الذي يعيقك",
     competencyTrainCta: "تدرّب",

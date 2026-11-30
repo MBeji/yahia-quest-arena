@@ -222,6 +222,7 @@ export type TranslationKeys = {
     competencyTitle: string;
     competencyEmpty: string;
     competencyEvaluating: string;
+    competencyTrendDown: string;
     competencyBlockersTitle: string;
     competencyBlockersTitleGeneric: string;
     competencyTrainCta: string;

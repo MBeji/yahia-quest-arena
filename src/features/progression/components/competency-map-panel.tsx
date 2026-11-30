@@ -3,7 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { Compass, Dumbbell, Minus, TrendingDown, TrendingUp } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
-import type { Locale } from "@/lib/i18n";
+import type { Locale, TranslationKeys } from "@/lib/i18n";
 import type { CompetencyBlocker, CompetencyMasteryRow } from "@/shared/types/competency";
 import { getCompetencyExercises } from "../progression.server";
 
@@ -108,7 +108,7 @@ export function CompetencyMapPanel({
                         <span className="min-w-0 flex-1 truncate text-sm">
                           {pickLabel(c, locale)}
                         </span>
-                        <TrendIcon row={c} />
+                        <TrendIcon row={c} t={t} />
                         <span className="shrink-0 text-xs font-bold tabular-nums text-[color:var(--gold)]">
                           {c.attempts < COMPETENCY_EVALUATING_MIN_ATTEMPTS
                             ? t.dashboard.competencyEvaluating
@@ -172,16 +172,36 @@ export function CompetencyMapPanel({
   );
 }
 
-function TrendIcon({ row }: { row: CompetencyMasteryRow }) {
+/**
+ * La flèche de tendance, nommée dans la langue de l'élève (audit #1228,
+ * `hardcoded-english-accessible-names` : « up »/« down »/« flat » étaient lus en anglais
+ * dans une page FR ou AR). `role="img"` : sans lui, un `aria-label` sur un `<svg>` n'est
+ * pas toujours exposé.
+ */
+function TrendIcon({ row, t }: { row: CompetencyMasteryRow; t: TranslationKeys }) {
   if (row.recent_result == null) return null;
   const delta = row.recent_result - row.mastery;
   if (delta > TREND_EPSILON)
     return (
-      <TrendingUp className="h-3.5 w-3.5 shrink-0 text-[color:var(--success)]" aria-label="up" />
+      <TrendingUp
+        role="img"
+        className="h-3.5 w-3.5 shrink-0 text-[color:var(--success)]"
+        aria-label={t.dashboard.weakSpotTrendImproving}
+      />
     );
   if (delta < -TREND_EPSILON)
     return (
-      <TrendingDown className="h-3.5 w-3.5 shrink-0 text-[color:var(--flame)]" aria-label="down" />
+      <TrendingDown
+        role="img"
+        className="h-3.5 w-3.5 shrink-0 text-[color:var(--flame)]"
+        aria-label={t.dashboard.competencyTrendDown}
+      />
     );
-  return <Minus className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-label="flat" />;
+  return (
+    <Minus
+      role="img"
+      className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
+      aria-label={t.dashboard.weakSpotTrendStable}
+    />
+  );
 }

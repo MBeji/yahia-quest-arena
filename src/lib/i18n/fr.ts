@@ -201,6 +201,7 @@ export const fr: TranslationKeys = {
     competencyTitle: "Ta carte de compétences",
     competencyEmpty: "Joue quelques exercices et ta carte de compétences s'allumera ici.",
     competencyEvaluating: "en cours d'évaluation",
+    competencyTrendDown: "en baisse",
     competencyBlockersTitle: "Ce qui te bloque en {competency}",
     competencyBlockersTitleGeneric: "Ce qui te bloque",
     competencyTrainCta: "S'entraîner",
