@@ -198,6 +198,13 @@ function ExerciseRow({
             </span>
             {run.difficulty > 0 && <DifficultyStars level={run.difficulty} />}
           </div>
+
+          {/* Garde d'exercice : un fait, sans jugement — ni couleur d'alerte, ni verdict. */}
+          {run.focusLosses > 0 && (
+            <div data-testid="run-window-exits" className="mt-1 text-2xs text-muted-foreground">
+              {t.parentDaily.windowExits.replace("{n}", String(run.focusLosses))}
+            </div>
+          )}
         </div>
 
         <div className="flex shrink-0 flex-col items-end gap-1">

@@ -204,6 +204,7 @@ export const enParent: ParentTranslations = {
     exercisesSubtitle: "{passed} passed out of {total}. Tap an exercise to see the answers.",
     exercisesEmpty: "No exercise completed in this period.",
     attemptNo: "attempt #{n}",
+    windowExits: "{n} window exit(s)",
     rightWrong: "{right} right · {wrong} wrong",
     showMore: "Show {n} more",
     modePractice: "Practice",

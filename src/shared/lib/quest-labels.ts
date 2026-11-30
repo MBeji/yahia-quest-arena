@@ -89,6 +89,19 @@ export type QuestLabels = {
   feedbackAnswerIs: string;
   feedbackContinue: string;
   feedbackFinish: string;
+  // Garde d'exercice (`ExerciseGuardZone`) — la question masquée hors de la fenêtre,
+  // puis ce que la sortie coûte. `{n}` = sorties comptées, `{max}` = seuil.
+  guardAwayTitle: string;
+  guardAwayBody: string;
+  guardNoticeTitle: string;
+  guardNoticeStay: string;
+  guardNoticeCount: string;
+  guardNoticeLast: string;
+  guardNoticeNoReward: string;
+  guardResume: string;
+  guardFullscreenTitle: string;
+  guardFullscreenBody: string;
+  guardFullscreenResume: string;
 };
 
 export function buildQuestLabels(qlang: QuestContentLang): QuestLabels {
@@ -284,6 +297,61 @@ export function buildQuestLabels(qlang: QuestContentLang): QuestLabels {
       ar: "إنهاء المهمة",
       fr: "Terminer la quête",
       en: "Finish the quest",
+    }[qlang],
+    guardAwayTitle: {
+      ar: "السؤال مخفيّ",
+      fr: "Question masquée",
+      en: "Question hidden",
+    }[qlang],
+    guardAwayBody: {
+      ar: "عُد إلى هذه النافذة لمواصلة التمرين.",
+      fr: "Reviens sur cette fenêtre pour continuer l'exercice.",
+      en: "Come back to this window to continue the exercise.",
+    }[qlang],
+    guardNoticeTitle: {
+      ar: "لقد غادرت نافذة التمرين",
+      fr: "Tu as quitté la fenêtre de l'exercice",
+      en: "You left the exercise window",
+    }[qlang],
+    guardNoticeStay: {
+      ar: "أثناء التمرين، ابقَ في هذه الصفحة: يُخفى السؤال حالما تغادرها.",
+      fr: "Pendant un exercice, reste sur cette page : la question est masquée dès que tu en sors.",
+      en: "During an exercise, stay on this page: the question is hidden as soon as you leave it.",
+    }[qlang],
+    guardNoticeCount: {
+      ar: "خروج رقم {n} — عند الخروج رقم {max} لن تُحتسب هذه المحاولة: لا نقاط خبرة ولا قطع ولا نجمة ولا نجاح في الاختبار.",
+      fr: "Sortie n° {n} — à la sortie n° {max}, cette partie ne compte plus : ni XP, ni pièces, ni étoile, ni quiz validé.",
+      en: "Exit {n} — at exit {max}, this run stops counting: no XP, no coins, no star, no quiz passed.",
+    }[qlang],
+    guardNoticeLast: {
+      ar: "خروج رقم {n} — خروج آخر ولن تُحتسب هذه المحاولة: لا نقاط خبرة ولا قطع ولا نجمة ولا نجاح في الاختبار.",
+      fr: "Sortie n° {n} — encore une, et cette partie ne comptera plus : ni XP, ni pièces, ni étoile, ni quiz validé.",
+      en: "Exit {n} — one more and this run stops counting: no XP, no coins, no star, no quiz passed.",
+    }[qlang],
+    guardNoticeNoReward: {
+      ar: "خروج رقم {n} — لم تعد هذه المحاولة تُحتسب: لا نقاط خبرة ولا قطع ولا نجمة ولا نجاح في الاختبار. يمكنك إكمالها للتدرّب.",
+      fr: "Sortie n° {n} — cette partie ne compte plus : ni XP, ni pièces, ni étoile, ni quiz validé. Tu peux la terminer pour t'entraîner.",
+      en: "Exit {n} — this run no longer counts: no XP, no coins, no star, no quiz passed. You can finish it for practice.",
+    }[qlang],
+    guardResume: {
+      ar: "متابعة التمرين",
+      fr: "Reprendre l'exercice",
+      en: "Resume the exercise",
+    }[qlang],
+    guardFullscreenTitle: {
+      ar: "لقد غادرت وضع ملء الشاشة",
+      fr: "Tu as quitté le plein écran",
+      en: "You left full screen",
+    }[qlang],
+    guardFullscreenBody: {
+      ar: "أثناء التمرين، لا يظهر السؤال إلا في وضع ملء الشاشة. مغادرته تُحتسب خروجًا.",
+      fr: "Pendant un exercice, la question ne s'affiche qu'en plein écran. En sortir compte comme une sortie.",
+      en: "During an exercise, the question only shows in full screen. Leaving it counts as an exit.",
+    }[qlang],
+    guardFullscreenResume: {
+      ar: "العودة إلى ملء الشاشة",
+      fr: "Revenir en plein écran",
+      en: "Back to full screen",
     }[qlang],
   };
 }

@@ -43,6 +43,7 @@ vi.mock("@/features/quest", () => ({
   RECALL_NOT_ELIGIBLE_MESSAGE: "recall-not-eligible",
   checkQuestion: vi.fn(),
   getExerciseParcours: (...a: unknown[]) => getExerciseParcours(...a),
+  reportSessionDeparture: vi.fn(),
   revealHint: vi.fn(),
   startExerciseSession: vi.fn(),
   getAttemptProgress: vi.fn(),

@@ -8,6 +8,7 @@ import {
   RECALL_LOCKED_MESSAGE,
   RECALL_NOT_ELIGIBLE_MESSAGE,
   checkQuestion,
+  reportSessionDeparture,
   getExerciseParcours,
   revealHint,
   startExerciseSession,
@@ -75,6 +76,7 @@ function QuestPage() {
   const submit = useServerFn(submitAttempt);
   const reveal = useServerFn(revealHint);
   const check = useServerFn(checkQuestion);
+  const reportDeparture = useServerFn(reportSessionDeparture);
   // ⭐ Étude 34 lot 4 : ce que la dernière soumission a fait tomber. Branchée sur
   // la SEULE route connectée — sans compte il n'y a pas de grand livre à lire,
   // et le registre anonyme laisse donc `loadProgress` absente.
@@ -128,6 +130,7 @@ function QuestPage() {
             : null,
           retryShieldUsed: res.retryShieldUsed,
           tooFast: res.tooFast,
+          leftWindow: res.leftWindow,
           improved: res.improved,
         };
       },
@@ -138,6 +141,8 @@ function QuestPage() {
       },
       checkAnswer: ({ exerciseId: exId, sessionId, questionId, choice }) =>
         check({ data: { exerciseId: exId, sessionId, questionId, choice } }),
+      reportDeparture: async ({ sessionId, awaySeconds }) =>
+        (await reportDeparture({ data: { sessionId, awaySeconds } })).focusLosses,
       renderPremiumLock: ({ message, subjectId, contentLang }) => {
         const QL = buildQuestLabels(contentLang);
         return (
@@ -177,7 +182,7 @@ function QuestPage() {
         </>
       ),
     }),
-    [startSession, submit, reveal, check, loadProgress, t],
+    [startSession, submit, reveal, check, reportDeparture, loadProgress, t],
   );
 
   // Plus de conteneur porteur de thème (levier 03) : le lecteur tire ses surfaces

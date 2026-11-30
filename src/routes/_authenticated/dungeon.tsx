@@ -32,6 +32,7 @@ import {
 import { trackDungeonPoolScope } from "@/shared/lib/analytics";
 // Deep component imports (route→feature convention, like quest.$exerciseId):
 // the barrel would drag quest.server.ts into this route's module graph.
+import { GuardedQuestionZone } from "@/components/game/exercise-guard";
 import { QuestionInput, type McqOptionRender } from "@/components/game/question-input";
 import { buildQuestLabels } from "@/shared/lib/quest-labels";
 import { shuffleOptions, type BaseOption, type DisplayOption } from "@/shared/lib/question-utils";
@@ -613,104 +614,106 @@ function DungeonPage() {
         <DifficultyStars level={difficulty} />
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentQuestion.id}
-          {...questionSlide(reduced)}
-          className="rounded-3xl border border-gold/30 bg-surface-3 p-6 backdrop-blur-xl sm:p-8"
-          // Only Arabic content is RTL (see isArabicQuestion above): math notation stays
-          // left-to-right, so French or English maths is never forced RTL.
-          dir={isArabicQuestion ? "rtl" : undefined}
-        >
-          <RichField
-            raw={currentQuestion.prompt}
-            as="h2"
-            className="font-display text-xl font-semibold sm:text-2xl"
-          />
-          <p className="mt-2 text-sm text-muted-foreground">{t.dungeon.warning}</p>
+      <GuardedQuestionZone active sessionKey={runId} labels={dungeonInputLabels}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentQuestion.id}
+            {...questionSlide(reduced)}
+            className="rounded-3xl border border-gold/30 bg-surface-3 p-6 backdrop-blur-xl sm:p-8"
+            // Only Arabic content is RTL (see isArabicQuestion above): math notation stays
+            // left-to-right, so French or English maths is never forced RTL.
+            dir={isArabicQuestion ? "rtl" : undefined}
+          >
+            <RichField
+              raw={currentQuestion.prompt}
+              as="h2"
+              className="font-display text-xl font-semibold sm:text-2xl"
+            />
+            <p className="mt-2 text-sm text-muted-foreground">{t.dungeon.warning}</p>
 
-          <QuestionInput
-            questionType={currentQuestion.questionType}
-            prompt={currentQuestion.prompt}
-            options={options}
-            value={selected}
-            onChange={handleSelect}
-            onSubmit={validate}
-            disabled={showFeedback || answerMutation.isPending}
-            rtl={isArabicQuestion}
-            labels={dungeonInputLabels}
-            optionClassName={({ isSelected }: McqOptionRender) => {
-              const isCorrect = showFeedback && isSelected && answerWasCorrect === true;
-              const isWrong = showFeedback && isSelected && answerWasCorrect === false;
-              let cls = "border-gold/20 bg-background/40 hover:border-gold/60 hover:bg-gold/5";
-              if (showFeedback) {
-                if (isCorrect) cls = "border-success bg-success/15";
-                else if (isWrong) cls = "border-destructive bg-destructive/15";
-                else cls = "border-border/30 bg-background/20 opacity-50";
-              } else if (isSelected) {
-                cls = "border-gold bg-gold/15";
-              }
-              return `${cls} ${showFeedback ? "cursor-default" : ""}`;
-            }}
-            optionTrailing={({ isSelected }: McqOptionRender) => {
-              const isCorrect = showFeedback && isSelected && answerWasCorrect === true;
-              const isWrong = showFeedback && isSelected && answerWasCorrect === false;
-              // Non-color indicator: icon + screen-reader text so correctness is
-              // conveyed without relying on colour alone.
-              if (isCorrect) {
-                return (
-                  <span className="flex shrink-0 items-center">
-                    <CheckCircle2 className="h-5 w-5 text-success" aria-hidden="true" />
-                    <span className="sr-only">{t.dungeon.correctMsg}</span>
-                  </span>
-                );
-              }
-              if (isWrong) {
-                return (
-                  <span className="flex shrink-0 items-center">
-                    <XCircle className="h-5 w-5 text-destructive" aria-hidden="true" />
-                    <span className="sr-only">{t.dungeon.wrongMsg}</span>
-                  </span>
-                );
-              }
-              return null;
-            }}
-          />
+            <QuestionInput
+              questionType={currentQuestion.questionType}
+              prompt={currentQuestion.prompt}
+              options={options}
+              value={selected}
+              onChange={handleSelect}
+              onSubmit={validate}
+              disabled={showFeedback || answerMutation.isPending}
+              rtl={isArabicQuestion}
+              labels={dungeonInputLabels}
+              optionClassName={({ isSelected }: McqOptionRender) => {
+                const isCorrect = showFeedback && isSelected && answerWasCorrect === true;
+                const isWrong = showFeedback && isSelected && answerWasCorrect === false;
+                let cls = "border-gold/20 bg-background/40 hover:border-gold/60 hover:bg-gold/5";
+                if (showFeedback) {
+                  if (isCorrect) cls = "border-success bg-success/15";
+                  else if (isWrong) cls = "border-destructive bg-destructive/15";
+                  else cls = "border-border/30 bg-background/20 opacity-50";
+                } else if (isSelected) {
+                  cls = "border-gold bg-gold/15";
+                }
+                return `${cls} ${showFeedback ? "cursor-default" : ""}`;
+              }}
+              optionTrailing={({ isSelected }: McqOptionRender) => {
+                const isCorrect = showFeedback && isSelected && answerWasCorrect === true;
+                const isWrong = showFeedback && isSelected && answerWasCorrect === false;
+                // Non-color indicator: icon + screen-reader text so correctness is
+                // conveyed without relying on colour alone.
+                if (isCorrect) {
+                  return (
+                    <span className="flex shrink-0 items-center">
+                      <CheckCircle2 className="h-5 w-5 text-success" aria-hidden="true" />
+                      <span className="sr-only">{t.dungeon.correctMsg}</span>
+                    </span>
+                  );
+                }
+                if (isWrong) {
+                  return (
+                    <span className="flex shrink-0 items-center">
+                      <XCircle className="h-5 w-5 text-destructive" aria-hidden="true" />
+                      <span className="sr-only">{t.dungeon.wrongMsg}</span>
+                    </span>
+                  );
+                }
+                return null;
+              }}
+            />
 
-          {/* Feedback */}
-          {showFeedback && (
-            <motion.div
-              {...riseIn}
-              className={`mt-4 rounded-xl border p-3 text-sm font-semibold ${isCorrectAnswer ? "border-success/30 bg-success/10 text-success" : "border-destructive/30 bg-destructive/10 text-destructive"}`}
-            >
-              {isCorrectAnswer ? (
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4" /> {t.dungeon.correctMsg}
-                </span>
-              ) : (
-                <span className="flex items-center gap-2">
-                  <XCircle className="h-4 w-4" /> {t.dungeon.wrongMsg}
-                </span>
-              )}
-            </motion.div>
-          )}
-
-          {!showFeedback && (
-            <div className="mt-6 flex justify-end">
-              <button
-                type="button"
-                data-testid="dungeon-validate"
-                disabled={!canValidate || answerMutation.isPending}
-                onClick={validate}
-                className="inline-flex items-center gap-2 rounded-lg bg-[image:var(--gradient-gold)] px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-gold transition disabled:opacity-40 [@media(pointer:coarse)]:min-h-11"
+            {/* Feedback */}
+            {showFeedback && (
+              <motion.div
+                {...riseIn}
+                className={`mt-4 rounded-xl border p-3 text-sm font-semibold ${isCorrectAnswer ? "border-success/30 bg-success/10 text-success" : "border-destructive/30 bg-destructive/10 text-destructive"}`}
               >
-                {answerMutation.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-                {t.dungeon.validate}
-              </button>
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
+                {isCorrectAnswer ? (
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4" /> {t.dungeon.correctMsg}
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    <XCircle className="h-4 w-4" /> {t.dungeon.wrongMsg}
+                  </span>
+                )}
+              </motion.div>
+            )}
+
+            {!showFeedback && (
+              <div className="mt-6 flex justify-end">
+                <button
+                  type="button"
+                  data-testid="dungeon-validate"
+                  disabled={!canValidate || answerMutation.isPending}
+                  onClick={validate}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[image:var(--gradient-gold)] px-6 py-2.5 text-sm font-bold text-primary-foreground shadow-gold transition disabled:opacity-40 [@media(pointer:coarse)]:min-h-11"
+                >
+                  {answerMutation.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+                  {t.dungeon.validate}
+                </button>
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </GuardedQuestionZone>
 
       {/* Floor progress bar (visual flair) */}
       <div className="mt-6 flex items-center gap-3">

@@ -3,7 +3,11 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middleware";
 import { optionalSupabaseAuth } from "@/shared/integrations/supabase/optional-auth-middleware";
 import { isRateLimited } from "@/shared/lib/rate-limit";
-import { MIN_SECONDS_PER_QUESTION, QUIZ_PASS_THRESHOLD_PCT } from "@/shared/constants/gamification";
+import {
+  GUARD_NO_REWARD_DEPARTURES,
+  MIN_SECONDS_PER_QUESTION,
+  QUIZ_PASS_THRESHOLD_PCT,
+} from "@/shared/constants/gamification";
 import { errorMessage, failWithClientError } from "@/shared/lib/safe-error";
 import { MAX_CHOICE_LENGTH } from "@/shared/lib/answer-formats";
 import { assertAnswerFormats } from "@/features/quest/answer-format-guard";
@@ -92,6 +96,8 @@ type AtomicSubmitResponse = {
    */
   speedBonus: number;
   tooFast: boolean;
+  /** Garde d'exercice : trop de sorties de fenêtre, la partie ne rapporte rien. */
+  leftWindow: boolean;
   improved: boolean;
   profile: ProfileSnapshot | null;
   unlockedBadges: UnlockedBadge[];
@@ -169,6 +175,8 @@ function parseAtomicSubmitResponse(payload: unknown): AtomicSubmitResponse {
     // « aucune prime », est exactement ce qu'elle faisait.
     speedBonus: Number(row.speedBonus ?? 1),
     tooFast: row.tooFast === true,
+    // Une RPC antérieure à 20261129100000 ne rend pas le champ : aucune sanction.
+    leftWindow: row.leftWindow === true,
     improved: row.improved === true,
     profile:
       row.profile && typeof row.profile === "object" ? (row.profile as ProfileSnapshot) : null,
@@ -344,16 +352,20 @@ export const getSubject = createServerFn({ method: "GET" })
     if (isSchoolSubject && quizIds.length > 0 && userId && !unrestricted) {
       const { data: passedRows } = await supabase
         .from("attempts")
-        .select("exercise_id,duration_seconds,total_count")
+        .select("exercise_id,duration_seconds,total_count,focus_losses")
         .eq("user_id", userId)
         .in("exercise_id", quizIds)
         .gte("score_pct", QUIZ_PASS_THRESHOLD_PCT);
       // A quiz only counts as passed if the qualifying attempt was not rushed
-      // (>= 4s/question) — a fast random pass must not unlock the chapter.
+      // (>= 4s/question) — a fast random pass must not unlock the chapter — and
+      // did not leave the window too often (garde d'exercice). Mirror of
+      // `chapter_quiz_cleared` (20261129130000).
       const passedQuizIds = new Set(
         (passedRows ?? [])
           .filter(
-            (r) => (r.duration_seconds ?? 0) >= (r.total_count ?? 0) * MIN_SECONDS_PER_QUESTION,
+            (r) =>
+              (r.duration_seconds ?? 0) >= (r.total_count ?? 0) * MIN_SECONDS_PER_QUESTION &&
+              (r.focus_losses ?? 0) < GUARD_NO_REWARD_DEPARTURES,
           )
           .map((r) => r.exercise_id),
       );
@@ -766,6 +778,7 @@ export const submitAttempt = createServerFn({ method: "POST" })
       durationSeconds: atomic.durationSeconds,
       speedBonus: atomic.speedBonus,
       tooFast: atomic.tooFast,
+      leftWindow: atomic.leftWindow,
       improved: atomic.improved,
       profile: atomic.profile,
       review,

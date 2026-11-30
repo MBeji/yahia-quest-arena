@@ -10,6 +10,15 @@ describe("noXpReason", () => {
     expect(msg).toContain("Trop rapide");
   });
 
+  it("flags too many window exits, after too-fast and before the score", () => {
+    const msg = noXpReason({ tooFast: false, leftWindow: true, scorePct: 40, improved: false });
+    expect(msg).toContain("sorties de la fenêtre");
+    // Too-fast keeps the highest precedence, as on the server.
+    expect(noXpReason({ tooFast: true, leftWindow: true, scorePct: 90, improved: true })).toContain(
+      "Trop rapide",
+    );
+  });
+
   it("flags an under-threshold score (< 60%)", () => {
     const msg = noXpReason({ tooFast: false, scorePct: 50, improved: true });
     expect(msg).toContain("Sous 60");

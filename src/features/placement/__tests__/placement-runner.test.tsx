@@ -125,6 +125,34 @@ describe("PlacementRunner", () => {
     expect(screen.getByTestId("placement-unanswered")).toBeInTheDocument();
   });
 
+  it("garde la question pendant la passation : copie neutralisée, plus rien une fois rendue", () => {
+    const copy = () => {
+      const event = new Event("copy", { cancelable: true, bubbles: true });
+      document.body.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    const { unmount } = render(
+      <PlacementRunner
+        sessionId={SESSION}
+        questions={questions}
+        contentLanguage="fr"
+        finishing={false}
+        finishError={null}
+        onFinish={vi.fn()}
+        onLeave={vi.fn()}
+      />,
+    );
+    // L'énoncé et ses choix vivent DANS la zone gardée.
+    expect(screen.getByTestId("exercise-guard-zone")).toContainElement(
+      screen.getByRole("radio", { name: /2/ }),
+    );
+    expect(copy()).toBe(true);
+    unmount();
+
+    mount({ finishing: true });
+    expect(copy()).toBe(false);
+  });
+
   it("une erreur de correction se lit, et le bouton reste utilisable", () => {
     mount({ finishError: "Impossible de corriger le test. Réessaie." });
     expect(screen.getByRole("alert")).toHaveTextContent("Impossible de corriger");

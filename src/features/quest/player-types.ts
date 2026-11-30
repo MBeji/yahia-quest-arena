@@ -49,6 +49,11 @@ export type PlayerResult = {
   potionApplied: { xpMultiplier: number; coinMultiplier: number } | null;
   retryShieldUsed: boolean;
   tooFast: boolean;
+  /**
+   * Garde d'exercice : la partie a compté trop de sorties de fenêtre et ne rapporte
+   * rien (décidé serveur). Absent du registre anonyme, qui ne gagne rien.
+   */
+  leftWindow?: boolean;
   improved: boolean;
   /**
    * Prime de rapidité appliquée aux XP du boss (1 = aucune). Décidée serveur ;

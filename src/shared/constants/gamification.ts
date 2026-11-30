@@ -18,6 +18,28 @@ export const QUIZ_PASS_THRESHOLD_PCT = 80;
  */
 export const MIN_SECONDS_PER_QUESTION = 4;
 
+/**
+ * Garde d'exercice — durée minimale hors de la fenêtre pour qu'une sortie soit COMPTÉE.
+ * La question est masquée dès la perte du focus ; en dessous de ce seuil (clic sur la
+ * barre d'adresse, bandeau du système), le retour ne coûte rien.
+ */
+export const GUARD_MIN_AWAY_MS = 3_000;
+
+/**
+ * Garde d'exercice — durée minimale d'un DÉPART DE PAGE (autre adresse dans le même onglet,
+ * onglet fermé) pour qu'il soit compté au retour sur la même partie. Plus haut que
+ * `GUARD_MIN_AWAY_MS` : un rechargement détruit aussi la page et, sur un réseau lent, dure
+ * plusieurs secondes — il ne doit pas coûter une sortie.
+ */
+export const GUARD_MIN_PAGE_LEAVE_MS = 10_000;
+
+/**
+ * Garde d'exercice — nombre de sorties comptées à partir duquel la partie ne rapporte
+ * plus ni XP ni pièces. Appliqué au SERVEUR (`submit_exercise_attempt`, migration
+ * 20261129100000) : cette constante n'en est que le miroir, pour les messages.
+ */
+export const GUARD_NO_REWARD_DEPARTURES = 3;
+
 /** Minimum duration floor for speed calculation (prevents gaming via instant submit) */
 export const MIN_DURATION_FLOOR_S = 15;
 
