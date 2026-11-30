@@ -211,7 +211,17 @@ jobs:
         id: gate
         if: steps.cadence.outputs.run == 'true' && steps.detect.outputs.has_patch_minor == 'true'
         continue-on-error: true
-        run: npm run ci:verify
+        # `ci:verify`, PUIS les deux étapes navigateur du check requis `verify` (ci.yml) que
+        # `ci:verify` ne contient pas : le smoke du bundle de prod et le budget runtime des
+        # pages publiques. Sans elles, quatre lots (#1305 → #1376) ont été poussés « verts »
+        # et sont restés rouges sur `perf:budget` (#1369). `--no-build` réutilise le `dist/`
+        # de `build:check`, comme dans ci.yml.
+        run: |
+          set -e
+          npm run ci:verify
+          npx playwright install chromium
+          npm run smoke:shell
+          npm run perf:budget -- --no-build
 
       # The lot is COMMITTED whatever the gate said, on a LOCAL branch — and only a green
       # lot is PUSHED (next step). Why the split (#1203): `npm ci` above runs the project's
@@ -263,7 +273,7 @@ jobs:
           date="$(date -u +%F)"
           git push -u origin "$BRANCH"
           body="$RUNNER_TEMP/upgrade-pr-body.md"
-          printf '\n---\n\n✅ `npm run ci:verify` vert sur la branche.\n' >> "$body"
+          printf '\n---\n\n✅ `npm run ci:verify` + `smoke:shell` + `perf:budget` verts sur la branche.\n' >> "$body"
           gh pr create --title "chore(deps): patch & minor upgrades $date" --body-file "$body" \
             --label dependencies --label no-automerge --head "$BRANCH" --base main
           echo "has_patch_minor=true" >> "$GITHUB_OUTPUT"
@@ -343,7 +353,7 @@ jobs:
 
             State from this run:
               • in-range lot applied: ${{ steps.detect.outputs.has_patch_minor }}
-              • its `npm run ci:verify`: ${{ steps.gate.outcome }}
+              • its gate (`ci:verify` + `smoke:shell` + `perf:budget`): ${{ steps.gate.outcome }}
               • its LOCAL branch: ${{ steps.commit.outputs.branch }} — committed in this
                 checkout, pushed and turned into a PR ONLY if the gate above is `success`
 
@@ -357,7 +367,8 @@ jobs:
                  changelog-prescribed adjustment, or drop the offending package from the lot:
                  reset the branch to `main` (`git checkout -B <branch> main`), re-run
                    `node scripts/deps/apply-patch-minor.mjs detect --out <plan> --pr-body <body> --hold <pkg>`
-                 then `… apply --plan <plan>`, and commit. Once `npm run ci:verify` is green,
+                 then `… apply --plan <plan>`, and commit. Once `npm run ci:verify`, `npm run smoke:shell`
+                 and `npm run perf:budget -- --no-build` are green (the same gate as above),
                  push the branch (`git push -u origin <branch>` — the pre-push hook passes
                  now) and open the PR yourself:
                    `gh pr create --title "chore(deps): patch & minor upgrades <date>" --body-file <body>
