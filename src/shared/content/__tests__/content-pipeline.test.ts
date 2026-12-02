@@ -540,6 +540,17 @@ describe("buildMigrationSql", () => {
     expect(sql).toContain("CHECK (mode IN ('practice', 'boss', 'quiz', 'challenge'))");
   });
 
+  it("alters exercises only when the mode CHECK differs (no exclusive lock in steady state)", () => {
+    const block = sql.slice(sql.indexOf("DO $$"), sql.indexOf("END $$;"));
+    const guard = block.indexOf("IF NOT EXISTS (");
+    expect(guard).toBeGreaterThan(-1);
+    expect(block).toContain(
+      "pg_get_constraintdef(oid) = 'CHECK ((mode = ANY (ARRAY[''practice''::text, ''boss''::text, ''quiz''::text, ''challenge''::text])))'",
+    );
+    // Every ALTER TABLE sits inside the guard, never before it.
+    expect(block.indexOf("ALTER TABLE")).toBeGreaterThan(guard);
+  });
+
   it("serializes question options as jsonb", () => {
     expect(sql).toContain(`'[{"id":"a","text":"3"},{"id":"b","text":"4"}]'::jsonb`);
   });
