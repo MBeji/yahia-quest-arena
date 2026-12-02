@@ -370,11 +370,16 @@ Until they are set, `e2e-auth.yml` skips green (it never blocks). Full details a
 anti-prod guard are documented in `e2e/README.md`.
 
 _Observability: the **`/api/health` probe** is live (200 ok / 503 degraded, checks the database,
-served **before** the bot guard so a monitor is never 403'd), and an external **UptimeRobot**
-monitor polls it every 5 minutes with e-mail/push alerting — detection no longer waits for a
-human to open the site (verified 2026-07-27). Caveat worth re-testing periodically: a monitor
-that detects without notifying is useless, and that failure is invisible on its dashboard — use
-its "Test Notification" button. What remains is **Sentry** (or any client-side error collector):
-a browser crash leaves the server probe green, which is precisely the shape of the 2026-07-01
-outage. See the rollback runbook, § « Détection ». The DB-integration test job is already live —
-it is the `pgTAP suite` check above._
+served **before** the bot guard so a monitor is never 403'd). **Since 2026-12-02 the monitor is
+`uptime-watch.yml`, in this repo**: every 5 minutes, four rounds 60 s apart, three layers
+(`/api/health`, the rendered home page, `/matiere/arabic-2eme` with at least one chapter link);
+two failed rounds in a row open an issue `prod-down` that mentions the owner, and it closes itself
+on recovery. Why it replaced the external **UptimeRobot** monitor declared here as "verified
+2026-07-27": on 2026-12-02 the owner's mailbox held **no UptimeRobot alert ever** — only the
+account confirmation e-mail — not even for that morning's outage (finding R1-P0-02). A monitor
+that detects without notifying is invisible on its own dashboard; this one is proven by an
+exercise against a simulated target (`workflow_dispatch` → `base_url`, label `exercice-sonde`).
+What remains is client-side: a browser crash leaves every server probe green (the 2026-07-01
+outage); `client-errors-watch.yml` covers part of it. See `docs/mode-run.md` and the rollback
+runbook, § « Détection ». The DB-integration test job is already live — it is the `pgTAP suite`
+check above._

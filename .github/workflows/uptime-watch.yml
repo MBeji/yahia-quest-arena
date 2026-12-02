@@ -1,0 +1,134 @@
+# Sonde de disponibilité de la prod — la panne se voit en minutes, et le propriétaire la REÇOIT.
+#
+# POURQUOI (chantier de stabilisation, constat R1-P0-02, 2026-12-02) — le 2026-12-02 au matin,
+# l'application du contenu a verrouillé `exercises` et l'API a rendu des 503. Rien n'a sonné :
+# la doc (`ci-cd-and-branch-protection.md`) affirmait une sonde UptimeRobot « vérifiée le
+# 2026-07-27 », mais la boîte du propriétaire n'a JAMAIS reçu d'alerte UptimeRobot — seulement
+# l'e-mail de confirmation du compte. Une sonde qui ne notifie pas est invisible sur son propre
+# tableau de bord. Celle-ci vit dans le dépôt, son alerte est une issue qui mentionne le
+# propriétaire (e-mail + push de l'appli GitHub), et un exercice sur une cible simulée la prouve.
+#
+# CE QU'ELLE SONDE (trois couches, chacune peut tomber seule) :
+#   1. `/api/health` → 200, `status: ok`, `checks.database: ok` (serveur + PostgREST) ;
+#   2. `/` → 200 et le nom de la marque dans le HTML (le rendu SSR de l'accueil) ;
+#   3. `/matiere/arabic-2eme` → 200 et au moins un lien `/chapitre/` (une vraie page rendue
+#      depuis la base : catalogue lu, pas seulement un serveur vivant).
+# Une couche est « en panne » si elle échoue à deux tours consécutifs (un hoquet ne réveille
+# personne). Quatre tours à 60 s d'intervalle par run, un run toutes les 5 minutes : détection
+# en ~2 à 7 minutes tant que l'ordonnanceur de GitHub tient sa cadence (il peut retarder un
+# cron ; le retard réel se lit dans le run — voir docs/mode-run.md).
+#
+# CE QU'ELLE FAIT : en panne → ouvre (ou complète) UNE issue `prod-down` qui mentionne le
+# propriétaire, puis échoue (le rouge est aussi relevé par `guard-watch`). Rétablie → commente
+# et ferme l'issue. Elle ne relance rien, ne revient en arrière sur rien : la suite est le
+# runbook `docs/prod-rollback-runbook.md`.
+#
+# EXERCICE : `workflow_dispatch` avec `base_url` vers une cible simulée (jamais la prod en
+# panne provoquée), p. ex. `https://httpbin.org/status/503`. L'issue porte alors le label
+# `exercice-sonde` au lieu de `prod-down` et le titre « [EXERCICE] ».
+name: Sonde de disponibilité (une panne de la prod se voit en minutes)
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Cible (défaut : la prod). Une autre URL = EXERCICE, label exercice-sonde."
+        type: string
+        default: "https://www.na9ranal3ab.tn"
+      rounds:
+        description: "Nombre de tours (60 s d'écart)"
+        type: string
+        default: "4"
+
+concurrency:
+  group: uptime-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  probe:
+    name: la prod répond-elle, de bout en bout ?
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      PROD_URL: "https://www.na9ranal3ab.tn"
+      BASE_URL: ${{ github.event.inputs.base_url || 'https://www.na9ranal3ab.tn' }}
+      ROUNDS: ${{ github.event.inputs.rounds || '4' }}
+      OWNER_HANDLE: MBeji
+    steps:
+      - name: Sonder (trois couches, tours de 60 s)
+        id: probe
+        run: |
+          set -uo pipefail
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 na9ra-uptime-watch"
+          base="${BASE_URL%/}"
+          check() { # $1 = couche → 0 si saine ; écrit la cause dans /tmp/cause-$1
+            local body code
+            case "$1" in
+              health)
+                body=$(curl -sS -L --max-time 15 -A "$UA" -w '\n%{http_code}' "$base/api/health" 2>&1) || { echo "réseau : $(tail -1 <<<"$body")" > /tmp/cause-health; return 1; }
+                code=$(tail -1 <<<"$body"); body=$(sed '$d' <<<"$body")
+                [ "$code" = 200 ] || { echo "HTTP $code" > /tmp/cause-health; return 1; }
+                jq -e '.status == "ok" and .checks.database == "ok"' >/dev/null 2>&1 <<<"$body" || { echo "réponse : $(tr -s "[:space:]" " " <<<"$body" | head -c 160)" > /tmp/cause-health; return 1; } ;;
+              home)
+                body=$(curl -sS -L --max-time 20 -A "$UA" -w '\n%{http_code}' "$base/" 2>&1) || { echo "réseau" > /tmp/cause-home; return 1; }
+                code=$(tail -1 <<<"$body")
+                [ "$code" = 200 ] || { echo "HTTP $code" > /tmp/cause-home; return 1; }
+                grep -q "Na9ra Nal3ab" <<<"$body" || { echo "200 mais page sans la marque (rendu cassé ?)" > /tmp/cause-home; return 1; } ;;
+              catalogue)
+                body=$(curl -sS -L --max-time 20 -A "$UA" -w '\n%{http_code}' "$base/matiere/arabic-2eme" 2>&1) || { echo "réseau" > /tmp/cause-catalogue; return 1; }
+                code=$(tail -1 <<<"$body")
+                [ "$code" = 200 ] || { echo "HTTP $code" > /tmp/cause-catalogue; return 1; }
+                grep -q 'href="/chapitre/' <<<"$body" || { echo "200 mais aucun chapitre rendu (base injoignable ?)" > /tmp/cause-catalogue; return 1; } ;;
+            esac
+          }
+          declare -A streak=([health]=0 [home]=0 [catalogue]=0) down=()
+          for r in $(seq 1 "$ROUNDS"); do
+            line="tour $r ($(date -u +%H:%M:%S)) :"
+            for c in health home catalogue; do
+              if check "$c"; then streak[$c]=0; line+=" $c=ok"; else streak[$c]=$(( ${streak[$c]} + 1 )); line+=" $c=KO($(cat /tmp/cause-$c))"; fi
+              [ "${streak[$c]}" -ge 2 ] && down[$c]="$(cat /tmp/cause-$c)"
+            done
+            echo "$line"
+            [ "$r" -lt "$ROUNDS" ] && sleep 60
+          done
+          {
+            echo "### Sonde \`$base\` — $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            if [ "${#down[@]}" -eq 0 ]; then echo "✅ trois couches saines"; else for c in "${!down[@]}"; do echo "- ❌ **$c** : ${down[$c]}"; done; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          causes=""; for c in "${!down[@]}"; do causes+="- **$c** : ${down[$c]}"$'\n'; done
+          { echo "causes<<EOF"; printf '%s' "$causes"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+          [ "${#down[@]}" -eq 0 ] && echo "down=false" >> "$GITHUB_OUTPUT" || echo "down=true" >> "$GITHUB_OUTPUT"
+
+      - name: Alerter ou lever l'alerte
+        env:
+          DOWN: ${{ steps.probe.outputs.down }}
+          CAUSES: ${{ steps.probe.outputs.causes }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ "${BASE_URL%/}" = "$PROD_URL" ]; then LABEL=prod-down; PREFIX=""; else LABEL=exercice-sonde; PREFIX="[EXERCICE] "; fi
+          gh label create "$LABEL" --color B60205 --description "Sonde de disponibilité (uptime-watch.yml)" 2>/dev/null || true
+          open=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ "$DOWN" = "true" ]; then
+            if [ -n "$open" ]; then
+              gh issue comment "$open" --body "Toujours en panne à $(date -u +%H:%M) UTC — [run]($RUN_URL)"$'\n\n'"$CAUSES"
+            else
+              printf '%s\n' "@${OWNER_HANDLE} — la sonde de disponibilité voit \`${BASE_URL}\` en panne depuis au moins deux tours consécutifs." "" \
+                "$CAUSES" "" "Run : $RUN_URL" "" \
+                "**Que faire** : \`docs/prod-rollback-runbook.md\` — geler (\`MERGE_FREEZE\`), identifier le dernier déploiement, revenir en arrière. Cette issue se ferme seule quand la sonde revoit les trois couches saines." \
+                > body.md
+              gh issue create --title "${PREFIX}🔴 Prod en panne — $(date -u +%Y-%m-%d\ %H:%M) UTC" --label "$LABEL" --body-file body.md
+            fi
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue comment "$open" --body "✅ Rétablie : trois couches saines à $(date -u +%H:%M) UTC — [run]($RUN_URL). Fermeture automatique ; le post-mortem suit \`docs/mode-run.md\` § Incident."
+            gh issue close "$open"
+          fi
