@@ -133,7 +133,9 @@ function startServer(worker) {
 
 const kb = (bytes) => bytes / 1024;
 const fmt = (n, unit) =>
-  `${unit === "ms" ? Math.round(n) : n.toFixed(unit ? 1 : 0)}${unit ? ` ${unit}` : ""}`;
+  unit === "cls"
+    ? n.toFixed(3)
+    : `${unit === "ms" ? Math.round(n) : n.toFixed(unit ? 1 : 0)}${unit ? ` ${unit}` : ""}`;
 
 /** Les grandeurs budgétées : [clé du budget, libellé, valeur lue sur la médiane, unité]. */
 const METRICS = [
@@ -142,6 +144,8 @@ const METRICS = [
   ["jsKb", "JavaScript (br)", (m) => kb(m.js), "Ko"],
   ["htmlKb", "HTML (br)", (m) => kb(m.htmlEncoded), "Ko"],
   ["lcpMs", "LCP (profil téléphone)", (m) => m.lcp, "ms"],
+  ["tbtMs", "TBT (profil téléphone)", (m) => m.tbt, "ms"],
+  ["cls", "CLS", (m) => m.cls, "cls"],
 ];
 
 if (!process.argv.includes("--no-build")) buildProdBundle();
@@ -177,8 +181,12 @@ const browser = await launchChromium();
 
 let failed = false;
 try {
-  for (const [path, budget] of Object.entries(BUDGETS)) {
+  for (const [key, budget] of Object.entries(BUDGETS)) {
+    // « /chemin@ar » : la même page servie en arabe (cookie de langue) — ses polices et son
+    // catalogue ne sont pas ceux de la page française.
+    const [path, locale = "fr"] = key.split("@");
     const { median, runs } = await measurePage(browser, ORIGIN + path, {
+      locale,
       runs: LCP_RUNS,
       pauseMs: 0,
       block: (url) => !url.startsWith(ORIGIN) && !url.startsWith("data:"),
@@ -189,12 +197,12 @@ try {
     if (median.status !== 200 || median.lcp == null) {
       failed = true;
       console.error(
-        `✖ ${path} — la page n'a pas rendu (statut ${median.status}, LCP ${median.lcp}).`,
+        `✖ ${key} — la page n'a pas rendu (statut ${median.status}, LCP ${median.lcp}).`,
       );
       continue;
     }
     console.log(
-      `\n${path}   LCP par passe : ${runs.map((r) => Math.round(r.lcp)).join(" / ")} ms — ${median.lcpElement}`,
+      `\n${key}   LCP par passe : ${runs.map((r) => Math.round(r.lcp)).join(" / ")} ms — ${median.lcpElement}`,
     );
     // Non budgétés, mais c'est par eux qu'on lit un LCP qui dérape : serveur (TTFB),
     // feuille de style (FCP), ou contenu posé après coup (LCP loin du FCP).

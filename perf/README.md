@@ -85,11 +85,11 @@ STAGE=spike  k6 run perf/k6/dungeon.js         # launch surge (0→800 in 30s)
 Le reste de ce dossier charge la **base**. `perf/runtime/` mesure l'autre bout : ce qu'une
 page publique fait télécharger et attendre à un téléphone bridé.
 
-| Fichier                     | Rôle                                                                                                                                                                                 |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `runtime/measure-pages.mjs` | La sonde : TTFB, FCP, LCP (et son élément), octets transférés, requêtes, HTML/JS/CSS/polices — médiane de N chargements à cache froid, profil « slow 4G » + CPU ÷ 4                  |
-| `runtime/check-budget.mjs`  | Le gate (`npm run perf:budget`) : sert `dist/` en local (SSR + brotli), mesure `/` et `/programme`, échoue au-delà des plafonds. Hermétique : aucun secret, aucun tiers, pas de base |
-| `runtime/budget.mjs`        | Les plafonds, leur mesure d'origine, et la règle (on ne relève pas : on sort du premier rendu)                                                                                       |
+| Fichier                     | Rôle                                                                                                                                                                                         |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `runtime/measure-pages.mjs` | La sonde : TTFB, FCP, LCP (et son élément), CLS, TBT, `--locale ar`, octets transférés, requêtes, HTML/JS/CSS/polices — médiane de N chargements à cache froid, profil « slow 4G » + CPU ÷ 4 |
+| `runtime/check-budget.mjs`  | Le gate (`npm run perf:budget`) : sert `dist/` en local (SSR + brotli), mesure `/` et `/programme`, échoue au-delà des plafonds. Hermétique : aucun secret, aucun tiers, pas de base         |
+| `runtime/budget.mjs`        | Les plafonds, leur mesure d'origine, et la règle (on ne relève pas : on sort du premier rendu)                                                                                               |
 
 ```bash
 npm run perf:budget                  # construit dist/ (env factice) puis mesure
@@ -110,6 +110,25 @@ runner, même commit. Un budget « rouge d'une requête » en local se relit d'a
 conteneur, la sonde traverse un proxy sortant et un PoP américain — les **poids**, les
 **requêtes** et l'**élément LCP** sont fiables partout, les **millisecondes** ne se comparent
 qu'entre deux mesures prises du même endroit.
+
+## Banc de base local — corpus au volume de la prod, ×N
+
+Le corpus réel vit dans le dépôt privé ; les RPC qui coûtent par question ou par chapitre ne
+se mesurent pas sur une base vide. Sur la chaîne rejouée en local
+(`PGTAP_KEEP=1 npm run db:test:local`, puis `PGHOST=127.0.0.1 PGPORT=55432 PGUSER=postgres`) :
+
+```bash
+psql -v scale=1  -f scripts/perf/synthetic-corpus.sql   # 136 matières, 45 k questions, 104 élèves
+psql -v scale=10 -f scripts/perf/synthetic-corpus.sql   # la tenue à 10× (≈ 2 min)
+# Prouver qu'une réécriture de RPC ne change aucune réponse :
+psql -v tag=avant -f scripts/perf/rpc-snapshot.sql
+psql -f supabase/migrations/<la migration>.sql
+psql -v tag=apres -f scripts/perf/rpc-snapshot.sql
+psql -c "SELECT * FROM perf_snap.diff('avant', 'apres')"   # 0 ligne = équivalent
+```
+
+Méthode et résultats de la passe de stabilisation :
+[`docs/stabilisation-2026-12/performance.md`](../docs/stabilisation-2026-12/performance.md).
 
 ## CI integration
 
