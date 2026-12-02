@@ -670,6 +670,23 @@ repassées en anonyme, écritures bloquées — `sonde/session-simulee.cjs`) suf
 coquilles, les gardes et les redirections sans créer de compte ni écrire en base. Elle ne rend pas
 les DONNÉES des écrans connectés : ce qui touche leur contenu se lit dans le code.
 
+## Un `ALTER TABLE` dans le SQL de contenu coupe l'API pendant toute l'application
+
+Constaté en production le 2026-12-02, 11:10 → 11:22 UTC : pendant un run « Apply content
+(PROD) », `/api/health` rendait 503 et toutes les pages connectées échouaient avec « Could not
+query the database for the schema cache. Retrying. ». La cause : chaque `sql/content/<sujet>.sql`
+commençait par un `ALTER TABLE public.exercises DROP/ADD CONSTRAINT exercises_mode_check`. Comme
+`apply-content.yml` passe chaque fichier en `--single-transaction`, ce verrou **ACCESS EXCLUSIVE**
+sur `exercises` restait posé jusqu'à la fin du sujet, et il bloque aussi les lectures. Pire,
+l'`ALTER` déclenche le rechargement du cache de schéma de PostgREST, qui attend derrière le
+verrou : pendant ce temps, PostgREST ne sert plus aucune requête. Et ça recommençait à chaque sujet.
+
+Règle : **le SQL émis par `sql-builder.ts` ne fait aucun DDL en temps normal.** Une garde
+idempotente compare l'état réel (`pg_get_constraintdef`) et ne modifie la table que si elle
+diffère. Un test du pipeline vérifie que tout `ALTER TABLE` se trouve sous cette garde. Le
+diagnostic, à refaire au prochain symptôme : `pg_locks` filtré sur `mode LIKE '%Exclusive%'`,
+puis `pg_stat_activity` pour retrouver le `pid` qui tient le verrou.
+
 ## Règles laissées par les chantiers d'août-septembre 2026
 
 Sorties de `STATUS.md` le 2026-09-22 (son § 6 les portait) ; le détail et les mesures sont dans

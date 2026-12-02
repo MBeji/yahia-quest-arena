@@ -95,6 +95,14 @@ export function sqlJson(value: unknown): string {
   return `${sqlString(JSON.stringify(value))}::jsonb`;
 }
 
+/**
+ * `exercises_mode_check` exactly as `pg_get_constraintdef` renders it once the
+ * migration chain has run — the subject SQL compares against it so it alters
+ * the table only when the constraint actually differs.
+ */
+const EXERCISES_MODE_CHECK_DEF =
+  "CHECK ((mode = ANY (ARRAY['practice'::text, 'boss'::text, 'quiz'::text, 'challenge'::text])))";
+
 const sqlIdList = (ids: string[]): string => ids.map(sqlString).join(", ");
 
 /** Borne de l'ensemble accepté — miroir du `.max(24)` du schéma zod (étude 20 R-2). */
@@ -195,17 +203,25 @@ export function buildMigrationSql(subject: LoadedSubject, videos: VideoRegistry 
   );
 
   // --- Exercise modes the pipeline uses (self-contained, idempotent) ---
-  // Kept here so a generated migration always allows every mode it inserts,
-  // regardless of which earlier migration last touched the CHECK constraint
-  // (no cross-migration ordering dependency for new modes like 'challenge').
+  // Kept here so a subject file always allows every mode it inserts, whichever
+  // migration last touched the CHECK constraint. The ALTER runs ONLY when the
+  // constraint differs: an ALTER TABLE takes an ACCESS EXCLUSIVE lock on
+  // `exercises` held until the subject's single transaction commits, and fires
+  // PostgREST's schema reload, which then queues behind that lock — every API
+  // read failed while content was applied (prod outage of 2026-12-02).
   out.push(
     "DO $$",
     "BEGIN",
-    "  IF EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'exercises_mode_check') THEN",
-    "    ALTER TABLE public.exercises DROP CONSTRAINT exercises_mode_check;",
+    "  IF NOT EXISTS (",
+    "    SELECT 1 FROM pg_constraint",
+    "    WHERE conname = 'exercises_mode_check'",
+    "      AND conrelid = 'public.exercises'::regclass",
+    `      AND pg_get_constraintdef(oid) = ${sqlString(EXERCISES_MODE_CHECK_DEF)}`,
+    "  ) THEN",
+    "    ALTER TABLE public.exercises DROP CONSTRAINT IF EXISTS exercises_mode_check;",
+    "    ALTER TABLE public.exercises",
+    "      ADD CONSTRAINT exercises_mode_check CHECK (mode IN ('practice', 'boss', 'quiz', 'challenge'));",
     "  END IF;",
-    "  ALTER TABLE public.exercises",
-    "    ADD CONSTRAINT exercises_mode_check CHECK (mode IN ('practice', 'boss', 'quiz', 'challenge'));",
     "END $$;",
     "",
   );
