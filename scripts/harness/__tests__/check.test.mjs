@@ -25,6 +25,7 @@ import {
   AGENTS_MD_WARN_RATIO,
   findSuspiciousInvisibles,
   findGhWithoutRepo,
+  findPlainDumpUpload,
   findApplyWithoutNpm10,
   findPushPastRedGate,
   findPhantomProneTriggers,
@@ -1227,5 +1228,41 @@ describe("checkDeclaredCounts — les compteurs marqués d'un document (#1039)",
   it("ignore un nombre nu : contradiction, jamais exhaustivité (#994)", () => {
     expect(checkDeclaredCounts(doc("41 skills pédagogiques, 26 workflows"), facts)).toEqual([]);
     expect(checkDeclaredCounts([["AGENTS.md", null]], facts)).toEqual([]);
+  });
+});
+
+describe("findPlainDumpUpload (R1-P0-01 : le moteur est public)", () => {
+  const wf = (steps) => `jobs:\n  b:\n    runs-on: ubuntu-latest\n    steps:\n${steps}`;
+  const DUMP = `      - run: pg_dump "$URL" -Fc -f "$FILE"\n`;
+  const UPLOAD = (path) =>
+    `      - name: up\n        uses: actions/upload-artifact@${"a".repeat(40)}\n        with:\n          path: ${path}\n`;
+
+  it("refuse un dump publié en clair (la forme de db-backup.yml avant le 2026-12-02)", () => {
+    expect(findPlainDumpUpload(wf(DUMP + UPLOAD("${{ env.FILE }}")))).toEqual([
+      { job: "b", step: "up", path: "${{ env.FILE }}" },
+    ]);
+  });
+
+  it("refuse un chemin .gpg si le job ne chiffre rien", () => {
+    expect(findPlainDumpUpload(wf(DUMP + UPLOAD("${{ env.FILE }}.gpg")))).toHaveLength(1);
+  });
+
+  it("accepte un dump chiffré, commande gpg continuée par des barres obliques", () => {
+    const enc = `      - run: |\n          printf x | gpg --batch \\\n            --passphrase-fd 0 --symmetric -o "$FILE.gpg" "$FILE"\n`;
+    expect(findPlainDumpUpload(wf(DUMP + enc + UPLOAD("${{ env.FILE }}.gpg")))).toEqual([]);
+  });
+
+  it("ignore un job sans pg_dump (rapport Playwright)", () => {
+    expect(findPlainDumpUpload(wf(UPLOAD("playwright-report/")))).toEqual([]);
+  });
+
+  it("les workflows du dépôt n'en publient aucun", () => {
+    for (const f of ["db-migrate-prod.yml"]) {
+      const text = readFileSync(
+        join(import.meta.dirname, "..", "..", "..", ".github", "workflows", f),
+        "utf8",
+      );
+      expect(findPlainDumpUpload(text)).toEqual([]);
+    }
   });
 });
