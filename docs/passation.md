@@ -151,7 +151,8 @@ Trois automatismes se déclenchent :
 - **`upgrade-guard.yml`** (mar + ven, après une nightly verte) : montées de version —
   lot patch/minor auto-mergé seulement si gate complet + E2E + pgTAP verts, une PR par
   major (voir [dependency-maintenance.md](./dependency-maintenance.md)).
-- **`db-backup.yml`** (sauvegardes prod), **CodeQL hebdomadaire**, **Dependabot**
+- **`db-backup.yml`** du dépôt **privé** (sauvegarde prod + drill de restauration chaque nuit ; le
+  moteur public n'en publie plus, constat R1-P0-01), **CodeQL hebdomadaire**, **Dependabot**
   (alertes de sécurité uniquement).
 
 > 📦 **Le contenu pédagogique ne se passe plus dans ce dépôt.** Depuis l'étude 24 (2026-07-20),

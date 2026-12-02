@@ -8,7 +8,7 @@
  * by hand — author the migration, let the workflow apply it. See AGENTS.md §7.
  *
  * Needs PROD_SUPABASE_DB_URL (the prod Postgres URI — the same secret that
- * db-backup.yml uses). Modes:
+ * the private repo's db-backup.yml uses). Modes:
  *   --mode push          (default) apply pending migrations  (`supabase db push`)
  *   --mode list          read-only diff local vs remote      (`supabase migration list`)
  *   --mode repair-all    one-time bootstrap: record every local migration as

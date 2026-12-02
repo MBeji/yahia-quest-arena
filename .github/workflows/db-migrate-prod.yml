@@ -13,10 +13,11 @@ name: db-migrate-prod
 #     newest local migration to prod's schema_migrations and applies the pending
 #     ones; when prod is already up to date it exits early (no pg_dump, no apply).
 #
-# Safety: a fresh pg_dump of prod is taken & uploaded BEFORE any apply; the
+# Safety: a fresh pg_dump of prod is taken, ENCRYPTED and uploaded BEFORE any apply; the
 # scripts/db/push-prod.mjs guard refuses to run unless the URL targets prod (and
 # never test); the pending list is printed before AND after. Reuses the existing
-# PROD_SUPABASE_DB_URL secret (same one db-backup.yml uses).
+# PROD_SUPABASE_DB_URL secret. The nightly backup lives in the PRIVATE repo
+# (MBeji/yahia-quest-content, db-backup.yml): this repo is public.
 
 on:
   push:
@@ -127,13 +128,23 @@ jobs:
           # Abort the whole run if the dump looks empty/broken — never apply on top
           # of a backup we couldn't trust.
           [ "$OBJECTS" -gt 50 ] || { echo "::error::Dump suspect ($OBJECTS objets) — abort avant migration."; exit 1; }
+          # Ce dépôt est PUBLIC : tout compte GitHub connecté peut télécharger ses artefacts.
+          # Le dump (public + auth : e-mails, jetons de session) ne sort donc que chiffré
+          # (constat R1-P0-01, 2026-12-02). Clé = PROD_SUPABASE_DB_URL : qui peut déchiffrer
+          # a déjà la base, aucun nouveau détenteur de secret. Déchiffrer :
+          #   printf '%s' "$PROD_SUPABASE_DB_URL" | gpg --batch --pinentry-mode loopback \
+          #     --passphrase-fd 0 -d prod-pre-migration-<stamp>.dump.gpg > restore.dump
+          printf '%s' "${PROD_SUPABASE_DB_URL}" | gpg --batch --yes --quiet --pinentry-mode loopback \
+            --passphrase-fd 0 --symmetric --cipher-algo AES256 --s2k-digest-algo SHA512 \
+            --s2k-count 65011712 -o "${FILE}.gpg" "$FILE"
+          rm -f "$FILE"
 
       - name: Upload pre-migration backup (retention 14 j)
         if: ${{ env.MODE != 'list' && (github.event_name != 'schedule' || steps.recon.outputs.pending == 'true') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: prod-pre-migration-${{ env.STAMP }}
-          path: ${{ env.FILE }}
+          path: ${{ env.FILE }}.gpg
           retention-days: 14
           if-no-files-found: error
 

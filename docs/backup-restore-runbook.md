@@ -1,9 +1,17 @@
 # Backup & restore runbook
 
 > Why this exists: production runs on **Supabase Free, which has NO managed backups**. Until the
-> paid tier takes over (see "Tier handoff"), the scheduled GitHub Actions workflow
-> [`db-backup.yml`](../.github/workflows/db-backup.yml) is the only safety net.
+> paid tier takes over (see "Tier handoff"), the scheduled workflow `db-backup.yml` **of the
+> private repo `MBeji/yahia-quest-content`** is the only safety net.
 > Owner: Mohamed. Decided in go-live chantier 04 (S1 §7).
+>
+> ⚠️ **Since 2026-12-02 no plain dump is ever published by this repo** (finding R1-P0-01,
+> stabilisation chantier). This repo is **public**: any signed-in GitHub account can download its
+> Actions artifacts. Until that day `db-backup.yml` lived here and published the prod dump
+> (`public` + `auth`) in clear, 14 days of retention — this runbook still called it a "private
+> artifact". Now: the nightly backup runs in the private repo; the pre-migration dump of
+> `db-migrate-prod.yml` is **encrypted** (`.dump.gpg`); `harness:check`
+> (`findPlainDumpUpload`) fails on any job that uploads a `pg_dump` without encrypting it.
 
 ## What is covered — and what is not
 
@@ -23,21 +31,33 @@ client tools ≥ 17.
 
 ## Routine operation
 
-- **Scheduled**: every night 02:30 UTC the workflow dumps **prod** → artifact `db-prod-<stamp>`,
-  retention 14 days. Requires the `PROD_SUPABASE_DB_URL` repo secret (Actions). Artifacts live
-  under the repo's Actions storage (private-repo quota ~500 MB — 14 × current dump size fits;
-  shrink retention if the DB grows).
-- **Manual dump**: Actions → `db-backup` → Run workflow → target `test` or `prod`.
-- **Restore drill** (run MONTHLY, and after any big schema change): Run workflow with
-  `drill = true`. It restores the fresh dump into a throwaway Postgres 17 container on the runner
-  and fails unless all invariants pass (profiles/subjects/exercises/questions/auth.users non-empty
-  - `start_exercise_session` present). No environment is touched.
+- **Scheduled** (private repo `MBeji/yahia-quest-content`, `db-backup.yml`): every night 02:30
+  UTC it dumps **prod** → artifact `db-prod-<stamp>` (retention 14 days, visible to collaborators
+  only), **then restores it** into a throwaway Postgres 17 container and checks the invariants
+  (profiles/subjects/exercises/questions/auth.users non-empty + `start_exercise_session` present).
+  Every green night therefore proves a _restorable_ backup exists; a red one is raised by the
+  private repo's `guard-watch` (issue `garde-rouge`). Requires `PROD_SUPABASE_DB_URL` there.
+- **Manual dump**: `gh workflow run db-backup.yml -R MBeji/yahia-quest-content -f target=prod`
+  (or `test`; `drill` defaults to true).
+- **Pre-migration dump** (this repo, `db-migrate-prod.yml`, before every apply): artifact
+  `prod-pre-migration-<stamp>` holding `…dump.gpg`, AES-256, passphrase = the value of
+  `PROD_SUPABASE_DB_URL` (whoever can decrypt already holds the database). Decrypt:
+  ```bash
+  printf '%s' "$PROD_SUPABASE_DB_URL" | gpg --batch --pinentry-mode loopback \
+    --passphrase-fd 0 -d prod-pre-migration-<stamp>.dump.gpg > restore.dump
+  ```
+  If the DB password is rotated, dumps made before stay readable only with the old URL: keep
+  it 14 days.
+- **Content apply dump** (private repo, `apply-content.yml`): artifact `prod-pre-content-<stamp>`
+  before every content apply — a third restore point, same retention.
 
 ## Real restore — scenario A: corrupted/lost data, same project
 
 1. **Stop the bleeding**: pause writes if needed (Vercel → pause deployments is not enough;
    worst case flip the Supabase project to read-only via dashboard, or accept the gap).
-2. Download the latest good artifact (Actions → run → Artifacts).
+2. Download the latest good artifact (private repo → Actions → `db-backup` run → Artifacts;
+   or the latest `prod-pre-migration-*` / `prod-pre-content-*` if more recent — decrypt the
+   former first, see above).
 3. Restore `public` (destructive — replaces app data):
    ```bash
    pg_restore --clean --if-exists --no-owner --schema=public \
