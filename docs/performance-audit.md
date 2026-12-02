@@ -16,6 +16,10 @@
 > à #1208), 11 lots livrés, 1 constat réfuté, 21 au backlog**. Re-run the audit when the
 > catalogue or user base grows an order of magnitude.
 
+> **Suite — stabilisation du 2026-12-02** : rt-08 et le reliquat db-01 soldés, rapports
+> parent ramenés sous la seconde, tenue à 10× mesurée, gardes posées —
+> [`docs/stabilisation-2026-12/performance.md`](./stabilisation-2026-12/performance.md).
+
 ---
 
 ## 0. Verified status — 2026-08-10 → 2026-08-13 (`main` à #721)

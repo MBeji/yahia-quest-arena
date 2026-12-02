@@ -57,6 +57,22 @@
 export const LCP_RUNS = 5;
 
 export const BUDGETS = {
-  "/": { requests: 37, transferredKb: 328, jsKb: 262, htmlKb: 8.5, lcpMs: 2000 },
-  "/programme": { requests: 41, transferredKb: 327, jsKb: 263, htmlKb: 5, lcpMs: 2000 },
+  "/": {
+    requests: 37,
+    transferredKb: 328,
+    jsKb: 262,
+    htmlKb: 8.5,
+    lcpMs: 2000,
+    tbtMs: 600,
+    cls: 0.1,
+  },
+  "/programme": {
+    requests: 41,
+    transferredKb: 327,
+    jsKb: 263,
+    htmlKb: 5,
+    lcpMs: 2000,
+    tbtMs: 600,
+    cls: 0.1,
+  },
 };
