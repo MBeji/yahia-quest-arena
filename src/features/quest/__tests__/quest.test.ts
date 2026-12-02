@@ -113,6 +113,8 @@ describe("gamification.quest — getExercise", () => {
 
     expect(result).toEqual({
       exercise: exerciseData,
+      // No subject grade → the regular prompt, not the young-reader one.
+      youngReader: false,
       questions: questionsData,
       hintCharges: 0,
       // No chapter_id on this exercise → no comprehension-quiz lookup.
@@ -125,6 +127,36 @@ describe("gamification.quest — getExercise", () => {
       // Default variant (étude 17): classic behaviour is unchanged.
       variant: "classic",
     });
+  });
+
+  it("flags the young-reader prompt for a subject of the first four grades only", async () => {
+    const run = async (slug: string | null) => {
+      vi.resetModules();
+      mockFrom.mockImplementation((table: string) => {
+        if (table === "exercises")
+          return mockQuery({ id: "ex-1", subjects: { grade_id: "g-1", grades: { slug } } });
+        return mockQuery([]);
+      });
+      const { getExercise } = await import("@/features/quest");
+      const result = (await (getExercise as unknown as (d: unknown) => Promise<unknown>)({
+        exerciseId: "11111111-1111-1111-1111-111111111111",
+      })) as { youngReader: boolean };
+      return result.youngReader;
+    };
+    expect(await run("1ere-base")).toBe(true);
+    expect(await run("4eme-base")).toBe(true);
+    expect(await run("5eme-base")).toBe(false);
+    expect(await run(null)).toBe(false);
+  });
+
+  it("reads the subject's grade slug in the same request as the exercise", async () => {
+    const chain = mockQuery({ id: "ex-1" }) as Record<string, ReturnType<typeof vi.fn>>;
+    mockFrom.mockImplementation((table: string) => (table === "exercises" ? chain : mockQuery([])));
+    const { getExercise } = await import("@/features/quest");
+    await (getExercise as unknown as (d: unknown) => Promise<unknown>)({
+      exerciseId: "11111111-1111-1111-1111-111111111111",
+    });
+    expect(String(chain.select.mock.calls[0][0])).toContain("grades(slug)");
   });
 
   it("resolves the chapter's comprehension quiz id for a gated (non-quiz) exercise", async () => {

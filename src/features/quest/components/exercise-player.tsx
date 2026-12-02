@@ -8,7 +8,7 @@ import { useAttemptCelebration } from "../use-attempt-celebration";
 import { PASS_THRESHOLD_PCT, RECALL_MIN_QUESTIONS } from "@/shared/constants/gamification";
 import { isValidAnswerFormat } from "@/shared/lib/answer-formats";
 import { userFacingError } from "@/shared/lib/error-message";
-import { RichField } from "@/components/ui/svg-figure";
+import { QuestionPrompt } from "./question-prompt";
 import { QuestionInput, type McqOptionRender } from "@/components/game/question-input";
 import { ExerciseGuardZone } from "@/components/game/exercise-guard";
 import { QuestResultScreen } from "@/features/quest/components/quest-result-screen";
@@ -837,11 +837,7 @@ export function ExercisePlayer({
               libellés (`QL`, déjà dans la langue de la matière). `contents` : le
               conteneur ne crée pas de boîte, la mise en page ne bouge pas. */}
             <div lang={qlang} className="contents">
-              <RichField
-                raw={current.prompt}
-                as="h2"
-                className="font-display text-xl font-semibold sm:text-2xl"
-              />
+              <QuestionPrompt raw={current.prompt} youngReader={data?.youngReader ?? false} />
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground sm:mt-2 sm:text-sm">
               {bossMode ? t.quest.bossStrike : isQuiz ? QL.quizRecorded : t.quest.feedbackMsg}

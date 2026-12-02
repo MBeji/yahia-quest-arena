@@ -13,6 +13,7 @@ import { MAX_CHOICE_LENGTH } from "@/shared/lib/answer-formats";
 import { assertAnswerFormats } from "@/features/quest/answer-format-guard";
 import { logger } from "@/shared/lib/logger";
 import type { UnlockedBadge } from "@/shared/types/gamification";
+import { isYoungReaderGrade } from "@/shared/constants/young-readers";
 import type { Database, Json } from "@/shared/integrations/supabase/types";
 import { resolveCorrectionVideo } from "./correction-video";
 import { fetchSessionReveals } from "./quest.check.server";
@@ -463,7 +464,7 @@ export const getExercise = createServerFn({ method: "GET" })
       supabase
         .from("exercises")
         .select(
-          "*, subjects(id,name_fr,color_token,icon,content_language,grade_id), chapters(id,title,subject_id)",
+          "*, subjects(id,name_fr,color_token,icon,content_language,grade_id,grades(slug)), chapters(id,title,subject_id)",
         )
         .eq("id", data.exerciseId)
         .single(),
@@ -542,8 +543,15 @@ export const getExercise = createServerFn({ method: "GET" })
     // Compte de test (admin) : jamais gaté — la RPC de démarrage dit la même chose.
     const quizGated = chapterQuizId !== null && subjectGradeId !== null && !unrestricted;
 
+    // L'énoncé « petit lecteur » (1ʳᵉ-4ᵉ de base) : décidé ici, par le niveau de la
+    // matière, pour que les deux registres (connecté et anonyme) le reçoivent pareil.
+    const subjectGradeSlug =
+      (ex.data as { subjects?: { grades?: { slug?: string | null } | null } | null } | null)
+        ?.subjects?.grades?.slug ?? null;
+
     return {
       exercise: ex.data,
+      youngReader: isYoungReaderGrade(subjectGradeSlug),
       // Le Rappel n'est pas concerné : son jeu est fait de QCM maîtrisés
       // rejoués en saisie libre, et une `short_answer` n'y entre jamais
       // (é20 R-11). Le filtre porte sur le jeu CLASSIQUE, et lui seul.
