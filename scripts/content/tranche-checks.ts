@@ -8,7 +8,8 @@
  * écrit une fois et testé :
  *
  *   1. **clé strictement la plus longue** — la fuite par la forme (mesurée à
- *      57–76 % sur des lots antérieurs ; le hasard est à 1/n) ;
+ *      57–76 % sur des lots antérieurs ; le hasard est à 1/n), diacritiques
+ *      pliés : un tashkîl ne rallonge pas une option, l'œil ne le compte pas ;
  *   2. **distribution des positions de clé** — l'écriture au gabarit (clé rédigée
  *      d'abord, distracteurs en remplissage) ;
  *   3. **paires proches** (Jaccard ≥ 0,45 sur énoncé + options) — les doublons
@@ -136,7 +137,7 @@ export function longestKey(items: TrancheItem[]): LongestKeyReport {
   let chanceSum = 0;
   for (const it of mcq) {
     chanceSum += 1 / it.options.length;
-    const lens = it.options.map((o) => visibleText(o.text).length);
+    const lens = it.options.map((o) => foldMarks(visibleText(o.text)).length);
     const key = lens[it.keyIndex as number];
     if (lens.every((l, i) => i === it.keyIndex || l < key)) longest.push(it.ref);
   }
@@ -342,9 +343,20 @@ export interface TrancheReport {
   ok: boolean;
 }
 
-/** Ce qui fait l'identité d'un item pour la comparaison à la base : ce que l'élève voit et la clé. */
+/**
+ * Ce qui fait l'identité d'un item pour la comparaison à la base : ce que l'élève voit et la clé,
+ * **diacritiques pliés**. Vocaliser une question publiée (le tashkîl ajouté pour qu'un élève du
+ * primaire lise seul) ne l'écrit pas : ni l'énoncé, ni la clé, ni les distracteurs ne changent de
+ * sens. La compter « neuve » ferait mesurer d'un coup toute la dette publiée de la matière, que le
+ * cliquet laisse précisément hors champ.
+ */
 function signature(it: TrancheItem): string {
-  return JSON.stringify([it.type, it.prompt, it.options.map((o) => o.text), it.keyIndex]);
+  return JSON.stringify([
+    it.type,
+    foldMarks(it.prompt),
+    it.options.map((o) => foldMarks(o.text)),
+    it.keyIndex,
+  ]);
 }
 
 /**

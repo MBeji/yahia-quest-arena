@@ -86,6 +86,13 @@ describe("longestKey — la fuite par la forme", () => {
     expect(r.ok).toBe(true);
   });
 
+  it("mesure sans les diacritiques : le tashkîl ne rallonge pas une option", () => {
+    // « الْكِتَابُ » vocalisée compte 10 caractères, « المدرسة » nue 7 : à lettres égales (7 et 7),
+    // la clé vocalisée n'est pas « la plus longue ».
+    const r = longestKey([mcq("c/quiz#1", ["الْكِتَابُ", "المدرسة", "قلم", "باب"], 0)]);
+    expect(r.longest).toEqual([]);
+  });
+
   it("ignore les types sans clé d'option", () => {
     expect(longestKey([item({ ref: "c/quiz#1", type: "numeric" })]).measured).toBe(0);
   });
@@ -300,6 +307,23 @@ describe("freshRefs / measureTranche(fresh) — le cliquet", () => {
       leak("01-a/quiz#3"),
     ];
     expect([...freshRefs(now, base)]).toEqual(["01-a/quiz#2", "01-a/quiz#3"]);
+  });
+
+  it("vocaliser une question publiée ne la rend pas neuve", () => {
+    const q = (prompt: string, texts: string[]) => mcq("01-a/quiz#1", texts, 1, { prompt });
+    const base = [q("ما لون السماء؟", ["أحمر", "أزرق صافٍ في النهار", "أخضر", "أسود"])];
+    const vocalised = [
+      q("مَا لَوْنُ السَّمَاءِ؟", [
+        "أَحْمَرُ",
+        "أَزْرَقُ صَافٍ فِي النَّهَارِ",
+        "أَخْضَرُ",
+        "أَسْوَدُ",
+      ]),
+    ];
+    expect(freshRefs(vocalised, base).size).toBe(0);
+    // un mot changé, lui, la rend neuve
+    const reworded = [q("ما لون البحر؟", ["أحمر", "أزرق صافٍ في النهار", "أخضر", "أسود"])];
+    expect([...freshRefs(reworded, base)]).toEqual(["01-a/quiz#1"]);
   });
 
   it("une matière absente de la base est entièrement neuve", () => {
