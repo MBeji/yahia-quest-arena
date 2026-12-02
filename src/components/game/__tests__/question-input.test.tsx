@@ -386,3 +386,36 @@ describe("QuestionInput — clavier d'appoint (étude 20 lot 5)", () => {
     expect(screen.getByTestId("assist-keypad-toggle")).toBeDisabled();
   });
 });
+
+// 2026-12-02 — l'enfant de 6 à 9 ans lit seul un corpus vocalisé : ses options et sa
+// saisie numérique suivent l'énoncé en grand corps, face arrondie. Les autres niveaux
+// gardent le registre courant, et l'état visuel de l'option (sélection, verdict) reste
+// celui que la surface lui donne.
+describe("QuestionInput — registre « petit lecteur » (1re-4e de base)", () => {
+  it("garde les options courantes hors des quatre premières années", () => {
+    renderInput();
+    const radio = screen.getAllByRole("radio")[0];
+    expect(radio.className).toContain("text-sm");
+    expect(radio.className).not.toContain("font-kids");
+  });
+
+  it("agrandit les options des petits sans toucher à l'état que la surface leur donne", () => {
+    renderInput({ youngReader: true, value: "b" });
+    const [idle, selected] = screen.getAllByRole("radio");
+    for (const radio of [idle, selected]) {
+      expect(radio.className).toContain("font-kids");
+      expect(radio.className).toMatch(/sm:text-2xl/);
+      expect(radio.className).not.toContain("text-sm");
+    }
+    expect(idle.className).toContain("is-idle");
+    expect(selected.className).toContain("is-selected");
+  });
+
+  it("écrit en grand la saisie numérique des petits", () => {
+    renderInput({ questionType: "numeric", youngReader: true });
+    const input = screen.getByTestId("numeric-answer-input");
+    expect(input.className).toContain("font-kids");
+    expect(input.className).toContain("text-3xl");
+    expect(input.className).not.toContain("font-mono");
+  });
+});

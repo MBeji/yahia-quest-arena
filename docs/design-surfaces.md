@@ -131,7 +131,11 @@ face, **Baloo Bhaijaan 2** (`font-kids`), par le seul composant
 - **le coût** : 38 ko (arabe) + 35 ko (latin, pour les chiffres), jamais préchargés ; le
   navigateur ne les télécharge qu'au premier énoncé d'un petit.
 
-Les options de réponse, l'interface et les autres niveaux ne changent pas.
+Les **options de réponse** (QCM) et la **saisie numérique** suivent le même registre
+(`QuestionInput` prop `youngReader`, classes `YOUNG` dans `components/game/question-input.tsx`) :
+`font-kids`, 20 → 24 px pour les options (interligne ≈ 1,9), 30 px pour le nombre tapé, la
+couleur d'état (sélection, verdict) restant celle de la surface. L'interface et les autres
+niveaux ne changent pas.
 
 ## Le sens d'écriture d'un libellé sur un écran posé dans le sens du contenu
 

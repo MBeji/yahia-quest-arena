@@ -84,7 +84,24 @@ export type QuestionInputProps = {
   optionClassName: (state: McqOptionRender) => string;
   /** Per-surface trailing indicator (check / correct / wrong icons). */
   optionTrailing?: (state: McqOptionRender) => ReactNode;
+  /**
+   * Registre « petit lecteur » (1ʳᵉ-4ᵉ de base, `getExercise().youngReader`) : options et
+   * saisie numérique en grand corps, face arrondie `font-kids` — le pendant de
+   * l'énoncé de `question-prompt.tsx`. Absent = registre courant.
+   */
+  youngReader?: boolean;
 };
+
+/**
+ * Les classes du registre « petit lecteur », ici et nulle part ailleurs. Interligne
+ * ≈ 1,9 : les options sont courtes mais vocalisées (fatḥa, kasra, shadda) ; aucun
+ * interlettrage négatif (il casse la liaison des lettres arabes).
+ */
+const YOUNG = {
+  option: "rounded-2xl px-5 py-4 font-kids text-xl font-semibold leading-[1.9] sm:text-2xl",
+  badge: "h-9 w-9 rounded-full text-sm",
+  numeric: "font-kids text-3xl font-bold",
+} as const;
 
 export function QuestionInput(props: QuestionInputProps) {
   // Recall (étude 17) overrides the per-type input: a mastered QCM is replayed
@@ -110,6 +127,7 @@ function McqInput({
   disabled,
   optionClassName,
   optionTrailing,
+  youngReader,
 }: QuestionInputProps) {
   return (
     <div className="mt-6 space-y-3" role="radiogroup" aria-label={prompt}>
@@ -123,7 +141,7 @@ function McqInput({
             aria-checked={state.isSelected}
             disabled={disabled}
             onClick={() => onChange(option.id)}
-            className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-start text-sm transition-all duration-200 ${optionClassName(state)}`}
+            className={`flex w-full items-center justify-between gap-3 border text-start transition-all duration-200 ${youngReader ? YOUNG.option : "rounded-xl px-4 py-3.5 text-sm"} ${optionClassName(state)}`}
           >
             <span
               className="flex items-center gap-3"
@@ -131,7 +149,9 @@ function McqInput({
                 isMathExpression(option.text) ? "ltr" : isRtlText(option.text) ? "rtl" : undefined
               }
             >
-              <span className="grid h-7 w-7 place-items-center rounded-md border border-current font-mono text-xs uppercase">
+              <span
+                className={`grid shrink-0 place-items-center border border-current font-mono uppercase ${youngReader ? YOUNG.badge : "h-7 w-7 rounded-md text-xs"}`}
+              >
                 {option.displayId}
               </span>
               <OptionContent raw={option.text} />
@@ -152,6 +172,7 @@ function NumericInput({
   disabled,
   rtl,
   labels,
+  youngReader,
 }: QuestionInputProps) {
   const raw = value ?? "";
   const invalid = raw.trim().length > 0 && !isValidAnswerFormat("numeric", raw);
@@ -194,7 +215,7 @@ function NumericInput({
               onSubmit?.();
             }
           }}
-          className="w-full rounded-xl border border-border bg-surface-2 px-4 py-3.5 text-center font-mono text-lg outline-none transition focus:border-(--gold) focus:bg-surface-3 disabled:opacity-50"
+          className={`w-full rounded-xl border border-border bg-surface-2 px-4 py-3.5 text-center outline-none transition focus:border-(--gold) focus:bg-surface-3 disabled:opacity-50 ${youngReader ? YOUNG.numeric : "font-mono text-lg"}`}
         />
       </div>
       {/* Région vivante TOUJOURS montée : c'est le changement de son texte qui est
