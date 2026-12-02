@@ -425,8 +425,16 @@ function listItemBody(item: string): string {
  * (une carte de résumé, qui a jugé ses renvois sur ses lignes d'origine).
  */
 function renderChunk(lines: string[], ctx: Ctx, resolved = false): string {
+  // Le code en ligne (`x`) est mis à l'abri AVANT les passes d'emphase : un `*` ou un `_` de
+  // code (`ch[i] * 2`, `Valeur_Chiffre`) n'est ni du gras ni de l'italique. Le texte est déjà
+  // échappé ; il ressort dans un `<code dir="ltr">`, balise INERTE à `class` seul.
+  const codes: string[] = [];
   let html = escapeHtml((resolved ? lines : joinSoftBreaks(lines)).join("\n"))
     .replace(ESCAPED_MARK, (_m, c: string) => SHELTER[c])
+    .replace(/`([^`\n]+)`/g, (_m, code: string) => {
+      codes.push(code);
+      return `\uE020${codes.length - 1}\uE021`;
+    })
     // Headings
     .replace(/^### (.+)$/gm, '<h3 class="lesson-h3">$1</h3>')
     .replace(/^## (.+)$/gm, (_match, title: string) => {
@@ -514,6 +522,10 @@ function renderChunk(lines: string[], ctx: Ctx, resolved = false): string {
   );
 
   // Paragraphs: toute ligne qui n'ouvre ni ne ferme un BLOC émis plus haut.
+  html = html.replace(
+    /\uE020(\d+)\uE021/g,
+    (_m, i: string) => `<code class="lesson-code" dir="ltr">${codes[Number(i)]}</code>`,
+  );
   return unshelter(html)
     .split("\n")
     .map((line) => {
@@ -564,6 +576,24 @@ function renderBlock(seg: Extract<Segment, { kind: "block" }>, ctx: Ctx): string
   return `<section class="${className}">${head}${inner}</section>`;
 }
 
+const CODE_FENCE_BLOCK = /^```[^\n`]*\n([\s\S]*?)\n?```[ \t]*$/gm;
+const codeBlockPlaceholder = (i: number) => `codeblockplaceholder${i}end`;
+
+/**
+ * Extrait les blocs ``` AVANT tout le reste : leur texte est du code ou un schéma préformaté
+ * (pseudo-code, chronologie en colonnes), dont la mise en page est le contenu. Il est
+ * ré-injecté APRÈS le sanitize, échappé, dans un `<pre dir="ltr">` — `pre` n'entre donc pas
+ * dans l'allowlist, comme le SVG n'y entre pas.
+ */
+function shelterCodeBlocks(md: string): { sheltered: string; blocks: string[] } {
+  const blocks: string[] = [];
+  const sheltered = md.replace(CODE_FENCE_BLOCK, (_m, body: string) => {
+    blocks.push(body);
+    return `\n\n${codeBlockPlaceholder(blocks.length - 1)}\n\n`;
+  });
+  return { sheltered, blocks };
+}
+
 /**
  * Extrait les `<svg>` AVANT tout échappement et les remplace par des jetons. Chacun est
  * assaini au passage par le profil SVG vetté (`sanitizeSvg`, qui échoue fermé sans DOM).
@@ -585,7 +615,12 @@ function shelterFigures(md: string): { sheltered: string; figures: string[] } {
  * DOMPurify n'a pas de DOM (SSR), on saute explicitement l'appel no-op plutôt que de
  * dépendre de son comportement pass-through.
  */
-function finalize(body: string, figures: string[], lang: ContentLang): string {
+function finalize(
+  body: string,
+  figures: string[],
+  lang: ContentLang,
+  blocks: string[] = [],
+): string {
   // Keep inline math (`√64`, `√(25 × 2) = 5√2`, …) a contiguous LTR run inside
   // RTL prose; `$$ … $$` display blocks are already isolated via CSS.
   const html = isolateLtrRunsHtml(body);
@@ -626,6 +661,9 @@ function finalize(body: string, figures: string[], lang: ContentLang): string {
           // « déplié » ne peut donc pas venir du contenu.
           "details",
           "summary",
+          // Le code en ligne (`x`) : balise INERTE, `class`/`dir` seulement — comme le barré,
+          // elle naît d'un motif reconnu sur du texte DÉJÀ échappé.
+          "code",
         ],
         // `role`/`tabindex`/`aria-label` rendent la figure agrandissable au clavier.
         // Trois attributs INERTES : ils ne peuvent porter aucun script. `scope` rejoint la
@@ -635,7 +673,13 @@ function finalize(body: string, figures: string[], lang: ContentLang): string {
       })
     : html;
 
-  if (figures.length === 0) return safe;
+  const withCode = blocks.reduce((out, code, i) => {
+    const token = codeBlockPlaceholder(i);
+    const pre = `<pre class="lesson-pre" dir="ltr"><code>${escapeHtml(code)}</code></pre>`;
+    return out.replace(`<p>${token}</p>`, () => pre).replace(token, () => pre);
+  }, safe);
+
+  if (figures.length === 0) return withCode;
 
   return figures.reduce((out, svg, i) => {
     const token = figurePlaceholder(i);
@@ -651,7 +695,7 @@ function finalize(body: string, figures: string[], lang: ContentLang): string {
         // celle d'une directive `::: figure`) : il devient le SVG assaini, sans habillage.
         .replace(token, () => svg)
     );
-  }, safe);
+  }, withCode);
 }
 
 /**
@@ -665,7 +709,8 @@ function finalize(body: string, figures: string[], lang: ContentLang): string {
  * délibérément le SVG. Voir `docs/xss-rendering-policy.md`.
  */
 export function renderLesson(md: string, opts: { lang?: ContentLang } = {}): RenderedLesson {
-  const { sheltered, figures } = shelterFigures(md);
+  const code = shelterCodeBlocks(md);
+  const { sheltered, figures } = shelterFigures(code.sheltered);
   const ctx: Ctx = { lang: opts.lang ?? "fr", sections: [], h2: 0 };
 
   const body = segment(sheltered)
@@ -674,7 +719,7 @@ export function renderLesson(md: string, opts: { lang?: ContentLang } = {}): Ren
     .join("\n");
 
   return {
-    html: finalize(body, figures, ctx.lang),
+    html: finalize(body, figures, ctx.lang, code.blocks),
     sections: ctx.sections,
     figureCount: figures.length,
   };
@@ -726,7 +771,8 @@ function renderCard(text: string, children: string[], ctx: Ctx): string {
  * sanitize n'a pas eu à grandir.
  */
 export function renderSummary(md: string, opts: { lang?: ContentLang } = {}): RenderedLesson {
-  const { sheltered, figures } = shelterFigures(md);
+  const code = shelterCodeBlocks(md);
+  const { sheltered, figures } = shelterFigures(code.sheltered);
   const ctx: Ctx = { lang: opts.lang ?? "fr", sections: [], h2: 0 };
   const lines = sheltered.split("\n");
 
@@ -735,7 +781,30 @@ export function renderSummary(md: string, opts: { lang?: ContentLang } = {}): Re
   let cards: string[] = [];
 
   const flushRaw = () => {
-    if (raw.length) out.push(renderChunk(raw, ctx));
+    // Un résumé n'a pas de grammaire de blocs (rien ne se replie), mais une planche
+    // `::: figure …` y est rendue comme dans le cours : sinon elle s'affichait telle quelle,
+    // `:::` compris (33 résumés au corpus).
+    if (raw.length) {
+      let plain: string[] = [];
+      const flushPlain = () => {
+        if (plain.length) out.push(renderChunk(plain, ctx));
+        plain = [];
+      };
+      for (let k = 0; k < raw.length; k++) {
+        const open = DIRECTIVE_OPEN.exec(raw[k]);
+        if (open && open[1] === "figure") {
+          flushPlain();
+          let e = k + 1;
+          while (e < raw.length && !DIRECTIVE_CLOSE.test(raw[e]) && !DIRECTIVE_OPEN.test(raw[e]))
+            e++;
+          const last = e < raw.length && DIRECTIVE_CLOSE.test(raw[e]) ? e : e - 1;
+          for (const seg of segment(raw.slice(k, last + 1).join("\n")))
+            out.push(seg.kind === "raw" ? renderChunk(seg.lines, ctx) : renderBlock(seg, ctx));
+          k = last;
+        } else plain.push(raw[k]);
+      }
+      flushPlain();
+    }
     raw = [];
   };
   const flushCards = () => {
@@ -777,7 +846,7 @@ export function renderSummary(md: string, opts: { lang?: ContentLang } = {}): Re
   flushRaw();
 
   return {
-    html: finalize(out.filter(Boolean).join("\n"), figures, ctx.lang),
+    html: finalize(out.filter(Boolean).join("\n"), figures, ctx.lang, code.blocks),
     sections: ctx.sections,
     figureCount: figures.length,
   };
