@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -45,10 +46,14 @@ function ForgePage() {
 
   const allowed = data?.enabled === true && data.features.includes("forge");
 
-  if (!isLoading && !allowed) {
-    void navigate({ to: "/dashboard", replace: true });
-    return null;
-  }
+  // La redirection part d'un effet, jamais du rendu : naviguer PENDANT le rendu mettait à jour le
+  // routeur au milieu du rendu de cette page (« Cannot update a component while rendering a
+  // different component », stabilisation S4, 2026-12-02).
+  const refused = !isLoading && !allowed;
+  useEffect(() => {
+    if (refused) void navigate({ to: "/dashboard", replace: true });
+  }, [refused, navigate]);
+  if (refused) return null;
 
   return (
     <PageShell width="reading" className="py-8">
