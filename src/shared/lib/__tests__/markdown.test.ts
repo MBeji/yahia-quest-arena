@@ -845,14 +845,17 @@ describe("renderLesson — les renvois à la ligne de l'auteur", () => {
     expect(out).toContain('<div class="lesson-math">x = 1</div>');
   });
 
-  it("laisse un bloc de code ligne à ligne", () => {
+  it("laisse un bloc de code ligne à ligne, dans un <pre>", () => {
     const code = [
       "```pascal",
       "While (c1 <= n1) And (c2 <= n2) And (trouve = False) And (fin_de_fichier = False) Do",
       "  Begin",
       "```",
     ].join("\n");
-    expect(html(code)).toContain("Do</p>\n<p>  Begin</p>");
+    const out = html(code);
+    expect(out).toContain('<pre class="lesson-pre" dir="ltr"><code>While (c1 &lt;= n1)');
+    expect(out).toContain("Do\n  Begin</code></pre>");
+    expect(out).not.toContain("```");
   });
 
   // Un gras ouvert sur une ligne et fermé sur la suivante gardait ses astérisques à l'écran.
