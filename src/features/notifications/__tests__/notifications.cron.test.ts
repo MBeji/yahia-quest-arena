@@ -12,8 +12,11 @@ class WebPushError extends Error {
   }
 }
 
+// La forme RÉELLE de `web-push` 4.x : exports nommés, aucun `default` (le simuler
+// sous l'ancienne forme CJS a caché la panne du cron pendant trois semaines).
 vi.mock("web-push", () => ({
-  default: { setVapidDetails: mockSetVapid, sendNotification: mockSend },
+  setVapidDetails: mockSetVapid,
+  sendNotification: mockSend,
   WebPushError,
 }));
 
