@@ -25,8 +25,8 @@ describe("DashboardFocus", () => {
     );
     // Overline verb + retry title, linking to the quest player.
     expect(screen.getByText("Reprendre")).toBeInTheDocument();
-    expect(screen.getByText("Ton dernier exercice")).toBeInTheDocument();
-    const cta = screen.getByText("Ton dernier exercice").closest("a");
+    expect(screen.getByText("Ta dernière mission")).toBeInTheDocument();
+    const cta = screen.getByText("Ta dernière mission").closest("a");
     expect(cta).toHaveAttribute("href", "/quest/$exerciseId");
   });
 
