@@ -26,6 +26,7 @@ import { fr } from "@/lib/i18n/fr";
 import { en } from "@/lib/i18n/en";
 import { ar } from "@/lib/i18n/ar";
 
+import { shown } from "@/__tests__/shown";
 /**
  * Étude 31 lot 3 — la journée, côté écran.
  *
@@ -79,9 +80,9 @@ describe("DashboardGoals — les missions du jour", () => {
 
   it("rend les trois missions du jour", () => {
     renderGoals(THREE);
-    expect(screen.getByText(fr.dashboard.objectiveTypes.exercises_n)).toBeInTheDocument();
-    expect(screen.getByText(fr.dashboard.objectiveTypes.score_90)).toBeInTheDocument();
-    expect(screen.getByText(fr.dashboard.objectiveTypes.dungeon_floors)).toBeInTheDocument();
+    expect(screen.getByText(shown(fr.dashboard.objectiveTypes.exercises_n))).toBeInTheDocument();
+    expect(screen.getByText(shown(fr.dashboard.objectiveTypes.score_90))).toBeInTheDocument();
+    expect(screen.getByText(shown(fr.dashboard.objectiveTypes.dungeon_floors))).toBeInTheDocument();
   });
 
   it("⭐ le bonus de complétion n'apparaît PAS comme une quatrième mission", () => {
@@ -89,7 +90,9 @@ describe("DashboardGoals — les missions du jour", () => {
       ...THREE,
       mission({ id: "bonus", objective_type: DAILY_COMPLETE_TYPE, target_value: 3 }),
     ]);
-    expect(screen.queryByText(fr.dashboard.objectiveTypes.daily_complete)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(shown(fr.dashboard.objectiveTypes.daily_complete)),
+    ).not.toBeInTheDocument();
     expect(screen.queryByTestId("daily-missions-done")).not.toBeInTheDocument();
   });
 

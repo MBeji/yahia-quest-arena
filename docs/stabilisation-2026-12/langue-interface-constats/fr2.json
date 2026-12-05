@@ -1,0 +1,2372 @@
+[
+  {
+    "key": "app:auth.allianceCodeHint",
+    "lang": "fr",
+    "sev": "P0",
+    "class": "autre",
+    "current": "Entre le code de ton enfant pour lier les comptes maintenant.",
+    "proposed": "Entrez le code de votre enfant pour lier les comptes maintenant.",
+    "why": "Registre : ce champ n'apparaît que pour le rôle Parent, à l'inscription ; il tutoie le parent (« ton enfant »). Charte §1 : parent = vouvoiement.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.scopeExcluded",
+    "lang": "fr",
+    "sev": "P0",
+    "class": "autre",
+    "current": "Hors de sa classe sur cette période : {time} et {exercises} exercice(s) — révisions d’autres niveaux, extras, donjon et duels. Bascule sur « Tout » pour les inclure.",
+    "proposed": "Hors de sa classe sur cette période : {time}, exercices : {exercises} — révisions d’autres classes, extras, donjon et duels. Basculez sur « Tout » pour les inclure.",
+    "why": "Registre : « Bascule » tutoie le parent dans le rapport parent (tout le catalogue vouvoie). Au passage : « exercice(s) » remplacé par une tournure neutre, et « niveaux » → « classes » (lexique : niveau = jeu).",
+    "sure": true
+  },
+  {
+    "key": "app:settings.deleteDialogWhatParent",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "autre",
+    "current": "Tout part avec lui : le lien avec le ou les élèves que tu suis, et les objectifs que tu leur as fixés. Leurs comptes à eux ne sont pas touchés.",
+    "proposed": "Tout part avec lui : le lien avec le ou les élèves que vous suivez, et les objectifs que vous leur avez fixés. Leurs comptes à eux ne sont pas touchés.",
+    "why": "Registre : clé réservée au compte parent, qui tutoie (« que tu suis », « que tu leur as fixés »).",
+    "sure": true
+  },
+  {
+    "key": "app:auth.allianceLinkFailed",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "Code alliance non reconnu — tu pourras lier le compte parent depuis la page Rapport.",
+    "proposed": "Code alliance non reconnu — vous pourrez lier le compte depuis la page Suivi.",
+    "why": "Message montré au parent qui vient de saisir le code : il est tutoyé ; « la page Rapport » n'existe pas sous ce nom (l'entrée de menu est « Suivi », app:layout.parentReport) ; « lier le compte parent » est ambigu.",
+    "sure": false
+  },
+  {
+    "key": "app:layout.logoutToast",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "À bientôt, guerrier.",
+    "proposed": "À bientôt !",
+    "why": "Toast commun à tous les rôles : un parent (ou une élève) se fait appeler « guerrier ». Jargon de jeu interdit côté parent, masculin figé.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.linkSuccess",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Alliance réussie avec {name}.",
+    "proposed": "Compte lié à celui de {name}.",
+    "why": "« Alliance réussie » : jargon de jeu adressé au parent (charte §1 : zéro). Le même événement s'appelle « Compte lié » dans app:auth.toastLinked.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.toastLinked",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Compte lié avec {name}.",
+    "proposed": "Compte lié à celui de {name}.",
+    "why": "On lie un compte À un autre, pas « avec » une personne ; à harmoniser avec parent:parentReport.linkSuccess.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalHint",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Fixez un cap de missions — par jour ou pour la semaine. Votre enfant le verra comme une quête famille sur son tableau de bord.",
+    "proposed": "Fixez un cap de missions — par jour ou pour la semaine. Votre enfant le verra comme un objectif famille sur son tableau de bord.",
+    "why": "« quête » : jargon de jeu dans un texte parent ; l'élève voit d'ailleurs « Objectif famille » (app:dashboard.familyGoalTitle).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertsEmpty",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Rien à signaler sur cette période — tout est dans les clous.",
+    "proposed": "Rien à signaler sur cette période — tout va bien.",
+    "why": "Familier pour le registre parent « sobre, rassurant ».",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.proofExercisesDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Entraîne-toi et corrige-toi immédiatement — sans compte.",
+    "proposed": "Exercices à faire et à corriger immédiatement — sans compte.",
+    "why": "Bandeau de preuves de la page d'accueil (public anonyme : vouvoiement/neutre) : ses deux voisins sont neutres, celui-ci tutoie.",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.alertSubjectNeglected",
+    "lang": "fr",
+    "sev": "P0",
+    "class": "accord",
+    "current": "{subjectName} n'a pas été travaillée sur cette période, alors qu'elle l'avait été {previousExercises} fois juste avant.",
+    "proposed": "Matière délaissée : {subjectName}. Aucun exercice sur cette période, contre {previousExercises} juste avant.",
+    "why": "Accord féminin figé sur {subjectName} : « Français n'a pas été travaillée… elle l'avait été ». Faux pour toute matière masculine (français, arabe, anglais, éveil scientifique). « {previousExercises} fois » est en outre une unité inexacte (ce sont des exercices).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.purchaseSuccess",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "{name} ajouté à l'inventaire.",
+    "proposed": "Ajouté à l'inventaire : {name}.",
+    "why": "Participe masculin figé sur {name} : faux dès que l'objet est féminin (« Potion… ajouté/équipé/activé »).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.equipSuccess",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "{name} équipé.",
+    "proposed": "Objet équipé : {name}.",
+    "why": "Participe masculin figé sur {name} : faux dès que l'objet est féminin (« Potion… ajouté/équipé/activé »).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.itemArmedPassive",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "{name} activé · protège ta série.",
+    "proposed": "Objet activé : {name} · protège ta série.",
+    "why": "Participe masculin figé sur {name} : faux dès que l'objet est féminin (« Potion… ajouté/équipé/activé »).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.itemArmedQuest",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "{name} activé · prochaine quête.",
+    "proposed": "Objet activé : {name} · prochaine quête.",
+    "why": "Participe masculin figé sur {name} : faux dès que l'objet est féminin (« Potion… ajouté/équipé/activé »).",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.provenBy",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "accord",
+    "current": "prouvé {n} fois, sous {m} formes",
+    "proposed": "prouvée {n} fois · formes différentes : {m}",
+    "why": "La compétence est au féminin partout ailleurs (« Maîtrisée », « Tu l'as prouvée ») : « prouvé » est une faute d'accord. « sous {m} formes » est faux pour m = 1.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.energy.bonus",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "+{n} regagnés aujourd'hui avec tes indices.",
+    "proposed": "Énergie regagnée aujourd'hui avec tes indices : +{n}.",
+    "why": "« +{n} regagnés » : participe masculin pluriel sans nom (il s'agit de l'énergie, féminin singulier) et faux pour n = 1.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.reviseGateway",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "accord",
+    "current": "Réviser la {name}",
+    "proposed": "Réviser : {name}",
+    "why": "Article « la » figé devant {name} : tient pour « la 6e année », pas pour un nom de parcours masculin ou commençant par une voyelle (« la Bac », « la anglais A2 »). Même risque dans app:dashboard.backToSchool.body (« la {current} », « en {next} ») et app:dashboard.changeClassHint (« en {name} »).",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.weeklyRecapStars",
+    "lang": "fr",
+    "sev": "P0",
+    "class": "pluriel-nombre",
+    "current": "⭐ {stars} étoiles · {seals} sceaux cette semaine",
+    "proposed": "⭐ Étoiles : {stars} · Sceaux : {seals} cette semaine",
+    "why": "Nom au pluriel figé après une interpolation : Tableau de bord : le cas courant d'une semaine est « 1 étoiles · 0 sceaux ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.q1Yes",
+    "lang": "fr",
+    "sev": "P0",
+    "class": "pluriel-nombre",
+    "current": "{exercises} exercices · {lessons} cours",
+    "proposed": "Exercices : {exercises} · Cours : {lessons}",
+    "why": "Nom au pluriel figé après une interpolation : Première réponse du rapport parent : « 1 exercices ».",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.streakLostDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "Récupère ta série pour {cost} pièces (tu avais {n} jours)",
+    "proposed": "Récupère ta série de {n} j pour {cost} pièces.",
+    "why": "Nom au pluriel figé après une interpolation : « tu avais 1 jours » ; format « {n} j » prévu par le lexique. Point final ajouté.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.correctOf",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{correct} bonnes réponses sur {total}",
+    "proposed": "Bonnes réponses : {correct} sur {total}",
+    "why": "Nom au pluriel figé après une interpolation : Bilan du test de niveau : « 1 bonnes réponses sur 10 ».",
+    "sure": true
+  },
+  {
+    "key": "app:explain.questResultScore",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{correct} bonnes réponses sur {total}.",
+    "proposed": "Bonnes réponses : {correct} sur {total}.",
+    "why": "Nom au pluriel figé après une interpolation : « 1 bonnes réponses sur 5. »",
+    "sure": true
+  },
+  {
+    "key": "app:ai.forgeScore",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{correct} bonnes réponses sur {total}",
+    "proposed": "Bonnes réponses : {correct} sur {total}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 bonnes réponses » (surface IA dormante).",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.cardSubjects",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{count} matières",
+    "proposed": "Matières : {count}",
+    "why": "Nom au pluriel figé après une interpolation : Carte du catalogue public : une classe en ouverture n'a parfois qu'une matière → « 1 matières ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.lessonsSubtitle",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{studied} cours réellement étudiés sur {opened} ouverts.",
+    "proposed": "Cours réellement étudiés : {studied} sur {opened} ouverts.",
+    "why": "Nom au pluriel figé après une interpolation : « 1 cours réellement étudiés ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.exercisesSubtitle",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{passed} réussis sur {total}. Touchez un exercice pour voir les réponses.",
+    "proposed": "Réussis : {passed} sur {total}. Touchez un exercice pour voir les réponses.",
+    "why": "Nom au pluriel figé après une interpolation : « 1 réussis sur 3 ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.rightWrong",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{right} justes · {wrong} fausses",
+    "proposed": "Justes : {right} · Fausses : {wrong}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 justes · 1 fausses ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertAbandonedExercises",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{abandoned} exercices sur {started} ont été commencés sans être terminés ({pct} %).",
+    "proposed": "Exercices commencés sans être terminés : {abandoned} sur {started} ({pct} %).",
+    "why": "Nom au pluriel figé après une interpolation : « 1 exercices sur 4 ont été commencés ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertLowRegularity",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "Seulement {activeDays} jours actifs sur {days} : la régularité est le premier levier de progrès.",
+    "proposed": "Jours actifs : seulement {activeDays} sur {days}. La régularité est le premier levier de progrès.",
+    "why": "Nom au pluriel figé après une interpolation : « Seulement 1 jours actifs ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertGoalReached",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "Objectif de la semaine atteint : {done} missions sur {target}.",
+    "proposed": "Objectif de la semaine atteint : {done} sur {target}.",
+    "why": "Nom au pluriel figé après une interpolation : « 1 missions sur 1 ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertPerformanceDrop",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "La moyenne a baissé de {drop} points par rapport à la période précédente ({previousAvgScore} % → {avgScore} %).",
+    "proposed": "La moyenne a baissé par rapport à la période précédente : {previousAvgScore} % → {avgScore} % (écart : {drop}).",
+    "why": "Nom au pluriel figé après une interpolation : « a baissé de 1 points ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertImprovement",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "Progression de {gain} points : la moyenne atteint {avgScore} %. Bravo !",
+    "proposed": "La moyenne progresse et atteint {avgScore} % (gain : {gain}). Bravo !",
+    "why": "Nom au pluriel figé après une interpolation : « Progression de 1 points ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertChapterStruggle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Difficultés répétées sur « {chapterTitle} » ({subjectName}) : {avgScore} % de réussite sur {exercises} exercices.",
+    "proposed": "Difficultés répétées sur « {chapterTitle} » ({subjectName}) : {avgScore} % de réussite (exercices : {exercises}).",
+    "why": "Nom au pluriel figé après une interpolation : « sur 1 exercices ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertNoActivity",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Aucune activité sur les {days} derniers jours.",
+    "proposed": "Aucune activité sur la période ({days} j).",
+    "why": "Nom au pluriel figé après une interpolation : « les 1 derniers jours » si la période choisie est « Aujourd'hui » ou « Hier ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.coverageAria",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done} chapitres terminés sur {total}",
+    "proposed": "Chapitres maîtrisés : {done} sur {total}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 chapitres terminés » ; et « terminés » contredit la clé voisine coverageMastered (« maîtrisés », seul mot de verdict du lexique).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.examsPoints",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{points} points",
+    "proposed": "Points : {points}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 points », « 0 points ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.placementScope",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Testé sur le programme vu jusqu'à « {chapter} » ({n} chapitres sur {total}).",
+    "proposed": "Testé sur le programme vu jusqu'à « {chapter} » (chapitres : {n} sur {total}).",
+    "why": "Nom au pluriel figé après une interpolation : « 1 chapitres sur 12 ».",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.scopeLine",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Test sur le programme vu jusqu'à « {chapter} » — {n} chapitres sur {total}.",
+    "proposed": "Test sur le programme vu jusqu'à « {chapter} » — chapitres : {n} sur {total}.",
+    "why": "Nom au pluriel figé après une interpolation : « 1 chapitres sur 12 » (début d'année).",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.effort.missions",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{n} missions réussies",
+    "proposed": "Missions réussies : {n}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 missions réussies », « 0 missions réussies ».",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.effort.chaptersStarted",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{started} chapitres commencés",
+    "proposed": "Chapitres commencés : {started}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 chapitres commencés ».",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.effort.chaptersMastered",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{mastered} maîtrisés",
+    "proposed": "Maîtrisés : {mastered}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 maîtrisés ».",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.seal.nextWithNew",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Prochain sceau {stars} : {ready}/{total} chapitres prêts, dont {n} nouveaux",
+    "proposed": "Prochain sceau {stars} : {ready}/{total} chapitres prêts (nouveaux : {n})",
+    "why": "Nom au pluriel figé après une interpolation : « dont 1 nouveaux ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.collectionProgress",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} badges sur {total}",
+    "proposed": "Badges : {n} sur {total}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 badges sur 24 ».",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.frontierUnlocks",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "ouvre {n} suites",
+    "proposed": "suites ouvertes : {n}",
+    "why": "Nom au pluriel figé après une interpolation : « ouvre 1 suites ».",
+    "sure": true
+  },
+  {
+    "key": "app:exam.papers",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} épreuves",
+    "proposed": "Épreuves : {n}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 épreuves » pour un examen à une seule épreuve.",
+    "sure": true
+  },
+  {
+    "key": "app:exam.maxPoints",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{n} points",
+    "proposed": "Points : {n}",
+    "why": "Nom au pluriel figé après une interpolation : Pluriel figé (peu probable à 1, mais non garanti).",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.sections",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} sections",
+    "proposed": "Sections : {n}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 sections ».",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.available",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} disponibles",
+    "proposed": "Disponibles : {n}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 disponibles », « 0 disponibles ».",
+    "sure": true
+  },
+  {
+    "key": "app:discover.hintClasses",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{count} classes",
+    "proposed": "Classes : {count}",
+    "why": "Nom au pluriel figé après une interpolation : Pluriel figé.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.hintLanguages",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{count} langues",
+    "proposed": "Langues : {count}",
+    "why": "Nom au pluriel figé après une interpolation : Pluriel figé.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.forgeQuota",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{left} quiz restants aujourd'hui",
+    "proposed": "Quiz restants aujourd'hui : {left}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 quiz restants », « 0 quiz restants ».",
+    "sure": true
+  },
+  {
+    "key": "app:ai.spendCalls",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} appels ce mois-ci",
+    "proposed": "Appels ce mois-ci : {n}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 appels ce mois-ci » (parent).",
+    "sure": true
+  },
+  {
+    "key": "app:parcours.nodeSealAria",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{subject} — sceau {stars}, {ready} chapitres prêts sur {total}",
+    "proposed": "{subject} — sceau {stars}, chapitres prêts : {ready} sur {total}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 chapitres prêts » (lecteur d'écran).",
+    "sure": true
+  },
+  {
+    "key": "app:contentReport.reportCount",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{n} signalements",
+    "proposed": "Signalements : {n}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 signalements » (écran admin).",
+    "sure": true
+  },
+  {
+    "key": "app:settings.exportDone",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "Fichier téléchargé — {rows} lignes de données te concernant.",
+    "proposed": "Fichier téléchargé — lignes de données te concernant : {rows}.",
+    "why": "Nom au pluriel figé après une interpolation : « 1 lignes de données ».",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.podiumCoins",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "+{coins} pièces",
+    "proposed": "+{coins} 🪙",
+    "why": "Nom au pluriel figé après une interpolation : « +1 pièces » ; app:duel.lastAward écrit déjà « +{coins} 🪙 ».",
+    "sure": true
+  },
+  {
+    "key": "app:exam.rewards",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "+{xp} XP · +{coins} pièces",
+    "proposed": "+{xp} XP · +{coins} 🪙",
+    "why": "Nom au pluriel figé après une interpolation : « +1 pièces ».",
+    "sure": true
+  },
+  {
+    "key": "app:duel.leaguePts",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{n} pts",
+    "proposed": "Pts : {n}",
+    "why": "Nom au pluriel figé après une interpolation : « 1 pts » ; la règle affichée juste au-dessus écrit « nul 1 pt ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.adminSubtitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} élève(s) inscrits — sélectionnez pour voir le détail",
+    "proposed": "Élèves inscrits : {n} — sélectionnez-en un pour voir le détail",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. « {n} élève(s) inscrits » : le nom hésite, le participe est au pluriel ; « sélectionnez » sans complément.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.tutorHelp7d",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} demande(s) cette semaine",
+    "proposed": "Demandes cette semaine : {n}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.insightAttempts",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} mission(s)",
+    "proposed": "Missions : {n}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalSaved",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Objectif enregistré : {n} mission(s) cette semaine.",
+    "proposed": "Objectif enregistré pour la semaine : {n}.",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. L'unité (missions) est déjà donnée par le champ « missions / semaine ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalSavedDaily",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Objectif enregistré : {n} mission(s) aujourd'hui.",
+    "proposed": "Objectif enregistré pour aujourd'hui : {n}.",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.lessonViews",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} consultation(s)",
+    "proposed": "Consultations : {n}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.windowExits",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} sortie(s) de fenêtre",
+    "proposed": "Écran quitté : {n} fois",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. En plus du « (s) », « sortie de fenêtre » est du jargon technique pour un parent.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.dayTooltip",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{date} : {minutes}, {exercises} exercice(s), moyenne {score}",
+    "proposed": "{date} : {minutes}, exercices : {exercises}, moyenne {score}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.gapsMissions",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} mission(s) à réussir",
+    "proposed": "Missions à réussir : {n}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.gapsBoth",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} mission(s) à réussir, puis le quiz",
+    "proposed": "Missions à réussir : {n}, puis le quiz",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.coverageNew",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "✨ {n} chapitre(s) ajouté(s)",
+    "proposed": "✨ Chapitres ajoutés : {n}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.chapterStars.gaugeLabel",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{star} étoile(s) sur {total}",
+    "proposed": "Étoiles : {star} sur {total}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.chapterStars.masteredWithNew",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Maîtrisé ✓ · ✨ {n} nouveauté(s)",
+    "proposed": "Maîtrisé ✓ · ✨ nouveautés : {n}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.newMissions",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "✨ {n} nouvelle(s) mission(s)",
+    "proposed": "✨ Nouvelles missions : {n}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. Deux « (s) » d'affilée devant un enfant.",
+    "sure": true
+  },
+  {
+    "key": "study:study.goal.week",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "7 derniers jours : {minutes} min, {days} jour(s) de travail",
+    "proposed": "7 derniers jours : {minutes} min, jours de travail : {days}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "study:study.levels.recent",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{score} % de réussite sur {n} mission(s) récente(s)",
+    "proposed": "{score} % de réussite · missions récentes : {n}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. Trois « (s) » dans les deux clés study.levels.",
+    "sure": true
+  },
+  {
+    "key": "study:study.levels.seen",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done} chapitre(s) acquis sur {seen} vu(s) en classe",
+    "proposed": "Chapitres acquis : {done} sur {seen} vus en classe",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "study:study.work.missing",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} étape(s) avant l'étoile {star}",
+    "proposed": "Étapes avant l'étoile {star} : {n}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "study:study.classChapters.declared",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{seen} chapitre(s) coché(s) sur {total}",
+    "proposed": "Chapitres cochés : {seen} sur {total}",
+    "why": "Pluriel « (s) » de formulaire administratif, illisible à voix haute et inélégant sous les yeux d'un parent ; tournure neutre qui tient pour 0, 1 et plusieurs. ",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.concoursDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "orthographe",
+    "current": "Trouve ta classe, de la 1ère année de base au Baccalauréat.",
+    "proposed": "Trouve ta classe, de la 1re année de base au Baccalauréat.",
+    "why": "Ordinal : l'abréviation de « première » est « 1re » (déjà écrit ainsi dans app:public.landing.heroTitle et app:public.cycles.*).",
+    "sure": true
+  },
+  {
+    "key": "app:discover.familyDesc.tunisien",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "orthographe",
+    "current": "Le programme scolaire officiel tunisien, de la 1ère année de base au Baccalauréat.",
+    "proposed": "Le programme scolaire officiel tunisien, de la 1re année de base au Baccalauréat.",
+    "why": "Ordinal : « 1re », non « 1ère ».",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.programmeDesc",
+    "lang": "fr",
+    "sev": "P0",
+    "class": "orthographe",
+    "current": "De la 1ère année de base au Baccalauréat, en trois cycles — chacun préparant son concours national. Cours, résumés et exercices en accès libre, sans compte.",
+    "proposed": "De la 1re année de base au Baccalauréat, en trois cycles — chacun préparant son concours national. Cours, résumés et exercices en accès libre, sans compte.",
+    "why": "Ordinal fautif sur la page publique du programme, alors que la page d'accueil écrit « 1re année ».",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.year2",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "orthographe",
+    "current": "2ème année",
+    "proposed": "2e année",
+    "why": "Ordinal : « 2e », non « 2ème » (app:public.cycles.* écrit « 6e », « 7e », « 9e »).",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.year3",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "orthographe",
+    "current": "3ème année",
+    "proposed": "3e année",
+    "why": "Ordinal : « 3e », non « 3ème ».",
+    "sure": true
+  },
+  {
+    "key": "app:explain.streak",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "accord",
+    "current": "Tes jours d'entraînement d'affilée. Reviens chaque jour pour la garder en vie !",
+    "proposed": "Ta série : tes jours d'entraînement d'affilée. Reviens chaque jour pour la garder en vie !",
+    "why": "Pronom sans antécédent : « la garder » ne peut pas reprendre « tes jours » (masculin pluriel) ; le mot « série » n'est jamais écrit.",
+    "sure": true
+  },
+  {
+    "key": "app:explain.coins",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "accord",
+    "current": "Ta monnaie. Gagne-les en réussissant des exercices, dépense-les à la boutique.",
+    "proposed": "Tes pièces : la monnaie du jeu. Gagne-les en réussissant des exercices, dépense-les à la boutique.",
+    "why": "Pronom sans antécédent : « Gagne-les / dépense-les » après « Ta monnaie » (féminin singulier).",
+    "sure": true
+  },
+  {
+    "key": "app:parcours.sealLegend",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "⭐ = sceau de matière : tous ses chapitres ont l'étoile. Le compte dit combien sont prêts pour le prochain.",
+    "proposed": "⭐ = sceau de matière : tous ses chapitres ont l'étoile. Le compteur indique combien de chapitres sont prêts pour le sceau suivant.",
+    "why": "« Le compte dit combien sont prêts pour le prochain » : deux ellipses (combien de quoi ? le prochain quoi ?) dans une légende pour enfant.",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.inferredExplain",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Tu as réussi {source} : je considère celle-ci acquise. Dis-moi si je me trompe.",
+    "proposed": "Tu as réussi {source} : je considère celle-ci comme acquise. Dis-moi si je me trompe.",
+    "why": "« considérer » se construit avec « comme » devant l'attribut.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.locked.title",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Pourquoi cette mission est fermée ?",
+    "proposed": "Pourquoi cette mission est-elle fermée ?",
+    "why": "Interrogation directe sans inversion du sujet : tournure orale qu'un enseignant corrigerait dans un titre.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.runner.unanswered",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Il reste des questions sans réponse : elles compteront comme non répondues.",
+    "proposed": "Il reste des questions sans réponse : elles ne rapporteront aucun point.",
+    "why": "« non répondues » : « répondre » est transitif indirect (on répond À une question), le participe passif est fautif.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.revokeBody",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Nous supprimons immédiatement notre copie chiffrée, et le mode IA s'éteint pour tous les élèves que vous aviez activés.",
+    "proposed": "Nous supprimons immédiatement notre copie chiffrée, et le mode IA s'éteint pour tous les élèves chez qui vous l'aviez activé.",
+    "why": "On active le mode IA pour un élève, on n'« active » pas un élève.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.studentsDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Choisissez l'élève : votre clé lui ouvre alors toutes les surfaces IA. Vous pouvez en retirer ensuite.",
+    "proposed": "Choisissez l'élève : votre clé lui ouvre alors toutes les fonctions IA. Vous pourrez en désactiver ensuite.",
+    "why": "« surfaces IA » : jargon interne ; « Vous pouvez en retirer » : pronom sans antécédent clair (retirer des élèves ? des surfaces ?).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.kpiLessonCompletion",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Cours menés à bout",
+    "proposed": "Cours menés à terme",
+    "why": "On mène « à terme » ou « à bien » ; « à bout » appartient à « venir à bout de » / « pousser à bout ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.kpiExerciseCompletion",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Exercices menés à bout",
+    "proposed": "Exercices menés à terme",
+    "why": "On mène « à terme » ou « à bien » ; « à bout » appartient à « venir à bout de » / « pousser à bout ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.factorLessonCompletion",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Cours menés à bout",
+    "proposed": "Cours menés à terme",
+    "why": "On mène « à terme » ou « à bien » ; « à bout » appartient à « venir à bout de » / « pousser à bout ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.periodThisMonth",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Ce mois",
+    "proposed": "Ce mois-ci",
+    "why": "« Ce mois » est tronqué ; app:ai.spendMonth écrit « Ce mois-ci ».",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.languesKicker",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "autre",
+    "current": "Un atout transverse",
+    "proposed": "Un atout transversal",
+    "why": "« transverse » est un terme d'anatomie/de géométrie (ou de jargon de bureau) ; l'adjectif attendu est « transversal ». Page d'accueil.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.personaParentDesc",
+    "lang": "fr",
+    "sev": "P0",
+    "class": "autre",
+    "current": "Suivez sa progression réelle, ses points forts et quoi réviser — compte parent gratuit.",
+    "proposed": "Suivez la progression réelle de votre enfant, ses points forts et ce qu'il doit réviser — compte parent gratuit.",
+    "why": "Page d'accueil : « sa progression » sans antécédent (l'enfant n'est jamais nommé) et coordination bancale « Suivez … et quoi réviser ».",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.personaTeacherDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Des cours conformes, imprimables en un clic pour la classe.",
+    "proposed": "Des cours conformes au programme officiel, imprimables en un clic pour la classe.",
+    "why": "« conformes » sans complément : conformes à quoi ? (la charte donne elle-même l'exemple « Cours conformes au programme officiel »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.themeDescAnglais",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Du A1 au C2 : temps, vocabulaire, compréhension — aligné CECRL.",
+    "proposed": "Du A1 au C2 : temps, vocabulaire, compréhension — aligné sur le CECRL.",
+    "why": "Style télégraphique fautif ; app:public.landing.languesFrStandard écrit « Aligné sur le CECRL ».",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.themeDescFrancais",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Du A1 au C2 : grammaire, conjugaison, vocabulaire — aligné CECRL.",
+    "proposed": "Du A1 au C2 : grammaire, conjugaison, vocabulaire — aligné sur le CECRL.",
+    "why": "Style télégraphique fautif ; app:public.landing.languesFrStandard écrit « Aligné sur le CECRL ».",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.cta",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Demander un accès gratuit (bêta testeur)",
+    "proposed": "Demander un accès gratuit (bêta-testeur)",
+    "why": "Nom composé : « bêta-testeur » prend le trait d'union.",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.title",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Accès bêta testeur",
+    "proposed": "Accès bêta-testeur",
+    "why": "Trait d'union : « bêta-testeur ».",
+    "sure": true
+  },
+  {
+    "key": "app:quotes[6].text",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "1% de mieux chaque jour = 37x plus fort en un an.",
+    "proposed": "1 % de mieux chaque jour = 37 fois plus fort en un an.",
+    "why": "« 37x » : notation anglo-saxonne ; en français « 37 fois » (ou « × 37 »).",
+    "sure": true
+  },
+  {
+    "key": "app:quotes[4].text",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Un S-Rank n'est qu'un Candidat Civil qui n'a jamais abandonné.",
+    "proposed": "Une Légende de rang S n'est qu'un Candidat Civil qui n'a jamais abandonné.",
+    "why": "« S-Rank » : anglicisme non traduit, alors que la classe de héros s'appelle « Légende de rang S » (app:dashboard.heroClasses.s_rank).",
+    "sure": true
+  },
+  {
+    "key": "app:quest.serverValidatedTime",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Temps validé côté serveur · {n}s",
+    "proposed": "Temps validé · {n} s",
+    "why": "« côté serveur » : jargon technique montré à un enfant ; l'unité se sépare du nombre (« 12 s »).",
+    "sure": true
+  },
+  {
+    "key": "app:quest.timeSpent",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Temps · {n}s",
+    "proposed": "Temps · {n} s",
+    "why": "Unité collée au nombre : « {n} s » (cf. app:auth.emailSentResendWait « {s} s »).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.activeDays",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Jours actifs (7j)",
+    "proposed": "Jours actifs (7 j)",
+    "why": "Unité collée : « 7 j » (app:ai.adminQuality écrit « 30 j »).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.shopInStock",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "En stock x{n}",
+    "proposed": "En stock ×{n}",
+    "why": "Lettre « x » à la place du signe « × », pourtant employé dans app:quest.potionXpApplied.",
+    "sure": true
+  },
+  {
+    "key": "app:encouragement.combo",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Combo x{n} !",
+    "proposed": "Combo ×{n} !",
+    "why": "Lettre « x » à la place du signe « × ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.prevPage",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Préc",
+    "proposed": "Préc.",
+    "why": "Abréviation sans point abréviatif.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.nextPage",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Suiv",
+    "proposed": "Suiv.",
+    "why": "Abréviation sans point abréviatif.",
+    "sure": true
+  },
+  {
+    "key": "app:parcoursInterest.interested",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "autre",
+    "current": "Intéressé·e ✓",
+    "proposed": "Ça m'intéresse ✓",
+    "why": "Point médian banni par la charte §2, qui cite précisément cette chaîne et sa correction.",
+    "sure": true
+  },
+  {
+    "key": "app:parcoursInterest.count",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "autre",
+    "current": "{count} intéressé·e·s",
+    "proposed": "Élèves intéressés : {count}",
+    "why": "Double point médian « intéressé·e·s » (banni §2) et pluriel figé après {count}.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.pushDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "autre",
+    "current": "Activez les notifications pour être prévenu·e quand le bilan hebdomadaire de votre enfant est prêt.",
+    "proposed": "Activez les notifications pour recevoir une alerte quand le bilan hebdomadaire de votre enfant est prêt.",
+    "why": "Point médian « prévenu·e » banni par la charte §2 ; tournure épicène.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.namedErrorsSubtitle",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Ce qu'il ou elle croit à tort — c'est là qu'une explication change tout.",
+    "proposed": "Ce que votre enfant croit à tort — c'est là qu'une explication change tout.",
+    "why": "« il ou elle » ici, « il » partout ailleurs dans le rapport (q1Works, q2Serious, tutorHelpSubtitle « et lui ») : nommer « votre enfant » règle l'incohérence.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.subtitleLogin",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Reprends là où tu t'étais arrêté.",
+    "proposed": "Reprends là où tu en étais.",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. Écran de connexion.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.resumeSubtitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Reprends là où tu t'es arrêté",
+    "proposed": "Reprends là où tu en étais",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. Tableau de bord. (Même phrase que app:auth.subtitleLogin, mais à un autre temps et sans point final.)",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.coach.comeback2",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Ça faisait longtemps — on reprend là où tu t'étais arrêté.",
+    "proposed": "Ça faisait longtemps — on reprend là où tu en étais.",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. ",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.runner.resumed",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "On reprend là où tu t'étais arrêté.",
+    "proposed": "On reprend là où tu en étais.",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. Test de niveau.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.resetSuccess",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Mot de passe mis à jour. Te voilà connecté !",
+    "proposed": "Mot de passe mis à jour. Connexion réussie !",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « connecté ».",
+    "sure": true
+  },
+  {
+    "key": "app:quest.niceTriTitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Bien essayé, guerrier",
+    "proposed": "Bien essayé !",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « guerrier ».",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.intentSubtitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Choisis ta voie, jeune aspirant.",
+    "proposed": "Choisis ta voie.",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « jeune aspirant ».",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.fellAt",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Tu es tombé à l'étage {n}.",
+    "proposed": "Ta descente s'arrête à l'étage {n}.",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « tombé ».",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.helpful",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Ça m'a aidé",
+    "proposed": "C'était utile",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « Ça m'a aidé » : le participe s'accorde avec « m' » (aidée pour une fille).",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.coach.streak2",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Tu es régulier, et ça se voit dans tes résultats.",
+    "proposed": "Tu travailles régulièrement, et ça se voit dans tes résultats.",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « régulier ».",
+    "sure": true
+  },
+  {
+    "key": "app:settings.pseudoSaved",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Te voilà renommé.",
+    "proposed": "Nouveau pseudo enregistré.",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « renommé ».",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.sentDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Ta demande a bien été envoyée. Tu seras informé après examen.",
+    "proposed": "Ta demande a bien été envoyée. On te préviendra après examen.",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « informé » (surface dormante).",
+    "sure": true
+  },
+  {
+    "key": "app:duel.leagueEmpty",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "accord",
+    "current": "Aucun duel terminé cette semaine. Sois le premier !",
+    "proposed": "Aucun duel terminé cette semaine. Ouvre le bal !",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « le premier ».",
+    "sure": true
+  },
+  {
+    "key": "app:leaderboard.myClassEmptyTitle",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "accord",
+    "current": "Sois le premier de ta classe",
+    "proposed": "Prends la tête de ta classe",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « le premier ».",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.coach.steady1",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "accord",
+    "current": "Prêt ? On commence par le plus utile.",
+    "proposed": "On y va ? On commence par le plus utile.",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « Prêt ? ».",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.footer",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "accord",
+    "current": "Perdu ? Le bouton « Aide » en haut de l'écran est toujours là.",
+    "proposed": "Un doute ? Le bouton « Aide » en haut de l'écran est toujours là.",
+    "why": "Masculin figé sur la personne qui lit (une élève, une mère) ; la charte §2 demande une formulation épicène. « Perdu ? » (lu aussi par les parents).",
+    "sure": true
+  },
+  {
+    "key": "app:auth.googleNotConfigured",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "autre",
+    "current": "Le provider Google n'est pas configuré dans Supabase Auth.",
+    "proposed": "La connexion avec Google n'est pas disponible pour le moment.",
+    "why": "Jargon technique et anglicisme sur l'écran de connexion : « provider », « Supabase Auth » ne disent rien à un élève ni à un parent.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.keyIssueBody",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "La clé IA de ta famille a besoin d'un réglage. Préviens tes parents.",
+    "proposed": "El Ostedh a besoin d'un réglage sur le compte de ta famille. Préviens tes parents.",
+    "why": "« La clé IA de ta famille » : jargon technique montré à un enfant.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.3_exercises",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Complète 3 exercices",
+    "proposed": "Termine 3 exercices",
+    "why": "« Compléter un exercice » au sens de le finir est un calque de to complete ; la clé voisine app:dashboard.objectiveTypes.exercises_n écrit « Termine 3 exercices ».",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.questTypes.10_exercises",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Complète 10 exercices",
+    "proposed": "Termine 10 exercices",
+    "why": "« Compléter un exercice » au sens de le finir est un calque de to complete ; la clé voisine app:dashboard.objectiveTypes.exercises_n écrit « Termine 3 exercices ».",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.dailyEmpty",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Complète des exercices pour débloquer les objectifs quotidiens.",
+    "proposed": "Termine des exercices pour débloquer les objectifs quotidiens.",
+    "why": "Calque de to complete ; ailleurs « Termine ».",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossHp",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "HP du Boss",
+    "proposed": "PV du boss",
+    "why": "« HP » (hit points) : sigle anglais ; le donjon écrit « 1 PV » (app:dungeon.oneHp) et « Vie » (app:dungeon.life). Majuscule à « Boss » non justifiée.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossResultHp",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Boss à {hp} % de HP",
+    "proposed": "Boss à {hp} % de PV",
+    "why": "« HP » → « PV », comme app:dungeon.oneHp.",
+    "sure": true
+  },
+  {
+    "key": "install:studentBody",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Ta prochaine quête à un toucher, sans rien chercher.",
+    "proposed": "Ta prochaine quête en un seul geste, sans rien chercher.",
+    "why": "« à un toucher » : calque de one tap away, non idiomatique.",
+    "sure": true
+  },
+  {
+    "key": "install:parentBody",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Le bilan de votre enfant à un toucher, sans rien chercher.",
+    "proposed": "Le bilan de votre enfant en un seul geste, sans rien chercher.",
+    "why": "« à un toucher » : calque de one tap away.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.weekCompareTitle",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Cette semaine vs la précédente",
+    "proposed": "Cette semaine et la précédente",
+    "why": "« vs » : abréviation anglo-latine de tableau de bord ; même remarque pour app:dashboard.weeklyRecapVsLast.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.weeklyRecapVsLast",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "vs semaine dernière",
+    "proposed": "par rapport à la semaine dernière",
+    "why": "« vs » montré à un enfant.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.quizContract",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Réussis ≥ {pct} % pour déverrouiller les missions du chapitre.",
+    "proposed": "Obtiens au moins {pct} % pour déverrouiller les missions du chapitre.",
+    "why": "Symbole « ≥ » dans une consigne destinée à un enfant de 8 ans (charte §1) ; idem app:public.subject.quizContract et app:explain.questResultXp.",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.polyglot.condition",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Réussir un exercice dans trois langues de contenu différentes",
+    "proposed": "Réussir un exercice dans trois langues différentes",
+    "why": "« langues de contenu » : jargon interne.",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_rentree.condition",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Relever le défi de la rentrée pendant sa fenêtre",
+    "proposed": "Relever le défi de la rentrée pendant sa période",
+    "why": "« fenêtre » : jargon de planification.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.itemTypes.skin",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Skin",
+    "proposed": "Tenue",
+    "why": "Anglicisme de jeu vidéo non traduit (aussi dans app:dashboard.boutiqueCardDesc « skins » ; « Booster » dans app:dashboard.itemTypes.booster).",
+    "sure": false
+  },
+  {
+    "key": "app:explain.lockedChapter",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "contresens",
+    "current": "Réussis d'abord le quiz de compréhension à 80 % pour débloquer ce chapitre.",
+    "proposed": "Réussis d'abord le quiz de compréhension à 80 % pour débloquer les missions de ce chapitre.",
+    "why": "Le quiz ouvre les MISSIONS, pas le chapitre : le cours « est toujours ouvert » (guide:guide.rule.lesson.text, app:quest.quizContract).",
+    "sure": false
+  },
+  {
+    "key": "app:quest.bossStrike",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Prends le temps qu'il te faut : le chrono décide des dégâts, pas de la fin !",
+    "proposed": "Prends le temps qu'il te faut : le chrono décide des dégâts, pas de ta réussite !",
+    "why": "« pas de la fin » est obscur ; la clé sœur app:quest.bossRankHint dit la même chose clairement. « chrono » ici, « chronomètre » là.",
+    "sure": false
+  },
+  {
+    "key": "app:duel.rulesFirstDone",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Mêmes questions pour les deux : le premier à finir juste l'emporte.",
+    "proposed": "Mêmes questions pour les deux : le premier à tout réussir l'emporte.",
+    "why": "« finir juste l'emporte » se lit de deux façons (« finir juste » / « juste l'emporte »).",
+    "sure": false
+  },
+  {
+    "key": "progress:progress.seal.rule",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Un sceau tombe quand TOUS les chapitres de la matière ont l'étoile.",
+    "proposed": "Tu gagnes un sceau quand TOUS les chapitres de la matière ont l'étoile.",
+    "why": "« Un sceau tombe » peut se lire comme une perte, alors que la doctrine dit qu'un sceau ne se perd jamais.",
+    "sure": false
+  },
+  {
+    "key": "app:arena.subtitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Mesure-toi aux autres héros : chrono, duels et classement national.",
+    "proposed": "Mesure-toi aux autres héros : chrono, duels et classement de l'Académie.",
+    "why": "« national » promet un classement de tout le pays ; le lexique fixe l'assiette : « l'Académie entière » (cf. app:leaderboard.titleRest « de l'Académie »).",
+    "sure": false
+  },
+  {
+    "key": "app:public.landing.cyclesSubtitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Chaque cycle prépare son concours national.",
+    "proposed": "Chaque cycle prépare son examen national.",
+    "why": "Le baccalauréat est un examen, non un concours : « son concours national » est inexact pour le lycée (même phrase dans app:public.catalogue.programmeDesc).",
+    "sure": false
+  },
+  {
+    "key": "guide:guide.screens.dashboard.items[3].text",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Hall des Héros = l'accueil · Parcours = la carte de tes matières · Découvrir = tout le programme · Arène = les défis contre les autres.",
+    "proposed": "Hall des Héros = l'accueil · Parcours = la carte de tes matières · Programme = toutes les classes · Arène = les défis contre les autres.",
+    "why": "Le guide nomme un bouton « Découvrir » ; l'entrée de menu s'appelle « Programme » (app:layout.themes, guide:guide.screens.general.items[0].label).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.ask",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Demander au Prof",
+    "proposed": "Demander à El Ostedh",
+    "why": "Même personnage, deux noms : « le Prof » (app:tutor.ask, app:ai.launcherLabel, app:ai.launcherTitle, app:ai.launcherChat) et « El Ostedh » (tout app:tutor.*, parent:parentReport.tutorHelpTitle).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.launcherTitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Le Prof, ton aide IA",
+    "proposed": "El Ostedh, ton aide IA",
+    "why": "« Le Prof » / « El Ostedh » : un seul nom (voir app:tutor.ask).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.launcherChat",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Discuter avec le Prof",
+    "proposed": "Discuter avec El Ostedh",
+    "why": "« Le Prof » / « El Ostedh » : un seul nom.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.launcherLabel",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Le Prof",
+    "proposed": "El Ostedh",
+    "why": "« Le Prof » / « El Ostedh » : un seul nom.",
+    "sure": true
+  },
+  {
+    "key": "app:settings.title",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Paramétrage",
+    "proposed": "Paramètres",
+    "why": "Trois noms pour le même écran : « Paramétrage » (app:settings.title, app:settings.menuAria, guide:guide.screens.settings.title, parent:parentReport.linkHint), « Tous les paramètres » (app:settings.allSettings, guide parent) et « les Réglages » (app:ai.launcherInviteCta, app:ai.errForgeOutputRejected). « Paramétrage » désigne l'action, pas le lieu.",
+    "sure": true
+  },
+  {
+    "key": "app:settings.menuAria",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ouvrir le paramétrage",
+    "proposed": "Ouvrir les paramètres",
+    "why": "Voir app:settings.title.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.settings.title",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Le paramétrage",
+    "proposed": "Les paramètres",
+    "why": "Voir app:settings.title.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.linkHint",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "L'élève trouve son code dans son paramétrage, section « Mon compte ».",
+    "proposed": "L'élève trouve son code dans ses paramètres, section « Mon compte ».",
+    "why": "Voir app:settings.title ; le guide parent écrit « Tous les paramètres ».",
+    "sure": true
+  },
+  {
+    "key": "app:ai.launcherInviteCta",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ouvrir les Réglages",
+    "proposed": "Ouvrir les paramètres",
+    "why": "« Réglages » avec majuscule, troisième nom de l'écran (voir app:settings.title).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errForgeOutputRejected",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Le modèle n'a pas rendu un quiz lisible. Réessaie — si ça recommence, change de modèle dans les Réglages.",
+    "proposed": "Le modèle n'a pas rendu un quiz lisible. Réessaie — si ça recommence, change de modèle dans les paramètres.",
+    "why": "Voir app:settings.title.",
+    "sure": true
+  },
+  {
+    "key": "app:settings.allianceHint",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Partage ce code avec ton parent pour activer le suivi mentor.",
+    "proposed": "Partage ce code avec ton parent pour activer le suivi.",
+    "why": "« suivi mentor » : terme absent du lexique (« suivi ») et de tout le reste de l'interface.",
+    "sure": true
+  },
+  {
+    "key": "app:errors.parcoursLoadFailed",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Impossible de charger ce niveau.",
+    "proposed": "Impossible de charger ce parcours.",
+    "why": "« niveau » désigne ici la classe/le parcours ; le lexique réserve « niveau » au niveau de jeu (« ne pas confondre avec la classe scolaire »). Les boutons voisins disent « parcours » (app:public.niveau.choose) ou « classe ».",
+    "sure": true
+  },
+  {
+    "key": "app:errors.parcoursNotFound",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ce niveau est introuvable.",
+    "proposed": "Ce parcours est introuvable.",
+    "why": "« niveau » désigne ici la classe/le parcours ; le lexique réserve « niveau » au niveau de jeu (« ne pas confondre avec la classe scolaire »). Les boutons voisins disent « parcours » (app:public.niveau.choose) ou « classe ».",
+    "sure": true
+  },
+  {
+    "key": "app:settings.parcoursDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Le niveau que tu suis aujourd'hui.",
+    "proposed": "La classe que tu suis aujourd'hui.",
+    "why": "« niveau » désigne ici la classe/le parcours ; le lexique réserve « niveau » au niveau de jeu (« ne pas confondre avec la classe scolaire »). Les boutons voisins disent « parcours » (app:public.niveau.choose) ou « classe ».",
+    "sure": true
+  },
+  {
+    "key": "app:public.niveau.comingSoonDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ce niveau est en cours de préparation. Reviens bientôt !",
+    "proposed": "Cette classe est en cours de préparation. Reviens bientôt !",
+    "why": "« niveau » désigne ici la classe/le parcours ; le lexique réserve « niveau » au niveau de jeu (« ne pas confondre avec la classe scolaire »). Les boutons voisins disent « parcours » (app:public.niveau.choose) ou « classe ».",
+    "sure": true
+  },
+  {
+    "key": "app:duel.rewardDraw",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Nul",
+    "proposed": "Égalité",
+    "why": "Le match nul s'appelle « Nul » ici et « Égalité » dans app:duel.resultDraw (et « nul » dans app:duel.leagueSubtitle).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.warning",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Une mauvaise réponse met fin à la course. Choisis bien.",
+    "proposed": "Une mauvaise réponse met fin à la descente. Choisis bien.",
+    "why": "« course » calque run ; la même partie s'appelle « descente » (app:dungeon.leaveTitle, app:dungeon.descending) et « partie » (app:dungeon.leaveBody).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.failedStartRun",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Impossible de démarrer la course",
+    "proposed": "Impossible de démarrer la descente",
+    "why": "« course » calque run ; la même partie s'appelle « descente » (app:dungeon.leaveTitle, app:dungeon.descending) et « partie » (app:dungeon.leaveBody).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.errorSavingRun",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Erreur en sauvegardant la course",
+    "proposed": "Impossible d'enregistrer la descente",
+    "why": "« course » = run ; et « Erreur en sauvegardant » est un calque (error saving).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.noMoreQuestions",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Plus aucune question disponible dans le donjon. Finalisation de ta course…",
+    "proposed": "Plus aucune question disponible dans le donjon. On termine ta descente…",
+    "why": "« course » = run ; « Finalisation » : jargon.",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.runsToday",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Courses aujourd'hui : {n}/{max}",
+    "proposed": "Descentes aujourd'hui : {n}/{max}",
+    "why": "« Courses aujourd'hui » se lit comme des emplettes ; ailleurs « descente ».",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.enterDungeon",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Entrer dans le Donjon",
+    "proposed": "Entrer dans le donjon",
+    "why": "Majuscule flottante : « le Donjon » (enterDungeon, loadAccessError, levelLocked, prereqLocked) / « le donjon » (retryDungeon, leaveDungeon, wrongMsg, noMoreQuestions, failedLoadQuestions, app:dashboard.objectiveTypes.dungeon_floors). Garder la majuscule pour le seul nom propre « le Donjon Infini ».",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.loadAccessError",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Impossible de vérifier l'accès au Donjon. Vérifie ta connexion et réessaie.",
+    "proposed": "Impossible de vérifier l'accès au donjon. Vérifie ta connexion et réessaie.",
+    "why": "Majuscule flottante sur « donjon » (voir app:dungeon.enterDungeon).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.levelLocked",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Monte de niveau pour débloquer le Donjon.",
+    "proposed": "Monte de niveau pour débloquer le donjon.",
+    "why": "Majuscule flottante sur « donjon » (voir app:dungeon.enterDungeon).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.prereqLocked",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Le Donjon exige d'avoir déjà progressé dans plusieurs matières et chapitres.",
+    "proposed": "Le donjon exige d'avoir déjà progressé dans plusieurs matières et chapitres.",
+    "why": "Majuscule flottante sur « donjon » (voir app:dungeon.enterDungeon).",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.subject.items[4].text",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "La difficulté : ⭐ facile, ⭐⭐ moyen, ⭐⭐⭐ boss, ⭐⭐⭐⭐ défi.",
+    "proposed": "La difficulté : ⭐ socle, ⭐⭐ pratique, ⭐⭐⭐ boss, ⭐⭐⭐⭐ élite.",
+    "why": "L'échelle des étoiles a des noms imposés (lexique : socle · pratique · boss · élite ; progress:progress.chapterStars.tier1-4) ; le guide dit « facile, moyen, boss, défi ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.level_10.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Rang 10",
+    "proposed": "Niveau 10",
+    "why": "Le badge récompense le NIVEAU 10 (« Atteindre le niveau 10 ») ; « rang » est le mot du classement et de la ligue.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.escalation.plan",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Je l'ajoute à ton plan du jour : on y revient demain, à tête reposée.",
+    "proposed": "Je l'ajoute à ton programme du jour : on y revient demain, à tête reposée.",
+    "why": "Même objet, deux noms : « Programme du jour » (study:study.plan.title, app:dashboard.studyOverline) et « plan du jour » (app:tutor.escalation.plan, app:pushNotifications.cardTitle, app:pushNotifications.cardDesc).",
+    "sure": true
+  },
+  {
+    "key": "app:pushNotifications.cardTitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ton plan du jour, sans y penser",
+    "proposed": "Ton programme du jour, sans y penser",
+    "why": "« plan du jour » / « Programme du jour » (voir app:tutor.escalation.plan).",
+    "sure": true
+  },
+  {
+    "key": "app:public.header.parentTracking",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Suivi parent",
+    "proposed": "Suivi parental",
+    "why": "« Suivi parent » (ici, guide:guide.screens.general.items[1].label, placement:placement.summary.parentTracking) / « suivi parental » (app:public.landing.familleCtaAuthed) / « Suivi » (app:layout.parentReport) / « Rapport de suivi » (parent:parentReport.title).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.alertRevisionNeeded",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "« {chapterTitle} » reste à {avgScore} % et aucune session de révision n'a été faite. Le mode Révision est fait pour ça.",
+    "proposed": "« {chapterTitle} » reste à {avgScore} % et aucune session de révision n'a été faite. Le mode Rappel est fait pour ça.",
+    "why": "L'élève ne voit aucun « mode Révision » : le mode s'appelle « Rappel » (app:quest.recallUnlockedTitle, lexique §2). Le parent ne pourra pas le lui montrer. Même écart dans parent:parentDaily.modeRecall et typeRecall.",
+    "sure": false
+  },
+  {
+    "key": "app:exam.correctAnswer",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Réponse attendue",
+    "proposed": "Bonne réponse",
+    "why": "« Réponse attendue » ici et dans parent:parentDaily.expectedAnswer, « Bonne réponse » partout ailleurs (quest, donjon, duel, test de niveau).",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.percentilePending",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Ton rang s'affichera à partir de {n} participants.",
+    "proposed": "Ton rang s'affichera à partir de {n} élèves.",
+    "why": "« participants » ici, « élèves » deux lignes plus haut, « candidats » dans app:exam.percentilePending.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.backToSchool.body",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Tu prépares toujours la {current} ? Si tu passes en {next}, ton XP, tes badges et ta série te suivent — et tu retrouveras la {current} quand tu voudras réviser.",
+    "proposed": "Tu prépares toujours la {current} ? Si tu passes en {next}, tes XP, tes badges et ta série te suivent — et tu retrouveras la {current} quand tu voudras réviser.",
+    "why": "« XP » tantôt singulier (ici), tantôt pluriel (« Tes XP », « des XP », « XP gagnés » dans app:dashboard.changeClassHint, app:duel.rewardsHint, app:arena.rankingReward, app:leaderboard.coldStartDesc, app:public.niveau.switchNote, guide:…dashboard.items[1].text…). Aligner sur le pluriel, majoritaire.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.dailyGoalChooseHint",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "L'anneau du tableau de bord suit l'XP que tu gagnes vraiment. Modifiable une fois par jour.",
+    "proposed": "L'anneau du tableau de bord suit les XP que tu gagnes vraiment. Modifiable une fois par jour.",
+    "why": "« XP » tantôt singulier (ici), tantôt pluriel (« Tes XP », « des XP », « XP gagnés » dans app:dashboard.changeClassHint, app:duel.rewardsHint, app:arena.rankingReward, app:leaderboard.coldStartDesc, app:public.niveau.switchNote, guide:…dashboard.items[1].text…). Aligner sur le pluriel, majoritaire.",
+    "sure": true
+  },
+  {
+    "key": "app:settings.deleteDialogWhat",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Tout part avec lui : ta progression, ton XP, tes séries, tes badges, tes duels, et le suivi partagé avec tes parents.",
+    "proposed": "Tout part avec lui : ta progression, tes XP, tes séries, tes badges, tes duels, et le suivi partagé avec tes parents.",
+    "why": "« XP » tantôt singulier (ici), tantôt pluriel (« Tes XP », « des XP », « XP gagnés » dans app:dashboard.changeClassHint, app:duel.rewardsHint, app:arena.rankingReward, app:leaderboard.coldStartDesc, app:public.niveau.switchNote, guide:…dashboard.items[1].text…). Aligner sur le pluriel, majoritaire.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.emailLabel",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Email",
+    "proposed": "E-mail",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.emailLabel",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Email",
+    "proposed": "E-mail",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.colEmail",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Email",
+    "proposed": "E-mail",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:auth.errorInvalidLogin",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Email ou mot de passe incorrect.",
+    "proposed": "E-mail ou mot de passe incorrect.",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:auth.emailSentTitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Confirme ton email",
+    "proposed": "Confirme ton e-mail",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:auth.errorAccountExistsSignup",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Cette adresse a déjà un compte — aucun email n'a été envoyé. Connecte-toi, ou utilise « Mot de passe oublié ? ».",
+    "proposed": "Cette adresse a déjà un compte — aucun e-mail n'a été envoyé. Connecte-toi, ou utilise « Mot de passe oublié ? ».",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:auth.errorMailerDown",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Ton compte est créé, mais l'email de confirmation n'a pas pu partir. Réessaie dans quelques minutes.",
+    "proposed": "Ton compte est créé, mais l'e-mail de confirmation n'a pas pu partir. Réessaie dans quelques minutes.",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:auth.googleCallbackIncomplete",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "La connexion Google n'a pas pu être finalisée. Réessaie — et vérifie que ce compte n'est pas déjà inscrit par email/mot de passe.",
+    "proposed": "La connexion Google n'a pas pu être finalisée. Réessaie — et vérifie que ce compte n'est pas déjà inscrit par e-mail/mot de passe.",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:auth.emailSentSpam",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "📬 Vérifie aussi tes spams si tu ne vois pas l'email dans ta boîte principale.",
+    "proposed": "📬 Vérifie aussi tes spams si tu ne vois pas l'e-mail dans ta boîte principale.",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:auth.emailSentEdit",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "← Modifier l'adresse email",
+    "proposed": "← Modifier l'adresse e-mail",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:auth.emailSentResend",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Renvoyer l'email",
+    "proposed": "Renvoyer l'e-mail",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:auth.forgotSubtitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Saisis ton email : on t'envoie un lien pour en choisir un nouveau.",
+    "proposed": "Saisis ton e-mail : on t'envoie un lien pour en choisir un nouveau.",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:auth.emailSentResendDone",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Email renvoyé — vérifie ta boîte (et tes spams).",
+    "proposed": "E-mail renvoyé — vérifie ta boîte (et tes spams).",
+    "why": "Graphie flottante : « Adresse e-mail » (app:settings.email, app:settings.deleteConfirmLabel, app:ai.consentNotSent) contre « Email » / « l'email » ici. Une seule graphie : « e-mail ».",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.dailyQuests",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Quêtes Quotidiennes",
+    "proposed": "Quêtes quotidiennes",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. « boss » est d'ailleurs en minuscule dans app:dashboard.questTypes.beat_2_bosses.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.weeklyQuests",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Quêtes Hebdomadaires",
+    "proposed": "Quêtes hebdomadaires",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. « boss » est d'ailleurs en minuscule dans app:dashboard.questTypes.beat_2_bosses.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.badgesTitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Badges du Héros",
+    "proposed": "Badges du héros",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. « boss » est d'ailleurs en minuscule dans app:dashboard.questTypes.beat_2_bosses.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.radarTitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Radar de Réussite",
+    "proposed": "Radar de réussite",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. « boss » est d'ailleurs en minuscule dans app:dashboard.questTypes.beat_2_bosses.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossFight",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "⚔️ Combat de Boss",
+    "proposed": "⚔️ Combat de boss",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. « boss » est d'ailleurs en minuscule dans app:dashboard.questTypes.beat_2_bosses.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossRankCritical",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "☄️ Coup critique — le Boss est à terre !",
+    "proposed": "☄️ Coup critique — le boss est à terre !",
+    "why": "« Boss » / « boss » : casse flottante (minuscule dans les quêtes et les étoiles).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.first_quest.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Première Quête",
+    "proposed": "Première quête",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. Dans la même famille, cinq badges sont déjà écrits à la française (« Premier sceau », « Matière d'élite », « Classe couverte », « Devoirs de synthèse », « Révisions de mai »).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.streak_7.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Flamme de 7 Jours",
+    "proposed": "Flamme de 7 jours",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. Dans la même famille, cinq badges sont déjà écrits à la française (« Premier sceau », « Matière d'élite », « Classe couverte », « Devoirs de synthèse », « Révisions de mai »).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.streak_30.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Flamme Légendaire",
+    "proposed": "Flamme légendaire",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. Dans la même famille, cinq badges sont déjà écrits à la française (« Premier sceau », « Matière d'élite », « Classe couverte », « Devoirs de synthèse », « Révisions de mai »).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.perfect_score.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Score Parfait",
+    "proposed": "Score parfait",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. Dans la même famille, cinq badges sont déjà écrits à la française (« Premier sceau », « Matière d'élite », « Classe couverte », « Devoirs de synthèse », « Révisions de mai »).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.speed_demon.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Démon de Vitesse",
+    "proposed": "Démon de vitesse",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. Dans la même famille, cinq badges sont déjà écrits à la française (« Premier sceau », « Matière d'élite », « Classe couverte », « Devoirs de synthèse », « Révisions de mai »).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.math_blitz.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Foudre de Calcul",
+    "proposed": "Foudre de calcul",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. Dans la même famille, cinq badges sont déjà écrits à la française (« Premier sceau », « Matière d'élite », « Classe couverte », « Devoirs de synthèse », « Révisions de mai »).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.math_master.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Maître des Maths",
+    "proposed": "Maître des maths",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. Dans la même famille, cinq badges sont déjà écrits à la française (« Premier sceau », « Matière d'élite », « Classe couverte », « Devoirs de synthèse », « Révisions de mai »).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.boss_slayer.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Tueur de Boss",
+    "proposed": "Tueur de boss",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. Dans la même famille, cinq badges sont déjà écrits à la française (« Premier sceau », « Matière d'élite », « Classe couverte », « Devoirs de synthèse », « Révisions de mai »).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.rich_kid.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Riche Héritier",
+    "proposed": "Riche héritier",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. Dans la même famille, cinq badges sont déjà écrits à la française (« Premier sceau », « Matière d'élite », « Classe couverte », « Devoirs de synthèse », « Révisions de mai »).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.league_podium.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Podium de Ligue",
+    "proposed": "Podium de ligue",
+    "why": "Majuscule à chaque mot (usage anglais) : en français seule l'initiale du titre la prend. Dans la même famille, cinq badges sont déjà écrits à la française (« Premier sceau », « Matière d'élite », « Classe couverte », « Devoirs de synthèse », « Révisions de mai »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleKicker",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Espace Famille",
+    "proposed": "Espace famille",
+    "why": "Majuscule abusive au second mot.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.familyDesc.ib",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Le Baccalauréat International arrive bientôt.",
+    "proposed": "Le Baccalauréat international arrive bientôt.",
+    "why": "Majuscule abusive à l'adjectif ; app:discover.families.ib écrit « Bac international ».",
+    "sure": true
+  },
+  {
+    "key": "app:settings.avatarAction",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Choisir dans la Boutique",
+    "proposed": "Choisir dans la boutique",
+    "why": "« Boutique » / « boutique » (app:explain.coins) : nom commun, minuscule.",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.premiumTitle",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Fonctionnalité Premium",
+    "proposed": "Accès réservé",
+    "why": "Mention payante bannie en phase gratuite (charte §1). Surface dormante ou interne : à corriger avant tout réveil. « Premium ».",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.premiumDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "L'accès premium se débloque par parcours Concours, accordé par l'administrateur (pas d'abonnement mensuel). Contacte-le pour débloquer ton parcours.",
+    "proposed": "L'accès à un parcours Concours est accordé par l'administrateur. Contacte-le pour débloquer ton parcours.",
+    "why": "Mention payante bannie en phase gratuite (charte §1). Surface dormante ou interne : à corriger avant tout réveil. « accès premium », « abonnement mensuel ».",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.purchase",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Achat",
+    "proposed": "Attribution",
+    "why": "Mention payante bannie en phase gratuite (charte §1). Surface dormante ou interne : à corriger avant tout réveil. « Achat » (source d'un accès).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.adminDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Accorde ou révoque l'accès premium parcours par parcours.",
+    "proposed": "Accorde ou révoque l'accès, parcours par parcours.",
+    "why": "Mention payante bannie en phase gratuite (charte §1). Surface dormante ou interne : à corriger avant tout réveil. « accès premium ».",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.desc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Teste gratuitement toutes les fonctionnalités premium en tant que bêta testeur.",
+    "proposed": "Teste toutes les fonctionnalités en avant-première, en tant que bêta-testeur.",
+    "why": "Mention payante bannie en phase gratuite (charte §1). Surface dormante ou interne : à corriger avant tout réveil. « fonctionnalités premium » ; trait d'union à « bêta-testeur ».",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.approvedDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Félicitations ! Ton accès premium gratuit est activé.",
+    "proposed": "Félicitations ! Ton accès bêta est activé.",
+    "why": "Mention payante bannie en phase gratuite (charte §1). Surface dormante ou interne : à corriger avant tout réveil. « accès premium gratuit ».",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.adminDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Approuve ou refuse les demandes d'accès premium gratuit.",
+    "proposed": "Approuve ou refuse les demandes d'accès bêta.",
+    "why": "Mention payante bannie en phase gratuite (charte §1). Surface dormante ou interne : à corriger avant tout réveil. « accès premium gratuit » (écran admin).",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.approveOk",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Demande approuvée — accès premium activé.",
+    "proposed": "Demande approuvée — accès bêta activé.",
+    "why": "Mention payante bannie en phase gratuite (charte §1). Surface dormante ou interne : à corriger avant tout réveil. « accès premium » (écran admin).",
+    "sure": true
+  },
+  {
+    "key": "app:layout.subscriptions",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Abonnements",
+    "proposed": "Accès parcours",
+    "why": "Mention payante bannie en phase gratuite (charte §1). Surface dormante ou interne : à corriger avant tout réveil. « Abonnements » dans le menu admin ; l'écran lui-même s'intitule « Gestion des accès parcours ».",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.shopBuy",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "payant",
+    "current": "Acheter",
+    "proposed": "Obtenir",
+    "why": "« Acheter » / « Achat impossible » (app:dashboard.purchaseFailed) : il s'agit de pièces du jeu, pas d'argent, mais un parent lisant « Acheter » sur l'écran de son enfant peut s'y tromper. À arbitrer.",
+    "sure": false
+  },
+  {
+    "key": "app:ai.sectionDesc",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "payant",
+    "current": "Branchez votre propre clé d'API : l'application ne vous facture rien, vous payez directement votre fournisseur.",
+    "proposed": "Branchez votre propre clé d'API : l'application ne vous facture rien, le coût éventuel est réglé directement à votre fournisseur.",
+    "why": "Surface IA dormante : « vous payez », « préférez une offre payante » (app:ai.consentProvider), « Vous payez pour du travail jeté » (app:ai.adviceBody). Mentions exactes mais contraires à la lettre de l'interdit ; à arbitrer avant ouverture.",
+    "sure": false
+  },
+  {
+    "key": "app:contentReport.resolve",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Résolu",
+    "proposed": "Résoudre",
+    "why": "Bouton d'action au participe (« Résolu ») à côté de son jumeau à l'infinitif (« Rejeter ») ; « Résolu » est déjà le libellé du statut (écran admin).",
+    "sure": true
+  },
+  {
+    "key": "app:bugReport.resolve",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Résolu",
+    "proposed": "Résoudre",
+    "why": "Bouton d'action au participe (« Résolu ») à côté de son jumeau à l'infinitif (« Rejeter ») ; « Résolu » est déjà le libellé du statut (écran admin).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.badgeEarnedOn",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Obtenu",
+    "proposed": "Obtenu le",
+    "why": "Libellé apparemment suivi d'une date : « Obtenu 12/03 » ; progress:progress.seal.earnedOn écrit « obtenu le {date} ».",
+    "sure": false
+  },
+  {
+    "key": "app:discover.subtitle",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Choisis ta voie : survole un programme, puis clique pour explorer.",
+    "proposed": "Choisis ta voie : touche un programme pour l'explorer.",
+    "why": "« survole… puis clique » : gestes de souris, sur une application surtout utilisée au téléphone (le guide dit partout « touche »).",
+    "sure": false
+  },
+  {
+    "key": "invite:cta",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Inviter mon parent",
+    "proposed": "Inviter mes parents",
+    "why": "« ton parent » (invite:*, app:settings.allianceHint, app:dashboard.familyGoalHint, guide settings) / « tes parents » (app:tutor.offBody, app:tutor.keyIssueBody, app:tutor.escalation.parentDigest, app:settings.deleteDialogWhat). « Mon parent » au singulier n'est pas naturel pour un enfant.",
+    "sure": false
+  }
+]

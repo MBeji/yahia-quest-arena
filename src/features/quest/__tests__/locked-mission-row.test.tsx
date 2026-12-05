@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { shown } from "@/__tests__/shown";
 import React from "react";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -43,9 +44,9 @@ describe("LockedMissionRow — une mission fermée dit pourquoi", () => {
   it("est un bouton qui s'annonce, et non une ligne muette", () => {
     renderRow("q1");
     const row = screen.getByRole("button", {
-      name: "Mission fermée : Les fractions ⭐⭐. Touche pour savoir pourquoi.",
+      name: "Mission fermée\u00a0: Les fractions ⭐⭐. Touche pour savoir pourquoi.",
     });
-    expect(row).toHaveTextContent(frGuide.guide.locked.why);
+    expect(row).toHaveTextContent(shown(frGuide.guide.locked.why));
     expect(row).not.toHaveTextContent("—");
   });
 
@@ -53,7 +54,7 @@ describe("LockedMissionRow — une mission fermée dit pourquoi", () => {
     renderRow("q1");
     fireEvent.click(screen.getByTestId("locked-mission-e2"));
     const explainer = await screen.findByTestId("locked-mission-explainer");
-    expect(explainer).toHaveTextContent(frGuide.guide.locked.title);
+    expect(explainer).toHaveTextContent(shown(frGuide.guide.locked.title));
     expect(explainer).toHaveTextContent("80 %");
     expect(screen.getByTestId("chapter-steps")).toBeInTheDocument();
     expect(document.querySelector('a[href="/chapitre/$chapterId"]')).not.toBeNull();

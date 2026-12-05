@@ -75,7 +75,7 @@ describe("FrontierCard — « prêt à apprendre »", () => {
 
   it("R-14 : montre la RAISON de la proposition — combien de portes elle ouvre", () => {
     render(<FrontierCard rows={[row({ unlocks: 3 })]} />);
-    expect(screen.getByText(/ouvre 3 suites/)).toBeInTheDocument();
+    expect(screen.getByText(/suites ouvertes : 3/)).toBeInTheDocument();
   });
 
   it("une compétence qui n'ouvre rien n'est pas présentée comme un échec", () => {

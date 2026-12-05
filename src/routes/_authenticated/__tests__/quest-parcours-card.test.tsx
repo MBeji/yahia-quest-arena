@@ -185,7 +185,7 @@ describe("quête — carte de classe d'un élève sans parcours (é38 lot 2)", (
     );
     expect(setCurrentParcours).toHaveBeenCalledWith({ data: { parcoursId: "ecole-9eme" } });
     expect(claimWelcomePack).toHaveBeenCalledTimes(1);
-    expect(toastSuccess).toHaveBeenCalledWith("C'est parti ! +50 pièces de bienvenue");
+    expect(toastSuccess).toHaveBeenCalledWith("C'est parti\u00a0! +50 pièces de bienvenue");
     // Le rôle relu ferme la porte de l'assistant pour de bon ; le tableau de bord
     // et le sélecteur de parcours voient la classe neuve.
     for (const key of ["dashboard", "me-role", "me-parcours"]) {
@@ -200,7 +200,7 @@ describe("quête — carte de classe d'un élève sans parcours (é38 lot 2)", (
     claimWelcomePack.mockResolvedValue({ granted: false, coins: 0 });
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: "Choisir" }));
-    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith("C'est parti !"));
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith("C'est parti\u00a0!"));
   });
 
   it("un pack de bienvenue en échec ne défait pas le choix de la classe", async () => {
@@ -208,7 +208,7 @@ describe("quête — carte de classe d'un élève sans parcours (é38 lot 2)", (
     renderPage();
     fireEvent.click(await screen.findByRole("button", { name: "Choisir" }));
 
-    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith("C'est parti !"));
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith("C'est parti\u00a0!"));
     expect(trackProductEvent).toHaveBeenCalledTimes(1);
     expect(toastError).not.toHaveBeenCalled();
     expect(card()).toBeNull();

@@ -151,7 +151,7 @@ describe("CompetencyMapPanel", () => {
   it("invite au lieu de reprocher quand la carte est vide", () => {
     render(<CompetencyMapPanel map={[]} blockers={[]} blockedSlug={null} />);
     expect(
-      screen.getByText("Joue quelques exercices et ta carte de compétences s'allumera ici."),
+      screen.getByText("Joue quelques missions et ta carte de compétences s'allumera ici."),
     ).toBeInTheDocument();
     expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
   });
