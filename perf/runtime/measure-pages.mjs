@@ -13,7 +13,7 @@
  *
  * Usage :
  *   node perf/runtime/measure-pages.mjs --base https://www.na9ranal3ab.tn \
- *     --page accueil=/ --page cours=/chapitre/<id> [--runs 3] [--json out.json]
+ *     --page accueil=/ --page cours=/chapitre/<id> [--runs 3] [--locale ar] [--json out.json]
  *
  * Lecture seule : des GET, avec un User-Agent de navigateur, espacés (`--pause`, 2 s par
  * défaut). Sur la prod, peu de pages et peu de passes — c'est un site réel.
@@ -57,7 +57,7 @@ const kindOf = (mimeType, url) => {
 export async function loadOnce(
   browser,
   url,
-  { throttle = true, settleMs = 1500, block = null, ignore = null } = {},
+  { throttle = true, settleMs = 1500, block = null, ignore = null, locale = "fr" } = {},
 ) {
   const context = await browser.newContext({
     viewport: PHONE_PROFILE.viewport,
@@ -65,8 +65,15 @@ export async function loadOnce(
     deviceScaleFactor: 2,
     isMobile: true,
     hasTouch: true,
-    locale: "fr-FR",
+    locale: locale === "ar" ? "ar-TN" : "fr-FR",
   });
+  // La langue de l'interface se choisit par cookie (`LOCALE_COOKIE`, src/lib/i18n/context.ts) :
+  // c'est lui que le rendu serveur lit, et la variante arabe charge ses propres polices.
+  if (locale !== "fr") {
+    await context.addCookies([
+      { name: "xp-scholars-locale", value: locale, url: new URL(url).origin },
+    ]);
+  }
   const page = await context.newPage();
   // `block(url)` : refuser certaines requêtes (expérience « et sans tel script ? », ou
   // herméticité d'une mesure locale : aucun tiers, aucune base).
@@ -109,6 +116,17 @@ export async function loadOnce(
 
   await page.addInitScript(() => {
     window.__lcp = null;
+    // CLS : somme des décalages hors geste récent (définition web-vitals, sans fenêtrage —
+    // un majorant sur une page courte). TBT : part au-delà de 50 ms de chaque tâche longue.
+    window.__cls = 0;
+    window.__longTasks = [];
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
+    }).observe({ type: "layout-shift", buffered: true });
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries())
+        window.__longTasks.push({ start: e.startTime, duration: e.duration });
+    }).observe({ type: "longtask", buffered: true });
     new PerformanceObserver((list) => {
       const entries = list.getEntries();
       const last = entries[entries.length - 1];
@@ -136,6 +154,12 @@ export async function loadOnce(
       load: nav.loadEventEnd,
       fcp: fcp ? fcp.startTime : null,
       lcp: window.__lcp,
+      cls: window.__cls,
+      // TBT au sens Lighthouse : tâches longues après le FCP, jusqu'à la fin de la fenêtre
+      // d'observation (chargement + `settleMs`) — l'hydratation y est comprise.
+      tbt: window.__longTasks
+        .filter((t) => !fcp || t.start + t.duration > fcp.startTime)
+        .reduce((n, t) => n + Math.max(0, t.duration - 50), 0),
     };
   });
   await context.close();
@@ -153,6 +177,8 @@ export async function loadOnce(
     fcp: timing.fcp,
     lcp: timing.lcp?.time ?? null,
     lcpElement: timing.lcp ? `${timing.lcp.tag} « ${timing.lcp.text} »` : null,
+    cls: timing.cls,
+    tbt: timing.tbt,
     domContentLoaded: timing.domContentLoaded,
     load: timing.load,
     requests: all.length,
@@ -173,6 +199,8 @@ const NUMERIC = [
   "requestToFirstByte",
   "fcp",
   "lcp",
+  "cls",
+  "tbt",
   "domContentLoaded",
   "load",
   "requests",
@@ -219,12 +247,12 @@ const ms = (n) => (n == null ? "—" : String(Math.round(n)));
 
 export function toMarkdown(rows) {
   const lines = [
-    "| Page | TTFB (ms) | FCP (ms) | LCP (ms) | Transféré (Ko) | Requêtes | HTML br / brut (Ko) | JS (Ko) | CSS (Ko) | Polices (Ko) | Élément LCP |",
-    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+    "| Page | TTFB (ms) | FCP (ms) | LCP (ms) | CLS | TBT (ms) | Transféré (Ko) | Requêtes | HTML br / brut (Ko) | JS (Ko) | CSS (Ko) | Polices (Ko) | Élément LCP |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
   ];
   for (const { name, median: m } of rows) {
     lines.push(
-      `| ${name} | ${ms(m.ttfb)} | ${ms(m.fcp)} | ${ms(m.lcp)} | ${kb(m.transferred)} | ${m.requests} | ${kb(m.htmlEncoded)} / ${kb(m.htmlDecoded)} | ${kb(m.js)} | ${kb(m.css)} | ${kb(m.font)} | ${m.lcpElement ?? "—"} |`,
+      `| ${name} | ${ms(m.ttfb)} | ${ms(m.fcp)} | ${ms(m.lcp)} | ${m.cls == null ? "—" : m.cls.toFixed(3)} | ${ms(m.tbt)} | ${kb(m.transferred)} | ${m.requests} | ${kb(m.htmlEncoded)} / ${kb(m.htmlDecoded)} | ${kb(m.js)} | ${kb(m.css)} | ${kb(m.font)} | ${m.lcpElement ?? "—"} |`,
     );
   }
   return lines.join("\n");
@@ -249,6 +277,7 @@ async function main() {
   const runs = Number(take("--runs")[0] ?? 3);
   const pauseMs = Number(take("--pause")[0] ?? 2000);
   const throttle = !args.includes("--no-throttle");
+  const locale = take("--locale")[0] ?? "fr";
   const browser = await launchChromium();
   const rows = [];
   try {
@@ -257,6 +286,7 @@ async function main() {
         runs,
         pauseMs,
         throttle,
+        locale,
       });
       rows.push({ name, path, ...measured });
       console.error(`✓ ${name} ${path}`);
@@ -279,7 +309,7 @@ async function main() {
   if (jsonPath) {
     await writeFile(
       jsonPath,
-      JSON.stringify({ base, throttle, runs, profile: PHONE_PROFILE, rows }, null, 2),
+      JSON.stringify({ base, throttle, locale, runs, profile: PHONE_PROFILE, rows }, null, 2),
     );
   }
 }
