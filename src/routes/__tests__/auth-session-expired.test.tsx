@@ -71,7 +71,7 @@ function submitSignup(email = "hero@example.com") {
   fireEvent.change(screen.getByPlaceholderText(/Prénom ou pseudo/), {
     target: { value: "Hero" },
   });
-  fireEvent.change(screen.getByPlaceholderText("Email"), { target: { value: email } });
+  fireEvent.change(screen.getByPlaceholderText("E-mail"), { target: { value: email } });
   fireEvent.change(screen.getByPlaceholderText(/Mot de passe/), {
     target: { value: "motdepasse123" },
   });
@@ -80,7 +80,7 @@ function submitSignup(email = "hero@example.com") {
 
 /** Fill the login form and submit it. */
 function submitLogin(email = "a@example.com") {
-  fireEvent.change(screen.getByPlaceholderText("Email"), { target: { value: email } });
+  fireEvent.change(screen.getByPlaceholderText("E-mail"), { target: { value: email } });
   fireEvent.change(screen.getByPlaceholderText(/Mot de passe/), {
     target: { value: "motdepasse123" },
   });

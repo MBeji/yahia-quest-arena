@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { shown } from "@/__tests__/shown";
 import { parentTranslations } from "@/lib/i18n/parent";
 import type { StudentExamSummary } from "../parent-report.schemas";
 
@@ -49,10 +50,10 @@ describe("ExamSection — étude 08 lot 1 (US-5)", () => {
   it("aucun examen rendu mais des examens ouverts : une phrase, pas un tableau vide", () => {
     render(<ExamSection summary={summary({ exams: [], openExams: 2 })} />);
     const fr = parentTranslations("fr").parentReport;
-    expect(screen.getByTestId("report-exams-empty")).toHaveTextContent(fr.examsNone);
+    expect(screen.getByTestId("report-exams-empty")).toHaveTextContent(shown(fr.examsNone));
     expect(screen.queryByTestId("report-exam")).not.toBeInTheDocument();
     // L'encart « à son rythme » n'accompagne qu'un résultat.
-    expect(screen.queryByText(fr.examsHint)).not.toBeInTheDocument();
+    expect(screen.queryByText(shown(fr.examsHint))).not.toBeInTheDocument();
   });
 
   it("⭐ affiche la note sur 20, les points et le percentile d'un examen rendu", () => {
@@ -60,7 +61,7 @@ describe("ExamSection — étude 08 lot 1 (US-5)", () => {
     const row = within(screen.getByTestId("report-exam"));
     expect(row.getByText("Concours blanc 9ᵉ — session 1")).toBeInTheDocument();
     expect(row.getByText(`${LRI}16.00 / 20${PDI}`)).toBeInTheDocument();
-    expect(row.getByText(`${LRI}120 / 150${PDI} points`)).toBeInTheDocument();
+    expect(row.getByText(`Points : ${LRI}120 / 150${PDI}`)).toBeInTheDocument();
     expect(row.getByText("Mieux que 65 % des 42 candidats.")).toBeInTheDocument();
   });
 
@@ -86,7 +87,9 @@ describe("ExamSection — étude 08 lot 1 (US-5)", () => {
 
   it("rappelle qu'un examen blanc est un entraînement — jamais un classement d'enfants", () => {
     render(<ExamSection summary={summary()} />);
-    expect(screen.getByText(parentTranslations("fr").parentReport.examsHint)).toBeInTheDocument();
+    expect(
+      screen.getByText(shown(parentTranslations("fr").parentReport.examsHint)),
+    ).toBeInTheDocument();
   });
 
   it("plusieurs examens : une ligne chacun", () => {
@@ -113,7 +116,9 @@ describe("ExamSection — étude 08 lot 1 (US-5)", () => {
     const row = within(screen.getByTestId("report-exam"));
     const points = row.getByText(`${LRI}120 / 150${PDI} نقطة`);
     expect(points.childNodes).toHaveLength(1);
-    const rank = row.getByText(ar.examsPercentile.replace("{pct}", "65").replace("{n}", "42"));
+    const rank = row.getByText(
+      shown(ar.examsPercentile.replace("{pct}", "65").replace("{n}", "42")),
+    );
     expect(rank.childNodes).toHaveLength(1);
     expect(row.getByText("امتحان تجريبي — الدورة 1")).toHaveAttribute("dir", "auto");
   });

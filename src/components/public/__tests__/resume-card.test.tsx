@@ -225,7 +225,7 @@ describe("rendu serveur et hydratation", () => {
     // Le serveur ne connaît pas le stockage — même quand ce test, lui, le remplit.
     const html = renderToString(<PublicLanding />);
     expect(html).not.toContain("resume-card");
-    expect(html).toContain("100 % gratuit");
+    expect(html).toContain("100\u00a0% gratuit");
 
     const host = document.createElement("div");
     host.innerHTML = html;
