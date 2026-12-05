@@ -204,7 +204,7 @@ describe("PlacementSummary", () => {
       },
     });
     expect(screen.getByTestId("placement-scope-line")).toHaveTextContent(
-      "jusqu'à « Thalès » — 3 chapitres sur 6",
+      "jusqu'à « Thalès » — chapitre 3 sur 6",
     );
     const upcoming = screen.getByTestId("placement-upcoming");
     expect(upcoming).toHaveTextContent("Statistiques");
@@ -226,7 +226,7 @@ describe("PlacementSummary", () => {
   it("le parent a sa suite : le suivi, et le compte de son enfant", () => {
     mount({ bilan: { ...bilan, audience: "parent" } });
     expect(screen.getByTestId("placement-invite-parent")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Découvrir le suivi parent" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Découvrir le suivi parental" })).toHaveAttribute(
       "href",
       "/suivi",
     );

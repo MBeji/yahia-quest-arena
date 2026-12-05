@@ -102,11 +102,11 @@ describe("SubjectHub — étoiles et sceaux (é34)", () => {
     expect(screen.getByTestId("seal-current")).toHaveTextContent("Sceau ⭐");
     // La SEULE fraction de l'étude, et elle nomme ce qui l'a fait bouger.
     expect(screen.getByTestId("seal-next")).toHaveTextContent(
-      "Prochain sceau ⭐⭐ : 12/20 chapitres prêts, dont 1 nouveaux",
+      "Prochain sceau ⭐⭐ : 12/20 chapitres prêts (nouveaux : 1)",
     );
     // R-10 : des compteurs qui montent, jamais un pourcentage.
     const effort = screen.getByTestId("subject-effort");
-    expect(effort).toHaveTextContent("26 missions réussies");
+    expect(effort).toHaveTextContent("Missions réussies : 26");
     expect(effort).toHaveTextContent("1540 XP");
     expect(effort.textContent).not.toMatch(/%/);
   });

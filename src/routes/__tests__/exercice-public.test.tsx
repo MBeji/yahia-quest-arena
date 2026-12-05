@@ -388,7 +388,7 @@ describe("entraînement public — la valeur de la mission dans l'invitation (é
   it("une mission à 40 XP promet « jusqu'à 40 XP » — un gain futur, jamais une perte", () => {
     const { container } = renderFooter(40);
 
-    expect(container.textContent).toContain("jusqu’à 40 XP");
+    expect(container.textContent).toContain("jusqu'à 40 XP");
     expect(container.textContent).not.toMatch(/perdu|perdre|ne sont pas conservés/i);
   });
 
@@ -408,7 +408,7 @@ describe("entraînement public — la valeur de la mission dans l'invitation (é
   it("le chiffre est celui de la mission, rien d'autre", () => {
     const { container } = renderFooter(125);
 
-    expect(container.textContent).toContain("jusqu’à 125 XP");
+    expect(container.textContent).toContain("jusqu'à 125 XP");
   });
 
   it("un connecté ne lit aucune invitation — il garde le lien vers la quête", () => {
@@ -416,7 +416,7 @@ describe("entraînement public — la valeur de la mission dans l'invitation (é
     const { container } = renderFooter(40);
 
     expect(container.querySelector('a[href="/signup"]')).toBeNull();
-    expect(container.textContent).not.toContain("jusqu’à 40 XP");
+    expect(container.textContent).not.toContain("jusqu'à 40 XP");
     expect(container.querySelector('a[href="/quest/$exerciseId"]')).not.toBeNull();
   });
 

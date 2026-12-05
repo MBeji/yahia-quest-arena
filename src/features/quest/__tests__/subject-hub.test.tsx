@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { shown } from "@/__tests__/shown";
 import React from "react";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -271,7 +272,7 @@ describe("SubjectHub", () => {
       />,
     );
     expect(screen.getByTestId("hub-unrestricted")).toHaveTextContent(
-      frPublic.subject.unrestrictedBanner,
+      shown(frPublic.subject.unrestrictedBanner),
     );
     rerender(
       <SubjectHub

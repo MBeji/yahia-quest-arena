@@ -73,7 +73,7 @@ function submitSignup(email = "hero@example.com") {
   fireEvent.change(screen.getByPlaceholderText(/Prénom ou pseudo/), {
     target: { value: "Hero" },
   });
-  fireEvent.change(screen.getByPlaceholderText("Email"), { target: { value: email } });
+  fireEvent.change(screen.getByPlaceholderText("E-mail"), { target: { value: email } });
   fireEvent.change(screen.getByPlaceholderText(/Mot de passe/), {
     target: { value: "motdepasse123" },
   });
@@ -82,7 +82,7 @@ function submitSignup(email = "hero@example.com") {
 
 /** Fill the login form and submit it. */
 function submitLogin(email = "a@example.com") {
-  fireEvent.change(screen.getByPlaceholderText("Email"), { target: { value: email } });
+  fireEvent.change(screen.getByPlaceholderText("E-mail"), { target: { value: email } });
   fireEvent.change(screen.getByPlaceholderText(/Mot de passe/), {
     target: { value: "motdepasse123" },
   });
@@ -109,7 +109,7 @@ describe("AuthPage — confirmation e-mail", () => {
     submitSignup();
 
     expect(await screen.findByText(/Cette adresse a déjà un compte/)).toBeInTheDocument();
-    expect(screen.queryByText(/Confirme ton email/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Confirme ton e-mail/)).not.toBeInTheDocument();
   });
 
   it("a genuinely new account: shows the interstitial and can ask for the mail again", async () => {
@@ -121,15 +121,15 @@ describe("AuthPage — confirmation e-mail", () => {
     render(<AuthPage />);
     submitSignup("nouveau@example.com");
 
-    expect(await screen.findByText(/Confirme ton email/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Renvoyer l'email/ }));
+    expect(await screen.findByText(/Confirme ton e-mail/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Renvoyer l'e-mail/ }));
 
     await waitFor(() =>
       expect(mockResend).toHaveBeenCalledWith(
         expect.objectContaining({ type: "signup", email: "nouveau@example.com" }),
       ),
     );
-    expect(await screen.findByText(/Email renvoyé/)).toBeInTheDocument();
+    expect(await screen.findByText(/E-mail renvoyé/)).toBeInTheDocument();
     // The button then mirrors GoTrue's own cooldown rather than inviting a doomed retry.
     expect(screen.getByRole("button", { name: /Renvoyer dans 60 s/ })).toBeDisabled();
   });
@@ -152,7 +152,7 @@ describe("AuthPage — confirmation e-mail", () => {
     mockResend.mockResolvedValue({ error: null });
     render(<AuthPage />);
 
-    fireEvent.change(screen.getByPlaceholderText("Email"), {
+    fireEvent.change(screen.getByPlaceholderText("E-mail"), {
       target: { value: "attente@example.com" },
     });
     fireEvent.change(screen.getByPlaceholderText(/Mot de passe/), {
@@ -160,7 +160,7 @@ describe("AuthPage — confirmation e-mail", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: /Se connecter/ }));
 
-    const resendBtn = await screen.findByRole("button", { name: /Renvoyer l'email/ });
+    const resendBtn = await screen.findByRole("button", { name: /Renvoyer l'e-mail/ });
     fireEvent.click(resendBtn);
     await waitFor(() =>
       expect(mockResend).toHaveBeenCalledWith(
@@ -262,7 +262,7 @@ describe("AuthPage — les événements du tunnel (é38 lot 0)", () => {
   });
 
   function fillLogin() {
-    fireEvent.change(screen.getByPlaceholderText("Email"), { target: { value: "a@example.com" } });
+    fireEvent.change(screen.getByPlaceholderText("E-mail"), { target: { value: "a@example.com" } });
     fireEvent.change(screen.getByPlaceholderText(/Mot de passe/), {
       target: { value: "motdepasse123" },
     });
@@ -338,7 +338,7 @@ describe("AuthPage — les événements du tunnel (é38 lot 0)", () => {
     render(<AuthPage />);
     fillLogin();
 
-    await screen.findByText(/Email ou mot de passe incorrect/);
+    await screen.findByText(/E-mail ou mot de passe incorrect/);
     expect(trackProductEvent).not.toHaveBeenCalled();
   });
 
@@ -479,7 +479,7 @@ describe("AuthPage — le retour au point de départ (é38 lot 1)", () => {
     render(<AuthPage />);
     submitSignup();
 
-    await screen.findByText(/Confirme ton email/);
+    await screen.findByText(/Confirme ton e-mail/);
     expect(peekReturnTo()).toBe("/chapitre/c1");
     expect(mockReplace).not.toHaveBeenCalled();
   });
@@ -588,7 +588,7 @@ describe("AuthPage — le retour au point de départ (é38 lot 1)", () => {
         }),
       ),
     );
-    fireEvent.click(await screen.findByRole("button", { name: /Renvoyer l'email/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Renvoyer l'e-mail/ }));
     await waitFor(() =>
       expect(mockResend).toHaveBeenCalledWith(
         expect.objectContaining({

@@ -2,6 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { shown } from "@/__tests__/shown";
 import { fr } from "@/lib/i18n/fr";
 import { ar } from "@/lib/i18n/ar";
 import { parentTranslations } from "@/lib/i18n/parent";
@@ -83,7 +84,7 @@ describe("ParentDigestCard — étude 08 lot 2", () => {
   it("navigateur sans push : la marche à suivre, et aucun contrôle mort", () => {
     push("unsupported");
     renderCard();
-    expect(screen.getByText(frP.digestUnsupported)).toBeInTheDocument();
+    expect(screen.getByText(shown(frP.digestUnsupported))).toBeInTheDocument();
     expect(screen.queryByRole("switch")).not.toBeInTheDocument();
     expect(getPref).not.toHaveBeenCalled();
   });
@@ -94,8 +95,8 @@ describe("ParentDigestCard — étude 08 lot 2", () => {
     const control = await digestSwitch();
     await waitFor(() => expect(control).toBeEnabled());
     expect(control).toHaveAttribute("aria-checked", "false");
-    expect(screen.getByText(frP.digestDesc)).toBeInTheDocument();
-    expect(screen.getByText(frP.digestLockNote)).toBeInTheDocument();
+    expect(screen.getByText(shown(frP.digestDesc))).toBeInTheDocument();
+    expect(screen.getByText(shown(frP.digestLockNote))).toBeInTheDocument();
   });
 
   it("un clic demande le résumé, et le dit", async () => {
@@ -144,7 +145,7 @@ describe("ParentDigestCard — étude 08 lot 2", () => {
     const control = await digestSwitch();
     await waitFor(() => expect(control).toHaveAttribute("aria-checked", "true"));
     // Demandé ailleurs, mais pas de canal ICI : on le dit.
-    expect(screen.getByText(frP.digestOtherDevice)).toBeInTheDocument();
+    expect(screen.getByText(shown(frP.digestOtherDevice))).toBeInTheDocument();
 
     await userEvent.click(control);
 
@@ -157,8 +158,8 @@ describe("ParentDigestCard — étude 08 lot 2", () => {
     push("denied");
     renderCard();
     const control = await digestSwitch();
-    expect(screen.getByText(frP.digestBlocked)).toBeInTheDocument();
-    expect(screen.queryByText(fr.pushNotifications.blocked)).not.toBeInTheDocument();
+    expect(screen.getByText(shown(frP.digestBlocked))).toBeInTheDocument();
+    expect(screen.queryByText(shown(fr.pushNotifications.blocked))).not.toBeInTheDocument();
     await waitFor(() => expect(getPref).toHaveBeenCalled());
     expect(control).toBeDisabled();
   });
@@ -188,14 +189,14 @@ describe("ParentDigestCard — étude 08 lot 2", () => {
     push("granted");
     renderCard(false);
     await digestSwitch();
-    expect(screen.getByText(frP.digestNoChild)).toBeInTheDocument();
+    expect(screen.getByText(shown(frP.digestNoChild))).toBeInTheDocument();
   });
 
   it("parent avec enfant lié : pas de mention superflue", async () => {
     push("granted");
     renderCard(true);
     await digestSwitch();
-    expect(screen.queryByText(frP.digestNoChild)).not.toBeInTheDocument();
+    expect(screen.queryByText(shown(frP.digestNoChild))).not.toBeInTheDocument();
   });
 
   it("RTL : la carte se lit en arabe, chaque phrase d'un seul tenant", async () => {
@@ -208,9 +209,9 @@ describe("ParentDigestCard — étude 08 lot 2", () => {
       expect(control).toBeInTheDocument();
       // Un seul nœud de texte par phrase : rien que le bidi puisse réordonner.
       for (const text of [arP.digestDesc, arP.digestLockNote, arP.digestNoChild]) {
-        expect(screen.getByText(text).childNodes).toHaveLength(1);
+        expect(screen.getByText(shown(text)).childNodes).toHaveLength(1);
       }
-      expect(screen.getByText(ar.pushNotifications.enabled)).toBeInTheDocument();
+      expect(screen.getByText(shown(ar.pushNotifications.enabled))).toBeInTheDocument();
     } finally {
       document.documentElement.dir = "ltr";
     }

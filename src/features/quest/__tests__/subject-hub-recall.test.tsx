@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { shown } from "@/__tests__/shown";
 import React from "react";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -62,7 +63,7 @@ describe("SubjectHub — recall mission row (étude 17, US-6 + override R-9)", (
     expect(screen.getByTestId("recall-chip-locked")).toBeInTheDocument();
     expect(screen.queryByTestId("recall-chip-unlocked")).not.toBeInTheDocument();
     // Signed-in reason omits the "sign in" step.
-    expect(screen.getByText(fr.quest.recallLockedHint)).toBeInTheDocument();
+    expect(screen.getByText(shown(fr.quest.recallLockedHint))).toBeInTheDocument();
   });
 
   it("absent below RECALL_MIN_QUESTIONS eligible questions (no dead end)", () => {
@@ -105,7 +106,7 @@ describe("SubjectHub — recall mission row (étude 17, US-6 + override R-9)", (
     // Locked row shown with the sign-in reason; never a playable link.
     expect(screen.getByTestId("recall-chip-locked")).toBeInTheDocument();
     expect(screen.queryByTestId("recall-chip-unlocked")).not.toBeInTheDocument();
-    expect(screen.getByText(fr.quest.recallLockedHintAnon)).toBeInTheDocument();
+    expect(screen.getByText(shown(fr.quest.recallLockedHintAnon))).toBeInTheDocument();
   });
 
   it("absent on the quiz row even when signed-in and eligible", () => {

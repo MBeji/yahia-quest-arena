@@ -486,7 +486,7 @@ describe("LessonReader — « M'envoyer ce cours » (é40 lot 4, US-7)", () => {
     const { container } = render(
       <LessonReader chapterId="c1" chapter={chapter} allChapters={siblings} />,
     );
-    const send = screen.getByRole("button", { name: "M’envoyer ce cours" });
+    const send = screen.getByRole("button", { name: "M'envoyer ce cours" });
     const invite = container.querySelector('a[href="/signup"]') as Element;
     expect(send.compareDocumentPosition(invite) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     // Un cours n'est pas une réussite : un seul geste.

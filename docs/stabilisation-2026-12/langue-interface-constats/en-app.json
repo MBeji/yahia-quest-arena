@@ -1,0 +1,1652 @@
+[
+  {
+    "key": "app:public.landing.heroTitle",
+    "lang": "en",
+    "sev": "P0",
+    "class": "calque",
+    "current": "Every lesson of the Tunisian school. From Year 1 to the Bac.",
+    "proposed": "Every lesson in the Tunisian school curriculum. From Year 1 to the Bac.",
+    "why": "\"of the Tunisian school\" is a calque of « de l'école tunisienne »; in English \"the Tunisian school\" reads as one building.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.heroSubtitle",
+    "lang": "en",
+    "sev": "P0",
+    "class": "calque",
+    "current": "Lessons, summaries and corrected exercises in open access — free, for the whole family.",
+    "proposed": "Lessons, summaries and exercises with answers, open to everyone — free, for the whole family.",
+    "why": "\"corrected exercises\" (exercices corrigés) and \"in open access\" (en accès libre) are gallicisms; \"corrected\" means \"fixed after being wrong\".",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleFeatPrint",
+    "lang": "en",
+    "sev": "P0",
+    "class": "contresens",
+    "current": "A printable report, like a school bulletin to keep",
+    "proposed": "A printable report, like a school report card to keep",
+    "why": "Faux ami: a \"bulletin\" is a news bulletin; « bulletin (scolaire) » = report card / school report.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.proofExercisesTitle",
+    "lang": "en",
+    "sev": "P0",
+    "class": "calque",
+    "current": "Corrected exercises",
+    "proposed": "Exercises with answers",
+    "why": "\"Corrected exercises\" = calque of « exercices corrigés ».",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.proofStatExercises",
+    "lang": "en",
+    "sev": "P0",
+    "class": "calque",
+    "current": "corrected missions",
+    "proposed": "missions with answers",
+    "why": "Same calque (« missions corrigées »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleFeatTrack",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Study time, scores and diligence, in real time",
+    "proposed": "Study time, scores and regularity, in real time",
+    "why": "« assiduité » here = how regularly the child works; \"diligence\" is a formal near-faux-ami and hard for the audience.",
+    "sure": true
+  },
+  {
+    "key": "app:public.footer.tagline",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "100% free · all of Tunisian school",
+    "proposed": "100% free · the whole Tunisian school curriculum",
+    "why": "\"all of Tunisian school\" is not idiomatic English (calque of « toute l'école tunisienne »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.programmeTitle",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "All of Tunisian school",
+    "proposed": "The whole Tunisian school curriculum",
+    "why": "Same calque as public.footer.tagline.",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.programmeDesc",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "From the first year of primary to the Baccalaureate, in three cycles — each leading to its national exam. Lessons, summaries and exercises in open access, no account.",
+    "proposed": "From the first year of primary to the Baccalaureate, in three cycles — each leading to its national exam. Lessons, summaries and exercises open to everyone, no account needed.",
+    "why": "\"in open access\" = calque of « en accès libre »; public.catalogue.lyceeYearDesc already says \"free to access\".",
+    "sure": true
+  },
+  {
+    "key": "app:public.header.parentTracking",
+    "lang": "en",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "Parent tracking",
+    "proposed": "Parent report",
+    "why": "« suivi » is rendered \"tracking\" here, \"Report\" in app:layout.parentReport, \"progress\" in app:public.titles.suivi, \"parent report\" in app:public.landing.familleCtaAuthed. Lexicon: monitoring/report.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.personaParentCta",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Open the tracking",
+    "proposed": "Open the report",
+    "why": "\"Open the tracking\" is not English; same concept is \"Open the parent report\" in app:public.landing.familleCtaAuthed.",
+    "sure": true
+  },
+  {
+    "key": "app:public.reader.videoReviewTitle",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Review the notion on video",
+    "proposed": "Review the concept on video",
+    "why": "\"notion\" is a gallicism for « notion » (= concept, idea).",
+    "sure": true
+  },
+  {
+    "key": "app:quest.feedbackMsg",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Pick your answer — you can change it — then tap Validate.",
+    "proposed": "Pick your answer — you can change it — then tap Check.",
+    "why": "\"Validate\" is a calque of « Valider »; English quiz UIs say \"Check\". The same action is \"Submit\" in app:duel.validate, \"Check\" in app:ai.forgeValidate, \"Check my answer\" in app:tutor.miniCheck.submit.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.nextQuestion",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Validate",
+    "proposed": "Check",
+    "why": "Calque of « Valider »; must match app:quest.feedbackMsg and app:ai.forgeValidate.",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.validate",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "⚔️ Validate",
+    "proposed": "⚔️ Check",
+    "why": "Calque of « Valider »; four different labels for one action (Validate / Submit / Check / Check my answer).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.failedValidateAnswer",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Failed to validate the answer",
+    "proposed": "Couldn't check the answer",
+    "why": "\"validate the answer\" = calque; also aligns with the \"Couldn't…\" error pattern used elsewhere.",
+    "sure": true
+  },
+  {
+    "key": "app:duel.validate",
+    "lang": "en",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Submit",
+    "proposed": "Check",
+    "why": "Same « Valider » button is \"Submit\" here, \"Validate\" in quest/dungeon, \"Check\" in ai.forgeValidate.",
+    "sure": false
+  },
+  {
+    "key": "app:quest.recallUnlockedBody",
+    "lang": "en",
+    "sev": "P1",
+    "class": "contresens",
+    "current": "Replay this mission without the options — type your answers, XP ×1.5 at stake.",
+    "proposed": "Replay this mission without the options — type your answers and earn XP ×1.5.",
+    "why": "« à la clé » = as a reward; \"at stake\" means something you may lose.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.parcoursTitleConcours",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Which class are you preparing this year?",
+    "proposed": "Which school year are you in?",
+    "why": "\"Which class are you preparing\" is a calque of « préparer une classe »; not English.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.concoursDesc",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Find your class, from 1st year of basic education to the Baccalauréat.",
+    "proposed": "Find your class, from Year 1 to the Baccalaureate.",
+    "why": "French spelling « Baccalauréat » left in English (Baccalaureate in app:lycee.yearBac, app:public.cycles.bac); \"1st year of basic education\" vs \"Year 1\" (public.cycles.*) vs \"1st grade\" (discover.familyDesc.tunisien).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.noQuestTarget",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "No quest target available yet. Complete one subject quest first.",
+    "proposed": "No quest available yet. Complete a subject quest first.",
+    "why": "\"quest target\" is leaked developer wording (key name); FR says « Aucune quête disponible ».",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.premiumDesc",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Premium access is unlocked per Concours parcours, granted by the administrator (no monthly subscription). Contact them to unlock your parcours.",
+    "proposed": "Access is unlocked per exam track, granted by the administrator. Contact them to unlock your track.",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*). Also a paid-phase mention (\"premium\", \"subscription\").",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.contactTitle",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "To unlock a parcours, contact the administrator",
+    "proposed": "To unlock a track, contact the administrator",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.colParcours",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Parcours",
+    "proposed": "Track",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.adminTitle",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Parcours access management",
+    "proposed": "Track access management",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.adminDesc",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Grant or revoke premium access per parcours.",
+    "proposed": "Grant or revoke access track by track.",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*). Also a paid-phase mention (\"premium\", \"subscription\").",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.grantTitle",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Grant parcours access",
+    "proposed": "Grant track access",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.grantParcours",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Parcours",
+    "proposed": "Track",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.granted",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Parcours access granted.",
+    "proposed": "Track access granted.",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.revoked",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Parcours access revoked.",
+    "proposed": "Track access revoked.",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.entitlementsEmpty",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "No parcours access yet.",
+    "proposed": "No track access yet.",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.updateError",
+    "lang": "en",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Failed to update parcours access.",
+    "proposed": "Failed to update track access.",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (subscription.*).",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.themeDescEducationIslamique",
+    "lang": "en",
+    "sev": "P1",
+    "class": "ponctuation",
+    "current": "Maliki fiqh from Kairouan's « Risâla » — worship, values, everyday life.",
+    "proposed": "Maliki fiqh from Kairouan's “Risâla” — worship, values, everyday life.",
+    "why": "French guillemets « » in English text; the catalogue uses “ ” elsewhere (auth.errorAccountExistsSignup, public.legal.brandBody).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.premiumTitle",
+    "lang": "en",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Premium Feature",
+    "proposed": "Locked feature",
+    "why": "\"Premium\" is banned during the free phase. Dormant surface. Also Title Case.",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.purchase",
+    "lang": "en",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Purchase",
+    "proposed": "Order",
+    "why": "Paid-phase vocabulary (\"Purchase\" as an access source). Internal/dormant admin label — flagged for the record; rename or hide when the surface is revisited.",
+    "sure": false
+  },
+  {
+    "key": "app:layout.subscriptions",
+    "lang": "en",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Subscriptions",
+    "proposed": "Track access",
+    "why": "Nav label \"Subscriptions\" (admin, internal) — banned word during the free phase; the page itself is titled \"Parcours access management\".",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.desc",
+    "lang": "en",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Try all premium features for free as a beta tester.",
+    "proposed": "Try all features for free as a beta tester.",
+    "why": "\"premium\" banned in free phase. Dormant surface (betaAccess.*).",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.approvedDesc",
+    "lang": "en",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Congratulations! Your free premium access is active.",
+    "proposed": "Congratulations! Your beta access is active.",
+    "why": "\"premium\" banned in free phase. Dormant surface.",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.adminDesc",
+    "lang": "en",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Approve or reject free premium access requests.",
+    "proposed": "Approve or reject beta access requests.",
+    "why": "\"premium\" banned in free phase. Internal/dormant surface.",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.approveOk",
+    "lang": "en",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Request approved — premium access granted.",
+    "proposed": "Request approved — access granted.",
+    "why": "\"premium\" banned in free phase. Internal/dormant surface.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.consentProvider",
+    "lang": "en",
+    "sev": "P3",
+    "class": "payant",
+    "current": "Your provider alone decides what it keeps. Some free tiers train on what you send them: prefer a paid tier.",
+    "proposed": "Your provider alone decides what it keeps. Some free plans train on what you send them: choose a plan that does not.",
+    "why": "\"paid tier\" — refers to the family's own AI provider, not to the app; flagged for the record only (ai.* surface).",
+    "sure": false
+  },
+  {
+    "key": "app:ai.sectionDesc",
+    "lang": "en",
+    "sev": "P3",
+    "class": "payant",
+    "current": "Bring your own API key: the app charges you nothing — you pay your provider directly.",
+    "proposed": "Bring your own API key: the app is free — any cost is billed by your provider.",
+    "why": "\"charges / pay\" refer to the third-party AI provider, not to the app; flagged for the record only (ai.* surface).",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.purchaseFailed",
+    "lang": "en",
+    "sev": "P3",
+    "class": "payant",
+    "current": "Purchase failed",
+    "proposed": "Couldn't buy this item",
+    "why": "\"Purchase\" here is an in-game coin purchase, not real money; flagged for the record only.",
+    "sure": false
+  },
+  {
+    "key": "app:explorer.subtitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Follow the Tunisian school program or freely explore the Academy's paths.",
+    "proposed": "Follow the Tunisian school programme or freely explore the Academy's paths.",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, recognised, Year 1). One variant only.",
+    "sure": true
+  },
+  {
+    "key": "app:explorer.concoursTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "School program",
+    "proposed": "School programme",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, recognised, Year 1). One variant only.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.concoursTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Follow the school program",
+    "proposed": "Follow the school programme",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, recognised, Year 1). One variant only.",
+    "sure": true
+  },
+  {
+    "key": "app:parcoursInterest.adminTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Program interest",
+    "proposed": "Programme interest",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, recognised, Year 1). One variant only.",
+    "sure": true
+  },
+  {
+    "key": "app:parcoursInterest.colProgram",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Program",
+    "proposed": "Programme",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, recognised, Year 1). One variant only.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.heading",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Discover our programs",
+    "proposed": "Discover our programmes",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, recognised, Year 1). One variant only.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.center",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Our programs",
+    "proposed": "Our programmes",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, recognised, Year 1). One variant only.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.families.tunisien",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Tunisian school program",
+    "proposed": "Tunisian school programme",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, recognised, Year 1). One variant only.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.backToPrograms",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Back to programs",
+    "proposed": "Back to programmes",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, recognised, Year 1). One variant only.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.subtitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Pick your path: hover a program, then click to explore.",
+    "proposed": "Pick your path: hover over a programme, then click to explore.",
+    "why": "US \"program\" + missing preposition (\"hover over\").",
+    "sure": true
+  },
+  {
+    "key": "app:discover.comingSoonDesc",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "This program is under construction. Tell us if you're interested so we can prioritize it.",
+    "proposed": "This programme is under construction. Tell us if you're interested so we can prioritise it.",
+    "why": "US \"program\"/\"prioritize\" in a British-majority catalogue.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.competencyTrainCta",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Practice",
+    "proposed": "Practise",
+    "why": "Verb: UK \"practise\" (as in app:quest.reviewTrainCta \"Practise this\", same FR « S'entraîner »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleStep1",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Your child creates their student account and practices",
+    "proposed": "Your child creates their student account and practises",
+    "why": "Verb spelled the US way; \"practise\" everywhere else.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.familyDesc.cerveau",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Logic, memory, mental math: train your brain every day.",
+    "proposed": "Logic, memory, mental arithmetic: train your brain every day.",
+    "why": "US \"math\"; and the same theme says \"mental arithmetic\" in app:public.catalogue.themeDescMuscleCerveau.",
+    "sure": true
+  },
+  {
+    "key": "app:quotes[6].author",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Math",
+    "proposed": "Maths",
+    "why": "US \"Math\" in a British-majority catalogue.",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.noMoreQuestions",
+    "lang": "en",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "No more questions available in the dungeon. Finalizing your run…",
+    "proposed": "No more questions available in the dungeon. Finalising your run…",
+    "why": "-ize spelling vs \"recognised\" (auth.allianceLinkFailed); pick one.",
+    "sure": false
+  },
+  {
+    "key": "app:public.legal.useBody",
+    "lang": "en",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "Content may be freely consulted for personal, non-commercial educational purposes. The following are prohibited: automated extraction (scraping, crawling), bulk copying or downloading, use of the content to train artificial-intelligence models, and any unauthorized automated access to the service.",
+    "proposed": "Content may be freely consulted for personal, non-commercial educational purposes. The following are prohibited: automated extraction (scraping, crawling), bulk copying or downloading, use of the content to train artificial-intelligence models, and any unauthorised automated access to the service.",
+    "why": "-ize vs -ise (\"recognised\" elsewhere).",
+    "sure": false
+  },
+  {
+    "key": "app:public.legal.contactBody",
+    "lang": "en",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "Permission requests, reports of misuse or unauthorized reproduction: contact@na9ranal3ab.tn.",
+    "proposed": "Permission requests, reports of misuse or unauthorised reproduction: contact@na9ranal3ab.tn.",
+    "why": "-ize vs -ise (\"recognised\" elsewhere).",
+    "sure": false
+  },
+  {
+    "key": "app:duel.leagueSubtitle",
+    "lang": "en",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "Duelist standings · win 3 pts, draw 1 pt.",
+    "proposed": "Duellist standings · win 3 pts, draw 1 pt.",
+    "why": "US \"Duelist\"; UK \"duellist\".",
+    "sure": false
+  },
+  {
+    "key": "app:discover.familyDesc.tunisien",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "The official Tunisian school curriculum, from 1st grade to the Baccalaureate.",
+    "proposed": "The official Tunisian school curriculum, from Year 1 to the Baccalaureate.",
+    "why": "\"1st grade\" (US) vs \"Year 1\" in public.cycles.* / public.landing.heroTitle.",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.lyceeYearDesc",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "The official sections of this secondary-school year. Lessons, summaries and exercises, free to access.",
+    "proposed": "The official sections of this high-school year. Lessons, summaries and exercises, free to access.",
+    "why": "« lycée » is \"High school\" in app:cycles.secondaire and app:public.cycles.lycee.",
+    "sure": true
+  },
+  {
+    "key": "app:public.titles.level",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Grade",
+    "proposed": "Year",
+    "why": "School level is \"Grade\" here, \"Year N\" in public.cycles.*, \"class\" in onboarding.*, \"level\" in errors.parcoursLoadFailed / public.niveau.comingSoonDesc.",
+    "sure": false
+  },
+  {
+    "key": "app:explorer.heading",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Choose your path",
+    "proposed": "Choose your track",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.niveau.choose \"Choose this track\"); here it is \"path\", which is the word for « voie ».",
+    "sure": true
+  },
+  {
+    "key": "app:explorer.switching",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Switching path…",
+    "proposed": "Switching track…",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.niveau.choose \"Choose this track\"); here it is \"path\", which is the word for « voie ».",
+    "sure": true
+  },
+  {
+    "key": "app:explorer.switchError",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Couldn't switch path. Try again.",
+    "proposed": "Couldn't switch track. Try again.",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.niveau.choose \"Choose this track\"); here it is \"path\", which is the word for « voie ».",
+    "sure": true
+  },
+  {
+    "key": "app:explorer.failedLoad",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Couldn't load the paths.",
+    "proposed": "Couldn't load the tracks.",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.niveau.choose \"Choose this track\"); here it is \"path\", which is the word for « voie ».",
+    "sure": true
+  },
+  {
+    "key": "app:explorer.empty",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "No path available right now.",
+    "proposed": "No track available right now.",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.niveau.choose \"Choose this track\"); here it is \"path\", which is the word for « voie ».",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.saveError",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Couldn't save your path. Try again.",
+    "proposed": "Couldn't save your track. Try again.",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.niveau.choose \"Choose this track\"); here it is \"path\", which is the word for « voie ».",
+    "sure": true
+  },
+  {
+    "key": "app:layout.parcours",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Adventure",
+    "proposed": "Track",
+    "why": "Nav label « Parcours » rendered \"Adventure\"; lexicon says \"track\" (app:settings.parcoursTitle \"My track\").",
+    "sure": false
+  },
+  {
+    "key": "app:layout.ranking",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ranking",
+    "proposed": "Leaderboard",
+    "why": "« Classement » = \"Leaderboard\" (lexicon, app:common.leaderboard, app:leaderboard.titleRest).",
+    "sure": true
+  },
+  {
+    "key": "app:arena.subtitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Take on other heroes: timed runs, duels and the national ranking.",
+    "proposed": "Take on other heroes: timed runs, duels and the national leaderboard.",
+    "why": "\"ranking\" vs lexicon \"leaderboard\".",
+    "sure": true
+  },
+  {
+    "key": "app:leaderboard.subtitleSubject",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "XP ranking · {subject}",
+    "proposed": "XP leaderboard · {subject}",
+    "why": "\"ranking\" vs lexicon \"leaderboard\".",
+    "sure": true
+  },
+  {
+    "key": "app:public.header.login",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Log in",
+    "proposed": "Sign in",
+    "why": "\"Log in\" here, \"Sign in\" in app:common.signIn, app:auth.submitLogin, app:auth.forgotBack.",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.programmeKicker",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Official programme",
+    "proposed": "Official curriculum",
+    "why": "« programme officiel » is \"Official programme\" here but \"The official curriculum\" in app:public.landing.cyclesTitle and \"Tunisian school curriculum\" in app:public.titles.programme.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.digest.parentTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "This week's review",
+    "proposed": "This week's report",
+    "why": "« bilan » = \"report\" (app:dashboard.studyReportTitle \"My report\", app:public.landing.familleFeatPrint); \"review\" already means « révision » everywhere else (\"Nothing to review today\").",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.digest.notYet",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Your review lands on Sunday — everything you play this week will be in it.",
+    "proposed": "Your report lands on Sunday — everything you play this week will be in it.",
+    "why": "« bilan » = \"report\" (app:dashboard.studyReportTitle \"My report\", app:public.landing.familleFeatPrint); \"review\" already means « révision » everywhere else (\"Nothing to review today\").",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.digest.parentNotYet",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "This week's review is written on Sunday evening.",
+    "proposed": "This week's report is written on Sunday evening.",
+    "why": "« bilan » = \"report\" (app:dashboard.studyReportTitle \"My report\", app:public.landing.familleFeatPrint); \"review\" already means « révision » everywhere else (\"Nothing to review today\").",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.digest.unavailable",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "The review could not be shown this week. Your progress is safely recorded.",
+    "proposed": "The report could not be shown this week. Your progress is safely recorded.",
+    "why": "« bilan » = \"report\" (app:dashboard.studyReportTitle \"My report\", app:public.landing.familleFeatPrint); \"review\" already means « révision » everywhere else (\"Nothing to review today\").",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.digest.notLinked",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "The link to this student account is no longer active. Restore it to get reviews.",
+    "proposed": "The link to this student account is no longer active. Restore it to get reports.",
+    "why": "« bilan » = \"report\" (app:dashboard.studyReportTitle \"My report\", app:public.landing.familleFeatPrint); \"review\" already means « révision » everywhere else (\"Nothing to review today\").",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.weeklyRecapEmpty",
+    "lang": "en",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Your week is just starting — the first mission opens the recap.",
+    "proposed": "Your week is just starting — the first mission opens the report.",
+    "why": "« bilan » rendered \"recap\" here, \"report\"/\"review\"/\"digest\" elsewhere.",
+    "sure": false
+  },
+  {
+    "key": "app:quotes[4].text",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "An S-Rank is just a Civilian who never gave up.",
+    "proposed": "An S-Rank is just a Civil Candidate who never gave up.",
+    "why": "Hero class « Candidat Civil » is \"Civil Candidate\" in app:dashboard.heroClasses.candidat, \"Civilian\" here.",
+    "sure": true
+  },
+  {
+    "key": "app:settings.allianceHint",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Share this code with your parent to unlock mentor tracking.",
+    "proposed": "Share this code with your parent to turn on the parent report.",
+    "why": "« suivi » → \"mentor tracking\" (4th rendering); and « activer » is \"turn on\", not \"unlock\" (nothing is locked in the free phase).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.ask",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Ask the Prof",
+    "proposed": "Ask the Teacher",
+    "why": "\"Prof\" in English means a university professor; « le Prof » = the teacher. (The same character is \"El Ostedh\" in tutor.panelTitle — two names, as in the French source.)",
+    "sure": false
+  },
+  {
+    "key": "app:ai.launcherLabel",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "The Prof",
+    "proposed": "The Teacher",
+    "why": "\"Prof\" in English means a university professor; « le Prof » = the teacher. (The same character is \"El Ostedh\" in tutor.panelTitle — two names, as in the French source.)",
+    "sure": false
+  },
+  {
+    "key": "app:ai.launcherTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "The Prof, your AI help",
+    "proposed": "The Teacher, your AI help",
+    "why": "\"Prof\" in English means a university professor; « le Prof » = the teacher. (The same character is \"El Ostedh\" in tutor.panelTitle — two names, as in the French source.)",
+    "sure": false
+  },
+  {
+    "key": "app:ai.launcherChat",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Chat with the Prof",
+    "proposed": "Chat with the Teacher",
+    "why": "\"Prof\" in English means a university professor; « le Prof » = the teacher. (The same character is \"El Ostedh\" in tutor.panelTitle — two names, as in the French source.)",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.backToSchool.body",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Still preparing {current}? Move up to {next} and your XP, badges and streak come with you — {current} stays there whenever you want to revise.",
+    "proposed": "Still in {current}? Move up to {next} and your XP, badges and streak come with you — {current} stays there whenever you want to revise.",
+    "why": "\"preparing {current}\" = calque of « préparer la {current} ».",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.backToSchool.ctaSection",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Choose my {next} track",
+    "proposed": "Choose my {next} section",
+    "why": "« section » (lycée stream) is \"section\" in app:lycee.pickSection / app:lycee.sections; \"track\" is reserved for « parcours ».",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.languesSubtitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Two tracks aligned with international standards — to strengthen the language regardless of your school class, from beginner to advanced.",
+    "proposed": "Two tracks aligned with international standards — to strengthen the language whatever your school year, from beginner to advanced.",
+    "why": "\"your school class\" = calque of « ta classe »; app:ai.consentSent already says \"school year\".",
+    "sure": true
+  },
+  {
+    "key": "app:public.niveau.soonNote",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "These official subjects of the class are not open yet.",
+    "proposed": "These official subjects for this year are not open yet.",
+    "why": "\"subjects of the class\" = calque of « matières de la classe ».",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.changeClass",
+    "lang": "en",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Change class",
+    "proposed": "Change school year",
+    "why": "\"class\" alone collides with \"hero class\" (app:explain.heroClass) on the same dashboard.",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.heroClasses.elite",
+    "lang": "en",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Contest Elite",
+    "proposed": "Exam Elite",
+    "why": "« concours » is \"exam\" everywhere else (public.cycles.concours6, public.catalogue.cardConcoursBadge); \"Contest\" is a different thing.",
+    "sure": false
+  },
+  {
+    "key": "app:exam.subtitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "The real thing: one clock, no help — the correction comes afterwards. A full mock exam mixes the subjects; a paper trains a single one.",
+    "proposed": "The real thing: one clock, no help — the answers come afterwards. A full mock exam mixes the subjects; a paper covers a single one.",
+    "why": "\"the correction\" = calque of « la correction »; \"a paper trains a single one\" = calque of « travaille ».",
+    "sure": true
+  },
+  {
+    "key": "app:exam.noHelp",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "No correction during the exam.",
+    "proposed": "No answers shown during the exam.",
+    "why": "\"No correction\" = calque.",
+    "sure": true
+  },
+  {
+    "key": "app:exam.review",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Correction",
+    "proposed": "Answers",
+    "why": "\"Correction\" = calque of « Corrigé »; the same idea is \"Review\" in app:duel.reviewTitle.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.revealedKept",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Mission resumed — an answer that was already corrected can't be changed.",
+    "proposed": "Mission resumed — an answer that was already checked can't be changed.",
+    "why": "\"corrected\" = calque of « corrigée » (= marked/checked).",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.stateHint.en-cours",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Almost. One or two more proofs and it is yours.",
+    "proposed": "Almost. Prove it once or twice more and it is yours.",
+    "why": "\"proofs\" (countable) = calque of « preuves ».",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.zone.hors-portee",
+    "lang": "en",
+    "sev": "P2",
+    "class": "accord",
+    "current": "A basic is missing",
+    "proposed": "A basic skill is missing",
+    "why": "\"a basic\" is not a noun in the singular.",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.blockedNotice",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "You are missing a basic for this one. You can still try — but we suggest going back upstream first.",
+    "proposed": "You are missing a basic skill for this one. You can still try — but we suggest going back to the basics first.",
+    "why": "\"a basic\" (not a singular noun) and \"going back upstream\" (calque of « en amont »).",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.stateHint.lacune",
+    "lang": "en",
+    "sev": "P2",
+    "class": "autre",
+    "current": "This one blocks what comes next. Let us take it from the top.",
+    "proposed": "This one blocks what comes next. Let's take it from the top.",
+    "why": "\"Let us\" is ceremonial/archaic for a child; the rest of the app uses \"Let's\" (app:tutor.miniCheck.title).",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.coach.comeback1",
+    "lang": "en",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Good to see you again! Let us pick it up gently.",
+    "proposed": "Good to see you again! Let's pick it up gently.",
+    "why": "\"Let us\" vs \"Let's\" elsewhere.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.coach.steady1",
+    "lang": "en",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Ready? Let us start with the most useful one.",
+    "proposed": "Ready? Let's start with the most useful one.",
+    "why": "\"Let us\" vs \"Let's\" elsewhere.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.coach.weak2",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "This is where it really jams. Shall we?",
+    "proposed": "This is where you really get stuck. Shall we?",
+    "why": "\"it really jams\" = calque of « ça coince ».",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.coach.today2",
+    "lang": "en",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Five minutes now are worth an hour later.",
+    "proposed": "Five minutes now is worth an hour later.",
+    "why": "A quantity of time takes a singular verb.",
+    "sure": true
+  },
+  {
+    "key": "app:settings.helpDesc",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Report a problem and read the notices.",
+    "proposed": "Report a problem and read the legal notice.",
+    "why": "\"the notices\" = calque of « les mentions »; app:public.footer.legalLink says \"Legal notice\".",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.podiumTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Your league week",
+    "proposed": "Your league this week",
+    "why": "\"Your league week\" is not idiomatic (« Ta ligue de la semaine »; app:duel.leagueTitle says \"This week's league\").",
+    "sure": true
+  },
+  {
+    "key": "app:public.subject.quizToPass",
+    "lang": "en",
+    "sev": "P2",
+    "class": "contresens",
+    "current": "quiz to pass",
+    "proposed": "quiz to take",
+    "why": "« passer un quiz » = take a quiz (faux ami \"pass\"); \"pass\" = « réussir ».",
+    "sure": false
+  },
+  {
+    "key": "app:ai.limitsOffHint",
+    "lang": "en",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "No automatic cut-off. Spending is still counted and you are still alerted (50 / 80 / 100 % of the reference, and as soon as a day exceeds 3× the usual), but nothing stops on its own — it is your bill at the provider.",
+    "proposed": "No automatic cut-off. Spending is still counted and you are still alerted (50 / 80 / 100% of the reference, and as soon as a day exceeds 3× the usual), but nothing stops on its own — it is your bill at the provider.",
+    "why": "French spacing before % (\"100 %\"); English has \"100%\" everywhere else.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.streakLostDesc",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Recover your streak for {cost} Coins (you had {n} days)",
+    "proposed": "Recover your streak for {cost} coins (days in your streak: {n})",
+    "why": "\"{n} days\" breaks for n = 1; and \"Coins\" is capitalised here only (lexicon: coins).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.weeklyRecapStars",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "⭐ {stars} stars · {seals} seals this week",
+    "proposed": "⭐ Stars: {stars} · Seals: {seals} this week",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.weakSpotOccurrences",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} times",
+    "proposed": "×{n}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.resultScore",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{correct} / {total} correct answers · {pct}%",
+    "proposed": "Correct answers: {correct} / {total} · {pct}%",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:exam.papers",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} papers",
+    "proposed": "Papers: {n}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:exam.maxPoints",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} points",
+    "proposed": "Points: {n}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.provenBy",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "proved {n} times, in {m} forms",
+    "proposed": "times proved: {n} · forms: {m}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:contentReport.reportCount",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} reports",
+    "proposed": "Reports: {n}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:settings.exportDone",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "File downloaded — {rows} rows of data about you.",
+    "proposed": "File downloaded — rows of data about you: {rows}.",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.sections",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} sections",
+    "proposed": "Sections: {n}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.hintClasses",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{count} classes",
+    "proposed": "Classes: {count}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.hintLanguages",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{count} languages",
+    "proposed": "Languages: {count}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:parcours.nodeSealAria",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{subject} — seal {stars}, {ready} chapters ready out of {total}",
+    "proposed": "{subject} — seal {stars}, chapters ready: {ready} out of {total}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:explain.questResultScore",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{correct} correct answers out of {total}.",
+    "proposed": "Correct answers: {correct} out of {total}.",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.forgeQuota",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{left} quizzes left today",
+    "proposed": "Quizzes left today: {left}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.spendCalls",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} calls this month",
+    "proposed": "Calls this month: {n}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.cardSubjects",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{count} subjects",
+    "proposed": "Subjects: {count}",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). Count-neutral wording, same interpolations.",
+    "sure": true
+  },
+  {
+    "key": "app:duel.leaguePts",
+    "lang": "en",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{n} pts",
+    "proposed": "Pts: {n}",
+    "why": "Frozen plural; only wrong if the count/total can be 1 (to confirm in code).",
+    "sure": false
+  },
+  {
+    "key": "app:exam.answered",
+    "lang": "en",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{n} / {total} answers saved",
+    "proposed": "Answers saved: {n} / {total}",
+    "why": "Frozen plural; only wrong if the count/total can be 1 (to confirm in code).",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.familyGoalProgress",
+    "lang": "en",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{done}/{target} missions this week",
+    "proposed": "Missions this week: {done}/{target}",
+    "why": "Frozen plural; only wrong if the count/total can be 1 (to confirm in code).",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.familyGoalProgressDaily",
+    "lang": "en",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{done}/{target} missions today",
+    "proposed": "Missions today: {done}/{target}",
+    "why": "Frozen plural; only wrong if the count/total can be 1 (to confirm in code).",
+    "sure": false
+  },
+  {
+    "key": "app:public.subject.missionsProgress",
+    "lang": "en",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{done}/{total} missions",
+    "proposed": "Missions: {done}/{total}",
+    "why": "Frozen plural; only wrong if the count/total can be 1 (to confirm in code).",
+    "sure": false
+  },
+  {
+    "key": "app:public.subject.chaptersProgress",
+    "lang": "en",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{done}/{total} chapters",
+    "proposed": "Chapters: {done}/{total}",
+    "why": "Frozen plural; only wrong if the count/total can be 1 (to confirm in code).",
+    "sure": false
+  },
+  {
+    "key": "app:public.placementDoor.factQuestions",
+    "lang": "en",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "{n} questions",
+    "proposed": "Questions: {n}",
+    "why": "Frozen plural; only wrong if the count/total can be 1 (to confirm in code).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.cacheStats.window",
+    "lang": "en",
+    "sev": "P3",
+    "class": "pluriel-nombre",
+    "current": "across explanations produced in the last {n} days",
+    "proposed": "across explanations produced in the last days ({n})",
+    "why": "Frozen plural; only wrong if the count/total can be 1 (to confirm in code).",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.xpProgress",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "XP Progress",
+    "proposed": "XP progress",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.dailyQuests",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Daily Quests",
+    "proposed": "Daily quests",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.weeklyQuests",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Weekly Quests",
+    "proposed": "Weekly quests",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.badgesTitle",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Hero Badges",
+    "proposed": "Hero badges",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.shopTitle",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Academy Shop",
+    "proposed": "Academy shop",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.radarTitle",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Success Radar",
+    "proposed": "Success radar",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossFight",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "⚔️ Boss Fight",
+    "proposed": "⚔️ Boss fight",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:quest.questReview",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Quest Review",
+    "proposed": "Quest review",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.collapsed",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Dungeon Collapsed",
+    "proposed": "Dungeon collapsed",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:parcours.worldTitle",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Adventure Map",
+    "proposed": "Adventure map",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:explorer.libreTitle",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Free Exploration",
+    "proposed": "Free exploration",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleKicker",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Family Space",
+    "proposed": "Family space",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock exams\").",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.personaStudentTitle",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "I’m a student",
+    "proposed": "I'm a student",
+    "why": "Curly apostrophe; every other English string uses the straight one.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.personaParentTitle",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "I’m a parent",
+    "proposed": "I'm a parent",
+    "why": "Curly apostrophe; every other English string uses the straight one.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.personaTeacherTitle",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "I’m a teacher",
+    "proposed": "I'm a teacher",
+    "why": "Curly apostrophe; every other English string uses the straight one.",
+    "sure": true
+  },
+  {
+    "key": "app:public.practice.checkError",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Couldn’t check right now. Try again in a moment.",
+    "proposed": "Couldn't check right now. Try again in a moment.",
+    "why": "Curly apostrophe; every other English string uses the straight one.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.providerHint",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "These shortcuts fill in the address and the models — you can change everything afterwards. \"Other\" accepts any OpenAI-compatible API (Mistral, OpenRouter, Groq, Qwen…), as long as it is https and publicly reachable.",
+    "proposed": "These shortcuts fill in the address and the models — you can change everything afterwards. “Other” accepts any OpenAI-compatible API (Mistral, OpenRouter, Groq, Qwen…), as long as it is https and publicly reachable.",
+    "why": "Straight double quotes; curly “ ” elsewhere.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.passwordLabel",
+    "lang": "en",
+    "sev": "P3",
+    "class": "ponctuation",
+    "current": "Password (min 8 characters)",
+    "proposed": "Password (min. 8 characters)",
+    "why": "Abbreviation point missing.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.resetPasswordLabel",
+    "lang": "en",
+    "sev": "P3",
+    "class": "ponctuation",
+    "current": "New password (min 8 characters)",
+    "proposed": "New password (min. 8 characters)",
+    "why": "Abbreviation point missing.",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.fellAt",
+    "lang": "en",
+    "sev": "P3",
+    "class": "autre",
+    "current": "You fell at floor {n}.",
+    "proposed": "You fell on floor {n}.",
+    "why": "Preposition: \"on floor\".",
+    "sure": true
+  },
+  {
+    "key": "app:duel.leagueEmpty",
+    "lang": "en",
+    "sev": "P3",
+    "class": "autre",
+    "current": "No finished duel this week. Be the first!",
+    "proposed": "No duels finished this week. Be the first!",
+    "why": "More natural word order.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.recallLockedHint",
+    "lang": "en",
+    "sev": "P3",
+    "class": "autre",
+    "current": "First complete the mission at 100%",
+    "proposed": "First complete the mission with 100%",
+    "why": "Preposition.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.recallLockedHintAnon",
+    "lang": "en",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Sign in and complete the mission at 100%",
+    "proposed": "Sign in and complete the mission with 100%",
+    "why": "Preposition.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.languesKicker",
+    "lang": "en",
+    "sev": "P3",
+    "class": "calque",
+    "current": "A cross-cutting strength",
+    "proposed": "A strength for every subject",
+    "why": "\"cross-cutting\" is consultancy jargon (« transverse »).",
+    "sure": false
+  },
+  {
+    "key": "app:subscription.perpetual",
+    "lang": "en",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Perpetual",
+    "proposed": "Permanent",
+    "why": "FR « Permanent »; \"Perpetual\" is legalese.",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.grantMonthsPlaceholder",
+    "lang": "en",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Perpetual if empty",
+    "proposed": "Permanent if empty",
+    "why": "Same.",
+    "sure": true
+  },
+  {
+    "key": "app:contentReport.adminDesc",
+    "lang": "en",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Review and resolve mistakes reported by learners.",
+    "proposed": "Review and resolve errors reported by students.",
+    "why": "« élèves » = \"students\" everywhere else; « erreurs » = \"errors\" in app:contentReport.adminTitle.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.doubleSolveHint",
+    "lang": "en",
+    "sev": "P3",
+    "class": "contresens",
+    "current": "Each forged question is solved a second time before it reaches your student.",
+    "proposed": "Each forged question is solved a second time before it is offered to you.",
+    "why": "FR « avant de vous être proposée »; EN changed the recipient to \"your student\".",
+    "sure": false
+  },
+  {
+    "key": "app:auth.sessionRemembered",
+    "lang": "en",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Session remembered on this browser so you don't re-enter credentials every time.",
+    "proposed": "Session remembered on this browser: you don't need to type your email and password every time.",
+    "why": "\"credentials\" is beyond a 10-year-old non-native reader.",
+    "sure": false
+  }
+]
