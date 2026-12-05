@@ -2221,6 +2221,32 @@ export type Database = {
           },
         ];
       };
+      question_recall_eligibility: {
+        Row: {
+          eligible: boolean;
+          exercise_id: string;
+          question_id: string;
+        };
+        Insert: {
+          eligible: boolean;
+          exercise_id: string;
+          question_id: string;
+        };
+        Update: {
+          eligible?: boolean;
+          exercise_id?: string;
+          question_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "question_recall_eligibility_question_id_fkey";
+            columns: ["question_id"];
+            isOneToOne: true;
+            referencedRelation: "questions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       questions: {
         Row: {
           accepted_answers: NonNullable<Json>;
