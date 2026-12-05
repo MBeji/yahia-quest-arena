@@ -70,7 +70,7 @@ describe("handleClientLogRequest", () => {
   // Stabilisation 2026-12 (S1) : `ttl_s` dit ce que l'appareil CROIT ; le décalage dit s'il a raison.
   it("mesure le décalage d'horloge de l'appareil et le range dans payload", async () => {
     const oneHourLate = Date.now() - 3_600_000;
-    await handleClientLogRequest(post({ ...VALID, clientNowMs: oneHourLate, payload: { a: 1 } }));
+    await handleClientLogRequest(post({ ...VALID, now: oneHourLate, payload: { a: 1 } }));
 
     const row = mockInsert.mock.calls[0]![0] as { payload: { a: number; clock_skew_s: number } };
     expect(row.payload.a).toBe(1);

@@ -16,6 +16,10 @@
 import { alignExpiryToDeviceClock } from "./device-clock";
 import { noteRefreshRefused } from "./session-end";
 
+// La garde de l'espace connecté lit le refus PAR ICI : `session-end.ts` n'a ainsi qu'un seul
+// importateur et voyage dans ce fichier, au lieu de coûter un fichier de plus à précharger.
+export { sessionEndedByServer } from "./session-end";
+
 /** Soigne UNE réponse du service Auth (`href` : l'adresse demandée). Ne lève jamais. */
 export async function careForAuthResponse(response: Response, href: string): Promise<Response> {
   const { status } = response;

@@ -126,7 +126,7 @@ export async function handleClientLogRequest(request: Request): Promise<Response
         body.payload && typeof body.payload === "object" && !Array.isArray(body.payload)
           ? (body.payload as { [key: string]: Json | undefined })
           : null,
-        clockSkewSeconds(body.clientNowMs, Date.now()),
+        clockSkewSeconds(body.now, Date.now()),
       ),
     });
 

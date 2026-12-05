@@ -11,7 +11,7 @@
 // cookie-borne sessions first. See finding C1-fe in docs/performance-audit.md.
 //
 // Étant le seul poseur de jeton, il est aussi le seul témoin de son REFUS : il
-// le retient (`markTokenRejected`) pour que l'appel suivant force un jeton
+// le retient (`rejectedToken`) pour que l'appel suivant force un jeton
 // neuf. Il ne rejoue rien lui-même — voir le commentaire du `catch`, qui dit
 // pourquoi c'est structurellement impossible ici.
 import { createMiddleware } from "@tanstack/react-start";
@@ -67,11 +67,6 @@ async function withAuthTimeout<T>(call: Promise<T>): Promise<T | typeof TIMED_OU
  * `resolveAccessToken()` : le forçage ne vaut que pour l'appel suivant.
  */
 let rejectedToken: string | undefined;
-
-/** Retient qu'un jeton vient d'être refusé (voir le middleware plus bas). */
-export function markTokenRejected(token = ""): void {
-  rejectedToken = token;
-}
 
 /**
  * Le jeton qu'un rafraîchissement forcé a REMPLACÉ (`""` : aucun).
@@ -295,7 +290,7 @@ export const attachSupabaseAuth = createMiddleware({ type: "function" }).client(
       if (isSessionRefusalError(error)) {
         // Étant le seul poseur de jeton, il est aussi le seul à voir TOUS les
         // refus — y compris ceux d'appels qui ne passent pas par la file. La
-        // mesure est prise ici, avant que `markTokenRejected` ne fasse forcer
+        // mesure est prise ici, avant que `rejectedToken` ne fasse forcer
         // un jeton neuf au prochain appel.
         //
         // « Refus » couvre les deux moitiés depuis le 2026-08-31 : le jeton
@@ -311,7 +306,7 @@ export const attachSupabaseAuth = createMiddleware({ type: "function" }).client(
         // Seul le refus du jeton COURANT arme le forçage : celui d'un jeton déjà remplacé
         // (lecture retardataire) ne dit rien du neuf — voir `replacedToken`. Un appel parti SANS
         // jeton arme toujours : il n'y a pas d'ancien jeton à reconnaître.
-        if (token !== replacedToken) markTokenRejected(token ?? "");
+        if (token !== replacedToken) rejectedToken = token ?? "";
       }
       throw error;
     }

@@ -69,7 +69,7 @@ export type AuthFailure =
  * ajouter un refus sans répondre à la question qui a coûté les deux pannes.
  *
  * `"fresh-token"` — un jeton neuf peut guérir ce refus. Le client arme alors un
- * `refreshSession()` forcé (`markTokenRejected`) et s'accorde UNE reprise. Ne
+ * `refreshSession()` forcé (`rejectedToken`, `auth-attacher.ts`) et s'accorde UNE reprise. Ne
  * mérite cette valeur qu'un refus qui satisfait les DEUX conditions : il est
  * transitoire, et il est levé AVANT `next()` — donc aucun code métier n'a
  * tourné, rien n'a été lu ni écrit, et rejouer même une mutation est sûr.

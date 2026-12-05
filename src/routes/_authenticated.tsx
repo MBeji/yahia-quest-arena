@@ -26,7 +26,7 @@ import { useClaimPlacementSessions } from "@/features/placement";
 import { ClipboardList, Shield } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { rememberReturnTo } from "@/shared/lib/return-to";
-import { sessionEndedByServer } from "@/shared/integrations/supabase/session-end";
+import { sessionEndedByServer } from "@/shared/integrations/supabase/auth-fetch";
 import { isImmersivePath, isStudentOnlyPath } from "@/shared/lib/screens";
 import { NetworkBanner } from "@/components/ui/network-banner";
 import { MAIN_CONTENT_ID, SkipToContent } from "@/components/ui/route-announcer";
