@@ -79,23 +79,23 @@ corrigée en cours de session.
 
 ## 3. Constats
 
-| Id  | Gravité | Constat                                                                                                                | Preuve                                      | Correction                                          | État        |
-| --- | ------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------- | ----------- |
-| F1  | P1      | Horloge de l'appareil décalée ⇒ jeton mort envoyé pendant une heure                                                    | § 2                                         | `device-clock.ts`, `auth-fetch.ts`                  | livré       |
-| F2  | P2      | Deux rafraîchissements forcés par guérison                                                                             | journal Auth : deux `refresh_token` à 2,1 s | `auth-attacher.ts`                                  | livré       |
-| F3  | P2      | La télémétrie ne mesurait pas l'horloge : trois mois d'hypothèse                                                       | `ttl_s` seul                                | `client-log.server.ts`                              | livré       |
-| F4  | P1      | Lien d'e-mail expiré : « Google : Email link is invalid or has expired », en anglais                                   | `auth.tsx`, reproduit en navigateur         | `auth-errors.ts`                                    | livré       |
-| F5  | P2      | Réseau coupé à la connexion : « Erreur d'authentification »                                                            | reproduit en navigateur                     | `auth-errors.ts` → `errors.offline`                 | livré       |
-| F5b | P2      | Connexion / inscription sans délai d'attente : bouton figé si le service Auth ne répond jamais                         | `auth.tsx` `handleSubmit`                   | —                                                   | reste (§ 6) |
-| F6  | P1      | `/api/health` vert pendant une panne du service Auth (seule une lecture anonyme était sondée)                          | `health.ts`                                 | `checks.auth`, 503 si Auth ne répond pas            | livré       |
-| F7  | P1      | Classe de panne du 2026-12-02 : pas de garde contre un DDL long (§ 5)                                                  | § 5                                         | `db:check-locks` dans `verify` ; `sql-lock-scan.ts` | livré       |
-| F8  | P2      | Aucun test avec les vrais agents Facebook / Instagram / Messenger / WhatsApp                                           | `bot-guard.test.ts`                         | test unitaire + e2e (stockage refusé)               | livré       |
-| F9  | P2      | Une session qui meurt ne vidait pas le cache React Query                                                               | `_authenticated.tsx`                        | `resetQueries()` après le départ                    | livré       |
-| F10 | P1      | Session terminée par le serveur (révocation, autre appareil) : retour à la connexion sans message, page quittée perdue | reproduit en navigateur                     | `session-end.ts`, garde de `_authenticated`         | livré       |
-| F11 | P2      | Mémoires d'appareil non rattachées au compte, visibles après un changement de compte                                   | lecture du code                             | `account-memory.ts` (§ 3 bis)                       | livré       |
-| F12 | P2      | « Déconnexion » révoque la session sur TOUS les appareils (portée `global` par défaut)                                 | `use-sign-out-to-home.ts`                   | décision à prendre (§ 6)                            | à arbitrer  |
-| F13 | P3      | 403 / 429 de la garde anti-robots en texte brut anglais                                                                | `bot-guard.ts`                              | —                                                   | listé       |
-| F14 | P3      | Cache du service worker jamais évincé ; 404 d'un fichier disparu servie `immutable`                                    | `public/sw.js`, `vercel-routes.mjs`         | —                                                   | listé       |
+| Id  | Gravité | Constat                                                                                                                | Preuve                                      | Correction                                          | État       |
+| --- | ------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------- | ---------- |
+| F1  | P1      | Horloge de l'appareil décalée ⇒ jeton mort envoyé pendant une heure                                                    | § 2                                         | `device-clock.ts`, `auth-fetch.ts`                  | livré      |
+| F2  | P2      | Deux rafraîchissements forcés par guérison                                                                             | journal Auth : deux `refresh_token` à 2,1 s | `auth-attacher.ts`                                  | livré      |
+| F3  | P2      | La télémétrie ne mesurait pas l'horloge : trois mois d'hypothèse                                                       | `ttl_s` seul                                | `client-log.server.ts`                              | livré      |
+| F4  | P1      | Lien d'e-mail expiré : « Google : Email link is invalid or has expired », en anglais                                   | `auth.tsx`, reproduit en navigateur         | `auth-errors.ts`                                    | livré      |
+| F5  | P2      | Réseau coupé à la connexion : « Erreur d'authentification »                                                            | reproduit en navigateur                     | `auth-errors.ts` → `errors.offline`                 | livré      |
+| F5b | P2      | Connexion / inscription sans délai d'attente : bouton figé si le service Auth ne répond jamais                         | `auth.tsx` `handleSubmit`                   | `boundedAuthCall` (20 s) → `errors.offline`         | livré      |
+| F6  | P1      | `/api/health` vert pendant une panne du service Auth (seule une lecture anonyme était sondée)                          | `health.ts`                                 | `checks.auth`, 503 si Auth ne répond pas            | livré      |
+| F7  | P1      | Classe de panne du 2026-12-02 : pas de garde contre un DDL long (§ 5)                                                  | § 5                                         | `db:check-locks` dans `verify` ; `sql-lock-scan.ts` | livré      |
+| F8  | P2      | Aucun test avec les vrais agents Facebook / Instagram / Messenger / WhatsApp                                           | `bot-guard.test.ts`                         | test unitaire + e2e (stockage refusé)               | livré      |
+| F9  | P2      | Une session qui meurt ne vidait pas le cache React Query                                                               | `_authenticated.tsx`                        | `resetQueries()` après le départ                    | livré      |
+| F10 | P1      | Session terminée par le serveur (révocation, autre appareil) : retour à la connexion sans message, page quittée perdue | reproduit en navigateur                     | `session-end.ts`, garde de `_authenticated`         | livré      |
+| F11 | P2      | Mémoires d'appareil non rattachées au compte, visibles après un changement de compte                                   | lecture du code                             | `account-memory.ts` (§ 3 bis)                       | livré      |
+| F12 | P2      | « Déconnexion » révoque la session sur TOUS les appareils (portée `global` par défaut)                                 | `use-sign-out-to-home.ts`                   | décision à prendre (§ 6)                            | à arbitrer |
+| F13 | P3      | 403 / 429 de la garde anti-robots en texte brut anglais                                                                | `bot-guard.ts`                              | —                                                   | listé      |
+| F14 | P3      | Cache du service worker jamais évincé ; 404 d'un fichier disparu servie `immutable`                                    | `public/sw.js`, `vercel-routes.mjs`         | —                                                   | listé      |
 
 Vérifié **sans défaut** : les navigateurs intégrés ne sont pas refusés ; un stockage local
 refusé ne casse ni la visite ni la connexion (session en mémoire d'onglet) ; le service worker
@@ -119,14 +119,14 @@ sans compte n'est touché par rien avant sa connexion, où il se rattache (étud
 
 ## 4. Critères de sortie
 
-| Critère                                                                                  | État                       | Preuve                                                                                                            |
-| ---------------------------------------------------------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Cause des « Invalid token » reproduite, corrigée, testée                                 | tenu (à confirmer en prod) | § 2 ; `device-clock.test.ts`, `auth-fetch.test.ts`, e2e « horloge »                                               |
-| Plus de signature d'erreur client inexpliquée                                            | en cours                   | `clock_skew_s` tranchera les lignes résiduelles après déploiement                                                 |
-| Matrice des parcours d'authentification verte, en CI ou nightly                          | partiel                    | 48 tests verts (bureau + mobile × FR + AR) sur service Auth joué, dans le nightly ; palier `authed` réel à lancer |
-| Un navigateur intégré charge le site et se connecte                                      | tenu                       | e2e « navigateur intégré » × 4 agents réels, stockage refusé                                                      |
-| Chaque mode dégradé affiche un message traduit, sans page blanche ni perte de soumission | partiel                    | Auth 503, réseau coupé, session révoquée : tenus ; F5b reste                                                      |
-| Classe de panne du 2026-12-02 fermée par une garde, post-mortem écrit                    | tenu côté dépôt            | `db:check-locks`, `sql-lock-scan.ts`, § 5 ; le `lock_timeout` des chemins d'application est à l'axe Exploitation  |
+| Critère                                                                                  | État                       | Preuve                                                                                                                               |
+| ---------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Cause des « Invalid token » reproduite, corrigée, testée                                 | tenu (à confirmer en prod) | § 2 ; `device-clock.test.ts`, `auth-fetch.test.ts`, e2e « horloge »                                                                  |
+| Plus de signature d'erreur client inexpliquée                                            | en cours                   | `clock_skew_s` tranchera les lignes résiduelles après déploiement                                                                    |
+| Matrice des parcours d'authentification verte, en CI ou nightly                          | partiel                    | 48 tests verts (bureau + mobile × FR + AR) sur service Auth joué, dans le nightly ; palier `authed` réel à lancer                    |
+| Un navigateur intégré charge le site et se connecte                                      | tenu                       | e2e « navigateur intégré » × 4 agents réels, stockage refusé                                                                         |
+| Chaque mode dégradé affiche un message traduit, sans page blanche ni perte de soumission | tenu                       | Auth 503, réseau coupé, service Auth muet (20 s), session révoquée : message traduit, formulaire de nouveau utilisable, file intacte |
+| Classe de panne du 2026-12-02 fermée par une garde, post-mortem écrit                    | tenu côté dépôt            | `db:check-locks`, `sql-lock-scan.ts`, § 5 ; le `lock_timeout` des chemins d'application est à l'axe Exploitation                     |
 
 WebKit n'est pas installé dans l'environnement de la session : la matrice tourne sur
 Chromium (bureau et émulation Pixel 7).
@@ -161,8 +161,8 @@ Chromium (bureau et émulation Pixel 7).
 
 ## 6. Ce qui reste, et à qui
 
-- **Cet axe** : F5b (délai d'attente sur les formulaires de connexion) ; le palier `authed`
-  réel par `e2e-auth.yml` ; la vérification en prod après déploiement (§ 7).
+- **Cet axe** : le palier `authed` réel par `e2e-auth.yml` ; la vérification en prod après
+  déploiement (§ 7).
 - **Axe Exploitation** : seuils de `client-errors-watch` (aucun comptage par appareil ; avec
   `clock_skew_s`, un seuil « refus avec horloge juste » devient possible), son vert quand le
   secret manque, l'alerte de saturation de `client_errors`, `lock_timeout` des deux chemins
@@ -182,8 +182,6 @@ Chromium (bureau et émulation Pixel 7).
    ne produit plus de rafale « Invalid token » (au plus une, celle qui précède son premier
    rafraîchissement après déploiement).
 2. Lancer `e2e-auth.yml` sur la branche pour le palier `authed` réel.
-3. F5b : borner `signInWithPassword` / `signUp` / `resetPasswordForEmail` dans `auth.tsx`
-   (même principe que `withAuthTimeout` d'`auth-attacher.ts`), message `errors.offline`.
 
 ## 8. Routines de run proposées
 
