@@ -65,15 +65,18 @@ type WebPushLoaded = { api: WebPushApi; WebPushError: WebPushApi["WebPushError"]
 let webPushModule: Promise<WebPushLoaded> | null = null;
 function loadWebPush(): Promise<WebPushLoaded> {
   webPushModule ??= import("web-push").then((mod) => ({
-    // `web-push` est CJS, et son espace de noms ESM est ASYMÉTRIQUE — mesuré,
-    // pas supposé : `default` porte tout `module.exports`, tandis que les
-    // exports NOMMÉS se limitent à ce que le lexer CJS sait voir, soit
-    // `WebPushError` et `supportedContentEncodings`. `sendNotification` et
-    // `setVapidDetails`, posés par expression de membre, n'en sont PAS. Passer
-    // par les exports nommés casserait l'envoi en silence.
-    // `@types/web-push` décrit l'API en exports nommés et ne modélise pas ce
-    // `default` : l'assertion nomme la forme réelle, elle n'esquive aucun type.
-    api: (mod as WebPushApi & { default: WebPushApi }).default,
+    // `web-push` 4.x est un module ESM natif (`"type": "module"`) : son API est en
+    // exports NOMMÉS et il n'a PLUS d'export par défaut. La 3.x était CJS, et seul
+    // son `default` portait `setVapidDetails`/`sendNotification` — ce module lisait
+    // donc `mod.default`. Depuis la montée en 4.0 (2026-11), `default` est
+    // `undefined` dans le bundle serveur : `configureVapid` levait « Cannot read
+    // properties of undefined (reading 'setVapidDetails') » à chaque passe du cron,
+    // et aucun rappel n'est parti du 2026-11-13 au 2026-12-05. Les tests restaient
+    // verts parce que leur simulation reproduisait l'ancienne forme ; le contrat de
+    // forme est désormais tenu contre le VRAI paquet (`push-sender.server.test.ts`).
+    // Les fonctions détachées sont sûres : l'état VAPID est au niveau du module du
+    // paquet, pas sur `this`.
+    api: mod,
     WebPushError: mod.WebPushError,
   }));
   return webPushModule;
