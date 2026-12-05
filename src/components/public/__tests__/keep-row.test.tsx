@@ -82,7 +82,7 @@ describe("KeepRow — les états de la rangée", () => {
     fireEvent.click(screen.getByTestId("keep-send"));
     await waitFor(() => expect(trackProductEvent).toHaveBeenCalled());
     expect(share).toHaveBeenCalledWith({
-      text: `📚 Les fractions — Mathématiques. Je reprends ici : ${CHAPTER_URL}?src=resume_link`,
+      text: `📚 Les fractions — Mathématiques. Je reprends ici\u00a0: ${CHAPTER_URL}?src=resume_link`,
     });
     expect(trackProductEvent).toHaveBeenCalledWith("content_shared", {
       intent: "resume",
@@ -100,7 +100,7 @@ describe("KeepRow — les états de la rangée", () => {
     const url = new URL(open.mock.calls[0][0] as string);
     expect(url.origin + url.pathname).toBe("https://wa.me/");
     expect(url.searchParams.get("text")).toBe(
-      `✅ Les fractions — 4/5 au quiz sur Na9ra Nal3ab. À toi : ${CHAPTER_URL}?src=share`,
+      `✅ Les fractions — 4/5 au quiz sur Na9ra Nal3ab. À toi\u00a0: ${CHAPTER_URL}?src=share`,
     );
     expect(trackProductEvent).toHaveBeenCalledWith("content_shared", {
       intent: "success",
@@ -117,7 +117,7 @@ describe("KeepRow — les états de la rangée", () => {
     fireEvent.click(screen.getByTestId("keep-send"));
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(frKeep.copied));
     expect(writeText).toHaveBeenCalledWith(
-      `📚 Les fractions — Mathématiques. Je reprends ici : ${CHAPTER_URL}?src=resume_link`,
+      `📚 Les fractions — Mathématiques. Je reprends ici\u00a0: ${CHAPTER_URL}?src=resume_link`,
     );
     expect(trackProductEvent).toHaveBeenCalledWith("content_shared", {
       intent: "resume",

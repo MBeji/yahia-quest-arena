@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { shown } from "@/__tests__/shown";
 import { parentTranslations } from "@/lib/i18n/parent";
 import { PLACEMENT_BANDS } from "@/shared/constants/placement";
 import type { StudentPlacementSummary } from "../parent-report.schemas";
@@ -71,7 +72,7 @@ describe("PlacementSection — étude 39 lot 5 (é08)", () => {
   it("⭐ la portée dit sur quoi l'enfant a été testé", () => {
     const { rerender } = render(<PlacementSection summary={{ tests: [test()] }} />);
     expect(screen.getByTestId("report-placement-scope")).toHaveTextContent(
-      "Testé sur le programme vu jusqu'à « Angles » (4 chapitres sur 12).",
+      "Testé sur le programme vu jusqu'à « Angles » (chapitre 4 sur 12).",
     );
     rerender(<PlacementSection summary={{ tests: [test({ scope: null })] }} />);
     expect(screen.getByTestId("report-placement-scope")).toHaveTextContent(
@@ -119,7 +120,7 @@ describe("PlacementSection — étude 39 lot 5 (é08)", () => {
     const scope = row.getByTestId("report-placement-scope");
     expect(scope.childNodes).toHaveLength(1);
     expect(row.getByTestId("report-placement-band")).toHaveTextContent(
-      ar.placementBands["en-route"],
+      shown(ar.placementBands["en-route"]),
     );
   });
 

@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { shown } from "@/__tests__/shown";
 import { fr } from "@/lib/i18n/fr";
 import { DuelLeague } from "../components/duel-league";
 import { tierLabel } from "../duel-tiers";
@@ -33,7 +34,7 @@ describe("tierLabel", () => {
 describe("DuelLeague", () => {
   it("shows the empty state when there are no standings", () => {
     render(<DuelLeague rows={[]} lastAward={null} labels={L} />);
-    expect(screen.getByText(L.leagueEmpty)).toBeInTheDocument();
+    expect(screen.getByText(shown(L.leagueEmpty))).toBeInTheDocument();
   });
 
   it("renders standings with rank, tier and points", () => {
@@ -45,8 +46,8 @@ describe("DuelLeague", () => {
       />,
     );
     expect(screen.getByText("Alpha")).toBeInTheDocument();
-    expect(screen.getByText(L.tierGold)).toBeInTheDocument();
-    expect(screen.getByText(L.leaguePts.replace("{n}", "4"))).toBeInTheDocument();
+    expect(screen.getByText(shown(L.tierGold))).toBeInTheDocument();
+    expect(screen.getByText(shown(L.leaguePts.replace("{n}", "4")))).toBeInTheDocument();
   });
 
   it("renders the last-week award banner with tier + coins", () => {
@@ -58,7 +59,9 @@ describe("DuelLeague", () => {
       />,
     );
     expect(
-      screen.getByText(L.lastAward.replace("{tier}", L.tierDiamond).replace("{coins}", "100")),
+      screen.getByText(
+        shown(L.lastAward.replace("{tier}", L.tierDiamond).replace("{coins}", "100")),
+      ),
     ).toBeInTheDocument();
   });
 });

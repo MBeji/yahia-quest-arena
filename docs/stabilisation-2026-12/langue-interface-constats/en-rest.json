@@ -1,0 +1,872 @@
+[
+  {
+    "key": "parent:parentDaily.q2Serious",
+    "lang": "en",
+    "sev": "P0",
+    "class": "contresens",
+    "current": "Is it regular and serious?",
+    "proposed": "Is my child working regularly?",
+    "why": "FR « Est-ce qu'il est régulier ? » : « it » ne désigne pas l'enfant (q1/q3 disent « my child ») et « and serious » est un ajout.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.engagementTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "oubli",
+    "current": "Engagement",
+    "proposed": "Engagement and diligence",
+    "why": "FR « Engagement et sérieux » : « sérieux » omis (rendu par « Diligence » dans parentReport.seriousness).",
+    "sure": true
+  },
+  {
+    "key": "install:studentBody",
+    "lang": "en",
+    "sev": "P3",
+    "class": "oubli",
+    "current": "Your next quest, one tap away.",
+    "proposed": "Your next quest, one tap away. No searching.",
+    "why": "« sans rien chercher » omis (idem install:parentBody).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.alertSubjectNeglected",
+    "lang": "en",
+    "sev": "P2",
+    "class": "contresens",
+    "current": "{subjectName} was not worked at all this period, after {previousExercises} exercises just before.",
+    "proposed": "{subjectName} was not worked on at all this period, although it had been {previousExercises} times just before.",
+    "why": "« worked » sans « on » est fautif ; FR dit « {previousExercises} fois », pas « exercices » (et le pluriel « exercises » est figé).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.rememberHint",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Avoid on a shared computer: this code opens your child's report.",
+    "proposed": "Avoid this on a shared computer: this code opens your child's report.",
+    "why": "« avoid » exige un complément en anglais (calque de « Évitez sur »).",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.suivi.items[2].text",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Tick it so you don't retype the code on every visit (avoid on a shared computer).",
+    "proposed": "Tick it so you don't retype the code on every visit (avoid this on a shared computer).",
+    "why": "Même calque : « avoid » sans complément.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.examsPending",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Ranking shown from {n} candidates.",
+    "proposed": "Ranking shown once there are {n} candidates.",
+    "why": "« from {n} candidates » calque « à partir de » ; cf. placement.summary.percentilePending (« once {n} people have taken the test »).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.subjectsEmpty",
+    "lang": "en",
+    "sev": "P1",
+    "class": "autre",
+    "current": "No subject worked in this period.",
+    "proposed": "No subject worked on in this period.",
+    "why": "Grammaire : « work on a subject ».",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.quest.items[0].text",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Tap the answer you think is right, then validate.",
+    "proposed": "Tap the answer you think is right, then confirm.",
+    "why": "« validate » intransitif = calque de « valide » ; guide.screens.suivi.items[1].text dit déjà « confirm ».",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.quest.items[2].text",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "From 60% correct answers, the mission counts and you earn XP. You can redo it to beat your score.",
+    "proposed": "With 60% correct answers or more, the mission counts and you earn XP. You can redo it to beat your score.",
+    "why": "« From 60% » calque « À partir de ».",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.runner.noFeedbackHint",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "The correction comes at the end, with your results.",
+    "proposed": "The answers come at the end, with your results.",
+    "why": "« correction » au sens scolaire français est un faux ami (UK : « marking » / « answers »).",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.correctionTitle",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Your correction",
+    "proposed": "Your answers, marked",
+    "why": "Faux ami « correction » sur l'écran de résultat du test de niveau.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.entry.subtitle",
+    "lang": "en",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Pick your grade and a subject: at the end you see your mark out of 20, what you already hold, what to review, and where to start.",
+    "proposed": "Pick your class and a subject: at the end you see your mark out of 20, what you already know, what to review, and where to start.",
+    "why": "« what you already hold » calque de « tenir » ; « grade » → « class » (voir constat terminologie classe).",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.heldTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "What you hold",
+    "proposed": "What you know",
+    "why": "« hold/held » pour un chapitre = calque de « tenir » ; le rapport parent rend « Ce qui tient » par « Solid » (parentReport.placementHeld) : deux rendus du même concept.",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.summary.held",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "held ✓",
+    "proposed": "known ✓",
+    "why": "« hold/held » pour un chapitre = calque de « tenir » ; le rapport parent rend « Ce qui tient » par « Solid » (parentReport.placementHeld) : deux rendus du même concept.",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.summary.allHeld",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Every tested chapter is held. Well done.",
+    "proposed": "You know every tested chapter. Well done.",
+    "why": "« hold/held » pour un chapitre = calque de « tenir » ; le rapport parent rend « Ce qui tient » par « Solid » (parentReport.placementHeld) : deux rendus du même concept.",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.hall.allHeld",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Every tested chapter is held.",
+    "proposed": "You know every tested chapter.",
+    "why": "« hold/held » pour un chapitre = calque de « tenir » ; le rapport parent rend « Ce qui tient » par « Solid » (parentReport.placementHeld) : deux rendus du même concept.",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.summary.band.solide.line",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "You hold the essentials of this subject. Aim for the boss missions and the next chapters.",
+    "proposed": "You know the essentials of this subject. Aim for the boss missions and the next chapters.",
+    "why": "« hold/held » pour un chapitre = calque de « tenir » ; le rapport parent rend « Ce qui tient » par « Solid » (parentReport.placementHeld) : deux rendus du même concept.",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.entry.noSubject",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "No subject of this grade has enough questions for a test yet. They are coming.",
+    "proposed": "No subject in this class has enough questions for a test yet. They are coming.",
+    "why": "« of this grade » calque « de cette classe ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.compareSource",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Average of the {n} active students of the platform on “{parcours}”, 4 weeks. A benchmark, not a ranking.",
+    "proposed": "Average of the {n} active students on the platform for “{parcours}”, over 4 weeks. A benchmark, not a ranking.",
+    "why": "« students of the platform » calque ; « 4 weeks » sans préposition.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.adminSubtitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "{n} student(s) registered — select one to see the detail",
+    "proposed": "{n} student(s) registered — select one to see the details",
+    "why": "« the detail » calque de « le détail » (surface admin).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.attemptDetailTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Exercise detail",
+    "proposed": "Exercise details",
+    "why": "Idem « détail » → « details ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.attemptDetailFailed",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Could not load this exercise's detail.",
+    "proposed": "Could not load this exercise's details.",
+    "why": "Idem.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.verdictInactiveDesc",
+    "lang": "en",
+    "sev": "P2",
+    "class": "autre",
+    "current": "No activity detected. Check that the student uses the platform.",
+    "proposed": "No activity detected. Check that the student is using the platform.",
+    "why": "Aspect : présent progressif attendu.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.weaknessesEmpty",
+    "lang": "en",
+    "sev": "P2",
+    "class": "autre",
+    "current": "No gap detected this month. Well done!",
+    "proposed": "No gaps detected this month. Well done!",
+    "why": "« No + pluriel » est la forme naturelle pour un dénombrable.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.adviceKeepUp",
+    "lang": "en",
+    "sev": "P2",
+    "class": "autre",
+    "current": "No gap detected this month. Encourage {name} to keep this pace — consistency makes the difference.",
+    "proposed": "No gaps detected this month. Encourage {name} to keep up this pace — consistency makes the difference.",
+    "why": "Idem « No gaps » ; « keep up this pace ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalHint",
+    "lang": "en",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Set a missions target — per day or for the week. Your child sees it as a family quest on their dashboard.",
+    "proposed": "Set a mission target — per day or for the week. Your child will see it as a family quest on their dashboard.",
+    "why": "Nom épithète au singulier (« mission target ») ; FR « verra » = futur.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.codeErrors.not_found",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "No student matches this code: check it, or the account was deleted.",
+    "proposed": "No student matches this code: check it — the account may also have been deleted.",
+    "why": "Coordination boiteuse calquée sur le français.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.linkHint",
+    "lang": "en",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "The student finds their code in their settings, under My account.",
+    "proposed": "The student can find their code in their settings, under “My account”.",
+    "why": "Nom d'écran sans guillemets alors que tout le reste du catalogue utilise “ ” ; « can find » plus idiomatique.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.progressionTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Progression",
+    "proposed": "Progress",
+    "why": "Gallicisme ; la même page dit « Progress » (parentDaily.colProgress). Voir aussi parentDaily.factorProgress « Score progression » → « Score progress ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.factorProgress",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Score progression",
+    "proposed": "Score progress",
+    "why": "Cohérence avec parentDaily.colProgress.",
+    "sure": true
+  },
+  {
+    "key": "study:study.focus.hint.student",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Up to two priority subjects: your plan serves them every day, first.",
+    "proposed": "Up to two priority subjects: your plan puts them first every day.",
+    "why": "« serves them » calque de « les sert ».",
+    "sure": true
+  },
+  {
+    "key": "study:study.focus.hint.parent",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Up to two priority subjects: the plan serves them every day, first.",
+    "proposed": "Up to two priority subjects: the plan puts them first every day.",
+    "why": "Idem.",
+    "sure": true
+  },
+  {
+    "key": "study:study.work.status.acquis",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Acquired",
+    "proposed": "Secure",
+    "why": "« Acquired » pour un chapitre = calque d'« acquis ».",
+    "sure": false
+  },
+  {
+    "key": "study:study.levels.seen",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "{done} chapter(s) acquired out of {seen} covered in class",
+    "proposed": "{done} chapter(s) secure out of {seen} covered in class",
+    "why": "Idem « acquired ».",
+    "sure": false
+  },
+  {
+    "key": "guide:guide.screens.parent.title",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Follow your child",
+    "proposed": "Follow your child's progress",
+    "why": "« Follow your child » se lit littéralement ; l'anglais suit « progress/work » (cf. guide.screens.settings.items[0].text « follow your progress »).",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.general.items[1].text",
+    "lang": "en",
+    "sev": "P2",
+    "class": "calque",
+    "current": "For parents: follow your child with their code, no account needed.",
+    "proposed": "For parents: follow your child's progress with their code, no account needed.",
+    "why": "Idem.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.insightsSubtitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Over the last 30 days · chapters practiced at least twice",
+    "proposed": "Over the last 30 days · chapters practised at least twice",
+    "why": "Seule graphie US du lot ; le verbe est « practise » en UK (cf. guide.tips.lessonPracticeCta, study.plan.emptyUpToDate.parent, study.work.status.non-commence).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.placementHint",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "The latest test in each subject: a starting point, not a school grade.",
+    "proposed": "The latest test in each subject: a starting point, not a school mark.",
+    "why": "« grade » = note en US ; le reste du lot dit « mark » (placement.summary.scoreLabel, entry.scopeHint).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_revisions.name",
+    "lang": "en",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "May revisions",
+    "proposed": "May revision",
+    "why": "« revision » (révisions scolaires, UK) est indénombrable ; la condition dit déjà « May revision fortnight ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.coverageHint",
+    "lang": "en",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "A chapter counts once EVERY mission is passed (≥ 60 %), comprehension quiz included.",
+    "proposed": "A chapter counts once EVERY mission is passed (≥ 60%), comprehension quiz included.",
+    "why": "Espace devant % (typographie française) ; partout ailleurs l'anglais écrit « 60% ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.gapsQuizHint",
+    "lang": "en",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "The quiz needs 80 % AND at least 4 seconds per question — answering too fast does not validate it.",
+    "proposed": "The quiz needs 80% AND at least 4 seconds per question — answering too fast does not count.",
+    "why": "Espace devant % (typographie française) ; partout ailleurs l'anglais écrit « 60% ». « validate it » = calque de « valider ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_synthese.condition",
+    "lang": "en",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Pass 3 missions at 90 % during the synthesis-exam fortnight",
+    "proposed": "Pass 3 missions at 90% during the synthesis-exam fortnight",
+    "why": "Espace devant % (typographie française) ; partout ailleurs l'anglais écrit « 60% ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_revisions.condition",
+    "lang": "en",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Pass 5 missions at 90 % during the May revision fortnight",
+    "proposed": "Pass 5 missions at 90% during the May revision fortnight",
+    "why": "Espace devant % (typographie française) ; partout ailleurs l'anglais écrit « 60% ».",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.chapterStars.countedRule",
+    "lang": "en",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "A mission counts from 60 % up, as long as you take your time.",
+    "proposed": "A mission counts from 60% up, as long as you take your time.",
+    "why": "Espace devant % (typographie française) ; partout ailleurs l'anglais écrit « 60% ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.namedErrorsCount",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} times",
+    "proposed": "{n}×",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.examsPoints",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{points} points",
+    "proposed": "Points: {points}",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalProgress",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done}/{target} missions this week",
+    "proposed": "Missions this week: {done}/{target}",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalProgressDaily",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done}/{target} missions today",
+    "proposed": "Missions today: {done}/{target}",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.q1Yes",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{exercises} exercises · {lessons} lessons",
+    "proposed": "Exercises: {exercises} · Lessons: {lessons}",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.lessonsSubtitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{studied} lessons actually studied out of {opened} opened.",
+    "proposed": "Lessons actually studied: {studied} out of {opened} opened.",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.coverageAria",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done} chapters completed out of {total}",
+    "proposed": "Chapters completed: {done} out of {total}",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.gapsMissionCount",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done}/{total} missions",
+    "proposed": "Missions: {done}/{total}",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertNoActivity",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "No activity over the last {days} days.",
+    "proposed": "No activity over the last days ({days}).",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.alertPerformanceDrop",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "The average dropped {drop} points compared with the previous period ({previousAvgScore}% → {avgScore}%).",
+    "proposed": "The average dropped compared with the previous period: −{drop} pts ({previousAvgScore}% → {avgScore}%).",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertChapterStruggle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Repeated difficulty on “{chapterTitle}” ({subjectName}): {avgScore}% across {exercises} exercises.",
+    "proposed": "Repeated difficulty on “{chapterTitle}” ({subjectName}): {avgScore}% (exercises: {exercises}).",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertAbandonedExercises",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{abandoned} of {started} exercises were started but never finished ({pct}%).",
+    "proposed": "Exercises started but never finished: {abandoned} of {started} ({pct}%).",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertLowRegularity",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Only {activeDays} active days out of {days}: regularity is the first lever for progress.",
+    "proposed": "Active days: only {activeDays} out of {days}. Consistency is the first lever for progress.",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertImprovement",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Up {gain} points: the average reaches {avgScore}%. Well done!",
+    "proposed": "Up {gain} pts: the average reaches {avgScore}%. Well done!",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertGoalReached",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Weekly goal reached: {done} missions out of {target}.",
+    "proposed": "Weekly goal reached: missions {done} out of {target}.",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": false
+  },
+  {
+    "key": "progress:progress.effort.missions",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} missions cleared",
+    "proposed": "Missions passed: {n}",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations. « cleared » → « passed » : voir constat terminologie.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.effort.chaptersStarted",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{started} chapters started",
+    "proposed": "Chapters started: {started}",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.correctOf",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{correct} correct answers out of {total}",
+    "proposed": "Correct answers: {correct} out of {total}",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.scopeLine",
+    "lang": "en",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "Test on the syllabus covered up to “{chapter}” — {n} chapters out of {total}.",
+    "proposed": "Test on the syllabus covered up to “{chapter}” — {n} of {total} chapters.",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times »…). Tournure neutre, mêmes interpolations. Aligné sur parentReport.placementScope (« {n} of {total} chapters »).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.adminTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Admin — Student tracking",
+    "proposed": "Admin — Student monitoring",
+    "why": "« suivi » rendu de 4 façons : tracking (parentReport.adminTitle, linkFirstHint ; guide.screens.suivi.title ; guide.screens.general.items[1].label ; placement.summary.parentTracking), report (parentReport.title, codeErrors.generic_report ; install:parentTitle), follow (codeErrors.not_parent ; guide.screens.parent.title). Lexique §2 : monitoring/report. « tracking » se confond en outre avec « track » (= parcours).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.linkFirstHint",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Link your first student with their alliance code to unlock tracking.",
+    "proposed": "Link your first student with their alliance code to unlock the progress report.",
+    "why": "Idem (suivi → report/monitoring, pas « tracking »).",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.suivi.title",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Tracking without an account",
+    "proposed": "The report without an account",
+    "why": "Idem.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.general.items[1].label",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "“Parent tracking”",
+    "proposed": "“Parent monitoring”",
+    "why": "Idem ; à aligner sur le libellé réel du bouton dans le catalogue principal.",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.summary.parentTracking",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Discover parent tracking",
+    "proposed": "Discover parent monitoring",
+    "why": "Idem.",
+    "sure": false
+  },
+  {
+    "key": "parent:parentReport.placementTitle",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Level tests",
+    "proposed": "Placement tests",
+    "why": "« test de niveau » = « placement test » dans placement.summary.shareText, shareTextNoScore, hall.emptyCta ; « Level tests » seulement ici.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.placementBands.reprendre",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Starting again from the lesson",
+    "proposed": "Start again from the lesson",
+    "why": "Même libellé de bande que placement.summary.band.reprendre.name (« Start again from the lesson ») : deux formes.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.entry.pickGrade",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Your grade",
+    "proposed": "Your class",
+    "why": "« classe » = « class » dans guide (≈15 clés : guide.screens.programme.items[0].label « Pick a class », settings.items[1].label « Your class »…), parent (parentReport.classLabel, parentDaily.scopeClass) et badges (parcours_covered) ; « grade » seulement dans placement.entry.subtitle, pickGrade, noSubject. « grade » est de plus US dans un lot UK.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.familyMissionsHint",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "They earn XP; stars stay tied to the school programme.",
+    "proposed": "They earn XP; stars stay tied to the syllabus.",
+    "why": "« programme (scolaire) » rendu par « syllabus » (parentReport.placementScope, placementWholeYear ; placement.entry.audienceParentHint, scopeTitle, scopeWholeYear, summary.scopeLine) et par « programme » (ici ; guide.screens.dashboard.items[3].text, guide.screens.programme.title, guide.screens.general.items[0].label). Choisir un seul terme ; si « Programme » est le nom de l'onglet, le garder pour l'onglet seulement.",
+    "sure": false
+  },
+  {
+    "key": "progress:progress.chapterStars.legend",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Earn star {star} by clearing every mission up to {tier}.",
+    "proposed": "Earn star {star} by passing every mission up to {tier}.",
+    "why": "« réussir une mission » = « pass » partout (guide.screens.dashboard.items[1].text, guide.screens.parcours.items[2].text, parentDaily.gapsMissions, coverageHint, badges) mais « clear » ici et dans progress.effort.missions.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.dashboard.title",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Your Heroes Hall",
+    "proposed": "Your Heroes' Hall",
+    "why": "« Hall des Héros » : « Heroes Hall » (guide.screens.dashboard.title, items[3].text) vs « Heroes' Hall » (placement.entry.signedInHint) ; le catalogue principal est lui-même partagé (5 / 4 occurrences). Une seule graphie à retenir.",
+    "sure": false
+  },
+  {
+    "key": "guide:guide.screens.dashboard.items[3].text",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Heroes Hall = home · Adventure = the map of your subjects · Discover = the whole programme · Arena = challenges against others.",
+    "proposed": "Heroes' Hall = home · Adventure = the map of your subjects · Discover = the whole programme · Arena = challenges against others.",
+    "why": "Graphie du Hall (voir ci-dessus). NB : « Parcours » y est rendu « Adventure » (libellé de l'onglet), alors que le lexique impose « track » pour le concept (guide.screens.settings.items[1].text « change class or track ») : à arbitrer.",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.kpiRegularity",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Regularity",
+    "proposed": "Consistency",
+    "why": "« régularité » : « Regularity » (parentDaily.kpiRegularity, factorRegularity, alertLowRegularity ; parentReport.verdictGoodDesc « Good regularity ») vs « consistency » (parentReport.adviceKeepUp). « Regularity » est un gallicisme dans ce sens.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.factorRegularity",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Regularity",
+    "proposed": "Consistency",
+    "why": "Idem.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.verdictGoodDesc",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Good regularity. A little extra effort will pay off.",
+    "proposed": "Good consistency. A little extra effort will pay off.",
+    "why": "Idem.",
+    "sure": true
+  },
+  {
+    "key": "study:study.levels.exam",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Latest mock paper: {mark}",
+    "proposed": "Latest mock exam: {mark}",
+    "why": "« examen blanc/épreuve » = « mock exam » dans parentReport.examsTitle, examsNone, examsHint ; « mock paper » seulement ici.",
+    "sure": false
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_synthese.name",
+    "lang": "en",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Synthesis exams",
+    "proposed": "End-of-term exams",
+    "why": "« devoirs de synthèse » (système tunisien) : « synthesis exam » est un calque opaque en anglais ; à fixer une fois pour toutes (ici et event_synthese.condition « synthesis-exam fortnight »).",
+    "sure": false
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_rentree.name",
+    "lang": "en",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Back to school 2026",
+    "proposed": "Back to School 2026",
+    "why": "Casse des noms de badges : Title Case partout (First Quest, 7-Day Flame, Class Covered…) sauf les badges d'événement.",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_synthese.name",
+    "lang": "en",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Synthesis exams",
+    "proposed": "Synthesis Exams",
+    "why": "Idem casse (indépendamment du choix de terme).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_revisions.name",
+    "lang": "en",
+    "sev": "P2",
+    "class": "autre",
+    "current": "May revisions",
+    "proposed": "May Revision",
+    "why": "Idem casse.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.codeErrors.generic_link",
+    "lang": "en",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Couldn't link this student. Check the code and try again.",
+    "proposed": "Could not link this student. Check the code and try again.",
+    "why": "Contractions : « Couldn't » (generic_link, generic_report) vs « Could not » (parentDaily.attemptDetailFailed, study.classChapters.error) ; registre parent sobre → forme pleine.",
+    "sure": true
+  },
+  {
+    "key": "install:parentBody",
+    "lang": "en",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Your child’s report, one tap away.",
+    "proposed": "Your child's report, one tap away.",
+    "why": "Apostrophe courbe ’ dans install/keep/invite, droite ' dans parent/guide/placement/study : une seule convention.",
+    "sure": false
+  },
+  {
+    "key": "parent:parentReport.exSuffix",
+    "lang": "en",
+    "sev": "P3",
+    "class": "autre",
+    "current": "ex.",
+    "proposed": "exercises",
+    "why": "« ex. » se lit « ex- » / « e.g. » en anglais, pas « exercises ».",
+    "sure": false
+  }
+]

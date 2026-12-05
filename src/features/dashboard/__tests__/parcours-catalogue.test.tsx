@@ -112,7 +112,7 @@ describe("ProgrammeCatalogue", () => {
         ]}
       />,
     );
-    expect(screen.getByText(/5 matières/)).toBeInTheDocument();
+    expect(screen.getByText(/Matières : 5/)).toBeInTheDocument();
   });
 });
 
@@ -162,7 +162,7 @@ describe("ProgrammeCatalogue — lycée drill-down (étude 16 R-1/R-2)", () => {
     expect(screen.getByText("1ère année secondaire")).toBeInTheDocument();
     // The bac sections never unfold here — one « Baccalauréat » row links to the year page.
     expect(screen.getByText("Baccalauréat")).toBeInTheDocument();
-    expect(screen.getByText("2 sections · 1 disponibles")).toBeInTheDocument();
+    expect(screen.getByText("Sections : 2 · Disponibles : 1")).toBeInTheDocument();
     expect(container.querySelectorAll('a[href="/programme/lycee/$annee"]')).toHaveLength(1);
     expect(screen.queryByText("Bac Mathématiques")).not.toBeInTheDocument();
   });
@@ -210,7 +210,7 @@ describe("LyceeYearSections — public year page (étude 16 D-5/D-7)", () => {
     expect(screen.getByText("Bac Mathématiques")).toBeInTheDocument();
     // coming_soon → badge + live public count (D-7) + vote button
     expect(screen.getByText(/Bientôt disponible/)).toBeInTheDocument();
-    expect(screen.getByText(/17 intéressé/)).toBeInTheDocument();
+    expect(screen.getByText(/Élèves intéressés : 17/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Ça m'intéresse/ })).toBeInTheDocument();
     // breadcrumb back to the catalogue
     expect(container.querySelector('a[href="/programme"]')).not.toBeNull();
@@ -268,7 +268,7 @@ describe("ExtrasCatalogue", () => {
   it("gives each extra a theme-specific descriptor (CECRL for languages) (étude 15 lot 8)", () => {
     render(<ExtrasCatalogue parcours={parcours} />);
     // anglais → CECRL promise; culture générale → its own descriptor.
-    expect(screen.getByText(/aligné CECRL/)).toBeInTheDocument();
+    expect(screen.getByText(/aligné sur le CECRL/)).toBeInTheDocument();
     expect(screen.getByText(/en trois langues/)).toBeInTheDocument();
     // the generic « Cours · résumés · exercices » subtext is gone for these cards.
     expect(screen.queryByText("Cours · résumés · exercices")).not.toBeInTheDocument();
