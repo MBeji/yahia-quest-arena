@@ -2,23 +2,23 @@ import type { GuideTranslations } from "../guide.types";
 
 export const frGuide: GuideTranslations = {
   guide: {
-    sheetTitle: "Comment ça marche ?",
+    sheetTitle: "Comment ça marche\u00A0?",
     sheetSubtitle: "Le mode d'emploi de cet écran, en mots simples.",
     onThisScreen: "Les boutons de cet écran",
     rule: {
-      title: "La règle d'or : dans l'ordre",
+      title: "La règle d'or\u00A0: dans l'ordre",
       intro: "Chaque chapitre se travaille en 3 étapes. Chaque étape ouvre la suivante.",
       lesson: {
         title: "1. Lire le cours",
-        text: "Lis le cours et son résumé. Ils sont toujours ouverts : tu peux y revenir quand tu veux.",
+        text: "Lis le cours et son résumé. Ils sont toujours ouverts\u00A0: tu peux y revenir quand tu veux.",
       },
       quiz: {
         title: "2. Valider ta compréhension",
-        text: "Passe le petit quiz 🧠 du chapitre. Il vérifie que tu as compris : vise {pct} % de bonnes réponses, en prenant au moins {sec} secondes par question.",
+        text: "Passe le petit quiz 🧠 du chapitre. Il vérifie que tu as compris\u00A0: vise {pct}\u00A0% de bonnes réponses, en prenant au moins {sec} secondes par question.",
       },
       missions: {
         title: "3. Attaquer les missions",
-        text: "Quiz réussi : toutes les missions du chapitre s'ouvrent d'un coup. Commence par ⭐ (facile), puis monte vers ⭐⭐⭐ (boss).",
+        text: "Quiz réussi\u00A0: toutes les missions du chapitre s'ouvrent d'un coup. Commence par ⭐ (facile), puis monte vers ⭐⭐⭐ (boss).",
       },
     },
     stepper: {
@@ -32,35 +32,35 @@ export const frGuide: GuideTranslations = {
       locked: "fermé pour l'instant",
     },
     locked: {
-      title: "Pourquoi cette mission est fermée ?",
-      body: "Les missions s'ouvrent quand tu as montré que tu as compris le cours. Lis le cours, puis réussis le quiz de compréhension à {pct} % : toutes les missions de ce chapitre s'ouvriront.",
-      aria: "Mission fermée : {title}. Touche pour savoir pourquoi.",
-      why: "Pourquoi ?",
+      title: "Pourquoi cette mission est fermée\u00A0?",
+      body: "Les missions s'ouvrent quand tu as montré que tu as compris le cours. Lis le cours, puis réussis le quiz de compréhension à {pct}\u00A0%\u00A0: toutes les missions de ce chapitre s'ouvriront.",
+      aria: "Mission fermée\u00A0: {title}. Touche pour savoir pourquoi.",
+      why: "Pourquoi\u00A0?",
       readCourse: "Lire le cours",
       takeQuiz: "Passer le quiz",
     },
     tips: {
-      toggleLabel: "Bulles d'aide « ? »",
+      toggleLabel: "Bulles d'aide «\u00A0?\u00A0»",
       toggleHint:
-        "Un petit « ? » doré apparaît à côté des boutons importants. Touche-le pour savoir à quoi sert le bouton.",
-      aria: "Aide : {label}",
+        "Un petit «\u00A0?\u00A0» doré apparaît à côté des boutons importants. Touche-le pour savoir à quoi sert le bouton.",
+      aria: "Aide\u00A0: {label}",
       readCourse:
-        "Commence toujours par ici : le cours explique la leçon avec des exemples. Il est toujours ouvert.",
+        "Commence toujours par ici\u00A0: le cours explique la leçon avec des exemples. Il est toujours ouvert.",
       quizRow:
-        "Ce petit quiz vérifie que tu as compris le cours. Réussis-le à {pct} % (au moins {sec} secondes par question) et toutes les missions du chapitre s'ouvrent.",
+        "Ce petit quiz vérifie que tu as compris le cours. Réussis-le à {pct}\u00A0% (au moins {sec} secondes par question) et toutes les missions du chapitre s'ouvrent.",
       lessonQuizCta:
-        "Tu as lu le cours ? Ce bouton lance le quiz de compréhension. Une fois réussi, les missions s'ouvrent.",
+        "Tu as lu le cours\u00A0? Ce bouton lance le quiz de compréhension. Une fois le quiz réussi, les missions s'ouvrent.",
       lessonPracticeCta:
-        "Le quiz est déjà réussi : ce bouton t'emmène directement aux missions pour t'entraîner.",
+        "Le quiz est déjà réussi\u00A0: ce bouton t'emmène directement aux missions pour t'entraîner.",
       parentLink:
-        "Le code se trouve dans le compte de votre enfant : engrenage ⚙️ › « Tous les paramètres » › « Mon compte » › « Code alliance ». Il le copie et vous le donne.",
+        "Le code se trouve dans le compte de votre enfant\u00A0: engrenage ⚙️ › «\u00A0Tous les paramètres\u00A0» › «\u00A0Mon compte\u00A0» › «\u00A0Code alliance\u00A0». Il le copie et vous le donne.",
     },
     intro: {
       badge: "Première visite",
       gotIt: "J'ai compris",
       more: "Voir toute l'aide",
     },
-    footer: "Perdu ? Le bouton « Aide » en haut de l'écran est toujours là.",
+    footer: "Perdu\u00A0? Le bouton «\u00A0Aide\u00A0» en haut de l'écran est toujours là.",
     screens: {
       dashboard: {
         title: "Ton Hall des Héros",
@@ -68,13 +68,13 @@ export const frGuide: GuideTranslations = {
         items: [
           {
             icon: "▶️",
-            label: "Le grand bouton « Continuer »",
+            label: "Le grand bouton «\u00A0Continuer\u00A0»",
             text: "Il t'emmène directement à la prochaine chose à faire. Dans le doute, touche-le.",
           },
           {
             icon: "🎯",
             label: "L'objectif du jour",
-            text: "L'anneau se remplit avec les XP gagnés aujourd'hui. Les XP sont des points : tu en gagnes en réussissant des missions.",
+            text: "L'anneau se remplit avec les XP gagnés aujourd'hui. Les XP sont des points\u00A0: tu en gagnes en réussissant des missions.",
           },
           {
             icon: "🔥",
@@ -84,7 +84,7 @@ export const frGuide: GuideTranslations = {
           {
             icon: "🧭",
             label: "Les 4 boutons de navigation",
-            text: "Hall des Héros = l'accueil · Parcours = la carte de tes matières · Découvrir = tout le programme · Arène = les défis contre les autres.",
+            text: "Hall des Héros = l'accueil · Parcours = la carte de tes matières · Programme = tout le programme · Arène = les défis contre les autres.",
           },
         ],
       },
@@ -95,12 +95,12 @@ export const frGuide: GuideTranslations = {
           {
             icon: "📍",
             label: "Les étapes de la carte",
-            text: "Chaque étape est une matière. « Conseillé » montre celle par où commencer.",
+            text: "Chaque étape est une matière. «\u00A0Conseillé\u00A0» montre celle par où commencer.",
           },
           {
             icon: "👆",
             label: "Toucher une matière",
-            text: "Elle s'ouvre avec la liste de ses chapitres. Dans chaque chapitre : cours, puis quiz, puis missions.",
+            text: "Elle s'ouvre avec la liste de ses chapitres. Dans chaque chapitre\u00A0: cours, puis quiz, puis missions.",
           },
           {
             icon: "⭐",
@@ -152,18 +152,18 @@ export const frGuide: GuideTranslations = {
         items: [
           {
             icon: "📂",
-            label: "« Chapitre 1, 2, 3… »",
+            label: "«\u00A0Chapitre 1, 2, 3…\u00A0»",
             text: "Touche la ligne d'un chapitre pour l'ouvrir ou le fermer.",
           },
           {
             icon: "📖",
-            label: "« Lire le cours »",
+            label: "«\u00A0Lire le cours\u00A0»",
             text: "La première étape. Le cours est toujours ouvert.",
           },
           {
             icon: "🧠",
             label: "Le quiz du chapitre",
-            text: "La deuxième étape : il vérifie que tu as compris et ouvre les missions.",
+            text: "La deuxième étape\u00A0: il vérifie que tu as compris et ouvre les missions.",
           },
           {
             icon: "🔒",
@@ -173,7 +173,7 @@ export const frGuide: GuideTranslations = {
           {
             icon: "⭐",
             label: "Les étoiles à côté des missions",
-            text: "La difficulté : ⭐ facile, ⭐⭐ moyen, ⭐⭐⭐ boss, ⭐⭐⭐⭐ défi.",
+            text: "La difficulté\u00A0: ⭐ socle, ⭐⭐ pratique, ⭐⭐⭐ boss, ⭐⭐⭐⭐ élite.",
           },
         ],
       },
@@ -194,7 +194,7 @@ export const frGuide: GuideTranslations = {
           {
             icon: "🧠",
             label: "Le bouton en bas de page",
-            text: "Il lance le quiz de compréhension. Une fois réussi, il t'emmène aux missions.",
+            text: "Il lance le quiz de compréhension. Une fois le quiz réussi, il t'emmène aux missions.",
           },
           {
             icon: "↔️",
@@ -215,12 +215,12 @@ export const frGuide: GuideTranslations = {
           {
             icon: "⏱️",
             label: "Prendre son temps",
-            text: "Réponds trop vite et la mission ne compte pas : au moins quelques secondes par question.",
+            text: "Réponds trop vite et la mission ne compte pas\u00A0: au moins quelques secondes par question.",
           },
           {
             icon: "✅",
             label: "Le résultat",
-            text: "À partir de 60 % de bonnes réponses, la mission compte et tu gagnes des XP. Tu peux la refaire pour battre ton score.",
+            text: "À partir de 60\u00A0% de bonnes réponses, la mission compte et tu gagnes des XP. Tu peux la refaire pour battre ton score.",
           },
         ],
       },
@@ -231,17 +231,17 @@ export const frGuide: GuideTranslations = {
           {
             icon: "1️⃣",
             label: "Demander le code de votre enfant",
-            text: "Dans son compte : engrenage ⚙️ › « Tous les paramètres » › « Mon compte » › « Code alliance ».",
+            text: "Dans son compte\u00A0: engrenage ⚙️ › «\u00A0Tous les paramètres\u00A0» › «\u00A0Mon compte\u00A0» › «\u00A0Code alliance\u00A0».",
           },
           {
             icon: "2️⃣",
-            label: "« Associer un élève avec son code alliance »",
+            label: "«\u00A0Associer un élève avec son code alliance\u00A0»",
             text: "Tapez le code dans la case, puis touchez le bouton doré.",
           },
           {
             icon: "3️⃣",
             label: "Lire le bilan",
-            text: "Chaque jour : le temps passé, les chapitres travaillés, les réussites et les difficultés.",
+            text: "Chaque jour\u00A0: le temps passé, les chapitres travaillés, les réussites et les difficultés.",
           },
           {
             icon: "📤",
@@ -252,33 +252,33 @@ export const frGuide: GuideTranslations = {
       },
       suivi: {
         title: "Le suivi sans compte",
-        intro: "Vous n'avez pas besoin de compte : le code de votre enfant suffit.",
+        intro: "Vous n'avez pas besoin de compte\u00A0: le code de votre enfant suffit.",
         items: [
           {
             icon: "🔑",
             label: "Le code de votre enfant",
-            text: "Dans son compte : engrenage ⚙️ › « Tous les paramètres » › « Mon compte » › « Code alliance ».",
+            text: "Dans son compte\u00A0: engrenage ⚙️ › «\u00A0Tous les paramètres\u00A0» › «\u00A0Mon compte\u00A0» › «\u00A0Code alliance\u00A0».",
           },
           {
             icon: "⌨️",
             label: "Taper le code",
-            text: "Collez-le dans la case et validez : le bilan s'affiche.",
+            text: "Collez-le dans la case et validez\u00A0: le bilan s'affiche.",
           },
           {
             icon: "💾",
-            label: "« Se souvenir de ce code »",
-            text: "Cochez-la pour ne pas retaper le code à chaque visite (évitez sur un ordinateur partagé).",
+            label: "«\u00A0Se souvenir de ce code\u00A0»",
+            text: "Cochez cette case pour ne pas retaper le code à chaque visite (à éviter sur un ordinateur partagé).",
           },
         ],
       },
       settings: {
-        title: "Le paramétrage",
+        title: "Les paramètres",
         intro: "Tout ce qui se règle, au même endroit.",
         items: [
           {
             icon: "🔑",
-            label: "« Code alliance »",
-            text: "Le code à donner à ton parent pour qu'il suive tes progrès. Touche « Copier ».",
+            label: "«\u00A0Code alliance\u00A0»",
+            text: "Le code à donner à ton parent pour qu'il suive tes progrès. Touche «\u00A0Copier\u00A0».",
           },
           {
             icon: "🎒",
@@ -298,13 +298,13 @@ export const frGuide: GuideTranslations = {
         items: [
           {
             icon: "📚",
-            label: "« Programme »",
+            label: "«\u00A0Programme\u00A0»",
             text: "Choisis une classe puis une matière pour commencer.",
           },
           {
             icon: "👨‍👩‍👧",
-            label: "« Suivi parent »",
-            text: "Pour les parents : suivez votre enfant avec son code, sans compte.",
+            label: "«\u00A0Suivi parental\u00A0»",
+            text: "Pour les parents\u00A0: suivez votre enfant avec son code, sans compte.",
           },
           {
             icon: "⚙️",

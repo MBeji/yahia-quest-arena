@@ -1,5 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { shown } from "@/__tests__/shown";
 import { fr } from "@/lib/i18n/fr";
 import { buildQuestLabels } from "@/shared/lib/quest-labels";
 import { computeOutcome } from "../duel-outcome";
@@ -59,7 +60,7 @@ describe("OpponentProgress (R-3: count only)", () => {
   });
   it("shows the done label once the opponent finished", () => {
     render(<OpponentProgress answered={5} total={5} finished labels={L} />);
-    expect(screen.getByText(L.opponentDone)).toBeInTheDocument();
+    expect(screen.getByText(shown(L.opponentDone))).toBeInTheDocument();
   });
 });
 
@@ -73,9 +74,9 @@ describe("DuelRecap", () => {
       ],
     });
     render(<DuelRecap state={state} labels={L} />);
-    expect(screen.getByText(L.resultWin)).toBeInTheDocument();
+    expect(screen.getByText(shown(L.resultWin))).toBeInTheDocument();
     expect(screen.getByText(/Ton score : 3\/3/)).toBeInTheDocument();
-    expect(screen.getByText(L.reviewTitle)).toBeInTheDocument();
+    expect(screen.getByText(shown(L.reviewTitle))).toBeInTheDocument();
     expect(screen.getByText(/Bonne réponse : 4/)).toBeInTheDocument();
   });
 });
@@ -132,7 +133,7 @@ describe("DuelArena (US-2 play screen)", () => {
         opponent={null}
       />,
     );
-    expect(screen.getByText(L.tooFast)).toBeInTheDocument();
+    expect(screen.getByText(shown(L.tooFast))).toBeInTheDocument();
     expect(screen.getByText(/Question 2\/3/)).toBeInTheDocument();
   });
 });

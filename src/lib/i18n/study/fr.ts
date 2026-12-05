@@ -7,7 +7,7 @@ export const frStudy: StudyTranslations = {
       title: "Objectif du jour",
       progress: "{done} min sur {target}",
       reached: "Objectif du jour atteint 🎉",
-      week: "7 derniers jours : {minutes} min, {days} jour(s) de travail",
+      week: "7 derniers jours\u00A0: {minutes} min, {days} jour(s) de travail",
       choose: "Objectif quotidien",
       option: "{n} min",
     },
@@ -18,7 +18,7 @@ export const frStudy: StudyTranslations = {
       start: "Commencer",
       seeReport: "Voir le bilan complet",
       doneTitle: "Fait aujourd'hui",
-      doneScore: "{score} %",
+      doneScore: "{score}\u00A0%",
       emptyGoalReached: {
         student:
           "Tu as fait ton temps de travail du jour. À demain — ou continue si tu en as envie.",
@@ -45,10 +45,10 @@ export const frStudy: StudyTranslations = {
         "en-progres": "En progrès",
         solide: "Solide",
       },
-      recent: "{score} % de réussite sur {n} mission(s) récente(s)",
+      recent: "{score}\u00A0% de réussite sur {n} mission(s) récente(s)",
       noRecent: "Pas assez de missions récentes pour juger",
       seen: "{done} chapitre(s) acquis sur {seen} vu(s) en classe",
-      exam: "Dernière épreuve : {mark}",
+      exam: "Dernière épreuve\u00A0: {mark}",
     },
     work: {
       title: "À travailler",
@@ -65,8 +65,9 @@ export const frStudy: StudyTranslations = {
     classChapters: {
       title: { student: "Mes chapitres vus en classe", parent: "Chapitres vus en classe" },
       hint: {
-        student: "Coche ce que tu as déjà fait en classe : ton programme ne te proposera que ça.",
-        parent: "Cochez ce qui a été fait en classe : le programme ne proposera que cela.",
+        student:
+          "Coche ce que tu as déjà fait en classe\u00A0: ton programme ne te proposera que ça.",
+        parent: "Cochez ce qui a été fait en classe\u00A0: le programme ne proposera que cela.",
       },
       estimated: "Estimation d'après le calendrier scolaire — à corriger d'un geste.",
       declared: "{seen} chapitre(s) coché(s) sur {total}",
@@ -78,9 +79,9 @@ export const frStudy: StudyTranslations = {
       active: "Prioritaire",
       hint: {
         student:
-          "Jusqu'à deux matières prioritaires : ton programme les sert chaque jour, en premier.",
+          "Jusqu'à deux matières prioritaires\u00A0: ton programme les sert chaque jour, en premier.",
         parent:
-          "Jusqu'à deux matières prioritaires : le programme les sert chaque jour, en premier.",
+          "Jusqu'à deux matières prioritaires\u00A0: le programme les sert chaque jour, en premier.",
       },
       error: "Enregistrement impossible. Réessaie.",
     },

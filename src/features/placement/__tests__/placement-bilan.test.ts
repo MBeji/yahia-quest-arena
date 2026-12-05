@@ -110,10 +110,10 @@ describe("buildShareText — la phrase partagée (US-3, RISK-2)", () => {
 
   it("ajoute le rang quand il existe, et seulement au-dessus du plancher", () => {
     expect(buildShareText({ ...facts, percentile: 72 }, s, "fr")).toMatch(
-      /^Mieux que 72 % des élèves/,
+      /^Mieux que 72\u00a0% des élèves/,
     );
     expect(buildShareText({ ...facts, scoreOn20: 5, percentile: 10 }, s, "fr")).not.toContain(
-      "10 %",
+      "10\u00a0%",
     );
   });
 
