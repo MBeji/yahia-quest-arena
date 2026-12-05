@@ -171,9 +171,10 @@ Chromium (bureau et émulation Pixel 7).
   `auth.resetInvalidTitle`) et de la panne réseau à la connexion (`errors.offline`).
 - **À arbitrer (F12)** : « Déconnexion » doit-elle fermer la session de ce seul appareil ?
   Aujourd'hui elle les ferme toutes ; depuis F10, l'autre appareil le dit proprement.
-- **Budget du bundle d'entrée** : le chunk `index` est à ~242,9 kB en CI pour 243 (le build de
-  CI pèse 0,23 kB de plus qu'un build local à variables factices). Les soins de cet axe sont
-  chargés à la demande pour cette raison ; toute addition par un autre lot devra retirer autant.
+- **Budgets de chargement** : le chunk `index` est à ~242,8 kB en CI pour 243 (le build de CI
+  pèse 0,23 kB de plus qu'un build local à variables factices), et `/programme` est à 41
+  requêtes pour 41 (`perf:budget`). Les soins de cet axe sont chargés à la demande pour cette
+  raison ; un module partagé de plus = une requête de plus sur chaque page publique.
 
 ## 7. Point de reprise
 

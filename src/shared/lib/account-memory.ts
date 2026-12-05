@@ -20,8 +20,10 @@
 //   * la file des soumissions (`nn:outbox:v1`) : une réponse validée ne se perd pas ;
 //   * les mémoires qui ne disent rien d'une personne (portes de quiz, visite, astuces du guide).
 //
-// Les clés sont déclarées ICI, et les features qui écrivent ces mémoires les lisent d'ici : une
-// seule source, sinon l'oubli et l'écriture divergent le jour où une clé change de version.
+// Les clés sont RECOPIÉES ici depuis les features qui écrivent ces mémoires (`placement-memory.ts`,
+// `quest-draft.ts`) : ce module n'est chargé qu'à la déconnexion, et les y faire importer en ferait
+// un fichier de plus sur chaque page. `account-memory.test.ts` écrit par les vraies fonctions des
+// features puis oublie par ici — il tombe le jour où une clé change d'un seul côté.
 
 /** Les tests de niveau que l'appareil retient. */
 export const PLACEMENT_MEMORY_KEY = "na9ra.placement.v1";

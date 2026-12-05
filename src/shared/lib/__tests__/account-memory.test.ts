@@ -57,6 +57,13 @@ describe("forgetAccountMemories — une déconnexion voulue rend le poste", () =
   it("les clés sont celles que les features écrivent", async () => {
     const placement = await import("@/features/placement/placement-memory");
     expect(placement.PLACEMENT_MEMORY_KEY).toBe(PLACEMENT_MEMORY_KEY);
+    // Le brouillon d'un test de niveau : écrit par la feature, oublié par ici.
+    placement.writePlacementDraft("abc", { answers: {}, index: 0 } as never);
+    const draftKeys = Object.keys(window.sessionStorage);
+    expect(draftKeys).toHaveLength(1);
+    expect(draftKeys[0]!.startsWith(PLACEMENT_DRAFT_PREFIX)).toBe(true);
+    forgetAccountMemories();
+    expect(Object.keys(window.sessionStorage)).toEqual([]);
     const quest = await import("@/features/quest/quest-draft");
     quest.saveDraft("ex-9", "normal", {
       sessionId: "s",
