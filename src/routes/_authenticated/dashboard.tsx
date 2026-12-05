@@ -336,7 +336,7 @@ function Dashboard() {
               </h1>
             </div>
             <div className="hidden sm:row-span-2 sm:block">
-              <div className="text-end text-xs uppercase tracking-widest text-muted-foreground">
+              <div className="text-end text-xs uppercase tracking-widest text-foreground/80">
                 {t.dashboard.longestStreak}
               </div>
               <div className="text-end font-display text-2xl font-bold text-flame-ink">

@@ -1,6 +1,7 @@
 import { GoldProgress } from "@/components/game/gold-progress";
 import { Sparkles, Trophy } from "lucide-react";
 import { useT } from "@/lib/i18n";
+import { isHeroClass } from "@/shared/constants/hero-identity";
 import { xpProgress } from "../journey";
 
 export type JourneyHeaderProps = {
@@ -15,6 +16,9 @@ export type JourneyHeaderProps = {
 export function JourneyHeader({ title, subtitle, level, xp, heroClass }: JourneyHeaderProps) {
   const t = useT();
   const p = xpProgress(xp, level);
+  // La classe arrive de la base en clé (« Novice »…) : l'afficher brute montrait du français à
+  // l'élève arabophone ou anglophone (stabilisation S4, 2026-12-02).
+  const heroClassLabel = isHeroClass(heroClass) ? t.dashboard.heroClasses[heroClass] : heroClass;
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-gold/20 bg-surface-2 p-6 backdrop-blur-xl">
@@ -33,7 +37,7 @@ export function JourneyHeader({ title, subtitle, level, xp, heroClass }: Journey
             <div className="font-display text-lg font-bold leading-none">
               {t.parcours.level} {level}
             </div>
-            <div className="text-2xs uppercase tracking-wider text-gold">{heroClass}</div>
+            <div className="text-2xs uppercase tracking-wider text-gold">{heroClassLabel}</div>
           </div>
         </div>
       </div>

@@ -381,7 +381,7 @@ export function LessonReader({
                       : "text-muted-foreground"
                   }`}
                 >
-                  <span className="shrink-0 tabular-nums opacity-60">{i + 1}.</span>
+                  <span className="shrink-0 tabular-nums">{i + 1}.</span>
                   <span className="truncate">{section.title}</span>
                 </a>
               </li>
