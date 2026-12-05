@@ -1,0 +1,310 @@
+[
+  {
+    "key": "app:subscription.purchase",
+    "why": "Arbitrage : « شراء » traduit « Achat », que le français corrigé conserve ; ni مميّز ni اشتراك ni مدفوع"
+  },
+  {
+    "key": "app:settings.pseudoRule",
+    "why": "Doute non confirmé : « {max} حرفًا » est juste dès que max ≥ 11 (longueur maximale d’un pseudo)"
+  },
+  {
+    "key": "app:dashboard.weeklyRecapDays",
+    "why": "Doute non confirmé : libellé posé sous un chiffre ; forme définie = préférence, l’accord relève du code"
+  },
+  {
+    "key": "app:parcours.chapters",
+    "why": "Doute non confirmé : libellé posé à côté d’un chiffre ; l’accord selon le nombre relève du code"
+  },
+  {
+    "key": "app:dashboard.days",
+    "why": "Doute non confirmé (forme définie الأيام) ; seule la chadda est alignée (أيّام). Reste utilisé seul à côté d’un chiffre"
+  },
+  {
+    "key": "app:dashboard.consecutiveDays",
+    "why": "Doute non confirmé (forme définie) ; seule la chadda est alignée (أيّام متتالية)"
+  },
+  {
+    "key": "app:tutor.energy.noItem",
+    "why": "Rejeté : les passes voulaient مهام/مهامّ ; la politique impose مهمّات, déjà en place"
+  },
+  {
+    "key": "app:offline.pendingOne",
+    "why": "P3 : la passe retirait la chadda de مهمّة ; la politique impose مهمّة/مهمّات (clé déjà conforme)"
+  },
+  {
+    "key": "app:dashboard.weeklyRecapEmpty",
+    "why": "P3 : la passe retirait la chadda de مهمّة ; la politique impose مهمّة/مهمّات (clé déjà conforme)"
+  },
+  {
+    "key": "app:quest.recallUnlockedBody",
+    "why": "P3 : la passe retirait la chadda de مهمّة ; la politique impose مهمّة/مهمّات (clé déjà conforme)"
+  },
+  {
+    "key": "app:quest.revealedKept",
+    "why": "P3 : la passe retirait la chadda de مهمّة ; la politique impose مهمّة/مهمّات (clé déjà conforme)"
+  },
+  {
+    "key": "app:tutor.lockedSession",
+    "why": "P3 : la passe retirait la chadda de مهمّة ; la politique impose مهمّة/مهمّات (clé déjà conforme)"
+  },
+  {
+    "key": "app:leaderboard.myClassEmptyDesc",
+    "why": "P3 : la passe retirait la chadda de مهمّة ; la politique impose مهمّة/مهمّات (clé déjà conforme)"
+  },
+  {
+    "key": "app:dungeon.failedLoadQuestions",
+    "why": "P3 : chadda de تعذّر (3 clés sur 21) — mot hors de la liste de la décision 5"
+  },
+  {
+    "key": "app:dungeon.failedStartRun",
+    "why": "P3 : chadda de تعذّر — mot hors de la liste de la décision 5"
+  },
+  {
+    "key": "app:dungeon.failedValidateAnswer",
+    "why": "P3 : chadda de تعذّر — mot hors de la liste de la décision 5"
+  },
+  {
+    "key": "app:settings.password",
+    "why": "P3 : كلمة السرّ (1 clé) contre كلمة السر (12 clés) — préférence de graphie, mot hors décision 5"
+  },
+  {
+    "key": "app:public.placementDoor.kicker",
+    "why": "Rejeté : la passe retirait la chadda de مجّاني ; la politique impose مجّاني (clé déjà conforme)"
+  },
+  {
+    "key": "app:quest.serverValidatedTime",
+    "why": "P3 : « {n}ث » — abréviation d’unité collée au nombre admise (décision 2)"
+  },
+  {
+    "key": "app:quest.timeSpent",
+    "why": "P3 : « {n}ث » — abréviation d’unité collée au nombre admise (décision 2)"
+  },
+  {
+    "key": "app:ai.adminDenied",
+    "why": "P3 : المشرفين / المسؤولين pour « administrateur » — préférence, surface interne"
+  },
+  {
+    "key": "app:public.subject.unrestrictedBanner",
+    "why": "P3 : المشرف / المسؤول non unifié (bannière admin) ; seul le pluriel مهمّات est corrigé"
+  },
+  {
+    "key": "app:auth.emailSentBody2",
+    "why": "P3, doute : مساحة / فضاء pour « espace » — préférence"
+  },
+  {
+    "key": "app:public.header.account",
+    "why": "P3, doute : مساحتي / فضائي pour « Mon espace » — préférence"
+  },
+  {
+    "key": "app:onboarding.promise",
+    "why": "P3, doute : مساحتك / فضاءك non retenu ; seul le tanwin est corrigé"
+  },
+  {
+    "key": "app:quotes[1].text",
+    "why": "P3 : « ضربة ضد الجهل » — préférence de style"
+  },
+  {
+    "key": "app:dashboard.strengthenOverline",
+    "why": "P3, doute : « قليلًا بعد » — préférence de style"
+  },
+  {
+    "key": "app:exam.practiceNoRank",
+    "why": "P3 : « تمرّن: » lu comme un impératif — préférence"
+  },
+  {
+    "key": "app:public.titles.practice",
+    "why": "P3 : تمرين / تدريب pour « Entraînement » (titre de page) — préférence"
+  },
+  {
+    "key": "app:ai.adminDesc",
+    "why": "P3, doute non confirmé : « مبالغ اسمية » pour « montant nominatif » (surface admin)"
+  },
+  {
+    "key": "app:tutor.practice.loading",
+    "why": "P3 : 3e personne (الأستاذ يبحث) au lieu de « Je cherche » — préférence"
+  },
+  {
+    "key": "app:ai.launcherForgeDesc",
+    "why": "P3, doute : تمرين / اختبار pour « quiz » dans la Forge — préférence"
+  },
+  {
+    "key": "app:parcours.worldSubtitle",
+    "why": "P3 : بإيقاعك / على راحتك — préférence"
+  },
+  {
+    "key": "app:onboarding.exploreDesc",
+    "why": "P3 : على إيقاعك / على راحتك — préférence"
+  },
+  {
+    "key": "app:dashboard.dailyPlanReasonToday",
+    "why": "P3 : accord masculin sur le titre interpolé — reformulation non imposée"
+  },
+  {
+    "key": "app:public.landing.familleFeatPrint",
+    "why": "P3 : تقرير / حصيلة pour « bilan » — préférence"
+  },
+  {
+    "key": "app:settings.helpDesc",
+    "why": "P3 : مشكل / مشكلة — les deux sont justes"
+  },
+  {
+    "key": "app:auth.subtitleSignup",
+    "why": "P3 : « وهو » sans antécédent — préférence ; seule la chadda de مجّاني est alignée"
+  },
+  {
+    "key": "app:public.landing.gameDesc",
+    "why": "P3 : « افتح الأوسمة » / اكسب — préférence ; seule la chadda de مجّاني est alignée"
+  },
+  {
+    "key": "app:ai.doubleSolveHint",
+    "why": "Doute non confirmé : le français dit « avant de vous être proposée », l’arabe « avant d’arriver à votre élève » ; sens arabe gardé, seule l’adresse passe au pluriel — à arbitrer"
+  },
+  {
+    "key": "app:ai.consentProvider",
+    "why": "Arbitrage : « عرضا مدفوعا » conservé — il s’agit de l’offre du fournisseur d’IA tiers, que le français garde (« offre payante »), pas d’une mention payante du produit"
+  },
+  {
+    "key": "app:dashboard.dailyGoalChooseHint",
+    "why": "Rejeté : les passes voulaient لوحة التحكّم ; la politique impose لوحة القيادة (les 3 autres clés sont alignées dessus)"
+  },
+  {
+    "key": "app:exam.duration",
+    "why": "Rejeté : abréviation « دق » des passes remplacée par « د » (décision 3) — idem public.reader.videoPlay / videoDuration"
+  },
+  {
+    "key": "app:exam.rewards",
+    "why": "Rejeté : « XP » latin des passes ; retenu « من نقاط الخبرة », tournure déjà employée dans le catalogue — idem arena.dungeonReward / arena.duelReward"
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.perfect_score",
+    "why": "Non signalé, laissé : « علامة كاملة » pour « sans-faute » (ce n’est pas une note sur 20) — à arbitrer si l’on veut العدد"
+  },
+  {
+    "key": "app:errors.sessionStartFailed",
+    "why": "Non signalé, laissé : « الجلسة » — impossible de dire depuis le catalogue s’il s’agit d’une session de travail (حصّة) ou de connexion"
+  },
+  {
+    "key": "app:adaptive.state.maitrisee",
+    "why": "Non signalé, laissé : « متقنة » traduit bien « Maîtrisée » (compétence), pas « tenu/acquis »"
+  },
+  {
+    "key": "app:cycles.primaire",
+    "why": "Laissé : الابتدائي traduit « Primaire » (le cycle), pas « de base » — idem public.cycles.primaire"
+  },
+  {
+    "key": "app:dungeon.errorSavingRun",
+    "why": "Français corrigé (course → descente) sans changement de sens : الجولة / المحاولة gardés dans dungeon.*"
+  },
+  {
+    "key": "app:tutor.escalation.plan",
+    "why": "Français corrigé (plan → programme du jour) sans changement de sens : خطّة يومك gardé — idem pushNotifications.cardTitle"
+  },
+  {
+    "key": "app:*",
+    "why": "Hors décision 5 : 30 autres mots écrits tantôt avec, tantôt sans chadda (كل/كلّ، أي/أيّ، التحقق/التحقّق، أولا/أوّلا، مرة/مرّة…) — non normalisés"
+  },
+  {
+    "key": "app:ai.forgeNoQuiz",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:ai.forgeNoChapter",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:ai.forgeStart",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:ai.errForgeQuota",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:ai.forgeTitle",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:ai.featForge",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:ai.launcherForge",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:ai.forgeWorking",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:ai.errForgeNoQuorum",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:ai.errForgeFailed",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:tutor.cacheStats.discardTitle",
+    "why": "Décision 7 : « La Forge » (المِطْرَقة / اطرق) reste telle quelle, arbitrage du propriétaire"
+  },
+  {
+    "key": "app:dashboard.dailyGoalAlreadySet",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.recall_one",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.unavailable",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.doubleSolveWarning",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.consentNotSent",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.consentMoney",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.adultConfirm",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.launcherDesc",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.forgeChapterPlaceholder",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.forgeUnverifiedWhy",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.errForgeOutputRejected",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.adviceTitle",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.feedbackSent",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.adminCalls",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  },
+  {
+    "key": "app:ai.adminQuality",
+    "why": "P3 : ajout de tanwin sur un mot écrit sans voyelles — décision 5, on n’en ajoute pas"
+  }
+]

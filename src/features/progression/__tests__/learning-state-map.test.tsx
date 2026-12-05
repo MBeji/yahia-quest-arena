@@ -151,7 +151,7 @@ describe("LearningStateMap — la carte à 4 états", () => {
         />,
       );
       await expand();
-      expect(screen.getByText("prouvé 5 fois, sous 3 formes")).toBeInTheDocument();
+      expect(screen.getByText("prouvée 5 fois, sous 3 formes")).toBeInTheDocument();
     });
 
     it("ne l'affiche PAS sur une compétence qui n'est pas déclarée maîtrisée", async () => {
@@ -169,7 +169,7 @@ describe("LearningStateMap — la carte à 4 états", () => {
       render(<LearningStateMap rows={[row({ belief_source: "inference" })]} />);
       await expand();
 
-      expect(screen.getByText("Déduit")).toBeInTheDocument();
+      expect(screen.getByText("Déduite")).toBeInTheDocument();
       await user.click(screen.getByRole("button", { name: "Je ne suis pas d'accord" }));
 
       expect(disputeInference).toHaveBeenCalledWith({
@@ -327,7 +327,7 @@ describe("LearningStateMap — la carte à 4 états", () => {
       await user.click(screen.getByRole("button", { expanded: false }));
       const detail = screen.getByTestId("learning-state-detail");
       expect(within(detail).getAllByRole("listitem")).toHaveLength(3);
-      expect(screen.getByText("prouvé 4 fois, sous 2 formes")).toBeInTheDocument();
+      expect(screen.getByText("prouvée 4 fois, sous 2 formes")).toBeInTheDocument();
       const toggle = screen.getByRole("button", { expanded: true });
       expect(toggle).toHaveTextContent("Masquer le détail");
       expect(toggle).toHaveAttribute("aria-controls", detail.id);

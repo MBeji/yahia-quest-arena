@@ -83,7 +83,7 @@ describe("R-13 — Chromium, événement reçu : la carte et son bouton", () => 
     device.mode = "native";
     mount();
     expect(card()).toHaveAttribute("data-platform", "native");
-    expect(screen.getByText("Garde Na9ra Nal3ab sur ton écran d’accueil")).toBeInTheDocument();
+    expect(screen.getByText("Garde Na9ra Nal3ab sur ton écran d'accueil")).toBeInTheDocument();
     expect(screen.getByTestId("install-invite-cta")).toHaveTextContent("Installer");
     expect(screen.queryByTestId("install-invite-steps")).toBeNull();
   });
@@ -201,7 +201,7 @@ describe("R-13 — iPhone / iPad Safari : les deux gestes, sans bouton d'action"
     const steps = screen.getByTestId("install-invite-steps");
     expect(steps.querySelectorAll("li")).toHaveLength(2);
     expect(steps).toHaveTextContent("Partager");
-    expect(steps).toHaveTextContent("Sur l’écran d’accueil");
+    expect(steps).toHaveTextContent("Sur l'écran d'accueil");
     expect(screen.queryByTestId("install-invite-cta")).toBeNull();
     expect(trackProductEvent).toHaveBeenCalledWith("install_invite", {
       action: "shown",
@@ -252,7 +252,7 @@ describe("US-10 — le bilan parent", () => {
   it("⭐ audience parent ⇒ texte parent (vouvoiement), mesuré comme tel", () => {
     device.mode = "ios";
     mount({ audience: "parent" });
-    expect(screen.getByText("Gardez le suivi sur votre écran d’accueil")).toBeInTheDocument();
+    expect(screen.getByText("Gardez le suivi sur votre écran d'accueil")).toBeInTheDocument();
     expect(screen.queryByText(/ton écran/)).toBeNull();
     expect(trackProductEvent).toHaveBeenCalledWith("install_invite", {
       action: "shown",

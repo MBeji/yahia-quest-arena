@@ -133,7 +133,7 @@ describe("TutorPanel — R-1, la porte", () => {
 
   it("propose le bouton quand la porte est ouverte", () => {
     render(<TutorPanel questionId={QUESTION} availability={{ allowed: true, reason: "OK" }} />);
-    expect(screen.getByRole("button", { name: /Demander au Prof/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Demander à El Ostedh/ })).toBeTruthy();
   });
 });
 
@@ -142,7 +142,7 @@ describe("TutorPanel — l'explication", () => {
     const user = userEvent.setup();
     render(<TutorPanel questionId={QUESTION} availability={{ allowed: true, reason: "OK" }} />);
 
-    await user.click(screen.getByRole("button", { name: /Demander au Prof/ }));
+    await user.click(screen.getByRole("button", { name: /Demander à El Ostedh/ }));
 
     await waitFor(() => expect(screen.getByText(/additionné les dénominateurs/)).toBeTruthy());
     expect(screen.getByRole("button", { name: /Explique autrement/ })).toBeTruthy();
@@ -153,7 +153,7 @@ describe("TutorPanel — l'explication", () => {
     const user = userEvent.setup();
     render(<TutorPanel questionId={QUESTION} availability={{ allowed: true, reason: "OK" }} />);
 
-    await user.click(screen.getByRole("button", { name: /Demander au Prof/ }));
+    await user.click(screen.getByRole("button", { name: /Demander à El Ostedh/ }));
     await waitFor(() => screen.getByRole("button", { name: /Explique autrement/ }));
     await user.click(screen.getByRole("button", { name: /Explique autrement/ }));
 
@@ -167,7 +167,7 @@ describe("TutorPanel — l'explication", () => {
     const user = userEvent.setup();
     render(<TutorPanel questionId={QUESTION} availability={{ allowed: true, reason: "OK" }} />);
 
-    await user.click(screen.getByRole("button", { name: /Demander au Prof/ }));
+    await user.click(screen.getByRole("button", { name: /Demander à El Ostedh/ }));
 
     await waitFor(() => expect(screen.getByText(/On a fait le tour/)).toBeTruthy());
     expect(screen.queryByRole("button", { name: /Explique autrement/ })).toBeNull();
@@ -179,7 +179,7 @@ describe("TutorPanel — l'explication", () => {
     const user = userEvent.setup();
     render(<TutorPanel questionId={QUESTION} availability={{ allowed: true, reason: "OK" }} />);
 
-    await user.click(screen.getByRole("button", { name: /Demander au Prof/ }));
+    await user.click(screen.getByRole("button", { name: /Demander à El Ostedh/ }));
 
     await waitFor(() => expect(screen.getByText(/Réponse déjà préparée/)).toBeTruthy());
     answer = { ...(answer as Extract<TutorExplanation, { ok: true }>), cached: false };
@@ -194,7 +194,7 @@ describe("TutorPanel — R-15, le dégradé", () => {
       <TutorPanel questionId={QUESTION} availability={{ allowed: true, reason: "OK" }} />,
     );
 
-    await user.click(screen.getByRole("button", { name: /Demander au Prof/ }));
+    await user.click(screen.getByRole("button", { name: /Demander à El Ostedh/ }));
 
     await waitFor(() => expect(screen.getByText(/El Ostedh revient demain/)).toBeTruthy());
     expect(container.textContent).not.toContain("AI_BUDGET_REACHED");
@@ -205,7 +205,7 @@ describe("TutorPanel — R-15, le dégradé", () => {
     const user = userEvent.setup();
     render(<TutorPanel questionId={QUESTION} availability={{ allowed: true, reason: "OK" }} />);
 
-    await user.click(screen.getByRole("button", { name: /Demander au Prof/ }));
+    await user.click(screen.getByRole("button", { name: /Demander à El Ostedh/ }));
 
     await waitFor(() => expect(screen.getByText(/n'est pas activé/)).toBeTruthy());
   });
@@ -217,7 +217,7 @@ describe("TutorPanel — R-15, le dégradé", () => {
       <TutorPanel questionId={QUESTION} availability={{ allowed: true, reason: "OK" }} />,
     );
 
-    await user.click(screen.getByRole("button", { name: /Demander au Prof/ }));
+    await user.click(screen.getByRole("button", { name: /Demander à El Ostedh/ }));
 
     await waitFor(() => expect(screen.getByText(/El Ostedh est en pause/)).toBeTruthy());
     expect(container.textContent).not.toContain("UN_CODE_QUE_PERSONNE");
@@ -243,7 +243,7 @@ describe("TutorPanel — US-4, le mini-check", () => {
   /** Amène le panneau jusqu'à l'explication, d'où part « Vérifions ensemble ». */
   async function openExplanation(user: ReturnType<typeof userEvent.setup>) {
     render(<TutorPanel questionId={QUESTION} availability={{ allowed: true, reason: "OK" }} />);
-    await user.click(screen.getByRole("button", { name: /Demander au Prof/ }));
+    await user.click(screen.getByRole("button", { name: /Demander à El Ostedh/ }));
     await waitFor(() => screen.getByText(/additionné les dénominateurs/));
   }
 

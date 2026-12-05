@@ -1,0 +1,1682 @@
+[
+  {
+    "key": "app:auth.allianceCodeHint",
+    "lang": "fr",
+    "sev": "P0",
+    "class": "autre",
+    "current": "Entre le code de ton enfant pour lier les comptes maintenant.",
+    "proposed": "Entrez le code de votre enfant pour lier les comptes maintenant.",
+    "why": "Tutoie le parent (champ visible seulement pour le rôle Parent à l'inscription) ; le parent se vouvoie (§1).",
+    "sure": true
+  },
+  {
+    "key": "app:auth.allianceLinkFailed",
+    "lang": "fr",
+    "sev": "P0",
+    "class": "autre",
+    "current": "Code alliance non reconnu — tu pourras lier le compte parent depuis la page Rapport.",
+    "proposed": "Code alliance non reconnu — vous pourrez lier le compte parent depuis la page Suivi.",
+    "why": "Message reçu par le parent à l'inscription : tutoiement d'un parent. De plus « page Rapport » n'existe pas dans la navigation (app:layout.parentReport = « Suivi »).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.scopeExcluded",
+    "lang": "fr",
+    "sev": "P0",
+    "class": "autre",
+    "current": "Hors de sa classe sur cette période : {time} et {exercises} exercice(s) — révisions d’autres niveaux, extras, donjon et duels. Bascule sur « Tout » pour les inclure.",
+    "proposed": "Hors de sa classe sur cette période : {time} et {exercises} exercice(s) — révisions d’autres niveaux, extras, donjon et duels. Basculez sur « Tout » pour les inclure.",
+    "why": "Tutoiement dans le rapport parent (tout le catalogue parent: vouvoie) : impératif « Bascule » → « Basculez ».",
+    "sure": true
+  },
+  {
+    "key": "app:settings.deleteDialogWhatParent",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "autre",
+    "current": "Tout part avec lui : le lien avec le ou les élèves que tu suis, et les objectifs que tu leur as fixés. Leurs comptes à eux ne sont pas touchés.",
+    "proposed": "Tout part avec lui : le lien avec le ou les élèves que vous suivez, et les objectifs que vous leur avez fixés. Leurs comptes à eux ne sont pas touchés.",
+    "why": "Variante explicitement destinée au parent, mais tutoyée. (Tout l'écran app:settings.* tutoie, y compris le titre du dialogue « ton compte » : à trancher pour le rôle parent.)",
+    "sure": true
+  },
+  {
+    "key": "study:study.classChapters.error",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Enregistrement impossible. Réessaie.",
+    "proposed": "Enregistrement impossible. Nouvel essai dans un instant.",
+    "why": "Clé sans variante .student/.parent alors que l'écran est partagé : le parent est tutoyé. Formulation neutre proposée (ou dédoubler la clé).",
+    "sure": false
+  },
+  {
+    "key": "study:study.focus.error",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Enregistrement impossible. Réessaie.",
+    "proposed": "Enregistrement impossible. Nouvel essai dans un instant.",
+    "why": "Idem study.classChapters.error : message partagé élève/parent, tutoie le parent.",
+    "sure": false
+  },
+  {
+    "key": "app:public.landing.proofExercisesDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Entraîne-toi et corrige-toi immédiatement — sans compte.",
+    "proposed": "S’entraîner et se corriger immédiatement — sans compte.",
+    "why": "Bandeau de preuves de la landing (public anonyme, registre neutre/vouvoiement §1) : les deux tuiles voisines sont impersonnelles (« Rédigés pour comprendre… », « Fidèle au programme… »), celle-ci tutoie.",
+    "sure": false
+  },
+  {
+    "key": "app:public.landing.gameKicker",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Et pour les enfants",
+    "proposed": "Et pour toi, élève",
+    "why": "Incohérence d'adresse dans un même bloc : le surtitre parle des enfants à la 3e personne (donc à un adulte), puis gameTitle/gameDesc tutoient (« Apprends en jouant », « gagne des XP »). Aligner le surtitre ou le corps.",
+    "sure": false
+  },
+  {
+    "key": "app:parcoursInterest.interested",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Intéressé·e ✓",
+    "proposed": "Ça m'intéresse ✓",
+    "why": "Point médian banni par la charte (§2, exemple exact : « Intéressé·e » → « Ça m'intéresse ✓ »).",
+    "sure": true
+  },
+  {
+    "key": "app:parcoursInterest.count",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "{count} intéressé·e·s",
+    "proposed": "{count} élèves intéressés",
+    "why": "Point médian banni par la charte (§2) ; formulation épicène.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.pushDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "typographie",
+    "current": "Activez les notifications pour être prévenu·e quand le bilan hebdomadaire de votre enfant est prêt.",
+    "proposed": "Activez les notifications pour recevoir une alerte quand le bilan hebdomadaire de votre enfant est prêt.",
+    "why": "Point médian banni par la charte (§2) — sur l'écran du rapport parent ; tournure épicène.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.concoursDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "typographie",
+    "current": "Trouve ta classe, de la 1ère année de base au Baccalauréat.",
+    "proposed": "Trouve ta classe, de la 1re année de base au Baccalauréat.",
+    "why": "Abréviation de « première » : 1re (jamais « 1ère ») ; la landing écrit déjà « 1re année » (app:public.landing.heroTitle, app:public.cycles.*).",
+    "sure": true
+  },
+  {
+    "key": "app:discover.familyDesc.tunisien",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Le programme scolaire officiel tunisien, de la 1ère année de base au Baccalauréat.",
+    "proposed": "Le programme scolaire officiel tunisien, de la 1re année de base au Baccalauréat.",
+    "why": "Abréviation de « première » : 1re (jamais « 1ère ») ; la landing écrit déjà « 1re année » (app:public.landing.heroTitle, app:public.cycles.*).",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.programmeDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "typographie",
+    "current": "De la 1ère année de base au Baccalauréat, en trois cycles — chacun préparant son concours national. Cours, résumés et exercices en accès libre, sans compte.",
+    "proposed": "De la 1re année de base au Baccalauréat, en trois cycles — chacun préparant son concours national. Cours, résumés et exercices en accès libre, sans compte.",
+    "why": "Abréviation de « première » : 1re (jamais « 1ère ») ; la landing écrit déjà « 1re année » (app:public.landing.heroTitle, app:public.cycles.*).",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.year2",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "2ème année",
+    "proposed": "2e année",
+    "why": "Abréviation ordinale : 2e (jamais « 2ème ») ; cf. « 6e », « 7e → 9e » dans app:public.cycles.*.",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.year3",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "3ème année",
+    "proposed": "3e année",
+    "why": "Abréviation ordinale : 3e (jamais « 3ème »).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.prevPage",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Préc",
+    "proposed": "Préc.",
+    "why": "Abréviation par troncation : point abréviatif obligatoire.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.nextPage",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Suiv",
+    "proposed": "Suiv.",
+    "why": "Abréviation par troncation : point abréviatif obligatoire.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.activeDays",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Jours actifs (7j)",
+    "proposed": "Jours actifs (7 j)",
+    "why": "Espace (insécable) entre le nombre et le symbole d'unité ; cf. « (30 j) » dans app:ai.adminQuality.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.serverValidatedTime",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Temps validé côté serveur · {n}s",
+    "proposed": "Temps validé côté serveur · {n} s",
+    "why": "Espace insécable entre le nombre et le symbole « s » ; cf. app:auth.emailSentResendWait « {s} s ».",
+    "sure": true
+  },
+  {
+    "key": "app:quest.timeSpent",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Temps · {n}s",
+    "proposed": "Temps · {n} s",
+    "why": "Espace insécable entre le nombre et le symbole « s ».",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.shopInStock",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "En stock x{n}",
+    "proposed": "En stock ×{n}",
+    "why": "Signe de multiplication « × » et non la lettre x ; cf. « Potion XP ×{x} » (app:quest.potionXpApplied).",
+    "sure": true
+  },
+  {
+    "key": "app:encouragement.combo",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Combo x{n} !",
+    "proposed": "Combo ×{n} !",
+    "why": "Signe « × » et non la lettre x (cohérence avec app:quest.potionXpApplied).",
+    "sure": true
+  },
+  {
+    "key": "app:quotes[6].text",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "1% de mieux chaque jour = 37x plus fort en un an.",
+    "proposed": "1 % de mieux chaque jour = 37 fois plus fort en un an.",
+    "why": "« 37x » est une notation anglaise : « 37 fois » (ou « ×37 »).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.dailyQuests",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Quêtes Quotidiennes",
+    "proposed": "Quêtes quotidiennes",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.weeklyQuests",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Quêtes Hebdomadaires",
+    "proposed": "Quêtes hebdomadaires",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.radarTitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Radar de Réussite",
+    "proposed": "Radar de réussite",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossFight",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "⚔️ Combat de Boss",
+    "proposed": "⚔️ Combat de boss",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleKicker",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Espace Famille",
+    "proposed": "Espace famille",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule.",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.first_quest.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Première Quête",
+    "proposed": "Première quête",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule. La même famille écrit déjà « Premier sceau », « Matière d'élite », « Classe couverte », « Révisions de mai ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.streak_7.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Flamme de 7 Jours",
+    "proposed": "Flamme de 7 jours",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule. La même famille écrit déjà « Premier sceau », « Matière d'élite », « Classe couverte », « Révisions de mai ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.streak_30.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Flamme Légendaire",
+    "proposed": "Flamme légendaire",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule. La même famille écrit déjà « Premier sceau », « Matière d'élite », « Classe couverte », « Révisions de mai ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.perfect_score.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Score Parfait",
+    "proposed": "Score parfait",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule. La même famille écrit déjà « Premier sceau », « Matière d'élite », « Classe couverte », « Révisions de mai ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.speed_demon.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Démon de Vitesse",
+    "proposed": "Démon de vitesse",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule. La même famille écrit déjà « Premier sceau », « Matière d'élite », « Classe couverte », « Révisions de mai ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.math_blitz.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Foudre de Calcul",
+    "proposed": "Foudre de calcul",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule. La même famille écrit déjà « Premier sceau », « Matière d'élite », « Classe couverte », « Révisions de mai ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.math_master.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Maître des Maths",
+    "proposed": "Maître des maths",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule. La même famille écrit déjà « Premier sceau », « Matière d'élite », « Classe couverte », « Révisions de mai ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.boss_slayer.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Tueur de Boss",
+    "proposed": "Tueur de boss",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule. La même famille écrit déjà « Premier sceau », « Matière d'élite », « Classe couverte », « Révisions de mai ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.rich_kid.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Riche Héritier",
+    "proposed": "Riche héritier",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule. La même famille écrit déjà « Premier sceau », « Matière d'élite », « Classe couverte », « Révisions de mai ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.league_podium.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Podium de Ligue",
+    "proposed": "Podium de ligue",
+    "why": "Majuscule à chaque mot = usage anglais ; en français, seule l'initiale du titre (et les noms propres) prend la majuscule. La même famille écrit déjà « Premier sceau », « Matière d'élite », « Classe couverte », « Révisions de mai ».",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossRankCritical",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "☄️ Coup critique — le Boss est à terre !",
+    "proposed": "☄️ Coup critique — le boss est à terre !",
+    "why": "« boss » nom commun : minuscule ailleurs (« Bats 2 boss », « missions boss », « ⭐⭐⭐ (boss) »).",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.concoursDesc",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Trouve ta classe, de la 1ère année de base au Baccalauréat.",
+    "proposed": "Trouve ta classe, de la 1ère année de base au baccalauréat.",
+    "why": "Nom commun de diplôme : minuscule en cours de phrase (idem app:discover.familyDesc.tunisien, app:public.catalogue.programmeDesc).",
+    "sure": false
+  },
+  {
+    "key": "app:settings.avatarAction",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Choisir dans la Boutique",
+    "proposed": "Choisir dans la boutique",
+    "why": "Majuscule incohérente : « à la boutique » (app:explain.coins).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.launcherInviteCta",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Ouvrir les Réglages",
+    "proposed": "Ouvrir les réglages",
+    "why": "Majuscule injustifiée sur un nom commun (idem app:ai.errForgeOutputRejected).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errForgeOutputRejected",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Le modèle n'a pas rendu un quiz lisible. Réessaie — si ça recommence, change de modèle dans les Réglages.",
+    "proposed": "Le modèle n'a pas rendu un quiz lisible. Réessaie — si ça recommence, change de modèle dans les réglages.",
+    "why": "Majuscule injustifiée sur un nom commun.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.providerHint",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Ces raccourcis remplissent l'adresse et les modèles — vous pouvez tout modifier ensuite. « Autre » accepte n'importe quelle API compatible OpenAI (Mistral, OpenRouter, Groq, Qwen…), pourvu qu'elle soit en https et joignable publiquement.",
+    "proposed": "Ces raccourcis remplissent l'adresse et les modèles — vous pouvez tout modifier ensuite. « Autre » accepte n'importe quelle API compatible OpenAI (Mistral, OpenRouter, Groq, Qwen…), pourvu qu'elle soit en HTTPS et joignable publiquement.",
+    "why": "Sigle : capitales (idem app:ai.baseUrlHint).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.baseUrlHint",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Doit être en https, sur le port 443, et joignable publiquement.",
+    "proposed": "Doit être en HTTPS, sur le port 443, et joignable publiquement.",
+    "why": "Sigle : capitales.",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.enterDungeon",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Entrer dans le Donjon",
+    "proposed": "Entrer dans le donjon",
+    "why": "Capitalisation flottante de « donjon » : minuscule dans app:dungeon.retryDungeon, leaveDungeon, failedLoadQuestions, noMoreQuestions, objectiveTypes.dungeon_floors, tutor.lockedDungeon. Garder la majuscule pour le seul nom propre « Le Donjon Infini ».",
+    "sure": false
+  },
+  {
+    "key": "app:dungeon.loadAccessError",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Impossible de vérifier l'accès au Donjon. Vérifie ta connexion et réessaie.",
+    "proposed": "Impossible de vérifier l'accès au donjon. Vérifie ta connexion et réessaie.",
+    "why": "Capitalisation flottante de « donjon » : minuscule dans app:dungeon.retryDungeon, leaveDungeon, failedLoadQuestions, noMoreQuestions, objectiveTypes.dungeon_floors, tutor.lockedDungeon. Garder la majuscule pour le seul nom propre « Le Donjon Infini ».",
+    "sure": false
+  },
+  {
+    "key": "app:dungeon.levelLocked",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Monte de niveau pour débloquer le Donjon.",
+    "proposed": "Monte de niveau pour débloquer le donjon.",
+    "why": "Capitalisation flottante de « donjon » : minuscule dans app:dungeon.retryDungeon, leaveDungeon, failedLoadQuestions, noMoreQuestions, objectiveTypes.dungeon_floors, tutor.lockedDungeon. Garder la majuscule pour le seul nom propre « Le Donjon Infini ».",
+    "sure": false
+  },
+  {
+    "key": "app:dungeon.prereqLocked",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "Le Donjon exige d'avoir déjà progressé dans plusieurs matières et chapitres.",
+    "proposed": "Le donjon exige d'avoir déjà progressé dans plusieurs matières et chapitres.",
+    "why": "Capitalisation flottante de « donjon » : minuscule dans app:dungeon.retryDungeon, leaveDungeon, failedLoadQuestions, noMoreQuestions, objectiveTypes.dungeon_floors, tutor.lockedDungeon. Garder la majuscule pour le seul nom propre « Le Donjon Infini ».",
+    "sure": false
+  },
+  {
+    "key": "app:auth.googleNotConfigured",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "mauvaise-langue",
+    "current": "Le provider Google n'est pas configuré dans Supabase Auth.",
+    "proposed": "La connexion avec Google n'est pas disponible pour le moment.",
+    "why": "« provider » non traduit + jargon technique (« Supabase Auth ») affiché à l'utilisateur sur l'écran de connexion.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossHp",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "HP du Boss",
+    "proposed": "PV du boss",
+    "why": "« HP » = sigle anglais (hit points) ; le français de l'app dit déjà « 1 PV » (app:dungeon.oneHp).",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossResultHp",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Boss à {hp} % de HP",
+    "proposed": "Boss à {hp} % de PV",
+    "why": "« HP » anglais → « PV » (cf. app:dungeon.oneHp « 1 PV »).",
+    "sure": true
+  },
+  {
+    "key": "app:quotes[4].text",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "mauvaise-langue",
+    "current": "Un S-Rank n'est qu'un Candidat Civil qui n'a jamais abandonné.",
+    "proposed": "Une Légende de rang S n'est qu'un Candidat Civil qui n'a jamais abandonné.",
+    "why": "« S-Rank » non traduit ; la classe s'appelle « Légende de rang S » en français (app:dashboard.heroClasses.s_rank).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.3_exercises",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Complète 3 exercices",
+    "proposed": "Termine 3 exercices",
+    "why": "« compléter un exercice » = calque de l'anglais « complete » (compléter = rendre complet) ; l'app dit ailleurs « Termine 3 exercices » (objectiveTypes.exercises_n).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.questTypes.10_exercises",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Complète 10 exercices",
+    "proposed": "Termine 10 exercices",
+    "why": "« compléter un exercice » = calque de l'anglais « complete » (compléter = rendre complet) ; l'app dit ailleurs « Termine 3 exercices » (objectiveTypes.exercises_n).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.dailyEmpty",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "calque",
+    "current": "Complète des exercices pour débloquer les objectifs quotidiens.",
+    "proposed": "Termine des exercices pour débloquer les objectifs quotidiens.",
+    "why": "« compléter un exercice » = calque de l'anglais « complete » (compléter = rendre complet) ; l'app dit ailleurs « Termine 3 exercices » (objectiveTypes.exercises_n).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.itemTypes.booster",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "mauvaise-langue",
+    "current": "Booster",
+    "proposed": "Bonus",
+    "why": "Anglicisme évitable (« Skin », « Potion » sont des termes de jeu installés ; « Booster » a un équivalent courant).",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.weeklyRecapVsLast",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "mauvaise-langue",
+    "current": "vs semaine dernière",
+    "proposed": "par rapport à la semaine dernière",
+    "why": "« vs » : abréviation latine d'usage anglais ; attention à la longueur.",
+    "sure": false
+  },
+  {
+    "key": "parent:parentReport.weekCompareTitle",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "mauvaise-langue",
+    "current": "Cette semaine vs la précédente",
+    "proposed": "Cette semaine et la précédente",
+    "why": "« vs » dans un écran parent (registre sobre).",
+    "sure": false
+  },
+  {
+    "key": "install:studentBody",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "calque",
+    "current": "Ta prochaine quête à un toucher, sans rien chercher.",
+    "proposed": "Ta prochaine quête à portée de doigt, sans rien chercher.",
+    "why": "« à un toucher » = calque de « one tap away ».",
+    "sure": false
+  },
+  {
+    "key": "install:parentBody",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "calque",
+    "current": "Le bilan de votre enfant à un toucher, sans rien chercher.",
+    "proposed": "Le bilan de votre enfant à portée de doigt, sans rien chercher.",
+    "why": "« à un toucher » = calque de « one tap away ».",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.runner.unanswered",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "calque",
+    "current": "Il reste des questions sans réponse : elles compteront comme non répondues.",
+    "proposed": "Il reste des questions sans réponse : elles seront comptées comme fausses.",
+    "why": "« question non répondue » : calque de « unanswered » (on répond À une question, le participe passif est fautif). Écran du test de niveau.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertSubjectNeglected",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "accord",
+    "current": "{subjectName} n'a pas été travaillée sur cette période, alors qu'elle l'avait été {previousExercises} fois juste avant.",
+    "proposed": "La matière « {subjectName} » n'a pas été travaillée sur cette période, alors qu'elle l'avait été {previousExercises} fois juste avant.",
+    "why": "Accord féminin figé sur une interpolation : faux pour « Français », « Arabe », « Anglais » (masc.) ou « Mathématiques » (plur.). Ancrer l'accord sur « La matière ».",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.provenBy",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "prouvé {n} fois, sous {m} formes",
+    "proposed": "prouvée {n} fois, sous {m} formes",
+    "why": "La compétence est au féminin partout dans cette famille (« Maîtrisée », « Tu l'as prouvée », « celle-ci acquise »).",
+    "sure": false
+  },
+  {
+    "key": "app:adaptive.inferredBadge",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "Déduit",
+    "proposed": "Déduite",
+    "why": "Même famille au féminin (« Maîtrisée », « Pas encore vue », « je considère celle-ci acquise »).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentReport.adminSubtitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "accord",
+    "current": "{n} élève(s) inscrits — sélectionnez pour voir le détail",
+    "proposed": "{n} élève(s) inscrit(s) — sélectionnez pour voir le détail",
+    "why": "Pluriel entre parenthèses appliqué au nom mais pas au participe.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.tips.lessonQuizCta",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Tu as lu le cours ? Ce bouton lance le quiz de compréhension. Une fois réussi, les missions s'ouvrent.",
+    "proposed": "Tu as lu le cours ? Ce bouton lance le quiz de compréhension. Une fois le quiz réussi, les missions s'ouvrent.",
+    "why": "Participe détaché sans support : « réussi » se rattache grammaticalement à « les missions ».",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.lesson.items[2].text",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Il lance le quiz de compréhension. Une fois réussi, il t'emmène aux missions.",
+    "proposed": "Il lance le quiz de compréhension. Une fois le quiz réussi, il t'emmène aux missions.",
+    "why": "Participe détaché : « réussi » se rattache à « il » (le bouton) au lieu du quiz.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.suivi.items[2].text",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Cochez-la pour ne pas retaper le code à chaque visite (évitez sur un ordinateur partagé).",
+    "proposed": "Cochez cette case pour ne pas retaper le code à chaque visite (à éviter sur un ordinateur partagé).",
+    "why": "« la » sans antécédent (le libellé est une phrase à l'infinitif) ; « évitez » employé sans complément.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.rememberHint",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Évitez sur un ordinateur partagé : ce code ouvre le bilan de votre enfant.",
+    "proposed": "À éviter sur un ordinateur partagé : ce code ouvre le bilan de votre enfant.",
+    "why": "« éviter » est transitif : « Évitez sur… » est bancal sans complément d'objet.",
+    "sure": true
+  },
+  {
+    "key": "app:explain.streak",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Tes jours d'entraînement d'affilée. Reviens chaque jour pour la garder en vie !",
+    "proposed": "Ta série : tes jours d'entraînement d'affilée. Reviens chaque jour pour la garder en vie !",
+    "why": "« la garder en vie » : le pronom « la » n'a pas d'antécédent dans la phrase (« jours » est masc. plur.) ; nommer la série.",
+    "sure": false
+  },
+  {
+    "key": "app:explain.coins",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Ta monnaie. Gagne-les en réussissant des exercices, dépense-les à la boutique.",
+    "proposed": "Tes pièces, la monnaie du jeu. Gagne-les en réussissant des exercices, dépense-les à la boutique.",
+    "why": "« Gagne-les… dépense-les » : pronom pluriel sans antécédent (« Ta monnaie » est singulier) ; nommer les pièces (lexique §2).",
+    "sure": false
+  },
+  {
+    "key": "app:public.practice.scoreCorrect",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "{correct} sur {total} bonnes réponses",
+    "proposed": "{correct} bonnes réponses sur {total}",
+    "why": "Ordre des mots bancal (« 3 sur 5 bonnes réponses ») ; forme utilisée partout ailleurs : app:explain.questResultScore, app:ai.forgeScore, placement:placement.summary.correctOf.",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.errorSavingRun",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Erreur en sauvegardant la course",
+    "proposed": "Impossible d'enregistrer la course.",
+    "why": "Gérondif sans sujet (« Erreur en sauvegardant ») ; aligné sur les autres erreurs « Impossible de… ».",
+    "sure": true
+  },
+  {
+    "key": "app:ai.studentsDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Choisissez l'élève : votre clé lui ouvre alors toutes les surfaces IA. Vous pouvez en retirer ensuite.",
+    "proposed": "Choisissez l'élève : votre clé lui ouvre alors toutes les surfaces IA. Vous pourrez le retirer ensuite.",
+    "why": "« en retirer » : pronom sans antécédent identifiable (la phrase parle d'un élève au singulier).",
+    "sure": false
+  },
+  {
+    "key": "app:public.landing.personaParentDesc",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Suivez sa progression réelle, ses points forts et quoi réviser — compte parent gratuit.",
+    "proposed": "Suivez sa progression réelle, ses points forts et ce qu’il faut réviser — compte parent gratuit.",
+    "why": "Coordination bancale de deux groupes nominaux et d'une interrogative indirecte familière (« quoi réviser »).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.kpiLessonCompletion",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Cours menés à bout",
+    "proposed": "Cours menés à terme",
+    "why": "Locution usuelle : « mener à terme / à bien » (« mener à bout » est vieilli).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.kpiExerciseCompletion",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Exercices menés à bout",
+    "proposed": "Exercices menés à terme",
+    "why": "Idem kpiLessonCompletion.",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.factorLessonCompletion",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Cours menés à bout",
+    "proposed": "Cours menés à terme",
+    "why": "Idem kpiLessonCompletion.",
+    "sure": false
+  },
+  {
+    "key": "app:betaAccess.cta",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Demander un accès gratuit (bêta testeur)",
+    "proposed": "Demander un accès gratuit (bêta-testeur)",
+    "why": "Nom composé : trait d'union (« bêta-testeur »). Surface dormante (betaAccess).",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.title",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Accès bêta testeur",
+    "proposed": "Accès bêta-testeur",
+    "why": "Nom composé : trait d'union (« bêta-testeur »). Surface dormante (betaAccess).",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.desc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "Teste gratuitement toutes les fonctionnalités premium en tant que bêta testeur.",
+    "proposed": "Teste gratuitement toutes les fonctionnalités premium en tant que bêta-testeur.",
+    "why": "Nom composé : trait d'union (« bêta-testeur »). Surface dormante (betaAccess).",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.themeDescAnglais",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Du A1 au C2 : temps, vocabulaire, compréhension — aligné CECRL.",
+    "proposed": "Du A1 au C2 : temps, vocabulaire, compréhension — aligné sur le CECRL.",
+    "why": "Construction télégraphique fautive : « aligné sur » (la landing écrit « Aligné sur le CECRL »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.themeDescFrancais",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Du A1 au C2 : grammaire, conjugaison, vocabulaire — aligné CECRL.",
+    "proposed": "Du A1 au C2 : grammaire, conjugaison, vocabulaire — aligné sur le CECRL.",
+    "why": "« aligné sur le CECRL » (cf. app:public.landing.languesFrStandard).",
+    "sure": true
+  },
+  {
+    "key": "app:contentReport.resolve",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Résolu",
+    "proposed": "Résoudre",
+    "why": "Bouton d'action au participe alors que son voisin est à l'infinitif (« Rejeter ») et que « Résolu » est déjà le libellé du statut (statusResolved). Surface admin.",
+    "sure": false
+  },
+  {
+    "key": "app:bugReport.resolve",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Résolu",
+    "proposed": "Résoudre",
+    "why": "Idem contentReport.resolve : action à l'infinitif comme « Rejeter ». Surface admin.",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.failedLoad",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "ponctuation",
+    "current": "Impossible de charger le tableau de bord",
+    "proposed": "Impossible de charger le tableau de bord.",
+    "why": "Point final absent alors que toute la famille des erreurs « Impossible de… » en porte un (app:errors.*, app:explorer.*, app:dungeon.loadAccessError).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.failedLoadQuestions",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "ponctuation",
+    "current": "Impossible de charger les questions du donjon",
+    "proposed": "Impossible de charger les questions du donjon.",
+    "why": "Point final absent alors que toute la famille des erreurs « Impossible de… » en porte un (app:errors.*, app:explorer.*, app:dungeon.loadAccessError).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.failedStartRun",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "ponctuation",
+    "current": "Impossible de démarrer la course",
+    "proposed": "Impossible de démarrer la course.",
+    "why": "Point final absent alors que toute la famille des erreurs « Impossible de… » en porte un (app:errors.*, app:explorer.*, app:dungeon.loadAccessError).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.failedValidateAnswer",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "ponctuation",
+    "current": "Impossible de valider la réponse",
+    "proposed": "Impossible de valider la réponse.",
+    "why": "Point final absent alors que toute la famille des erreurs « Impossible de… » en porte un (app:errors.*, app:explorer.*, app:dungeon.loadAccessError).",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.againExhausted",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "ponctuation",
+    "current": "On a fait le tour — regarde le cours, puis reviens me voir",
+    "proposed": "On a fait le tour — regarde le cours, puis reviens me voir.",
+    "why": "Phrase complète sans point final, alors que les autres répliques d'El Ostedh (offBody, pausedBody, coach.*, escalation.*) en ont un ; cf. aussi « Merci — c'est noté. » (app:ai.feedbackSent).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.lockedSession",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "ponctuation",
+    "current": "Termine d'abord ta mission — après, on en parle",
+    "proposed": "Termine d'abord ta mission — après, on en parle.",
+    "why": "Phrase complète sans point final, alors que les autres répliques d'El Ostedh (offBody, pausedBody, coach.*, escalation.*) en ont un ; cf. aussi « Merci — c'est noté. » (app:ai.feedbackSent).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.lockedDungeon",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "ponctuation",
+    "current": "Pas pendant un donjon ! On en parle à la sortie",
+    "proposed": "Pas pendant un donjon ! On en parle à la sortie.",
+    "why": "Phrase complète sans point final, alors que les autres répliques d'El Ostedh (offBody, pausedBody, coach.*, escalation.*) en ont un ; cf. aussi « Merci — c'est noté. » (app:ai.feedbackSent).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.lockedDuel",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "ponctuation",
+    "current": "Pas pendant un duel ! On en parle après",
+    "proposed": "Pas pendant un duel ! On en parle après.",
+    "why": "Phrase complète sans point final, alors que les autres répliques d'El Ostedh (offBody, pausedBody, coach.*, escalation.*) en ont un ; cf. aussi « Merci — c'est noté. » (app:ai.feedbackSent).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.lockedNotAttempted",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "ponctuation",
+    "current": "Réponds d'abord, et je t'explique",
+    "proposed": "Réponds d'abord, et je t'explique.",
+    "why": "Phrase complète sans point final, alors que les autres répliques d'El Ostedh (offBody, pausedBody, coach.*, escalation.*) en ont un ; cf. aussi « Merci — c'est noté. » (app:ai.feedbackSent).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.rated",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "ponctuation",
+    "current": "Merci, c'est noté",
+    "proposed": "Merci, c'est noté.",
+    "why": "Phrase complète sans point final, alors que les autres répliques d'El Ostedh (offBody, pausedBody, coach.*, escalation.*) en ont un ; cf. aussi « Merci — c'est noté. » (app:ai.feedbackSent).",
+    "sure": false
+  },
+  {
+    "key": "app:public.header.parentTracking",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Suivi parent",
+    "proposed": "Suivi parental",
+    "why": "Nom apposé (« suivi parent ») ; la même landing écrit « suivi parental » (familleCtaAuthed) et le lexique §2 nomme le concept « suivi parental ».",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.general.items[1].label",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "« Suivi parent »",
+    "proposed": "« Suivi parental »",
+    "why": "Doit suivre le libellé du bouton (app:public.header.parentTracking).",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.parentTracking",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Découvrir le suivi parent",
+    "proposed": "Découvrir le suivi parental",
+    "why": "« suivi parental » (cf. app:public.landing.familleCtaAuthed).",
+    "sure": true
+  },
+  {
+    "key": "app:settings.allianceHint",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Partage ce code avec ton parent pour activer le suivi mentor.",
+    "proposed": "Partage ce code avec ton parent pour activer le suivi.",
+    "why": "« suivi mentor » : nom unique dans tout le corpus pour le suivi parental (lexique §2 : « suivi »).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalHint",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Fixez un cap de missions — par jour ou pour la semaine. Votre enfant le verra comme une quête famille sur son tableau de bord.",
+    "proposed": "Fixez un cap de missions — par jour ou pour la semaine. Votre enfant le verra comme un objectif famille sur son tableau de bord.",
+    "why": "Jargon de jeu dans un texte parent (§1 : zéro) et nom divergent : l'élève voit « Objectif famille » (app:dashboard.familyGoalTitle), le parent aussi (parentReport.goalTitle).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.linkSuccess",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Alliance réussie avec {name}.",
+    "proposed": "Compte lié avec {name}.",
+    "why": "« Alliance réussie » : tournure de jeu côté parent ; le même événement est déjà dit « Compte lié avec {name}. » (app:auth.toastLinked).",
+    "sure": false
+  },
+  {
+    "key": "app:layout.logoutToast",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "À bientôt, guerrier.",
+    "proposed": "À bientôt !",
+    "why": "« guerrier » : jargon RPG et masculin, affiché aussi au parent à la déconnexion (§1 : zéro jargon côté parent).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.coverageAria",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "{done} chapitres terminés sur {total}",
+    "proposed": "{done} chapitres maîtrisés sur {total}",
+    "why": "« maîtrisé » est le seul mot de verdict (§2) ; la clé voisine coverageMastered dit « maîtrisés ».",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.level_10.name",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Rang 10",
+    "proposed": "Niveau 10",
+    "why": "« Rang » désigne le classement (§2) ; la condition du même badge dit « Atteindre le niveau 10 ».",
+    "sure": false
+  },
+  {
+    "key": "app:cycles.secondaire",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Secondaire",
+    "proposed": "Lycée",
+    "why": "Même cycle nommé « Lycée » sur la landing (app:public.cycles.lycee, lyceeYears, catalogue.lyceeYearDesc) et « Secondaire » ici.",
+    "sure": false
+  },
+  {
+    "key": "app:settings.title",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Paramétrage",
+    "proposed": "Paramètres",
+    "why": "Trois noms pour le même écran : « paramétrage » (settings.title, settings.menuAria, guide.screens.settings.title, parentReport.linkHint), « paramètres » (settings.allSettings, guide.tips.parentLink, guide.screens.parent/suivi « Tous les paramètres ») et « réglages » (settings.quickTitle, ai.launcherInviteCta, ai.errForgeOutputRejected). « Paramétrage » désigne l'action de paramétrer, pas l'écran ; terme le plus cité dans les parcours guidés : « paramètres ».",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.settings.title",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Le paramétrage",
+    "proposed": "Les paramètres",
+    "why": "Trois noms pour le même écran : « paramétrage » (settings.title, settings.menuAria, guide.screens.settings.title, parentReport.linkHint), « paramètres » (settings.allSettings, guide.tips.parentLink, guide.screens.parent/suivi « Tous les paramètres ») et « réglages » (settings.quickTitle, ai.launcherInviteCta, ai.errForgeOutputRejected). « Paramétrage » désigne l'action de paramétrer, pas l'écran ; terme le plus cité dans les parcours guidés : « paramètres ».",
+    "sure": true
+  },
+  {
+    "key": "app:settings.menuAria",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ouvrir le paramétrage",
+    "proposed": "Ouvrir les paramètres",
+    "why": "Trois noms pour le même écran : « paramétrage » (settings.title, settings.menuAria, guide.screens.settings.title, parentReport.linkHint), « paramètres » (settings.allSettings, guide.tips.parentLink, guide.screens.parent/suivi « Tous les paramètres ») et « réglages » (settings.quickTitle, ai.launcherInviteCta, ai.errForgeOutputRejected). « Paramétrage » désigne l'action de paramétrer, pas l'écran ; terme le plus cité dans les parcours guidés : « paramètres ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.linkHint",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "L'élève trouve son code dans son paramétrage, section « Mon compte ».",
+    "proposed": "L'élève trouve son code dans ses paramètres, section « Mon compte ».",
+    "why": "Trois noms pour le même écran : « paramétrage » (settings.title, settings.menuAria, guide.screens.settings.title, parentReport.linkHint), « paramètres » (settings.allSettings, guide.tips.parentLink, guide.screens.parent/suivi « Tous les paramètres ») et « réglages » (settings.quickTitle, ai.launcherInviteCta, ai.errForgeOutputRejected). « Paramétrage » désigne l'action de paramétrer, pas l'écran ; terme le plus cité dans les parcours guidés : « paramètres ».",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.ask",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Demander au Prof",
+    "proposed": "Demander à El Ostedh",
+    "why": "Le tuteur a deux noms : « El Ostedh » (majoritaire, ~25 clés : app:tutor.*, pushNotifications.cardDesc, parentReport.tutorHelp*) et « le Prof » (tutor.ask, ai.launcherLabel, ai.launcherTitle, ai.launcherChat).",
+    "sure": false
+  },
+  {
+    "key": "app:ai.launcherLabel",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Le Prof",
+    "proposed": "El Ostedh",
+    "why": "Le tuteur a deux noms : « El Ostedh » (majoritaire, ~25 clés : app:tutor.*, pushNotifications.cardDesc, parentReport.tutorHelp*) et « le Prof » (tutor.ask, ai.launcherLabel, ai.launcherTitle, ai.launcherChat).",
+    "sure": false
+  },
+  {
+    "key": "app:ai.launcherTitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Le Prof, ton aide IA",
+    "proposed": "El Ostedh, ton aide IA",
+    "why": "Le tuteur a deux noms : « El Ostedh » (majoritaire, ~25 clés : app:tutor.*, pushNotifications.cardDesc, parentReport.tutorHelp*) et « le Prof » (tutor.ask, ai.launcherLabel, ai.launcherTitle, ai.launcherChat).",
+    "sure": false
+  },
+  {
+    "key": "app:ai.launcherChat",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Discuter avec le Prof",
+    "proposed": "Discuter avec El Ostedh",
+    "why": "Le tuteur a deux noms : « El Ostedh » (majoritaire, ~25 clés : app:tutor.*, pushNotifications.cardDesc, parentReport.tutorHelp*) et « le Prof » (tutor.ask, ai.launcherLabel, ai.launcherTitle, ai.launcherChat).",
+    "sure": false
+  },
+  {
+    "key": "app:settings.email",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Adresse e-mail",
+    "proposed": "Adresse email",
+    "why": "Graphies concurrentes : « email » (majoritaire, 16 clés : app:auth.emailLabel, errorInvalidLogin, errorAccountExistsSignup, errorMailerDown, googleCallbackIncomplete, emailSentTitle, emailSentSpam, emailSentEdit, emailSentResend, emailSentResendDone, forgotSubtitle, app:betaAccess.emailLabel, colEmail…) contre « e-mail » (3 clés : app:settings.email, settings.deleteConfirmLabel, ai.consentNotSent), plus « boîte mail » (auth.errorEmailNotConfirmed). Alignement sur le terme majoritaire ; variante normative inverse possible (« e-mail », forme des dictionnaires) mais alors 13 clés à changer.",
+    "sure": false
+  },
+  {
+    "key": "app:settings.deleteConfirmLabel",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Pour confirmer, écris l'adresse e-mail du compte :",
+    "proposed": "Pour confirmer, écris l'adresse email du compte :",
+    "why": "Graphies concurrentes : « email » (majoritaire, 16 clés : app:auth.emailLabel, errorInvalidLogin, errorAccountExistsSignup, errorMailerDown, googleCallbackIncomplete, emailSentTitle, emailSentSpam, emailSentEdit, emailSentResend, emailSentResendDone, forgotSubtitle, app:betaAccess.emailLabel, colEmail…) contre « e-mail » (3 clés : app:settings.email, settings.deleteConfirmLabel, ai.consentNotSent), plus « boîte mail » (auth.errorEmailNotConfirmed). Alignement sur le terme majoritaire ; variante normative inverse possible (« e-mail », forme des dictionnaires) mais alors 13 clés à changer.",
+    "sure": false
+  },
+  {
+    "key": "app:ai.consentNotSent",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ce qui ne part jamais : le nom, l'adresse e-mail et l'identifiant de l'élève.",
+    "proposed": "Ce qui ne part jamais : le nom, l'adresse email et l'identifiant de l'élève.",
+    "why": "Graphies concurrentes : « email » (majoritaire, 16 clés : app:auth.emailLabel, errorInvalidLogin, errorAccountExistsSignup, errorMailerDown, googleCallbackIncomplete, emailSentTitle, emailSentSpam, emailSentEdit, emailSentResend, emailSentResendDone, forgotSubtitle, app:betaAccess.emailLabel, colEmail…) contre « e-mail » (3 clés : app:settings.email, settings.deleteConfirmLabel, ai.consentNotSent), plus « boîte mail » (auth.errorEmailNotConfirmed). Alignement sur le terme majoritaire ; variante normative inverse possible (« e-mail », forme des dictionnaires) mais alors 13 clés à changer.",
+    "sure": false
+  },
+  {
+    "key": "app:errors.parcoursLoadFailed",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Impossible de charger ce niveau.",
+    "proposed": "Impossible de charger cette classe.",
+    "why": "Le parcours scolaire porte trois noms : « classe » (majoritaire : dashboard.changeClass, onboarding.*, dungeon.desc, leaderboard.myClassTab, guide.*, placement.entry.pickGrade), « parcours » (settings.parcours*, explorer.*, public.niveau.choose) et « niveau » (errors.parcoursLoadFailed, errors.parcoursNotFound, settings.parcoursDesc, public.niveau.comingSoonDesc, parentDaily.scopeExcluded). Or « niveau » est réservé au niveau de jeu (§2 : « ne pas confondre avec la classe scolaire »).",
+    "sure": false
+  },
+  {
+    "key": "app:errors.parcoursNotFound",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ce niveau est introuvable.",
+    "proposed": "Cette classe est introuvable.",
+    "why": "Le parcours scolaire porte trois noms : « classe » (majoritaire : dashboard.changeClass, onboarding.*, dungeon.desc, leaderboard.myClassTab, guide.*, placement.entry.pickGrade), « parcours » (settings.parcours*, explorer.*, public.niveau.choose) et « niveau » (errors.parcoursLoadFailed, errors.parcoursNotFound, settings.parcoursDesc, public.niveau.comingSoonDesc, parentDaily.scopeExcluded). Or « niveau » est réservé au niveau de jeu (§2 : « ne pas confondre avec la classe scolaire »).",
+    "sure": false
+  },
+  {
+    "key": "app:settings.parcoursDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Le niveau que tu suis aujourd'hui.",
+    "proposed": "La classe que tu suis aujourd'hui.",
+    "why": "Le parcours scolaire porte trois noms : « classe » (majoritaire : dashboard.changeClass, onboarding.*, dungeon.desc, leaderboard.myClassTab, guide.*, placement.entry.pickGrade), « parcours » (settings.parcours*, explorer.*, public.niveau.choose) et « niveau » (errors.parcoursLoadFailed, errors.parcoursNotFound, settings.parcoursDesc, public.niveau.comingSoonDesc, parentDaily.scopeExcluded). Or « niveau » est réservé au niveau de jeu (§2 : « ne pas confondre avec la classe scolaire »).",
+    "sure": false
+  },
+  {
+    "key": "app:public.niveau.comingSoonDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ce niveau est en cours de préparation. Reviens bientôt !",
+    "proposed": "Cette classe est en cours de préparation. Reviens bientôt !",
+    "why": "Le parcours scolaire porte trois noms : « classe » (majoritaire : dashboard.changeClass, onboarding.*, dungeon.desc, leaderboard.myClassTab, guide.*, placement.entry.pickGrade), « parcours » (settings.parcours*, explorer.*, public.niveau.choose) et « niveau » (errors.parcoursLoadFailed, errors.parcoursNotFound, settings.parcoursDesc, public.niveau.comingSoonDesc, parentDaily.scopeExcluded). Or « niveau » est réservé au niveau de jeu (§2 : « ne pas confondre avec la classe scolaire »).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.scopeExcluded",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Hors de sa classe sur cette période : {time} et {exercises} exercice(s) — révisions d’autres niveaux, extras, donjon et duels. Bascule sur « Tout » pour les inclure.",
+    "proposed": "Hors de sa classe sur cette période : {time} et {exercises} exercice(s) — révisions d’autres classes, extras, donjon et duels. Bascule sur « Tout » pour les inclure.",
+    "why": "Le parcours scolaire porte trois noms : « classe » (majoritaire : dashboard.changeClass, onboarding.*, dungeon.desc, leaderboard.myClassTab, guide.*, placement.entry.pickGrade), « parcours » (settings.parcours*, explorer.*, public.niveau.choose) et « niveau » (errors.parcoursLoadFailed, errors.parcoursNotFound, settings.parcoursDesc, public.niveau.comingSoonDesc, parentDaily.scopeExcluded). Or « niveau » est réservé au niveau de jeu (§2 : « ne pas confondre avec la classe scolaire »). (La même phrase dit déjà « Hors de sa classe ».)",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.retryTitle",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ton dernier exercice",
+    "proposed": "Ta dernière mission",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.competencyEmpty",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Joue quelques exercices et ta carte de compétences s'allumera ici.",
+    "proposed": "Joue quelques missions et ta carte de compétences s'allumera ici.",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "app:adaptive.mapEmpty",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Joue quelques exercices : ta carte s'allumera au fur et à mesure.",
+    "proposed": "Joue quelques missions : ta carte s'allumera au fur et à mesure.",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.exercises_n",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Termine 3 exercices",
+    "proposed": "Termine 3 missions",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.score_90",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Réussis un exercice à 90 % ou plus",
+    "proposed": "Réussis une mission à 90 % ou plus",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.subject_focus",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "2 exercices de ton parcours",
+    "proposed": "2 missions de ton parcours",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "app:explain.xp",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Tes points d'expérience. Réussis un exercice à 60 % ou plus en battant ton record pour en gagner. 200 XP = 1 niveau.",
+    "proposed": "Tes points d'expérience. Réussis une mission à 60 % ou plus en battant ton record pour en gagner. 200 XP = 1 niveau.",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "app:explain.coins",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Ta monnaie. Gagne-les en réussissant des exercices, dépense-les à la boutique.",
+    "proposed": "Ta monnaie. Gagne-les en réussissant des missions, dépense-les à la boutique.",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "app:explain.questResultXp",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "XP = récompense de l'exercice × ton score. Conditions : ≥ 60 %, au moins 4 s par question, et battre ton meilleur score sur cet exercice.",
+    "proposed": "XP = récompense de la mission × ton score. Conditions : ≥ 60 %, au moins 4 s par question, et battre ton meilleur score sur cette mission.",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "app:public.practice.continueCta",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Continuer vers le premier exercice",
+    "proposed": "Continuer vers la première mission",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "badges:badgeCollection.labels.first_quest.condition",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Terminer son premier exercice",
+    "proposed": "Terminer sa première mission",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "badges:badgeCollection.labels.perfect_score.condition",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Obtenir 100 % sur un exercice",
+    "proposed": "Obtenir 100 % sur une mission",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "badges:badgeCollection.labels.speed_demon.condition",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Terminer un exercice réussi en moins de 60 secondes",
+    "proposed": "Terminer une mission réussie en moins de 60 secondes",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "badges:badgeCollection.labels.math_blitz.condition",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Obtenir 95 % ou plus sur un exercice de mathématiques",
+    "proposed": "Obtenir 95 % ou plus sur une mission de mathématiques",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "badges:badgeCollection.labels.math_master.condition",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Réussir 10 exercices de mathématiques à 80 % ou plus",
+    "proposed": "Réussir 10 missions de mathématiques à 80 % ou plus",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "badges:badgeCollection.labels.polyglot.condition",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Réussir un exercice dans trois langues de contenu différentes",
+    "proposed": "Réussir une mission dans trois langues de contenu différentes",
+    "why": "Lexique §2 : « mission » pour les exercices du contenu. Côté élève connecté, « mission » est majoritaire (guide:*, progress:*, app:offline.*, dashboard.weeklyRecap*, familyGoal*, quest.recall*, public.subject.*), mais ces clés disent « exercice ».",
+    "sure": false
+  },
+  {
+    "key": "app:quest.leaveQuest",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Quitter la quête",
+    "proposed": "Quitter la mission",
+    "why": "Dans le lecteur d'exercice, la même chose s'appelle « quête » (leaveQuest, finishQuest, replayQuest, nextQuest, questReview, hintUseInQuest) et « mission » (recallUnlockedBody, recallLockedHint, revealedKept, quizContract ; guide.screens.quest.title « Une mission »). §2 autorise les deux registres, mais pas sur le même écran pour le même objet : à trancher (constat porté sur cette clé pour toute la série).",
+    "sure": false
+  },
+  {
+    "key": "app:public.landing.proofStatExercises",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "missions corrigées",
+    "proposed": "exercices corrigés",
+    "why": "Sur la landing (registre public), le même contenu est « exercices corrigés » (heroSubtitle, proofExercisesTitle) et ici « missions corrigées ».",
+    "sure": false
+  },
+  {
+    "key": "guide:guide.screens.dashboard.items[3].text",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "Hall des Héros = l'accueil · Parcours = la carte de tes matières · Découvrir = tout le programme · Arène = les défis contre les autres.",
+    "proposed": "Hall des Héros = l'accueil · Parcours = la carte de tes matières · Programme = tout le programme · Arène = les défis contre les autres.",
+    "why": "Le guide nomme le 3e bouton « Découvrir », alors que le libellé de navigation est « Programme » (app:layout.themes). À vérifier sur l'écran.",
+    "sure": false
+  },
+  {
+    "key": "guide:guide.screens.subject.items[4].text",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "La difficulté : ⭐ facile, ⭐⭐ moyen, ⭐⭐⭐ boss, ⭐⭐⭐⭐ défi.",
+    "proposed": "La difficulté : ⭐ facile, ⭐⭐ moyen, ⭐⭐⭐ boss, ⭐⭐⭐⭐ élite.",
+    "why": "L'échelle officielle est socle · pratique · boss · élite (§2, progress:progress.chapterStars.tier4 = « élite ») ; « défi » n'apparaît qu'ici.",
+    "sure": false
+  },
+  {
+    "key": "parent:parentReport.adviceWeakness",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Faites réviser « {chapter} » en {subject} : relire la leçon, puis refaire les missions du chapitre.",
+    "proposed": "Faites réviser « {chapter} » en {subject} : relire le cours, puis refaire les missions du chapitre.",
+    "why": "« le cours » partout ailleurs (parentDaily.typeLesson, lessonsTitle, guide).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.periodThisMonth",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "Ce mois",
+    "proposed": "Ce mois-ci",
+    "why": "Cohérence avec « Ce mois-ci » (app:ai.spendMonth) et « Aucune lacune détectée ce mois-ci ».",
+    "sure": false
+  },
+  {
+    "key": "app:subscription.premiumTitle",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Fonctionnalité Premium",
+    "proposed": "Fonctionnalité réservée",
+    "why": "Mention payante (« premium » / « abonnement » / « achat ») interdite en phase gratuite (§1). Surface dormante (paywall en sommeil) mais texte élève.",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.premiumDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "L'accès premium se débloque par parcours Concours, accordé par l'administrateur (pas d'abonnement mensuel). Contacte-le pour débloquer ton parcours.",
+    "proposed": "L'accès se débloque par parcours Concours, accordé par l'administrateur. Contacte-le pour débloquer ton parcours.",
+    "why": "Mention payante (« premium » / « abonnement » / « achat ») interdite en phase gratuite (§1). Surface dormante (paywall en sommeil) mais texte élève.",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.adminDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Accorde ou révoque l'accès premium parcours par parcours.",
+    "proposed": "Accorde ou révoque l'accès parcours par parcours.",
+    "why": "Mention payante (« premium » / « abonnement » / « achat ») interdite en phase gratuite (§1). Surface interne (admin).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.purchase",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Achat",
+    "proposed": "Acquisition",
+    "why": "Mention payante (« premium » / « abonnement » / « achat ») interdite en phase gratuite (§1). Surface interne (admin).",
+    "sure": true
+  },
+  {
+    "key": "app:layout.subscriptions",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Abonnements",
+    "proposed": "Accès parcours",
+    "why": "Mention payante (« premium » / « abonnement » / « achat ») interdite en phase gratuite (§1). Surface interne (admin).",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.desc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Teste gratuitement toutes les fonctionnalités premium en tant que bêta testeur.",
+    "proposed": "Teste gratuitement toutes les fonctionnalités en tant que bêta-testeur.",
+    "why": "Mention payante (« premium » / « abonnement » / « achat ») interdite en phase gratuite (§1). Surface dormante (paywall en sommeil) mais texte élève.",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.approvedDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Félicitations ! Ton accès premium gratuit est activé.",
+    "proposed": "Félicitations ! Ton accès gratuit est activé.",
+    "why": "Mention payante (« premium » / « abonnement » / « achat ») interdite en phase gratuite (§1). Surface dormante (paywall en sommeil) mais texte élève.",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.adminDesc",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Approuve ou refuse les demandes d'accès premium gratuit.",
+    "proposed": "Approuve ou refuse les demandes d'accès gratuit.",
+    "why": "Mention payante (« premium » / « abonnement » / « achat ») interdite en phase gratuite (§1). Surface interne (admin).",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.approveOk",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "payant",
+    "current": "Demande approuvée — accès premium activé.",
+    "proposed": "Demande approuvée — accès activé.",
+    "why": "Mention payante (« premium » / « abonnement » / « achat ») interdite en phase gratuite (§1). Surface interne (admin).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.consentProvider",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "payant",
+    "current": "Votre fournisseur décide seul de ce qu'il conserve. Certaines offres gratuites entraînent leurs modèles sur ce qu'on leur envoie : préférez une offre payante.",
+    "proposed": "Votre fournisseur décide seul de ce qu'il conserve. Certaines offres gratuites entraînent leurs modèles sur ce qu'on leur envoie : préférez une offre qui ne réutilise pas les données.",
+    "why": "Le mot « payante » vise l'offre du fournisseur d'IA tiers, pas le produit : probablement légitime, signalé par prudence vis-à-vis de l'interdit commercial.",
+    "sure": false
+  },
+  {
+    "key": "app:auth.resetSuccess",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Mot de passe mis à jour. Te voilà connecté !",
+    "proposed": "Mot de passe mis à jour. Connexion réussie !",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "app:auth.subtitleLogin",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Reprends là où tu t'étais arrêté.",
+    "proposed": "Reprends là où tu en étais.",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.resumeSubtitle",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Reprends là où tu t'es arrêté",
+    "proposed": "Reprends là où tu en étais",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.coach.comeback2",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Ça faisait longtemps — on reprend là où tu t'étais arrêté.",
+    "proposed": "Ça faisait longtemps — on reprend là où tu en étais.",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.runner.resumed",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "On reprend là où tu t'étais arrêté.",
+    "proposed": "On reprend là où tu en étais.",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "app:dungeon.fellAt",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Tu es tombé à l'étage {n}.",
+    "proposed": "Ta chute s'arrête à l'étage {n}.",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "app:settings.pseudoSaved",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Te voilà renommé.",
+    "proposed": "Nouveau pseudo enregistré.",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "app:betaAccess.sentDesc",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Ta demande a bien été envoyée. Tu seras informé après examen.",
+    "proposed": "Ta demande a bien été envoyée. Tu recevras une réponse après examen.",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.coach.streak2",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Tu es régulier, et ça se voit dans tes résultats.",
+    "proposed": "Ta régularité se voit dans tes résultats.",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "app:quest.niceTriTitle",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Bien essayé, guerrier",
+    "proposed": "Bien essayé",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "app:onboarding.intentSubtitle",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Choisis ta voie, jeune aspirant.",
+    "proposed": "Choisis ta voie.",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "guide:guide.footer",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Perdu ? Le bouton « Aide » en haut de l'écran est toujours là.",
+    "proposed": "Besoin d'aide ? Le bouton « Aide » en haut de l'écran est toujours là.",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  },
+  {
+    "key": "app:public.landing.personaTeacherTitle",
+    "lang": "fr",
+    "sev": "P3",
+    "class": "autre",
+    "current": "Je suis enseignant",
+    "proposed": "J’enseigne",
+    "why": "Accord masculin imposé à l'élève / au parent (§2 demande une formulation épicène).",
+    "sure": false
+  }
+]
