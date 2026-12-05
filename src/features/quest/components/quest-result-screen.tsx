@@ -23,6 +23,9 @@ import { LevelUpCelebration } from "@/components/ui/level-up-celebration";
 import { ExplainHint } from "@/components/ui/explain-hint";
 import { BadgeMedal } from "@/components/game/badge-medal";
 import { useI18n } from "@/lib/i18n";
+import { useBadgeT } from "@/lib/i18n/badges";
+import { isKnownBadgeCode } from "@/shared/constants/badges";
+import { isHeroClass } from "@/shared/constants/hero-identity";
 import { PageShell } from "@/components/ui/page-shell";
 import { useEntrance } from "@/shared/lib/motion";
 import { VideoEmbed, type CompiledVideo } from "@/features/quest/components/video-embed";
@@ -114,6 +117,16 @@ export function QuestResultScreen({
   getDisplayChoice: (questionId: string, choice: string) => string;
 }) {
   const { t, locale } = useI18n();
+  // Classe, nom de badge et rareté arrivent de la base en clés FRANÇAISES (« Novice »,
+  // « Première Quête », « common ») : affichés bruts, l'élève arabophone ou anglophone lisait du
+  // français (stabilisation S4, 2026-12-02). Les libellés existent déjà dans les catalogues.
+  const badgeT = useBadgeT();
+  const heroClass = (result.profile?.hero_class as string | undefined) ?? "";
+  const heroClassLabel = isHeroClass(heroClass) ? t.dashboard.heroClasses[heroClass] : heroClass;
+  const badgeName = (badge: { code: string; name: string }): string =>
+    isKnownBadgeCode(badge.code) ? badgeT.badgeCollection.labels[badge.code].name : badge.name;
+  const rarityLabel = (rarity: string): string =>
+    (t.dashboard.rarities as Record<string, string>)[rarity] ?? rarity;
   // Le serveur rend les trois langues ; mettre en langue est une décision de
   // rendu (é07 `pickLabel`). Un tag inconnu du vocabulaire rend `null` — le bloc
   // se tait alors sur l'erreur sans rien casser autour (R-A1.2-3).
@@ -323,7 +336,7 @@ export function QuestResultScreen({
                 streak={(result.profile?.current_streak as number) ?? 0}
               />
               <div className="mt-6 text-xs uppercase tracking-widest text-[color:var(--champagne)]">
-                {result.profile?.hero_class as string}
+                {heroClassLabel}
               </div>
               {/* ⭐ L'ÉTOILE DU CHAPITRE, à sa place du gabarit Player :
                   score → gains → ÉTOILE → badges → correction. Devant les badges
@@ -343,12 +356,12 @@ export function QuestResultScreen({
                       >
                         <BadgeMedal iconName={badge.iconName} rarity={badge.rarity} size="sm" />
                         <div className="min-w-0 text-start">
-                          <div className="font-display text-sm font-bold">{badge.name}</div>
+                          <div className="font-display text-sm font-bold">{badgeName(badge)}</div>
                           <div
                             className="text-xs uppercase tracking-widest"
                             style={{ color: `var(--rarity-${badge.rarity})` }}
                           >
-                            {badge.rarity}
+                            {rarityLabel(badge.rarity)}
                           </div>
                         </div>
                       </div>
