@@ -15,10 +15,31 @@ export function isEmailNotConfirmed(err: unknown): boolean {
   return msg.includes("email not confirmed") || authCode(err) === "email_not_confirmed";
 }
 
+/**
+ * La requête n'est JAMAIS arrivée au service Auth : réseau coupé, DNS, connexion rompue.
+ *
+ * auth-js range ces pannes sous `AuthRetryableFetchError` avec un statut 0 ; un `fetch` qui lève
+ * hors d'auth-js donne un `TypeError`. Un 502/503/504 porte le même nom mais un vrai statut : là le
+ * service a répondu, ce n'est pas le réseau de l'élève — il garde le message générique.
+ */
+export function isNetworkFailure(err: unknown): boolean {
+  if (err instanceof TypeError) return true;
+  const { name, status } = (err ?? {}) as { name?: unknown; status?: unknown };
+  return name === "AuthRetryableFetchError" && (status === 0 || status === undefined);
+}
+
 /** Map a raw Supabase auth error to a localized, user-actionable message. */
 export function friendlyAuthError(t: TranslationKeys, err: unknown): string {
   const msg = err instanceof Error ? err.message.toLowerCase() : "";
   const code = authCode(err);
+  // Réseau coupé (le mobile, d'abord) : « erreur d'authentification » ferait douter l'élève de son
+  // mot de passe, alors qu'il n'a qu'à réessayer quand le réseau revient.
+  if (isNetworkFailure(err)) return t.errors.offline;
+  // Un lien d'e-mail (confirmation, réinitialisation) déjà utilisé ou périmé revient sur /auth avec
+  // « Email link is invalid or has expired ». Faute de ligne ici, l'écran affichait ce texte anglais
+  // tel quel, sous l'étiquette « Google » (stabilisation 2026-12, S1).
+  if (code === "otp_expired" || msg.includes("invalid or has expired"))
+    return t.auth.resetInvalidTitle;
   if (msg.includes("invalid login")) return t.auth.errorInvalidLogin;
   if (isEmailNotConfirmed(err)) return t.auth.errorEmailNotConfirmed;
   if (msg.includes("user already registered") || code === "user_already_exists")

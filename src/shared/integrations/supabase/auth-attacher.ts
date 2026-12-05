@@ -79,9 +79,22 @@ function consumeRejectedToken(): boolean {
   return wasRejected;
 }
 
-/** Remet le drapeau à zéro — réservé aux tests. */
+/**
+ * Le dernier jeton que le middleware a posé — `undefined` tant qu'il n'a rien posé.
+ *
+ * POURQUOI LE RETENIR. Un tableau de bord lance ses lectures en parallèle, toutes avec le même
+ * jeton. S'il est mort, elles échouent l'une après l'autre ; la première reprise force un jeton
+ * neuf, puis une lecture RETARDATAIRE revient avec le refus de l'ANCIEN jeton — et réarmait le
+ * drapeau, donc un second rafraîchissement forcé, pour un jeton qui n'a que deux secondes. Mesuré
+ * en production le 2026-12-01 (deux `grant_type=refresh_token` à 2,1 s d'écart) et reproduit en
+ * navigateur. Un refus ne dit quelque chose du jeton COURANT que s'il porte sur lui.
+ */
+let latestToken: string | null | undefined;
+
+/** Remet le drapeau et la mémoire du dernier jeton à zéro — réservé aux tests. */
 export function resetRejectedTokenForTests(): void {
   rejectedToken = false;
+  latestToken = undefined;
 }
 
 /**
@@ -259,7 +272,7 @@ export async function resolveAccessToken(): Promise<string | null> {
 // the browser never attaches the bearer token to serverFn RPCs.
 export const attachSupabaseAuth = createMiddleware({ type: "function" }).client(
   async ({ next }) => {
-    const token = await resolveAccessToken();
+    const token = (latestToken = await resolveAccessToken());
     try {
       return await next({
         headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -290,7 +303,9 @@ export const attachSupabaseAuth = createMiddleware({ type: "function" }).client(
           stage: "token-attach",
           errMessage: error instanceof Error ? error.message : String(error),
         });
-        markTokenRejected();
+        // Seul le refus du jeton COURANT arme le forçage : celui d'un jeton déjà remplacé
+        // (lecture retardataire) ne dit rien du neuf — voir `latestToken`.
+        if (token === latestToken) markTokenRejected();
       }
       throw error;
     }

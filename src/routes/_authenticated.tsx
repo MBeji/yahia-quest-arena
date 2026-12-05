@@ -26,6 +26,7 @@ import { useClaimPlacementSessions } from "@/features/placement";
 import { ClipboardList, Shield } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { rememberReturnTo } from "@/shared/lib/return-to";
+import { sessionEndedByServer } from "@/shared/integrations/supabase/session-end";
 import { isImmersivePath, isStudentOnlyPath } from "@/shared/lib/screens";
 import { NetworkBanner } from "@/components/ui/network-banner";
 import { MAIN_CONTENT_ID, SkipToContent } from "@/components/ui/route-announcer";
@@ -130,7 +131,13 @@ function AuthenticatedLayout() {
       // Une déconnexion VOULUE mène à l'accueil (`useSignOutToHome`) : la garde ne lui dispute pas
       // la navigation (audit du 2026-11-21, N-7 · arbitrage Q-4).
       if (isDeliberateSignOut()) return;
-      if (!hadUser.current) rememberReturnTo(location.pathname + location.searchStr);
+      // Une session que le SERVEUR vient de terminer (révoquée, déconnectée depuis un autre
+      // appareil, rafraîchissement refusé) n'a pas été quittée : elle est morte sous les doigts de
+      // l'élève. `/auth` le dit, et la reconnexion ramène ici — même règle que
+      // `useExitOnRefusedSession`, qui ne voyait que les refus arrivés jusqu'à un écran d'erreur.
+      if (sessionEndedByServer()) {
+        rememberReturnTo(location.pathname + location.searchStr, Date.now(), "expired");
+      } else if (!hadUser.current) rememberReturnTo(location.pathname + location.searchStr);
       // `replace` : l'écran de compte demandé ne reste pas dans l'historique. Poussé, il piégeait
       // le bouton Retour — revenir dessus relançait la garde, qui repoussait `/auth` (audit du
       // 2026-11-21, N-3).

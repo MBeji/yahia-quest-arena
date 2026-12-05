@@ -9,6 +9,7 @@
 // loader cannot fetch authenticated data: the server has no token. See finding
 // C1-fe in docs/performance-audit.md before proposing SSR prefetching.
 import { createClient } from "@supabase/supabase-js";
+import { withAuthResponseCare } from "./auth-fetch";
 import type { Database } from "./types";
 
 function createSupabaseClient() {
@@ -29,6 +30,12 @@ function createSupabaseClient() {
   }
 
   return createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    // Les réponses du service Auth passent par `auth-fetch.ts` : l'expiration d'une session se
+    // compte sur l'horloge de L'APPAREIL (un poste en retard d'une heure envoyait, une heure
+    // durant, un jeton déjà mort), et un rafraîchissement refusé est retenu pour la garde.
+    // La fonction fléchée lit `fetch` à l'appel, pas à la création : un `fetch` remplacé plus tard
+    // (tests, service worker) reste celui qui sert.
+    global: { fetch: withAuthResponseCare((input, init) => fetch(input, init)) },
     auth: {
       // Pas d'option `storage` : la bibliothèque prend `localStorage` quand il est joignable et
       // inscriptible, et la mémoire de l'onglet sinon. Lui passer le global `localStorage` lisait
