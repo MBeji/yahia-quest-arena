@@ -40,6 +40,7 @@ import { auditExerciseManuelPages, auditManuelRefs } from "./qa-manuel-refs.ts";
 import { auditVerbatim, buildVerbatimIndex, questionTextSurface } from "./verbatim-checks.ts";
 import { loadCnpCorpusFiles, loadSurveilledSources } from "./programmes-io.ts";
 import { auditPositionalOptionRef } from "./qa-option-refs.ts";
+import { auditQuestionFieldResidues, auditRenderResidues } from "./qa-render-residues.ts";
 
 const hasFlag = (n: string) => argv.includes(`--${n}`);
 const getFlag = (n: string) => {
@@ -158,6 +159,10 @@ function main(): void {
           `${subject.meta.id}/${chapter.slug}`,
           pattern,
         ),
+        // Résidus de rendu (chantier stabilisation C1) : ce que le renderer ne sait pas lire.
+        ...auditRenderResidues(chapter.lesson, `${subject.meta.id}/${chapter.slug}/cours`),
+        ...auditRenderResidues(chapter.summary, `${subject.meta.id}/${chapter.slug}/resume`),
+        ...auditQuestionFieldResidues(chapter, `${subject.meta.id}/${chapter.slug}`),
         // Le cours est la surface de copie la plus exposée : c'est là qu'un
         // encadré « verbatim » d'une fiche source atterrirait le plus vite.
         ...auditVerbatim(chapter.lesson, verbatim, `${subject.meta.id}/${chapter.slug}/cours`),

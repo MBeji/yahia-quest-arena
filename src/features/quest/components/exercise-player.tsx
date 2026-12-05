@@ -852,6 +852,7 @@ export function ExercisePlayer({
                 onChange={handleSelect}
                 onSubmit={validate}
                 rtl={isRtlSubject}
+                youngReader={data?.youngReader ?? false}
                 labels={QL}
                 recallChars={RECALL_CHAR_BAR[qlang]}
                 recallKeypadRows={KEYPAD_BY_LANG[qlang]}

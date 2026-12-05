@@ -160,7 +160,7 @@ gh variable list | grep MERGE_FREEZE
 git -C <arena> fetch origin main && git -C <arena> rev-parse origin/main
 
 # 3. Snapshot base : dump prod, puis ARCHIVER hors GitHub (rétention 14 j sinon)
-gh workflow run db-backup.yml -f target=prod
+gh workflow run db-backup.yml -R MBeji/yahia-quest-content -f target=prod   # dépôt privé depuis le 2026-12-02
 #   → attendre le run, télécharger l'artifact db-prod-<stamp>, sha256sum, archiver durablement
 
 # 4. Relire l'état schéma + contenu vivants (lecture seule)
