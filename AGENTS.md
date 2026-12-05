@@ -138,7 +138,7 @@ Project knowledge found in a session goes into this repo (`AGENTS.md`, `STATUS.m
 `zero-intervention.md`) · [`docs/journal-decisions.md`](./docs/journal-decisions.md)
 (append-only decisions) · [`docs/dette-technique.md`](./docs/dette-technique.md) ·
 [`docs/prod-rollback-runbook.md`](./docs/prod-rollback-runbook.md) (incident: freeze, rollback,
-revert) · `docs/*.md` (topic specs: CI/CD, dependencies, env vars, logging, XSS, design
+revert) · [`docs/mode-run.md`](./docs/mode-run.md) (run: what needs the owner, commitments, routines, incident) · `docs/*.md` (topic specs: CI/CD, dependencies, env vars, logging, XSS, design
 surfaces, question types…) · `harness/*.json` (models, policy, controls).
 
 ## Known gotchas
