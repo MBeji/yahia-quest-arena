@@ -1,0 +1,1178 @@
+[
+  {
+    "key": "app:auth.allianceCodeHint",
+    "lang": "fr",
+    "proposed": "Entrez le code de votre enfant pour lier les comptes maintenant.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:auth.allianceLinkFailed",
+    "lang": "fr",
+    "proposed": "Code alliance non reconnu — vous pourrez lier le compte parent depuis la page Suivi.",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentDaily.scopeExcluded",
+    "lang": "fr",
+    "proposed": "Hors de sa classe sur cette période : {time} et {exercises} exercice(s) — révisions d’autres classes, extras, donjon et duels. Basculez sur « Tout » pour les inclure.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:settings.deleteDialogWhatParent",
+    "lang": "fr",
+    "proposed": "Tout part avec lui : le lien avec le ou les élèves que vous suivez, et les objectifs que vous leur avez fixés. Leurs comptes à eux ne sont pas touchés.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:parcoursInterest.interested",
+    "lang": "fr",
+    "proposed": "Ça m'intéresse ✓",
+    "src": "fr1"
+  },
+  {
+    "key": "app:parcoursInterest.count",
+    "lang": "fr",
+    "proposed": "Élèves intéressés : {count}",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentReport.pushDesc",
+    "lang": "fr",
+    "proposed": "Activez les notifications pour recevoir une alerte quand le bilan hebdomadaire de votre enfant est prêt.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:onboarding.concoursDesc",
+    "lang": "fr",
+    "proposed": "Trouve ta classe, de la 1re année de base au Baccalauréat.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:discover.familyDesc.tunisien",
+    "lang": "fr",
+    "proposed": "Le programme scolaire officiel tunisien, de la 1re année de base au Baccalauréat.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:public.catalogue.programmeDesc",
+    "lang": "fr",
+    "proposed": "De la 1re année de base au Baccalauréat, en trois cycles — chacun préparant son concours national. Cours, résumés et exercices en accès libre, sans compte.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:lycee.year2",
+    "lang": "fr",
+    "proposed": "2e année",
+    "src": "fr1"
+  },
+  {
+    "key": "app:lycee.year3",
+    "lang": "fr",
+    "proposed": "3e année",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentReport.prevPage",
+    "lang": "fr",
+    "proposed": "Préc.",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentReport.nextPage",
+    "lang": "fr",
+    "proposed": "Suiv.",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentReport.activeDays",
+    "lang": "fr",
+    "proposed": "Jours actifs (7 j)",
+    "src": "fr1"
+  },
+  {
+    "key": "app:quest.serverValidatedTime",
+    "lang": "fr",
+    "proposed": "Temps validé côté serveur · {n} s",
+    "src": "fr1"
+  },
+  {
+    "key": "app:quest.timeSpent",
+    "lang": "fr",
+    "proposed": "Temps · {n} s",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.shopInStock",
+    "lang": "fr",
+    "proposed": "En stock ×{n}",
+    "src": "fr1"
+  },
+  {
+    "key": "app:encouragement.combo",
+    "lang": "fr",
+    "proposed": "Combo ×{n} !",
+    "src": "fr1"
+  },
+  {
+    "key": "app:quotes[6].text",
+    "lang": "fr",
+    "proposed": "1 % de mieux chaque jour = 37 fois plus fort en un an.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.dailyQuests",
+    "lang": "fr",
+    "proposed": "Quêtes quotidiennes",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.weeklyQuests",
+    "lang": "fr",
+    "proposed": "Quêtes hebdomadaires",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.radarTitle",
+    "lang": "fr",
+    "proposed": "Radar de réussite",
+    "src": "fr1"
+  },
+  {
+    "key": "app:quest.bossFight",
+    "lang": "fr",
+    "proposed": "⚔️ Combat de boss",
+    "src": "fr1"
+  },
+  {
+    "key": "app:public.landing.familleKicker",
+    "lang": "fr",
+    "proposed": "Espace famille",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.first_quest.name",
+    "lang": "fr",
+    "proposed": "Première quête",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.streak_7.name",
+    "lang": "fr",
+    "proposed": "Flamme de 7 jours",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.streak_30.name",
+    "lang": "fr",
+    "proposed": "Flamme légendaire",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.perfect_score.name",
+    "lang": "fr",
+    "proposed": "Score parfait",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.speed_demon.name",
+    "lang": "fr",
+    "proposed": "Démon de vitesse",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.math_blitz.name",
+    "lang": "fr",
+    "proposed": "Foudre de calcul",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.math_master.name",
+    "lang": "fr",
+    "proposed": "Maître des maths",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.boss_slayer.name",
+    "lang": "fr",
+    "proposed": "Tueur de boss",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.rich_kid.name",
+    "lang": "fr",
+    "proposed": "Riche héritier",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.league_podium.name",
+    "lang": "fr",
+    "proposed": "Podium de ligue",
+    "src": "fr1"
+  },
+  {
+    "key": "app:auth.googleNotConfigured",
+    "lang": "fr",
+    "proposed": "La connexion avec Google n'est pas disponible pour le moment.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:quest.bossHp",
+    "lang": "fr",
+    "proposed": "PV du boss",
+    "src": "fr1"
+  },
+  {
+    "key": "app:quest.bossResultHp",
+    "lang": "fr",
+    "proposed": "Boss à {hp} % de PV",
+    "src": "fr1"
+  },
+  {
+    "key": "app:quotes[4].text",
+    "lang": "fr",
+    "proposed": "Une Légende de rang S n'est qu'un Candidat Civil qui n'a jamais abandonné.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.3_exercises",
+    "lang": "fr",
+    "proposed": "Termine 3 exercices",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.questTypes.10_exercises",
+    "lang": "fr",
+    "proposed": "Termine 10 exercices",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.dailyEmpty",
+    "lang": "fr",
+    "proposed": "Termine des exercices pour débloquer les objectifs quotidiens.",
+    "src": "fr1"
+  },
+  {
+    "key": "placement:placement.runner.unanswered",
+    "lang": "fr",
+    "proposed": "Il reste des questions sans réponse : elles ne rapporteront aucun point.",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentDaily.alertSubjectNeglected",
+    "lang": "fr",
+    "proposed": "La matière « {subjectName} » n'a pas été travaillée sur cette période, alors qu'elle l'avait été {previousExercises} fois juste avant.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:adaptive.provenBy",
+    "lang": "fr",
+    "proposed": "prouvée {n} fois, sous {m} formes",
+    "src": "fr1"
+  },
+  {
+    "key": "app:adaptive.inferredBadge",
+    "lang": "fr",
+    "proposed": "Déduite",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentReport.adminSubtitle",
+    "lang": "fr",
+    "proposed": "{n} élève(s) inscrit(s) — sélectionnez pour voir le détail",
+    "src": "fr1"
+  },
+  {
+    "key": "guide:guide.tips.lessonQuizCta",
+    "lang": "fr",
+    "proposed": "Tu as lu le cours ? Ce bouton lance le quiz de compréhension. Une fois le quiz réussi, les missions s'ouvrent.",
+    "src": "fr1"
+  },
+  {
+    "key": "guide:guide.screens.lesson.items[2].text",
+    "lang": "fr",
+    "proposed": "Il lance le quiz de compréhension. Une fois le quiz réussi, il t'emmène aux missions.",
+    "src": "fr1"
+  },
+  {
+    "key": "guide:guide.screens.suivi.items[2].text",
+    "lang": "fr",
+    "proposed": "Cochez cette case pour ne pas retaper le code à chaque visite (à éviter sur un ordinateur partagé).",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentReport.rememberHint",
+    "lang": "fr",
+    "proposed": "À éviter sur un ordinateur partagé : ce code ouvre le bilan de votre enfant.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:explain.streak",
+    "lang": "fr",
+    "proposed": "Ta série : tes jours d'entraînement d'affilée. Reviens chaque jour pour la garder en vie !",
+    "src": "fr1"
+  },
+  {
+    "key": "app:explain.coins",
+    "lang": "fr",
+    "proposed": "Tes pièces : la monnaie du jeu. Gagne-les en réussissant des missions, dépense-les à la boutique.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:public.practice.scoreCorrect",
+    "lang": "fr",
+    "proposed": "{correct} bonnes réponses sur {total}",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dungeon.errorSavingRun",
+    "lang": "fr",
+    "proposed": "Impossible d'enregistrer la descente.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:ai.studentsDesc",
+    "lang": "fr",
+    "proposed": "Choisissez l'élève : votre clé lui ouvre alors toutes les surfaces IA. Vous pourrez le retirer ensuite.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:betaAccess.cta",
+    "lang": "fr",
+    "proposed": "Demander un accès gratuit (bêta-testeur)",
+    "src": "fr1"
+  },
+  {
+    "key": "app:betaAccess.title",
+    "lang": "fr",
+    "proposed": "Accès bêta-testeur",
+    "src": "fr1"
+  },
+  {
+    "key": "app:betaAccess.desc",
+    "lang": "fr",
+    "proposed": "Teste gratuitement toutes les fonctionnalités en tant que bêta-testeur.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:public.catalogue.themeDescAnglais",
+    "lang": "fr",
+    "proposed": "Du A1 au C2 : temps, vocabulaire, compréhension — aligné sur le CECRL.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:public.catalogue.themeDescFrancais",
+    "lang": "fr",
+    "proposed": "Du A1 au C2 : grammaire, conjugaison, vocabulaire — aligné sur le CECRL.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.failedLoad",
+    "lang": "fr",
+    "proposed": "Impossible de charger le tableau de bord.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dungeon.failedLoadQuestions",
+    "lang": "fr",
+    "proposed": "Impossible de charger les questions du donjon.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dungeon.failedStartRun",
+    "lang": "fr",
+    "proposed": "Impossible de démarrer la descente.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dungeon.failedValidateAnswer",
+    "lang": "fr",
+    "proposed": "Impossible de valider la réponse.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:public.header.parentTracking",
+    "lang": "fr",
+    "proposed": "Suivi parental",
+    "src": "fr1"
+  },
+  {
+    "key": "guide:guide.screens.general.items[1].label",
+    "lang": "fr",
+    "proposed": "« Suivi parental »",
+    "src": "fr1"
+  },
+  {
+    "key": "placement:placement.summary.parentTracking",
+    "lang": "fr",
+    "proposed": "Découvrir le suivi parental",
+    "src": "fr1"
+  },
+  {
+    "key": "app:settings.allianceHint",
+    "lang": "fr",
+    "proposed": "Partage ce code avec ton parent pour activer le suivi.",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentReport.goalHint",
+    "lang": "fr",
+    "proposed": "Fixez un cap de missions — par jour ou pour la semaine. Votre enfant le verra comme un objectif famille sur son tableau de bord.",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentDaily.coverageAria",
+    "lang": "fr",
+    "proposed": "Chapitres maîtrisés : {done} sur {total}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:settings.title",
+    "lang": "fr",
+    "proposed": "Paramètres",
+    "src": "fr1"
+  },
+  {
+    "key": "guide:guide.screens.settings.title",
+    "lang": "fr",
+    "proposed": "Les paramètres",
+    "src": "fr1"
+  },
+  {
+    "key": "app:settings.menuAria",
+    "lang": "fr",
+    "proposed": "Ouvrir les paramètres",
+    "src": "fr1"
+  },
+  {
+    "key": "parent:parentReport.linkHint",
+    "lang": "fr",
+    "proposed": "L'élève trouve son code dans ses paramètres, section « Mon compte ».",
+    "src": "fr1"
+  },
+  {
+    "key": "app:tutor.ask",
+    "lang": "fr",
+    "proposed": "Demander à El Ostedh",
+    "src": "fr1"
+  },
+  {
+    "key": "app:ai.launcherLabel",
+    "lang": "fr",
+    "proposed": "El Ostedh",
+    "src": "fr1"
+  },
+  {
+    "key": "app:ai.launcherTitle",
+    "lang": "fr",
+    "proposed": "El Ostedh, ton aide IA",
+    "src": "fr1"
+  },
+  {
+    "key": "app:ai.launcherChat",
+    "lang": "fr",
+    "proposed": "Discuter avec El Ostedh",
+    "src": "fr1"
+  },
+  {
+    "key": "app:errors.parcoursLoadFailed",
+    "lang": "fr",
+    "proposed": "Impossible de charger cette classe.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:errors.parcoursNotFound",
+    "lang": "fr",
+    "proposed": "Cette classe est introuvable.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:settings.parcoursDesc",
+    "lang": "fr",
+    "proposed": "La classe que tu suis aujourd'hui.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:public.niveau.comingSoonDesc",
+    "lang": "fr",
+    "proposed": "Cette classe est en cours de préparation. Reviens bientôt !",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.retryTitle",
+    "lang": "fr",
+    "proposed": "Ta dernière mission",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.competencyEmpty",
+    "lang": "fr",
+    "proposed": "Joue quelques missions et ta carte de compétences s'allumera ici.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:adaptive.mapEmpty",
+    "lang": "fr",
+    "proposed": "Joue quelques missions : ta carte s'allumera au fur et à mesure.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.exercises_n",
+    "lang": "fr",
+    "proposed": "Termine 3 missions",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.score_90",
+    "lang": "fr",
+    "proposed": "Réussis une mission à 90 % ou plus",
+    "src": "fr1"
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.subject_focus",
+    "lang": "fr",
+    "proposed": "2 missions de ton parcours",
+    "src": "fr1"
+  },
+  {
+    "key": "app:explain.xp",
+    "lang": "fr",
+    "proposed": "Tes points d'expérience. Réussis une mission à 60 % ou plus en battant ton record pour en gagner. 200 XP = 1 niveau.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:explain.questResultXp",
+    "lang": "fr",
+    "proposed": "XP = récompense de la mission × ton score. Conditions : ≥ 60 %, au moins 4 s par question, et battre ton meilleur score sur cette mission.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:public.practice.continueCta",
+    "lang": "fr",
+    "proposed": "Continuer vers la première mission",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.first_quest.condition",
+    "lang": "fr",
+    "proposed": "Terminer sa première mission",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.perfect_score.condition",
+    "lang": "fr",
+    "proposed": "Obtenir 100 % sur une mission",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.speed_demon.condition",
+    "lang": "fr",
+    "proposed": "Terminer une mission réussie en moins de 60 secondes",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.math_blitz.condition",
+    "lang": "fr",
+    "proposed": "Obtenir 95 % ou plus sur une mission de mathématiques",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.math_master.condition",
+    "lang": "fr",
+    "proposed": "Réussir 10 missions de mathématiques à 80 % ou plus",
+    "src": "fr1"
+  },
+  {
+    "key": "badges:badgeCollection.labels.polyglot.condition",
+    "lang": "fr",
+    "proposed": "Réussir une mission dans trois langues de contenu différentes",
+    "src": "fr1"
+  },
+  {
+    "key": "guide:guide.screens.dashboard.items[3].text",
+    "lang": "fr",
+    "proposed": "Hall des Héros = l'accueil · Parcours = la carte de tes matières · Programme = tout le programme · Arène = les défis contre les autres.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:subscription.premiumTitle",
+    "lang": "fr",
+    "proposed": "Accès réservé",
+    "src": "fr1"
+  },
+  {
+    "key": "app:subscription.premiumDesc",
+    "lang": "fr",
+    "proposed": "L'accès à un parcours Concours est accordé par l'administrateur. Contacte-le pour débloquer ton parcours.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:subscription.adminDesc",
+    "lang": "fr",
+    "proposed": "Accorde ou révoque l'accès, parcours par parcours.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:layout.subscriptions",
+    "lang": "fr",
+    "proposed": "Accès parcours",
+    "src": "fr1"
+  },
+  {
+    "key": "app:betaAccess.approvedDesc",
+    "lang": "fr",
+    "proposed": "Félicitations ! Ton accès bêta est activé.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:betaAccess.adminDesc",
+    "lang": "fr",
+    "proposed": "Approuve ou refuse les demandes d'accès bêta.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:betaAccess.approveOk",
+    "lang": "fr",
+    "proposed": "Demande approuvée — accès bêta activé.",
+    "src": "fr1"
+  },
+  {
+    "key": "app:quest.resultScore",
+    "lang": "fr",
+    "proposed": "{correct} / {total} bonnes réponses · {pct} %",
+    "src": "ar-pass"
+  },
+  {
+    "key": "parent:parentReport.linkSuccess",
+    "lang": "fr",
+    "proposed": "Compte lié à celui de {name}.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.toastLinked",
+    "lang": "fr",
+    "proposed": "Compte lié à celui de {name}.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dashboard.purchaseSuccess",
+    "lang": "fr",
+    "proposed": "Ajouté à l'inventaire : {name}.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dashboard.equipSuccess",
+    "lang": "fr",
+    "proposed": "Objet équipé : {name}.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dashboard.itemArmedPassive",
+    "lang": "fr",
+    "proposed": "Objet activé : {name} · protège ta série.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dashboard.itemArmedQuest",
+    "lang": "fr",
+    "proposed": "Objet activé : {name} · prochaine quête.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:tutor.energy.bonus",
+    "lang": "fr",
+    "proposed": "Énergie regagnée aujourd'hui avec tes indices : +{n}.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dashboard.weeklyRecapStars",
+    "lang": "fr",
+    "proposed": "⭐ Étoiles : {stars} · Sceaux : {seals} cette semaine",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.q1Yes",
+    "lang": "fr",
+    "proposed": "Exercices : {exercises} · Cours : {lessons}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dashboard.streakLostDesc",
+    "lang": "fr",
+    "proposed": "Récupère ta série de {n} j pour {cost} pièces.",
+    "src": "fr2"
+  },
+  {
+    "key": "placement:placement.summary.correctOf",
+    "lang": "fr",
+    "proposed": "Bonnes réponses : {correct} sur {total}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:explain.questResultScore",
+    "lang": "fr",
+    "proposed": "Bonnes réponses : {correct} sur {total}.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:ai.forgeScore",
+    "lang": "fr",
+    "proposed": "Bonnes réponses : {correct} sur {total}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:public.catalogue.cardSubjects",
+    "lang": "fr",
+    "proposed": "Matières : {count}",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.lessonsSubtitle",
+    "lang": "fr",
+    "proposed": "Cours réellement étudiés : {studied} sur {opened} ouverts.",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.exercisesSubtitle",
+    "lang": "fr",
+    "proposed": "Réussis : {passed} sur {total}. Touchez un exercice pour voir les réponses.",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.rightWrong",
+    "lang": "fr",
+    "proposed": "Justes : {right} · Fausses : {wrong}",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.alertAbandonedExercises",
+    "lang": "fr",
+    "proposed": "Exercices commencés sans être terminés : {abandoned} sur {started} ({pct} %).",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.alertLowRegularity",
+    "lang": "fr",
+    "proposed": "Jours actifs : seulement {activeDays} sur {days}. La régularité est le premier levier de progrès.",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.alertGoalReached",
+    "lang": "fr",
+    "proposed": "Objectif de la semaine atteint : {done} sur {target}.",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.alertPerformanceDrop",
+    "lang": "fr",
+    "proposed": "La moyenne a baissé par rapport à la période précédente : {previousAvgScore} % → {avgScore} % (écart : {drop}).",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.alertImprovement",
+    "lang": "fr",
+    "proposed": "La moyenne progresse et atteint {avgScore} % (gain : {gain}). Bravo !",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.alertChapterStruggle",
+    "lang": "fr",
+    "proposed": "Difficultés répétées sur « {chapterTitle} » ({subjectName}) : {avgScore} % de réussite (exercices : {exercises}).",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.alertNoActivity",
+    "lang": "fr",
+    "proposed": "Aucune activité sur la période ({days} j).",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentReport.examsPoints",
+    "lang": "fr",
+    "proposed": "Points : {points}",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentReport.placementScope",
+    "lang": "fr",
+    "proposed": "Testé sur le programme vu jusqu'à « {chapter} » (chapitres : {n} sur {total}).",
+    "src": "fr2"
+  },
+  {
+    "key": "placement:placement.summary.scopeLine",
+    "lang": "fr",
+    "proposed": "Test sur le programme vu jusqu'à « {chapter} » — chapitres : {n} sur {total}.",
+    "src": "fr2"
+  },
+  {
+    "key": "progress:progress.effort.missions",
+    "lang": "fr",
+    "proposed": "Missions réussies : {n}",
+    "src": "fr2"
+  },
+  {
+    "key": "progress:progress.effort.chaptersStarted",
+    "lang": "fr",
+    "proposed": "Chapitres commencés : {started}",
+    "src": "fr2"
+  },
+  {
+    "key": "progress:progress.effort.chaptersMastered",
+    "lang": "fr",
+    "proposed": "Maîtrisés : {mastered}",
+    "src": "fr2"
+  },
+  {
+    "key": "progress:progress.seal.nextWithNew",
+    "lang": "fr",
+    "proposed": "Prochain sceau {stars} : {ready}/{total} chapitres prêts (nouveaux : {n})",
+    "src": "fr2"
+  },
+  {
+    "key": "badges:badgeCollection.collectionProgress",
+    "lang": "fr",
+    "proposed": "Badges : {n} sur {total}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:adaptive.frontierUnlocks",
+    "lang": "fr",
+    "proposed": "suites ouvertes : {n}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:exam.papers",
+    "lang": "fr",
+    "proposed": "Épreuves : {n}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:lycee.sections",
+    "lang": "fr",
+    "proposed": "Sections : {n}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:lycee.available",
+    "lang": "fr",
+    "proposed": "Disponibles : {n}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:ai.forgeQuota",
+    "lang": "fr",
+    "proposed": "Quiz restants aujourd'hui : {left}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:ai.spendCalls",
+    "lang": "fr",
+    "proposed": "Appels ce mois-ci : {n}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:parcours.sealLegend",
+    "lang": "fr",
+    "proposed": "⭐ = sceau de matière : tous ses chapitres ont l'étoile. Le compteur indique combien de chapitres sont prêts pour le sceau suivant.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:adaptive.inferredExplain",
+    "lang": "fr",
+    "proposed": "Tu as réussi {source} : je considère celle-ci comme acquise. Dis-moi si je me trompe.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:ai.revokeBody",
+    "lang": "fr",
+    "proposed": "Nous supprimons immédiatement notre copie chiffrée, et le mode IA s'éteint pour tous les élèves chez qui vous l'aviez activé.",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.kpiLessonCompletion",
+    "lang": "fr",
+    "proposed": "Cours menés à terme",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.kpiExerciseCompletion",
+    "lang": "fr",
+    "proposed": "Exercices menés à terme",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.factorLessonCompletion",
+    "lang": "fr",
+    "proposed": "Cours menés à terme",
+    "src": "fr2"
+  },
+  {
+    "key": "parent:parentDaily.periodThisMonth",
+    "lang": "fr",
+    "proposed": "Ce mois-ci",
+    "src": "fr2"
+  },
+  {
+    "key": "app:public.landing.languesKicker",
+    "lang": "fr",
+    "proposed": "Un atout transversal",
+    "src": "fr2"
+  },
+  {
+    "key": "app:public.landing.personaParentDesc",
+    "lang": "fr",
+    "proposed": "Suivez la progression réelle de votre enfant, ses points forts et ce qu'il doit réviser — compte parent gratuit.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:public.landing.personaTeacherDesc",
+    "lang": "fr",
+    "proposed": "Des cours conformes au programme officiel, imprimables en un clic pour la classe.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.subtitleLogin",
+    "lang": "fr",
+    "proposed": "Reprends là où tu en étais.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dashboard.resumeSubtitle",
+    "lang": "fr",
+    "proposed": "Reprends là où tu en étais",
+    "src": "fr2"
+  },
+  {
+    "key": "app:tutor.coach.comeback2",
+    "lang": "fr",
+    "proposed": "Ça faisait longtemps — on reprend là où tu en étais.",
+    "src": "fr2"
+  },
+  {
+    "key": "placement:placement.runner.resumed",
+    "lang": "fr",
+    "proposed": "On reprend là où tu en étais.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.resetSuccess",
+    "lang": "fr",
+    "proposed": "Mot de passe mis à jour. Connexion réussie !",
+    "src": "fr2"
+  },
+  {
+    "key": "app:onboarding.intentSubtitle",
+    "lang": "fr",
+    "proposed": "Choisis ta voie.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:settings.pseudoSaved",
+    "lang": "fr",
+    "proposed": "Nouveau pseudo enregistré.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:explain.lockedChapter",
+    "lang": "fr",
+    "proposed": "Réussis d'abord le quiz de compréhension à 80 % pour débloquer les missions de ce chapitre.",
+    "src": "fr2"
+  },
+  {
+    "key": "progress:progress.seal.rule",
+    "lang": "fr",
+    "proposed": "Tu gagnes un sceau quand TOUS les chapitres de la matière ont l'étoile.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:arena.subtitle",
+    "lang": "fr",
+    "proposed": "Mesure-toi aux autres héros : chrono, duels et classement de l'Académie.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:public.landing.cyclesSubtitle",
+    "lang": "fr",
+    "proposed": "Chaque cycle prépare son examen national.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:ai.launcherInviteCta",
+    "lang": "fr",
+    "proposed": "Ouvrir les paramètres",
+    "src": "fr2"
+  },
+  {
+    "key": "app:ai.errForgeOutputRejected",
+    "lang": "fr",
+    "proposed": "Le modèle n'a pas rendu un quiz lisible. Réessaie — si ça recommence, change de modèle dans les paramètres.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:duel.rewardDraw",
+    "lang": "fr",
+    "proposed": "Égalité",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dungeon.warning",
+    "lang": "fr",
+    "proposed": "Une mauvaise réponse met fin à la descente. Choisis bien.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dungeon.noMoreQuestions",
+    "lang": "fr",
+    "proposed": "Plus aucune question disponible dans le donjon. On termine ta descente…",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dungeon.runsToday",
+    "lang": "fr",
+    "proposed": "Descentes aujourd'hui : {n}/{max}",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dungeon.enterDungeon",
+    "lang": "fr",
+    "proposed": "Entrer dans le donjon",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dungeon.loadAccessError",
+    "lang": "fr",
+    "proposed": "Impossible de vérifier l'accès au donjon. Vérifie ta connexion et réessaie.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dungeon.levelLocked",
+    "lang": "fr",
+    "proposed": "Monte de niveau pour débloquer le donjon.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dungeon.prereqLocked",
+    "lang": "fr",
+    "proposed": "Le donjon exige d'avoir déjà progressé dans plusieurs matières et chapitres.",
+    "src": "fr2"
+  },
+  {
+    "key": "guide:guide.screens.subject.items[4].text",
+    "lang": "fr",
+    "proposed": "La difficulté : ⭐ socle, ⭐⭐ pratique, ⭐⭐⭐ boss, ⭐⭐⭐⭐ élite.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:tutor.escalation.plan",
+    "lang": "fr",
+    "proposed": "Je l'ajoute à ton programme du jour : on y revient demain, à tête reposée.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:pushNotifications.cardTitle",
+    "lang": "fr",
+    "proposed": "Ton programme du jour, sans y penser",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dashboard.backToSchool.body",
+    "lang": "fr",
+    "proposed": "Tu prépares toujours la {current} ? Si tu passes en {next}, tes XP, tes badges et ta série te suivent — et tu retrouveras la {current} quand tu voudras réviser.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dashboard.dailyGoalChooseHint",
+    "lang": "fr",
+    "proposed": "L'anneau du tableau de bord suit les XP que tu gagnes vraiment. Modifiable une fois par jour.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:settings.deleteDialogWhat",
+    "lang": "fr",
+    "proposed": "Tout part avec lui : ta progression, tes XP, tes séries, tes badges, tes duels, et le suivi partagé avec tes parents.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.emailLabel",
+    "lang": "fr",
+    "proposed": "E-mail",
+    "src": "fr2"
+  },
+  {
+    "key": "app:betaAccess.emailLabel",
+    "lang": "fr",
+    "proposed": "E-mail",
+    "src": "fr2"
+  },
+  {
+    "key": "app:betaAccess.colEmail",
+    "lang": "fr",
+    "proposed": "E-mail",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.errorInvalidLogin",
+    "lang": "fr",
+    "proposed": "E-mail ou mot de passe incorrect.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.emailSentTitle",
+    "lang": "fr",
+    "proposed": "Confirme ton e-mail",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.errorAccountExistsSignup",
+    "lang": "fr",
+    "proposed": "Cette adresse a déjà un compte — aucun e-mail n'a été envoyé. Connecte-toi, ou utilise « Mot de passe oublié ? ».",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.errorMailerDown",
+    "lang": "fr",
+    "proposed": "Ton compte est créé, mais l'e-mail de confirmation n'a pas pu partir. Réessaie dans quelques minutes.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.googleCallbackIncomplete",
+    "lang": "fr",
+    "proposed": "La connexion Google n'a pas pu être finalisée. Réessaie — et vérifie que ce compte n'est pas déjà inscrit par e-mail/mot de passe.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.emailSentSpam",
+    "lang": "fr",
+    "proposed": "📬 Vérifie aussi tes spams si tu ne vois pas l'e-mail dans ta boîte principale.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.emailSentEdit",
+    "lang": "fr",
+    "proposed": "← Modifier l'adresse e-mail",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.emailSentResend",
+    "lang": "fr",
+    "proposed": "Renvoyer l'e-mail",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.forgotSubtitle",
+    "lang": "fr",
+    "proposed": "Saisis ton e-mail : on t'envoie un lien pour en choisir un nouveau.",
+    "src": "fr2"
+  },
+  {
+    "key": "app:auth.emailSentResendDone",
+    "lang": "fr",
+    "proposed": "E-mail renvoyé — vérifie ta boîte (et tes spams).",
+    "src": "fr2"
+  },
+  {
+    "key": "app:dashboard.badgesTitle",
+    "lang": "fr",
+    "proposed": "Badges du héros",
+    "src": "fr2"
+  }
+]

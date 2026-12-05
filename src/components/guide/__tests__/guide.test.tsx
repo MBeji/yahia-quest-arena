@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
+import { shown } from "@/__tests__/shown";
 import { frGuide } from "@/lib/i18n/guide/fr";
 import { fr } from "@/lib/i18n/fr";
 import { LOCKED_CHAPTER_STEPS } from "@/shared/lib/guide";
@@ -41,7 +42,7 @@ describe("GuideButton + fiche d'aide", () => {
     expect(await screen.findByTestId("guide-sheet")).toBeInTheDocument();
     expect(screen.getByTestId("guide-screen-subject")).toHaveTextContent(g.screens.subject.title);
     // Écran élève : la règle d'or est dite.
-    expect(screen.getByText(g.rule.title)).toBeInTheDocument();
+    expect(screen.getByText(shown(g.rule.title))).toBeInTheDocument();
   });
 
   it("les fiches parent n'affichent pas la règle d'or (pas de cadenas à expliquer)", async () => {
@@ -55,7 +56,7 @@ describe("GuideButton + fiche d'aide", () => {
     expect(await screen.findByTestId("guide-screen-parent")).toHaveTextContent(
       g.screens.parent.title,
     );
-    expect(screen.queryByText(g.rule.title)).toBeNull();
+    expect(screen.queryByText(shown(g.rule.title))).toBeNull();
   });
 
   it("l'interrupteur éteint les bulles « ? » et s'en souvient", async () => {
@@ -86,7 +87,7 @@ describe("GuideButton + fiche d'aide", () => {
 describe("HelpTip", () => {
   it("s'annonce au lecteur d'écran et s'ouvre au toucher", async () => {
     render(<HelpTip label="Lire le cours" text="Commence toujours par ici." />);
-    const tip = screen.getByRole("button", { name: "Aide : Lire le cours" });
+    const tip = screen.getByRole("button", { name: "Aide\u00a0: Lire le cours" });
     fireEvent.click(tip);
     expect(await screen.findByText("Commence toujours par ici.")).toBeInTheDocument();
   });
@@ -99,7 +100,7 @@ describe("GuideIntroCard — première visite", () => {
     expect(card).toHaveTextContent(g.screens.dashboard.title);
     // Les trois premières lignes de la fiche, pas plus.
     expect(card).toHaveTextContent(g.screens.dashboard.items[2].label);
-    expect(card).not.toHaveTextContent(g.screens.dashboard.items[3].label);
+    expect(card).not.toHaveTextContent(shown(g.screens.dashboard.items[3].label));
 
     fireEvent.click(screen.getByTestId("guide-intro-dismiss"));
     expect(screen.queryByTestId("guide-intro-dashboard")).toBeNull();
@@ -146,7 +147,7 @@ describe("ChapterSteps et GuideRule", () => {
 
   it("GuideRule peut taire son titre", () => {
     render(<GuideRule showTitle={false} />);
-    expect(screen.queryByText(g.rule.title)).toBeNull();
+    expect(screen.queryByText(shown(g.rule.title))).toBeNull();
     expect(screen.getByText(g.rule.quiz.title)).toBeInTheDocument();
   });
 });

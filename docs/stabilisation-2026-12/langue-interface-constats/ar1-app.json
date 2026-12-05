@@ -1,0 +1,2452 @@
+[
+  {
+    "key": "app:auth.heroNameLabel",
+    "lang": "ar",
+    "sev": "P0",
+    "class": "contresens",
+    "current": "الاسم أو الكنية",
+    "proposed": "الاسم أو اسم مستعار",
+    "why": "« pseudo » rendu par الكنية, qui signifie kunya (أبو فلان) ou nom de famille selon les pays — jamais pseudonyme ; écran d'inscription.",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.locked",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "القبو مقفلة",
+    "proposed": "القبو مقفل",
+    "why": "القبو est masculin : مقفل, pas مقفلة (reste d'un ancien féminin الزنزانة).",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.prereqLocked",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "تتطلّب القبو التقدّم في عدة مواد وفصول أولًا.",
+    "proposed": "يتطلّب القبو التقدّم في عدة مواد وفصول أولًا.",
+    "why": "Verbe au féminin avec sujet masculin القبو.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.dungeon_floors",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "اجتز 5 طوابق من السرداب",
+    "proposed": "اجتز 5 طوابق من القبو",
+    "why": "Lexique imposé : donjon = القبو ; السرداب n'apparaît qu'ici.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.changeClassHint",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "أنت في {name}. نقاطك وقطعك وأوسمتك تتبعك.",
+    "proposed": "أنت في {name}. نقاطك وعملاتك وأوسمتك تتبعك.",
+    "why": "Lexique imposé : pièces = عملات ; « قطعك » se lit en outre « tes morceaux / ta coupure ».",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.welcomeFirstQuestCta",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "ابدأ مهمّتي الأولى",
+    "proposed": "أبدأ مهمتي الأولى",
+    "why": "Impératif 2e pers. (ابدأ) + possessif 1re pers. (مهمّتي) : incohérent. FR = « Commencer ma première quête » → 1re personne أبدأ (ou ابدأ مهمتك الأولى).",
+    "sure": true
+  },
+  {
+    "key": "app:quotes[4].text",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "أسطورة S-Rank ليس سوى مرشح مدني لم يستسلم أبداً.",
+    "proposed": "أسطورة الرتبة S ليست سوى مترشّح لم يستسلم أبدًا.",
+    "why": "أسطورة (fém.) + ليس (masc.) ; « S-Rank » et « مرشح مدني » contredisent les libellés de rang de la même appli (أسطورة الرتبة S / مترشّح).",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.programmeDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "من السنة الأولى ابتدائي إلى الباكالوريا، في ثلاث مراحل — كل واحدة تُحضّر لمناظرتها الوطنية. دروس وملخّصات وتمارين في متناول الجميع وبدون حساب.",
+    "proposed": "من السنة الأولى أساسي إلى الباكالوريا، في ثلاث مراحل — كل واحدة تُحضّر لمناظرتها الوطنية. دروس وملخّصات وتمارين في متناول الجميع وبدون حساب.",
+    "why": "FR « 1re année de base » ; terminologie officielle = التعليم الأساسي, et les autres clés disent السنة الأولى أساسي.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.familyDesc.tunisien",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "البرنامج المدرسي التونسي الرسمي، من السنة الأولى أساسي إلى البكالوريا.",
+    "proposed": "البرنامج المدرسي التونسي الرسمي، من السنة الأولى أساسي إلى الباكالوريا.",
+    "why": "Graphie officielle tunisienne الباكالوريا, utilisée partout ailleurs dans le catalogue.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.families.ib",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "IB — البكالوريا الدولية",
+    "proposed": "IB — الباكالوريا الدولية",
+    "why": "Même mot, deux graphies (الباكالوريا ailleurs).",
+    "sure": true
+  },
+  {
+    "key": "app:discover.familyDesc.ib",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "البكالوريا الدولية قادمة قريباً.",
+    "proposed": "الباكالوريا الدولية قادمة قريبًا.",
+    "why": "Même mot, deux graphies (الباكالوريا ailleurs).",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossFight",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "⚔️ قتال البوس",
+    "proposed": "⚔️ قتال الزعيم",
+    "why": "« البوس » est une translittération qui se lit aussi « le baiser » (البَوْس) ; les quêtes du tableau de bord disent déjà زعيم (اهزم زعيمين).",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossRankCritical",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "☄️ ضربة قاضية — سقط البوس!",
+    "proposed": "☄️ ضربة قاضية — سقط الزعيم!",
+    "why": "« البوس » est une translittération qui se lit aussi « le baiser » (البَوْس) ; les quêtes du tableau de bord disent déjà زعيم (اهزم زعيمين).",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossHp",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "HP البوس",
+    "proposed": "نقاط حياة الزعيم",
+    "why": "البوس → الزعيم (voir quest.bossFight) ; « HP » latin en tête de phrase RTL alors que bossResultHp et dungeon.oneHp disent نقاط الحياة.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.bossResultHp",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "البوس عند {hp}٪ من نقاط الحياة",
+    "proposed": "الزعيم عند {hp}٪ من نقاط الحياة",
+    "why": "البوس → الزعيم (voir quest.bossFight).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.revoke",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "إلغاء",
+    "proposed": "إبطال",
+    "why": "« Révoquer » et « Annuler » sont tous deux rendus par إلغاء : dans la boîte de dialogue, les deux boutons sont « إلغاء الأمر » / « إلغاء المفتاح » — on ne sait plus lequel annule.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.revokeTitle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "إلغاء هذا المفتاح؟",
+    "proposed": "إبطال هذا المفتاح؟",
+    "why": "Voir ai.revoke : distinguer révoquer (إبطال) d'annuler (إلغاء).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.revokeConfirm",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "إلغاء المفتاح",
+    "proposed": "إبطال المفتاح",
+    "why": "Voir ai.revoke.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.revokeCancel",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "إلغاء الأمر",
+    "proposed": "إلغاء",
+    "why": "« إلغاء الأمر » est inhabituel et ambigu ici ; ai.cancel dit إلغاء.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.revoked",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "أُلغي المفتاح.",
+    "proposed": "أُبطل المفتاح.",
+    "why": "Voir ai.revoke.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.digest.notLinked",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "autre",
+    "current": "الرابط مع حساب هذا التلميذ لم يعد نشطًا. أعِد تفعيله لتصلك الحصائل.",
+    "proposed": "الرابط مع حساب هذا التلميذ لم يعد نشطًا. أعيدوا تفعيله لتصلكم الحصائل.",
+    "why": "Message destiné au parent (FR « Rétablissez-le ») : pluriel de politesse attendu, l'arabe tutoie.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.personaParentDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "autre",
+    "current": "تابع تقدّمه الحقيقي ونقاط قوته وما يجب مراجعته — حساب وليّ مجاني.",
+    "proposed": "تابعوا تقدّمه الحقيقي ونقاط قوته وما يجب مراجعته — حساب وليّ مجاني.",
+    "why": "Parent : FR vouvoie (« Suivez »), l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleTitle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "autre",
+    "current": "تابع تقدّم طفلك أسبوعاً بعد أسبوع",
+    "proposed": "تابعوا تقدّم طفلكم أسبوعًا بعد أسبوع",
+    "why": "Parent : pluriel de politesse (FR « Suivez… votre enfant »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleSubtitle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "autre",
+    "current": "حساب وليّ مجاني مرتبط بحساب طفلك: ترى عمله الحقيقي وتعرف ما يجب فعله لمساعدته.",
+    "proposed": "حساب وليّ مجاني مرتبط بحساب طفلكم: ترون عمله الحقيقي وتعرفون ما يجب فعله لمساعدته.",
+    "why": "Parent : pluriel de politesse (FR « vous voyez… vous savez »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleStep1",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "autre",
+    "current": "ينشئ طفلك حسابه كتلميذ ويتمرّن",
+    "proposed": "ينشئ طفلكم حسابه كتلميذ ويتمرّن",
+    "why": "Parent : pluriel de politesse (FR « Votre enfant »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleStep2",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "autre",
+    "current": "تنشئ حسابك كوليّ في ثوانٍ",
+    "proposed": "تنشئون حسابكم كوليّ في ثوانٍ",
+    "why": "Parent : pluriel de politesse (FR « Vous créez »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleStep3",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "autre",
+    "current": "تربط الحسابين برمز التحالف الخاص به — هذا كل شيء",
+    "proposed": "تربطون الحسابين برمز التحالف الخاص به — هذا كل شيء",
+    "why": "Parent : pluriel de politesse (FR « Vous liez »).",
+    "sure": true
+  },
+  {
+    "key": "app:auth.allianceCodeHint",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "أدخل رمز طفلك لربط الحسابين الآن.",
+    "proposed": "أدخلوا رمز طفلكم لربط الحسابين الآن.",
+    "why": "Champ réservé au parent : pluriel de politesse (le FR tutoie lui aussi — à corriger en même temps).",
+    "sure": false
+  },
+  {
+    "key": "app:auth.allianceCodeHint",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Entre le code de ton enfant pour lier les comptes maintenant.",
+    "proposed": "Entrez le code de votre enfant pour lier les comptes maintenant.",
+    "why": "Texte adressé au parent : vouvoiement (charte §1).",
+    "sure": false
+  },
+  {
+    "key": "app:settings.deleteDialogWhatParent",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "يذهب معه كلّ شيء: الرابط مع التلميذ أو التلاميذ الذين تتابعهم، والأهداف التي حدّدتها لهم. أمّا حساباتهم فلا تتأثّر.",
+    "proposed": "يذهب معه كلّ شيء: الرابط مع التلميذ أو التلاميذ الذين تتابعونهم، والأهداف التي حدّدتموها لهم. أمّا حساباتهم فلا تتأثّر.",
+    "why": "Texte adressé au parent : pluriel de politesse (le FR tutoie aussi).",
+    "sure": false
+  },
+  {
+    "key": "app:settings.deleteDialogWhatParent",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Tout part avec lui : le lien avec le ou les élèves que tu suis, et les objectifs que tu leur as fixés. Leurs comptes à eux ne sont pas touchés.",
+    "proposed": "Tout part avec lui : le lien avec le ou les élèves que vous suivez, et les objectifs que vous leur avez fixés. Leurs comptes à eux ne sont pas touchés.",
+    "why": "Texte adressé au parent : vouvoiement (charte §1).",
+    "sure": false
+  },
+  {
+    "key": "app:subscription.premiumTitle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "payant",
+    "current": "ميزة مميّزة",
+    "proposed": "ميزة مميّزة",
+    "why": "Mention payante/premium en phase gratuite (surface dormante ou interne — signalée comme demandé ; le FR porte la même mention).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.premiumDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "payant",
+    "current": "يتم فتح الوصول المميّز لكل مسار مناظرة (Concours)، يمنحه المسؤول (دون اشتراك شهري). تواصل معه لفتح مسارك.",
+    "proposed": "يتم فتح الوصول المميّز لكل مسار مناظرة، يمنحه المسؤول (دون اشتراك شهري). تواصل معه لفتح مسارك.",
+    "why": "Mention payante/premium en phase gratuite (surface dormante ou interne — signalée comme demandé ; le FR porte la même mention). « اشتراك شهري » = abonnement. De plus « (Concours) » en latin au milieu de la phrase arabe est inutile.",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.adminDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "payant",
+    "current": "امنح أو ألغِ الوصول المميّز لكل مسار.",
+    "proposed": "امنح أو ألغِ الوصول المميّز لكل مسار.",
+    "why": "Mention payante/premium en phase gratuite (surface dormante ou interne — signalée comme demandé ; le FR porte la même mention).",
+    "sure": true
+  },
+  {
+    "key": "app:subscription.purchase",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "payant",
+    "current": "شراء",
+    "proposed": "شراء",
+    "why": "Mention payante/premium en phase gratuite (surface dormante ou interne — signalée comme demandé ; le FR porte la même mention). (source d'accès « Achat », admin).",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.desc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "payant",
+    "current": "جرّب جميع الميزات المميّزة مجانًا كمختبِر تجريبي.",
+    "proposed": "جرّب جميع الميزات المميّزة مجانًا كمختبِر تجريبي.",
+    "why": "Mention payante/premium en phase gratuite (surface dormante ou interne — signalée comme demandé ; le FR porte la même mention).",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.approvedDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "payant",
+    "current": "تهانينا! تم تفعيل وصولك المميّز المجاني.",
+    "proposed": "تهانينا! تم تفعيل وصولك المميّز المجاني.",
+    "why": "Mention payante/premium en phase gratuite (surface dormante ou interne — signalée comme demandé ; le FR porte la même mention).",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.approveOk",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "payant",
+    "current": "تمت الموافقة على الطلب — تم تفعيل الوصول المميّز.",
+    "proposed": "تمت الموافقة على الطلب — تم تفعيل الوصول المميّز.",
+    "why": "Mention payante/premium en phase gratuite (surface dormante ou interne — signalée comme demandé ; le FR porte la même mention).",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.adminDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "payant",
+    "current": "اقبل أو ارفض طلبات الوصول المميّز المجاني.",
+    "proposed": "اقبل أو ارفض طلبات الوصول المميّز المجاني.",
+    "why": "Mention payante/premium en phase gratuite (surface dormante ou interne — signalée comme demandé ; le FR porte la même mention).",
+    "sure": true
+  },
+  {
+    "key": "app:layout.subscriptions",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "payant",
+    "current": "الاشتراكات",
+    "proposed": "الاشتراكات",
+    "why": "« الاشتراكات » (Abonnements) dans la navigation — entrée admin, mais mot banni en phase gratuite ; ailleurs on dit « الوصول إلى المسارات ».",
+    "sure": true
+  },
+  {
+    "key": "app:ai.consentProvider",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "payant",
+    "current": "مزوّدك وحده يقرّر ما يحتفظ به. بعض العروض المجانية تدرّب نماذجها على ما تُرسله: فضّل عرضا مدفوعا.",
+    "proposed": "مزوّدكم وحده يقرّر ما يحتفظ به. بعض العروض المجانية تدرّب نماذجها على ما يُرسَل إليها: فضّلوا عرضًا مدفوعًا.",
+    "why": "« عرضا مدفوعا » (offre payante) : concerne le fournisseur d'IA tiers, pas l'appli — signalé pour arbitrage. Corrigé au passage : pluriel de politesse, et « ما تُرسله » (ce que TU envoies) ≠ FR « ce qu'on leur envoie ».",
+    "sure": false
+  },
+  {
+    "key": "app:ai.sectionDesc",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "اربط مفتاح الواجهة البرمجية الخاص بك: التطبيق لا يحاسبك على شيء، وأنت تدفع لمزوّدك مباشرة.",
+    "proposed": "اربطوا مفتاح الواجهة البرمجية الخاص بكم: التطبيق لا يحاسبكم على شيء، وأنتم تدفعون لمزوّدكم مباشرة.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.revokeBody",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "نحذف نسختنا المشفّرة فورا، وينطفئ الوضع لدى كل تلميذ كنت قد فعّلته له.",
+    "proposed": "نحذف نسختنا المشفّرة فورًا، وينطفئ الوضع لدى كل تلميذ كنتم قد فعّلتموه له.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse. (Tanwin aligné au passage sur la graphie majoritaire ـًا.)",
+    "sure": true
+  },
+  {
+    "key": "app:ai.revokeAtProvider",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "مهم: ألغِ المفتاح لدى مزوّدك أيضا. لا يمكننا فعل ذلك نيابة عنك.",
+    "proposed": "مهم: أبطلوا المفتاح لدى مزوّدكم أيضًا. لا يمكننا فعل ذلك نيابة عنكم.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse. (Tanwin aligné au passage sur la graphie majoritaire ـًا.)",
+    "sure": true
+  },
+  {
+    "key": "app:ai.providerHint",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "تملأ هذه الاختصارات العنوان والنماذج — ويمكنك تعديل كل شيء بعد ذلك. خيار «أخرى» يقبل أي واجهة متوافقة مع OpenAI (Mistral، OpenRouter، Groq، Qwen…)، شرط أن تكون https ومتاحة على الإنترنت.",
+    "proposed": "تملأ هذه الاختصارات العنوان والنماذج — ويمكنكم تعديل كل شيء بعد ذلك. خيار «أخرى» يقبل أي واجهة متوافقة مع OpenAI (Mistral، OpenRouter، Groq، Qwen…)، شرط أن تكون https ومتاحة على الإنترنت.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.localModelWarning",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "نموذج يعمل على جهازك لن يشتغل: خوادمنا لا تتصل أبدا بعنوان خاص.",
+    "proposed": "نموذج يعمل على جهازكم لن يشتغل: خوادمنا لا تتصل أبدًا بعنوان خاص.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse. (Tanwin aligné au passage sur la graphie majoritaire ـًا.)",
+    "sure": true
+  },
+  {
+    "key": "app:ai.modelFree",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "…أو اكتب معرّف النموذج الذي تريده",
+    "proposed": "…أو اكتبوا معرّف النموذج الذي تريدونه",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.modelsHint",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "النموذج السريع يجيب في المحادثة والشروح، والمتقدّم يصوغ الاختبارات. نموذج التفكير يطيل انتظار التلميذ — اختر نموذجًا سريعًا للأوّل.",
+    "proposed": "النموذج السريع يجيب في المحادثة والشروح، والمتقدّم يصوغ الاختبارات. نموذج التفكير يطيل انتظار التلميذ — اختاروا نموذجًا سريعًا للأوّل.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.keyHint",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "يُشفَّر قبل الحفظ ولا يظهر مرة أخرى أبدا — لا لك ولا لنا.",
+    "proposed": "يُشفَّر قبل الحفظ ولا يظهر مرة أخرى أبدًا — لا لكم ولا لنا.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse. (Tanwin aligné au passage sur la graphie majoritaire ـًا.)",
+    "sure": true
+  },
+  {
+    "key": "app:ai.budgetReferenceHint",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "هذه المبالغ لا توقف شيئًا: إنها المرجع الذي تستعمله التنبيهات. فعّل الأسقف أعلاه لكي توقف الطلبات فعلًا.",
+    "proposed": "هذه المبالغ لا توقف شيئًا: إنها المرجع الذي تستعمله التنبيهات. فعّلوا الأسقف أعلاه لكي توقف الطلبات فعلًا.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.limitsOffHint",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "لا إيقاف تلقائي. تبقى النفقة محسوبة وتصلك التنبيهات (50 / 80 / 100 ٪ من المرجع، وكذلك عندما يتجاوز يومٌ 3 أضعاف المعتاد)، لكن لا شيء يتوقّف من تلقاء نفسه — الفاتورة فاتورتك لدى المزوّد.",
+    "proposed": "لا إيقاف تلقائي. تبقى النفقة محسوبة وتصلكم التنبيهات (50 / 80 / 100 ٪ من المرجع، وكذلك عندما يتجاوز يومٌ 3 أضعاف المعتاد)، لكن لا شيء يتوقّف من تلقاء نفسه — الفاتورة فاتورتكم لدى المزوّد.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.estimateNotice",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "تقدير — الفاتورة المعتمدة هي فاتورة مزوّدك. نحن لا نأخذ شيئا.",
+    "proposed": "تقدير — الفاتورة المعتمدة هي فاتورة مزوّدكم. نحن لا نأخذ شيئًا.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse. (Tanwin aligné au passage sur la graphie majoritaire ـًا.)",
+    "sure": true
+  },
+  {
+    "key": "app:ai.consentSent",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "ما يصل إلى مزوّدك: السؤال المطروح، الجواب المقدَّم، المادة، المستوى الدراسي والفئة العمرية.",
+    "proposed": "ما يصل إلى مزوّدكم: السؤال المطروح، الجواب المقدَّم، المادة، المستوى الدراسي والفئة العمرية.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.studentsDesc",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "اختر التلميذ: عندئذ يفتح له مفتاحك كلّ واجهات الذكاء الاصطناعي. يمكنك سحب ما تشاء بعد ذلك.",
+    "proposed": "اختاروا التلميذ: عندئذ يفتح له مفتاحكم كلّ واجهات الذكاء الاصطناعي. يمكنكم سحب ما تشاؤون بعد ذلك.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errNotLinked",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "هذا التلميذ غير مرتبط بحسابك.",
+    "proposed": "هذا التلميذ غير مرتبط بحسابكم.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errNoCredential",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "سجّل مفتاحا أولا.",
+    "proposed": "سجّلوا مفتاحًا أولًا.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.spendTitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "إنفاقك",
+    "proposed": "إنفاقكم",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.adviceBody",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "{model}: أكثر من سؤال من كل اثنين مولَّدين يُرفض منذ أسبوع. أنت تدفع مقابل عمل مرميّ.",
+    "proposed": "{model}: أكثر من نصف الأسئلة المولَّدة يُرفض منذ أسبوع. أنتم تدفعون مقابل عمل مهدور.",
+    "why": "Calque lourd (« سؤال من كل اثنين مولَّدين », « عمل مرميّ ») ; et pluriel de politesse (FR « Vous payez »).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errKeyInvalid",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "رفض مزوّدك هذا المفتاح.",
+    "proposed": "رفض مزوّدكم هذا المفتاح.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errCreditExhausted",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "لم يعد في حساب مزوّدك رصيد.",
+    "proposed": "لم يعد في حساب مزوّدكم رصيد.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errRateLimited",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "طلبات كثيرة دفعة واحدة — أعد المحاولة بعد قليل.",
+    "proposed": "طلبات كثيرة دفعة واحدة — أعيدوا المحاولة بعد قليل.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errProviderDown",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "مزوّدك لا يستجيب.",
+    "proposed": "مزوّدكم لا يستجيب.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errBudgetReached",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "بلغتَ السقف.",
+    "proposed": "بلغتم السقف.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errGeneric",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "حدث خطأ. أعد المحاولة.",
+    "proposed": "حدث خطأ. أعيدوا المحاولة.",
+    "why": "Section Mode IA adressée à l'adulte (FR au vouvoiement) : l'arabe est au singulier ; règle = pluriel de politesse.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.doubleSolveHint",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "contresens",
+    "current": "يُحلّ كل سؤال مولَّد مرة ثانية قبل أن يصل إلى تلميذك.",
+    "proposed": "يُحلّ كل سؤال مولَّد مرة ثانية قبل أن يُعرَض عليكم.",
+    "why": "FR « avant de vous être proposée » ; l'arabe dit « avant d'arriver à ton élève » (sens déplacé + singulier).",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.weeklyRecapStars",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "⭐ {stars} نجمة · {seals} ختما هذا الأسبوع",
+    "proposed": "⭐ النجوم: {stars} · الأختام: {seals} هذا الأسبوع",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.podiumCoins",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "‎+{coins} قطعة",
+    "proposed": "العملات: ‎+{coins}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. Aussi : قطعة → lexique عملات.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.streakLostDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "استرجع سلسلتك مقابل {cost} عملة (كان لديك {n} أيام)",
+    "proposed": "استرجع سلسلتك (عدد أيامها: {n}) مقابل {cost} من العملات",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.dailyPlanReason",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "لم تراجع {chapter} منذ {n} أيام",
+    "proposed": "لم تراجع {chapter} منذ مدّة (عدد الأيام: {n})",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.weakSpotOccurrences",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} مرّات",
+    "proposed": "عدد المرّات: {n}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.streakRecovered",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "🔥 استعدت سلسلتك! لديك الآن {n} {unit}.",
+    "proposed": "🔥 استعدت سلسلتك! عدد أيامها الآن: {n}.",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. {unit} injecte يوم/أيام (dashboard.day/days) : faux pour 2 et pour 11+. La reformulation supprime {unit} — parité d'interpolation à adapter côté code.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.familyGoalProgress",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done}/{target} مهمّة هذا الأسبوع",
+    "proposed": "مهام هذا الأسبوع: {done}/{target}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.familyGoalProgressDaily",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done}/{target} مهمّة اليوم",
+    "proposed": "مهام اليوم: {done}/{target}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.resultScore",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{correct} / {total} إجابات صحيحة · {pct}%",
+    "proposed": "الإجابات الصحيحة: {correct} / {total} · {pct}%",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:exam.duration",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{min} دقيقة",
+    "proposed": "{min} دق",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. « دق » est l'abréviation usuelle.",
+    "sure": true
+  },
+  {
+    "key": "app:exam.papers",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} اختبارات",
+    "proposed": "الاختبارات: {n}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:exam.maxPoints",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} نقطة",
+    "proposed": "النقاط: {n}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:exam.answered",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} / {total} إجابة محفوظة",
+    "proposed": "الإجابات المحفوظة: {n} / {total}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:exam.scorePoints",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{score} / {max} نقطة",
+    "proposed": "النقاط: {score} / {max}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:exam.rewards",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "‎+{xp} نقطة خبرة · ‎+{coins} قطعة",
+    "proposed": "‎+{xp} XP · ‎+{coins} من العملات",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. Aussi : قطعة → lexique عملات ; XP reste en sigle dans un compteur (lexique).",
+    "sure": true
+  },
+  {
+    "key": "app:exam.percentilePending",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "يُعرض الترتيب ابتداءً من {n} مترشّحًا.",
+    "proposed": "يُعرض الترتيب حين يبلغ عدد المترشّحين {n}.",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:duel.leaguePts",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} نقطة",
+    "proposed": "النقاط: {n}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.provenBy",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "أُثبتت {n} مرات، بـ {m} أشكال",
+    "proposed": "أُثبتت — عدد المرّات: {n}، عدد الأشكال: {m}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.frontierUnlocks",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "تفتح {n} تكملات",
+    "proposed": "تفتح {n} من الكفاءات التالية",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.cacheStats.window",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "على الشروح المنتَجة في آخر {n} يومًا",
+    "proposed": "على الشروح المنتَجة خلال الأيام الأخيرة (عددها: {n})",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:contentReport.reportCount",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} إبلاغات",
+    "proposed": "البلاغات: {n}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. Aussi : إبلاغات ≠ بلاغات utilisé dans les autres clés.",
+    "sure": true
+  },
+  {
+    "key": "app:settings.pseudoRule",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "من 1 إلى {max} حرفًا، دون رموز غير مرئية.",
+    "proposed": "عدد الأحرف: من 1 إلى {max}، دون رموز غير مرئية.",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. Juste seulement si max ≥ 11.",
+    "sure": false
+  },
+  {
+    "key": "app:settings.exportDone",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "تمّ تنزيل الملفّ — {rows} سطرًا من البيانات التي تخصّك.",
+    "proposed": "تمّ تنزيل الملفّ — عدد سطور البيانات التي تخصّك: {rows}.",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:parcours.nodeSealAria",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{subject} — ختم {stars}، {ready} فصلا جاهزا من {total}",
+    "proposed": "{subject} — ختم {stars}، الفصول الجاهزة: {ready} من {total}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.welcomeCoins",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "‎+{coins} قطعة ترحيبيّة",
+    "proposed": "هديّة الترحيب: ‎+{coins} من العملات",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. Aussi : قطعة → lexique عملات.",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.sections",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} شعب",
+    "proposed": "الشُّعب: {n}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.available",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} متاحة",
+    "proposed": "المتاحة: {n}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:parcoursInterest.count",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{count} مهتمّ",
+    "proposed": "المهتمّون: {count}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.hintClasses",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{count} أقسام",
+    "proposed": "الأقسام: {count}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.hintLanguages",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{count} لغات",
+    "proposed": "اللغات: {count}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:arena.dungeonReward",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "‎+{xp} نقطة خبرة لكل طابق",
+    "proposed": "‎+{xp} XP لكل طابق",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. Lexique : XP reste en sigle dans un compteur.",
+    "sure": true
+  },
+  {
+    "key": "app:arena.duelReward",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "حتى ‎+{xp} نقطة خبرة لكل فوز — المشاركة تُكافأ دائمًا",
+    "proposed": "حتى ‎+{xp} XP لكل فوز — المشاركة تُكافأ دائمًا",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. Lexique : XP reste en sigle dans un compteur.",
+    "sure": true
+  },
+  {
+    "key": "app:explain.questResultScore",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{correct} إجابات صحيحة من أصل {total}.",
+    "proposed": "الإجابات الصحيحة: {correct} من أصل {total}.",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.forgeQuota",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "بقي لك {left} تمارين اليوم",
+    "proposed": "التمارين المتبقّية لك اليوم: {left}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.forgeScore",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{correct} إجابات صحيحة من {total}",
+    "proposed": "الإجابات الصحيحة: {correct} من {total}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.spendCalls",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} طلبا هذا الشهر",
+    "proposed": "الطلبات هذا الشهر: {n}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:public.placementDoor.factQuestions",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} أسئلة",
+    "proposed": "الأسئلة: {n}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. Juste seulement si n reste entre 3 et 10.",
+    "sure": false
+  },
+  {
+    "key": "app:public.reader.figureCount",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} أشكال",
+    "proposed": "الأشكال: {n}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:public.reader.videoPlay",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "شاهد: {title} ({m} دقيقة)",
+    "proposed": "شاهد: {title} ({m} دق)",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:public.reader.videoDuration",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{m} دقيقة",
+    "proposed": "{m} دق",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:public.subject.missionsProgress",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done}/{total} مهمة",
+    "proposed": "المهام: {done}/{total}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:public.subject.chaptersProgress",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done}/{total} فصول",
+    "proposed": "الفصول: {done}/{total}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée. (et incohérent avec missionsProgress, au singulier).",
+    "sure": true
+  },
+  {
+    "key": "app:public.practice.scoreCorrect",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{correct} من {total} إجابات صحيحة",
+    "proposed": "الإجابات الصحيحة: {correct} من {total}",
+    "why": "Nom compté dépendant du nombre : la forme écrite n'est juste que pour une partie des valeurs (1, 2, 3-10, 11+ exigent des formes différentes). Tournure indépendante du nombre proposée.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.days",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "أيام",
+    "proposed": "الأيام",
+    "why": "Libellé affiché à côté d'un nombre variable : un pluriel indéfini n'est juste que pour 3-10. La forme définie se lit comme un intitulé, quel que soit le nombre.",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.consecutiveDays",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "أيام متتالية",
+    "proposed": "الأيام المتتالية",
+    "why": "Libellé affiché à côté d'un nombre variable : un pluriel indéfini n'est juste que pour 3-10. La forme définie se lit comme un intitulé, quel que soit le nombre.",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.weeklyRecapDays",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "أيّام نشطة",
+    "proposed": "الأيام النشطة",
+    "why": "Libellé affiché à côté d'un nombre variable : un pluriel indéfini n'est juste que pour 3-10. La forme définie se lit comme un intitulé, quel que soit le nombre.",
+    "sure": false
+  },
+  {
+    "key": "app:dashboard.weeklyRecapMissions",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "مهامّ",
+    "proposed": "المهام",
+    "why": "Libellé affiché à côté d'un nombre variable : un pluriel indéfini n'est juste que pour 3-10. La forme définie se lit comme un intitulé, quel que soit le nombre.",
+    "sure": false
+  },
+  {
+    "key": "app:parcours.chapters",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "فصول",
+    "proposed": "الفصول",
+    "why": "Libellé affiché à côté d'un nombre variable : un pluriel indéfini n'est juste que pour 3-10. La forme définie se lit comme un intitulé, quel que soit le nombre.",
+    "sure": false
+  },
+  {
+    "key": "app:ai.forgeDesc",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "اطلب تمرينا على مقاسك. لا يمنح نقاط خبرة ولا قطعا — إنه تدريب، لا مهمّة.",
+    "proposed": "اطلب تمرينًا على مقاسك. لا يمنح نقاط خبرة ولا عملات — إنه تدريب، لا مهمة.",
+    "why": "pièces = عملات (lexique) ; قطعا se lit aussi « catégoriquement ».",
+    "sure": true
+  },
+  {
+    "key": "app:ai.forgeNoReward",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "كتبه ذكاء عائلتك الاصطناعي. لا نقاط خبرة ولا قطع.",
+    "proposed": "كتبه ذكاء عائلتك الاصطناعي. لا نقاط خبرة ولا عملات.",
+    "why": "pièces = عملات (lexique).",
+    "sure": true
+  },
+  {
+    "key": "app:public.niveau.switchNote",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "نقاط الخبرة والقطع والشارات وسلسلتك تبقى معك؛ أمّا تقدّمك في المواد فيخصّ كل قسم على حدة.",
+    "proposed": "نقاط الخبرة والعملات والأوسمة وسلسلتك تبقى معك؛ أمّا تقدّمك في المواد فيخصّ كل قسم على حدة.",
+    "why": "pièces = عملات (lexique) ; badges = أوسمة partout dans le tableau de bord.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.weeklyRecapBadges",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "شارات محرزة",
+    "proposed": "أوسمة محرزة",
+    "why": "« badge » : أوسمة/وسام dans 9 clés du tableau de bord, شارات ici — un seul mot par concept.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.badgesUnlocked",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "شارات مفتوحة",
+    "proposed": "أوسمة جديدة",
+    "why": "« badge » : أوسمة/وسام dans 9 clés du tableau de bord, شارات ici — un seul mot par concept. (« مفتوحة » = ouvertes, calque de « débloqués ».)",
+    "sure": true
+  },
+  {
+    "key": "app:public.practice.inviteDesc",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "بدون حساب، لا تُحفظ نقاط خبرتك ولا سلسلتك ولا شاراتك. أنشئ حسابًا لتحتفظ بنقاطك القادمة وسلسلتك وتقدّمك.",
+    "proposed": "بدون حساب، لا تُحفظ نقاط خبرتك ولا سلسلتك ولا أوسمتك. أنشئ حسابًا لتحتفظ بنقاطك القادمة وسلسلتك وتقدّمك.",
+    "why": "« badge » : أوسمة/وسام dans 9 clés du tableau de bord, شارات ici — un seul mot par concept.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.quizContract",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "انجح بـ ≥ {pct}٪ لفتح مهمات الفصل.",
+    "proposed": "انجح بـ ≥ {pct}٪ لفتح مهام الفصل.",
+    "why": "Pluriel de مهمة : مهام/مهامّ dans le tableau de bord, مهمات/مهمّات ici — une seule forme.",
+    "sure": true
+  },
+  {
+    "key": "app:public.subject.quizContract",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "انجح في الاختبار (≥ {pct}٪) لفتح مهمات هذا الفصل.",
+    "proposed": "انجح في الاختبار (≥ {pct}٪) لفتح مهام هذا الفصل.",
+    "why": "Pluriel de مهمة : مهام/مهامّ dans le tableau de bord, مهمات/مهمّات ici — une seule forme.",
+    "sure": true
+  },
+  {
+    "key": "app:public.subject.unrestrictedBanner",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "وصول تجريبي (حساب المشرف): كل المهمات مفتوحة، بلا اختبار ولا ترتيب مفروض.",
+    "proposed": "وصول تجريبي (حساب المشرف): كل المهام مفتوحة، بلا اختبار ولا ترتيب مفروض.",
+    "why": "Pluriel de مهمة : مهام/مهامّ dans le tableau de bord, مهمات/مهمّات ici — une seule forme.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.energy.noItem",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "ليس لديك تلميح تبدّله. تكسب التلميحات بلعب المهمّات.",
+    "proposed": "ليس لديك تلميح تبدّله. تكسب التلميحات بلعب المهام.",
+    "why": "Pluriel de مهمة : مهام/مهامّ dans le tableau de bord, مهمات/مهمّات ici — une seule forme.",
+    "sure": true
+  },
+  {
+    "key": "app:offline.pendingOne",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "مهمّة واحدة في انتظار الإرسال",
+    "proposed": "مهمة واحدة في انتظار الإرسال",
+    "why": "Graphie : مهمّة/مهامّ (avec chadda) ici, مهمة/المهام (sans) dans 21 autres clés et dans le lexique.",
+    "sure": true
+  },
+  {
+    "key": "app:offline.pendingMany",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "مهامّ في انتظار الإرسال: {n}",
+    "proposed": "مهام في انتظار الإرسال: {n}",
+    "why": "Graphie : مهمّة/مهامّ (avec chadda) ici, مهمة/المهام (sans) dans 21 autres clés et dans le lexique.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.dailyMissionsDoneDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "انتهت مهامّ اليوم. كلّ ما تضيفه بعد ذلك مكافأة.",
+    "proposed": "انتهت مهام اليوم. كلّ ما تضيفه بعد ذلك مكافأة.",
+    "why": "Graphie : مهمّة/مهامّ (avec chadda) ici, مهمة/المهام (sans) dans 21 autres clés et dans le lexique.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.weeklyRecapEmpty",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "أسبوعك يبدأ — أوّل مهمّة تفتح الحصيلة.",
+    "proposed": "أسبوعك يبدأ — أوّل مهمة تفتح الحصيلة.",
+    "why": "Graphie : مهمّة/مهامّ (avec chadda) ici, مهمة/المهام (sans) dans 21 autres clés et dans le lexique.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.recallUnlockedBody",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "أعِد لعب هذه المهمّة بلا خيارات — اكتب إجاباتك، ونقاط الخبرة ×1.5 في انتظارك.",
+    "proposed": "أعِد لعب هذه المهمة بلا خيارات — اكتب إجاباتك، ونقاط الخبرة ×1.5 في انتظارك.",
+    "why": "Graphie : مهمّة/مهامّ (avec chadda) ici, مهمة/المهام (sans) dans 21 autres clés et dans le lexique.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.recallLockedHint",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "أنجِز المهمّة أوّلًا بنسبة 100%",
+    "proposed": "أنجِز المهمة أوّلًا بنسبة 100%",
+    "why": "Graphie : مهمّة/مهامّ (avec chadda) ici, مهمة/المهام (sans) dans 21 autres clés et dans le lexique.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.recallLockedHintAnon",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "سجّل الدخول وأنجِز المهمّة بنسبة 100%",
+    "proposed": "سجّل الدخول وأنجِز المهمة بنسبة 100%",
+    "why": "Graphie : مهمّة/مهامّ (avec chadda) ici, مهمة/المهام (sans) dans 21 autres clés et dans le lexique.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.revealedKept",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "استُؤنفت المهمّة — الإجابة التي صُحّحت لا يمكن تغييرها.",
+    "proposed": "استُؤنفت المهمة — الإجابة التي صُحّحت لا يمكن تغييرها.",
+    "why": "Graphie : مهمّة/مهامّ (avec chadda) ici, مهمة/المهام (sans) dans 21 autres clés et dans le lexique.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.lockedSession",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "أنهِ مهمّتك أوّلًا — ثمّ نتحدّث",
+    "proposed": "أنهِ مهمتك أوّلًا — ثمّ نتحدّث",
+    "why": "Graphie : مهمّة/مهامّ (avec chadda) ici, مهمة/المهام (sans) dans 21 autres clés et dans le lexique.",
+    "sure": true
+  },
+  {
+    "key": "app:leaderboard.myClassEmptyDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "لم يسجّل أحد من قسمك أيّ نقاط بعد. العب مهمّة وتصدّر القائمة.",
+    "proposed": "لم يسجّل أحد من قسمك أيّ نقاط بعد. العب مهمة وتصدّر القائمة.",
+    "why": "Graphie : مهمّة/مهامّ (avec chadda) ici, مهمة/المهام (sans) dans 21 autres clés et dans le lexique.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.dailyGoalChooseHint",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "حلقة لوحة القيادة تتبع نقاط الخبرة التي تكسبها فعلا. يمكن تغييره مرّة في اليوم.",
+    "proposed": "حلقة لوحة التحكّم تتبع نقاط الخبرة التي تكسبها فعلًا. يمكنك تغيير الهدف مرّة في اليوم.",
+    "why": "« tableau de bord » = لوحة القيادة ici, لوحة التحكّم dans les 3 autres clés ; « يمكن تغييره » n'a pas d'antécédent dans la phrase (l'anneau ? l'objectif ?).",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.failedLoad",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "فشل تحميل لوحة التحكم",
+    "proposed": "فشل تحميل لوحة التحكّم",
+    "why": "Graphie : التحكّم ailleurs.",
+    "sure": true
+  },
+  {
+    "key": "app:layout.parentReport",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "التقرير",
+    "proposed": "المتابعة",
+    "why": "Lexique : suivi = المتابعة (FR « Suivi ») ; التقرير = rapport.",
+    "sure": true
+  },
+  {
+    "key": "app:settings.allianceHint",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "شارك هذا الرمز مع والدك لتفعيل تتبع المرشد.",
+    "proposed": "شارك هذا الرمز مع وليّك لتفعيل المتابعة.",
+    "why": "parent = وليّ partout ailleurs (والدك = ton père seulement) ; « تتبع المرشد » : calque de « suivi mentor », lexique = المتابعة.",
+    "sure": true
+  },
+  {
+    "key": "app:explain.heroClass",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "فئة بطلك: تتطور كلما ارتقيت في المستوى.",
+    "proposed": "رتبة بطلك: تتطور كلما ارتقيت في المستوى.",
+    "why": "Lexique : classe de héros = رتبة البطل ; ici un troisième et un quatrième mot (فئة / أصناف).",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.gameFeatBadges",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "أوسمة وأصناف الأبطال",
+    "proposed": "أوسمة ورتب الأبطال",
+    "why": "Lexique : classe de héros = رتبة البطل ; ici un troisième et un quatrième mot (فئة / أصناف).",
+    "sure": true
+  },
+  {
+    "key": "app:duel.validate",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "تأكيد",
+    "proposed": "تحقّق",
+    "why": "« Valider » = تحقّق dans le lecteur, le donjon et la Forge ; تأكيد ici.",
+    "sure": true
+  },
+  {
+    "key": "app:duel.reviewTitle",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "التصحيح",
+    "proposed": "الإصلاح",
+    "why": "« Correction » : الإصلاح (usage scolaire tunisien) dans les examens, التصحيح ici.",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.practice.noChapter",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "لا أعرف بعد في أيّ درس نتدرّب على هذا الخطأ.",
+    "proposed": "لا أعرف بعد في أيّ فصل نتدرّب على هذا الخطأ.",
+    "why": "FR « chapitre » = الفصل partout ; ici الدرس (qui traduit « cours »).",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.quickPickTitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "هذا الدرس من {parcours} — هل هذا قسمك؟",
+    "proposed": "هذا الفصل من {parcours} — هل هذا قسمك؟",
+    "why": "FR « chapitre » = الفصل partout ; ici الدرس (qui traduit « cours »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.placementDoor.factBilan",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "حصيلتك درسًا بدرس",
+    "proposed": "حصيلتك فصلًا بفصل",
+    "why": "FR « chapitre » = الفصل partout ; ici الدرس (qui traduit « cours »).",
+    "sure": true
+  },
+  {
+    "key": "app:auth.emailSentSpam",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "mauvaise-langue",
+    "current": "📬 تحقق أيضاً من مجلد السبام إذا لم تجد الرسالة في بريدك الرئيسي.",
+    "proposed": "📬 تحقق أيضًا من مجلد الرسائل غير المرغوب فيها إذا لم تجد الرسالة في بريدك الرئيسي.",
+    "why": "« السبام » : translittération, pas de l'arabe scolaire ; le terme des messageries arabes est الرسائل غير المرغوب فيها. (Tanwin aligné au passage sur la graphie majoritaire ـًا.)",
+    "sure": true
+  },
+  {
+    "key": "app:auth.forgotSentSpam",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "mauvaise-langue",
+    "current": "📬 تذكّر التحقق من مجلد السبام.",
+    "proposed": "📬 تذكّر التحقق من مجلد الرسائل غير المرغوب فيها.",
+    "why": "« السبام » : translittération, pas de l'arabe scolaire ; le terme des messageries arabes est الرسائل غير المرغوب فيها.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.emailSentResendDone",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "mauvaise-langue",
+    "current": "تمت إعادة الإرسال — تحقق من بريدك (ومن مجلد السبام).",
+    "proposed": "تمت إعادة الإرسال — تحقق من بريدك (ومن مجلد الرسائل غير المرغوب فيها).",
+    "why": "« السبام » : translittération (voir auth.emailSentSpam).",
+    "sure": true
+  },
+  {
+    "key": "app:common.loading",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "جاري التحميل…",
+    "proposed": "جارٍ التحميل…",
+    "why": "Nom manqūṣ indéfini : جارٍ (comme dans les 12 autres clés), pas جاري.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.saving",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "جاري الحفظ…",
+    "proposed": "جارٍ الحفظ…",
+    "why": "Nom manqūṣ indéfini : جارٍ (comme dans les 12 autres clés), pas جاري.",
+    "sure": true
+  },
+  {
+    "key": "app:leaderboard.loading",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "جاري تحميل الترتيب…",
+    "proposed": "جارٍ تحميل الترتيب…",
+    "why": "Nom manqūṣ indéfini : جارٍ (comme dans les 12 autres clés), pas جاري.",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.failedLoadQuestions",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "تعذر تحميل أسئلة القبو",
+    "proposed": "تعذّر تحميل أسئلة القبو",
+    "why": "Graphie : تعذّر (avec chadda) partout ailleurs.",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.failedStartRun",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "تعذر بدء الجولة",
+    "proposed": "تعذّر بدء الجولة",
+    "why": "Graphie : تعذّر (avec chadda) partout ailleurs.",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.failedValidateAnswer",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "تعذر التحقق من الإجابة",
+    "proposed": "تعذّر التحقق من الإجابة",
+    "why": "Graphie : تعذّر (avec chadda) partout ailleurs.",
+    "sure": true
+  },
+  {
+    "key": "app:settings.password",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "كلمة السرّ",
+    "proposed": "كلمة السر",
+    "why": "Graphie : كلمة السر (sans chadda) dans les 12 clés d'authentification.",
+    "sure": true
+  },
+  {
+    "key": "app:public.placementDoor.kicker",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "اختبار المستوى · مجّاني · دون تسجيل",
+    "proposed": "اختبار المستوى · مجاني · دون تسجيل",
+    "why": "Graphie : مجاني sans chadda partout ailleurs.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.serverValidatedTime",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "وقت مُتحقَّق منه على الخادم · {n}ث",
+    "proposed": "وقت مُتحقَّق منه على الخادم · {n} ثا",
+    "why": "Abréviation de « seconde » : ثا (avec espace) dans auth.emailSentResendWait, ث collé ici.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.timeSpent",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "typographie",
+    "current": "الوقت · {n}ث",
+    "proposed": "الوقت · {n} ثا",
+    "why": "Abréviation de « seconde » : ثا (avec espace) dans auth.emailSentResendWait, ث collé ici.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.potionXpApplied",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "جرعة الخبرة ×{x} مُطبّقة !",
+    "proposed": "جرعة الخبرة ×{x} مُطبّقة!",
+    "why": "Espace avant « ! » : règle française, pas arabe (les autres clés n'en mettent pas).",
+    "sure": true
+  },
+  {
+    "key": "app:quest.potionCoinsApplied",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "جرعة العملات ×{x} مُطبّقة !",
+    "proposed": "جرعة العملات ×{x} مُطبّقة!",
+    "why": "Espace avant « ! » : règle française, pas arabe (les autres clés n'en mettent pas).",
+    "sure": true
+  },
+  {
+    "key": "app:exam.subtitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "الامتحان في ظروفه الحقيقية: وقت محدود ودون أي مساعدة — الإصلاح يأتي بعد ذلك. الامتحان التجريبي يجمع المواد، والاختبار يخصّ مادّة واحدة.",
+    "proposed": "الامتحان في ظروفه الحقيقية: وقت محدود ودون أي مساعدة — الإصلاح يأتي بعد ذلك. المناظرة التجريبية تجمع المواد، والاختبار يخصّ مادّة واحدة.",
+    "why": "FR distingue « concours blanc » (multi-matières) d'« examen blanc » ; l'arabe répète الامتحان التجريبي pour les deux. concours = مناظرة.",
+    "sure": false
+  },
+  {
+    "key": "app:exam.groupMixed",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "الامتحان التجريبي — كلّ المواد",
+    "proposed": "المناظرة التجريبية — كلّ المواد",
+    "why": "« Concours blanc » : concours = مناظرة (voir exam.subtitle).",
+    "sure": false
+  },
+  {
+    "key": "app:settings.helpTitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "accord",
+    "current": "المساعدة ومعلومات",
+    "proposed": "المساعدة وحول التطبيق",
+    "why": "Coordination d'un défini et d'un indéfini (المساعدة ومعلومات) : bancal.",
+    "sure": true
+  },
+  {
+    "key": "app:bugReport.adminTitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "الأخطاء المبلّغ عنها",
+    "proposed": "بلاغات الخلل",
+    "why": "« bug » = خلل dans les 6 autres clés ; « الأخطاء » est le mot des erreurs de contenu (contentReport) — les deux files admin portent le même nom.",
+    "sure": true
+  },
+  {
+    "key": "app:bugReport.adminDesc",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "راجع وعالج الأخطاء التي يبلّغ عنها المستخدمون.",
+    "proposed": "راجع وعالج حالات الخلل التي يبلّغ عنها المستخدمون.",
+    "why": "bug = خلل (voir bugReport.adminTitle).",
+    "sure": true
+  },
+  {
+    "key": "app:bugReport.empty",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "لا توجد أخطاء مبلّغ عنها بعد.",
+    "proposed": "لا توجد بلاغات خلل بعد.",
+    "why": "bug = خلل (voir bugReport.adminTitle).",
+    "sure": true
+  },
+  {
+    "key": "app:layout.bugReports",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "الأخطاء",
+    "proposed": "الخلل",
+    "why": "bug = خلل (voir bugReport.adminTitle).",
+    "sure": true
+  },
+  {
+    "key": "app:ai.adminDenied",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "مخصّص للمشرفين فقط.",
+    "proposed": "للمسؤولين فقط.",
+    "why": "administrateur = المسؤول (subscription, betaAccess) ; ici المشرفين.",
+    "sure": true
+  },
+  {
+    "key": "app:public.subject.unrestrictedBanner",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "وصول تجريبي (حساب المشرف): كل المهمات مفتوحة، بلا اختبار ولا ترتيب مفروض.",
+    "proposed": "وصول تجريبي (حساب المسؤول): كل المهمات مفتوحة، بلا اختبار ولا ترتيب مفروض.",
+    "why": "administrateur = المسؤول ailleurs.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.emailSentBody2",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "اضغط على الرابط لتفعيل حسابك والدخول إلى مساحتك.",
+    "proposed": "اضغط على الرابط لتفعيل حسابك والدخول إلى فضائك.",
+    "why": "« espace » : مساحة ici, فضاء dans « فضاء العائلة » ; l'usage tunisien (فضاء التلميذ / فضاء الوليّ) est فضاء.",
+    "sure": false
+  },
+  {
+    "key": "app:onboarding.promise",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "مرحباً! لنجهّز مساحتك في نقرتين.",
+    "proposed": "مرحبًا! لنجهّز فضاءك في نقرتين.",
+    "why": "« espace » : مساحة ici, فضاء dans « فضاء العائلة » ; l'usage tunisien (فضاء التلميذ / فضاء الوليّ) est فضاء. (Tanwin aligné au passage sur la graphie majoritaire ـًا.)",
+    "sure": false
+  },
+  {
+    "key": "app:public.header.account",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "مساحتي",
+    "proposed": "فضائي",
+    "why": "« espace » : مساحة ici, فضاء dans « فضاء العائلة » ; l'usage tunisien (فضاء التلميذ / فضاء الوليّ) est فضاء.",
+    "sure": false
+  },
+  {
+    "key": "app:dungeon.desc",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "انزل طابقاً بعد طابق. الأسئلة من قسمك، صعوبة متزايدة. إجابة خاطئة واحدة وانتهى الأمر. إلى أي عمق يمكنك الوصول؟",
+    "proposed": "انزل طابقًا بعد طابق. الأسئلة من قسمك، وتزداد صعوبة. إجابة خاطئة واحدة وانتهى الأمر. إلى أي عمق يمكنك الوصول؟",
+    "why": "« صعوبة متزايدة » : groupe nominal juxtaposé, calque de « de plus en plus difficiles ». (Tanwin aligné au passage sur la graphie majoritaire ـًا.)",
+    "sure": true
+  },
+  {
+    "key": "app:dungeon.oneHp",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "accord",
+    "current": "1 نقطة حياة",
+    "proposed": "نقطة حياة واحدة",
+    "why": "« 1 نقطة حياة » : pour l'unité, l'arabe écrit le nom + واحدة.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.niceTriTitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "محاولة جيدة، محارب",
+    "proposed": "محاولة جيدة أيها المحارب",
+    "why": "Vocatif sans particule (« ، محارب ») : calque ; layout.logoutToast écrit bien أيها المحارب.",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.inferredExplain",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "contresens",
+    "current": "نجحت في {source}، لذا أعتبر هذه مكتسبة. قل لي إن كنت مخطئًا.",
+    "proposed": "نجحت في {source}، لذا أعتبر هذه مكتسبة. قل لي إن كنتُ مخطئًا.",
+    "why": "Sans voyelle, « كنت » se lit d'abord « si TU te trompes » ; le FR dit « si JE me trompe ». La ḍamma lève l'ambiguïté.",
+    "sure": true
+  },
+  {
+    "key": "app:tutor.coach.today1",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "موعده اليوم — استفد وهو ما زال طازجًا.",
+    "proposed": "موعده اليوم — استفد ما دام حاضرًا في ذهنك.",
+    "why": "« طازجًا » (frais, pour un aliment) : calque de « tant que c'est frais ».",
+    "sure": true
+  },
+  {
+    "key": "app:settings.dangerDesc",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "ما لا تتراجع عنه نقرة.",
+    "proposed": "ما لا يمكن التراجع عنه بنقرة.",
+    "why": "Phrase bancale (« ce dont un clic ne recule pas ») ; FR = ce qu'un clic ne rattrape pas.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.launcherInvite",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "يشتغل وضع الذكاء الاصطناعي بمفتاح واجهة عائلتك — التطبيق لا يأخذ شيئا ولا يفوتر شيئا. يضيفه شخص بالغ في دقيقة.",
+    "proposed": "يشتغل وضع الذكاء الاصطناعي بمفتاح واجهة عائلتك — التطبيق لا يأخذ شيئًا ولا يطالبك بأيّ مقابل. يضيفه شخص بالغ في دقيقة.",
+    "why": "« يفوتر » : verbe forgé sur « facturer » ; ai.sectionDesc dit لا يحاسبك. (Tanwin aligné au passage sur la graphie majoritaire ـًا.)",
+    "sure": true
+  },
+  {
+    "key": "app:quotes[6].text",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "1% أفضل كل يوم = 37 ضعفاً أقوى في سنة.",
+    "proposed": "تحسّن بـ 1% كل يوم = أقوى 37 مرّة بعد سنة.",
+    "why": "Mot à mot du français (« 37 ضعفاً أقوى ») : agrammatical.",
+    "sure": true
+  },
+  {
+    "key": "app:quotes[1].text",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "calque",
+    "current": "كل إجابة صحيحة هي ضربة ضد الجهل.",
+    "proposed": "كل إجابة صحيحة ضربة للجهل.",
+    "why": "« ضربة ضد » : calque de « coup porté à ».",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.strengthenOverline",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "calque",
+    "current": "قليلًا بعد",
+    "proposed": "مرّة أخرى",
+    "why": "« قليلًا بعد » : mot à mot de « Encore un peu », peu naturel.",
+    "sure": false
+  },
+  {
+    "key": "app:pushNotifications.cardDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "autre",
+    "current": "ينبّهك الأستاذ مرّة واحدة في اليوم على الأكثر: خطّتك جاهزة، سلسلتك متواصلة، دوريّك محسوب. توقفها متى شئت.",
+    "proposed": "ينبّهك الأستاذ مرّة واحدة في اليوم على الأكثر: خطّتك جاهزة، سلسلتك متواصلة، دوريّك محسوب. وتوقف الإشعارات متى شئت.",
+    "why": "Le pronom ـها n'a pas d'antécédent (les notifications ne sont pas nommées dans la phrase).",
+    "sure": true
+  },
+  {
+    "key": "app:exam.practiceNoRank",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "autre",
+    "current": "تمرّن: بلا ترتيب وبلا نقاط خبرة.",
+    "proposed": "تدريب: بلا ترتيب وبلا نقاط خبرة.",
+    "why": "« تمرّن: » se lit comme un impératif ; FR = le nom « Entraînement ».",
+    "sure": true
+  },
+  {
+    "key": "app:public.titles.practice",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "تمرين",
+    "proposed": "تدريب",
+    "why": "Entraînement = تدريب (public.practice.modeKicker) ; تمرين = exercice.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.adminDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "contresens",
+    "current": "الانتشار والمزوّدون والجودة حسب النموذج. لا مبالغ اسمية.",
+    "proposed": "الانتشار والمزوّدون والجودة حسب النموذج. لا مبالغ منسوبة إلى أشخاص.",
+    "why": "« nominatif » = rattaché à une personne ; « اسمية » se lit « nominale » (valeur faciale).",
+    "sure": false
+  },
+  {
+    "key": "app:tutor.practice.loading",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "autre",
+    "current": "الأستاذ يبحث لك عن تمارين…",
+    "proposed": "أبحث لك عن تمارين…",
+    "why": "FR à la 1re personne (« Je cherche »), comme les messages voisins (وجدت… / سأكتب…) ; ici 3e personne.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.forgeNoQuiz",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "لا يوجد تمرين مطروق بعد.",
+    "proposed": "لا يوجد تمرين مصنوع بعد.",
+    "why": "« La Forge » rendue par المِطْرَقة (= le marteau) et « forger » par طرق : « تمرين مطروق » se lit « exercice rebattu », « قابل للطرق » « martelable ». Si le nom est un choix assumé, garder le titre mais dire صنع/أنشأ pour l'action.",
+    "sure": false
+  },
+  {
+    "key": "app:ai.forgeNoChapter",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "لا يوجد فصل قابل للطرق بعد: المِطْرَقة تحتاج فصلا دُوِّن درسه.",
+    "proposed": "لا يوجد فصل جاهز بعد: المِطْرَقة تحتاج فصلًا دُوِّن درسه.",
+    "why": "« La Forge » rendue par المِطْرَقة (= le marteau) et « forger » par طرق : « تمرين مطروق » se lit « exercice rebattu », « قابل للطرق » « martelable ». Si le nom est un choix assumé, garder le titre mais dire صنع/أنشأ pour l'action.",
+    "sure": false
+  },
+  {
+    "key": "app:ai.forgeStart",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "اطرق التمرين",
+    "proposed": "اصنع التمرين",
+    "why": "« La Forge » rendue par المِطْرَقة (= le marteau) et « forger » par طرق : « تمرين مطروق » se lit « exercice rebattu », « قابل للطرق » « martelable ». Si le nom est un choix assumé, garder le titre mais dire صنع/أنشأ pour l'action.",
+    "sure": false
+  },
+  {
+    "key": "app:ai.errForgeQuota",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "لقد طرقت تمارين اليوم. عد غدا.",
+    "proposed": "لقد صنعت تمارين اليوم. عد غدًا.",
+    "why": "« La Forge » rendue par المِطْرَقة (= le marteau) et « forger » par طرق : « تمرين مطروق » se lit « exercice rebattu », « قابل للطرق » « martelable ». Si le nom est un choix assumé, garder le titre mais dire صنع/أنشأ pour l'action.",
+    "sure": false
+  },
+  {
+    "key": "app:ai.errForgeNoContext",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "هذا الفصل لا يحتوي مادة كافية لطرق تمرين.",
+    "proposed": "هذا الفصل لا يحتوي مادة كافية لصنع تمرين.",
+    "why": "« La Forge » rendue par المِطْرَقة (= le marteau) et « forger » par طرق : « تمرين مطروق » se lit « exercice rebattu », « قابل للطرق » « martelable ». Si le nom est un choix assumé, garder le titre mais dire صنع/أنشأ pour l'action.",
+    "sure": false
+  },
+  {
+    "key": "app:ai.forgeTitle",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "contresens",
+    "current": "المِطْرَقة",
+    "proposed": "الورشة",
+    "why": "Forge (atelier) ≠ مطرقة (marteau). Concerne aussi ai.featForge, ai.launcherForge, ai.forgeWorking, ai.errForgeNoQuorum, ai.errForgeFailed, tutor.cacheStats.discardTitle.",
+    "sure": false
+  },
+  {
+    "key": "app:ai.launcherForgeDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "تمرين على مقاسك، في الفصل الذي تختاره.",
+    "proposed": "اختبار على مقاسك، في الفصل الذي تختاره.",
+    "why": "« quiz » = تمرين dans toutes les clés de la Forge, mais اختبار dans ai.modelsHint / ai.limitsOnHint et dans le lexique (اختبار الفهم).",
+    "sure": false
+  },
+  {
+    "key": "app:public.landing.gameDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "calque",
+    "current": "حساب مجاني يحوّل كل تمرين إلى تقدّم: اربح نقاط الخبرة، افتح الأوسمة، تسلّق الترتيب وواجه القبو اللانهائي.",
+    "proposed": "حساب مجاني يحوّل كل تمرين إلى تقدّم: اربح نقاط الخبرة، اكسب الأوسمة، تسلّق الترتيب وواجه القبو اللانهائي.",
+    "why": "« افتح الأوسمة » : calque de « débloque des badges ».",
+    "sure": true
+  },
+  {
+    "key": "app:parcours.worldSubtitle",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "calque",
+    "current": "اختر مسارك، تقدّم بإيقاعك وكن أسطورة.",
+    "proposed": "اختر مسارك، تقدّم على راحتك وكن أسطورة.",
+    "why": "« à ton rythme » : بإيقاعك / على إيقاعك (calque), alors que adaptive.frontierUnlocksNone dit على راحتك.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.exploreDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "calque",
+    "current": "اكتشف المواضيع على إيقاعك، دون ضغط.",
+    "proposed": "اكتشف المواضيع على راحتك، دون ضغط.",
+    "why": "« à ton rythme » : بإيقاعك / على إيقاعك (calque), alors que adaptive.frontierUnlocksNone dit على راحتك.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.switchToSignup",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "أنشئ حساباً",
+    "proposed": "أنشئ حسابًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.toastSignupSuccess",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "تم إنشاء الحساب! مرحباً بك 🎉",
+    "proposed": "تم إنشاء الحساب! مرحبًا بك 🎉",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.allianceLinkFailed",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "رمز التحالف غير معروف — يمكنك ربط حساب الوليّ لاحقاً من صفحة التقرير.",
+    "proposed": "رمز التحالف غير معروف — يمكنك ربط حساب الوليّ لاحقًا من صفحة التقرير.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.errorSignupDisabled",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "التسجيل معطّل مؤقتاً.",
+    "proposed": "التسجيل معطّل مؤقتًا.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.forgotSubtitle",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "أدخل بريدك: نرسل لك رابطاً لاختيار كلمة سر جديدة.",
+    "proposed": "أدخل بريدك: نرسل لك رابطًا لاختيار كلمة سر جديدة.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:auth.resetInvalidBody",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "لم يعد رابط إعادة التعيين صالحاً. اطلب رابطاً جديداً.",
+    "proposed": "لم يعد رابط إعادة التعيين صالحًا. اطلب رابطًا جديدًا.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.dailyGoalAlreadySet",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "لقد غيّرت الهدف اليوم — يمكنك ضبطه من جديد غدا.",
+    "proposed": "لقد غيّرت الهدف اليوم — يمكنك ضبطه من جديد غدًا.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.objectiveTypes.recall_one",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "أنجز استرجاعا نشطا",
+    "proposed": "أنجز استرجاعًا نشطًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:dashboard.inventoryEmpty",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "مخزونك لا يزال فارغاً.",
+    "proposed": "مخزونك لا يزال فارغًا.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:duel.rewardsHint",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "تربح نقاط خبرة حتى عند الخسارة — المشاركة تُكافأ دائماً.",
+    "proposed": "تربح نقاط خبرة حتى عند الخسارة — المشاركة تُكافأ دائمًا.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:adaptive.blockedNotice",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "ينقصك أساس لهذه. يمكنك المحاولة رغم ذلك — لكننا ننصحك بالعودة إلى ما قبلها أولاً.",
+    "proposed": "ينقصك أساس لهذه. يمكنك المحاولة رغم ذلك — لكننا ننصحك بالعودة إلى ما قبلها أولًا.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:betaAccess.cta",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "اطلب وصولاً مجانيًا (مختبِر تجريبي)",
+    "proposed": "اطلب وصولًا مجانيًا (مختبِر تجريبي)",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:explorer.comingSoon",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "قريباً",
+    "proposed": "قريبًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:explorer.empty",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "لا يوجد مسار متاح حالياً.",
+    "proposed": "لا يوجد مسار متاح حاليًا.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.parcoursSubtitleConcours",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "يمكنك مراجعة الأقسام السابقة في أيّ وقت، وتغيير قسمك متى شئت دون أن تفقد شيئاً. الأقسام قيد الإنشاء قادمة قريباً — أخبرنا بما يهمّك أكثر.",
+    "proposed": "يمكنك مراجعة الأقسام السابقة في أيّ وقت، وتغيير قسمك متى شئت دون أن تفقد شيئًا. الأقسام قيد الإنشاء قادمة قريبًا — أخبرنا بما يهمّك أكثر.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.later",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "لاحقاً",
+    "proposed": "لاحقًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.celebrateDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "مرحباً بك في {parcours}. لوحة تحكّمك جاهزة.",
+    "proposed": "مرحبًا بك في {parcours}. لوحة تحكّمك جاهزة.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.celebrateSoonTitle",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "قسمك قادم قريباً",
+    "proposed": "قسمك قادم قريبًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.quickPickLater",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "لاحقاً",
+    "proposed": "لاحقًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:parcoursInterest.adminDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "الأقسام قيد الإنشاء مرتّبة حسب عدد المهتمّين — ابنِ الأكثر طلباً أولاً.",
+    "proposed": "الأقسام قيد الإنشاء مرتّبة حسب عدد المهتمّين — ابنِ الأكثر طلبًا أولًا.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.hintSoon",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "قريباً",
+    "proposed": "قريبًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:discover.comingSoonTitle",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "قريباً",
+    "proposed": "قريبًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:explain.lockedChapter",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "انجح أولاً في اختبار الفهم بنسبة 80٪ لفتح هذا الفصل.",
+    "proposed": "انجح أولًا في اختبار الفهم بنسبة 80٪ لفتح هذا الفصل.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.unavailable",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "وضع الذكاء الاصطناعي غير متاح حاليا.",
+    "proposed": "وضع الذكاء الاصطناعي غير متاح حاليًا.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.doubleSolveWarning",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "بدون هذا التحقّق لا يُرى الجواب الخاطئ: يُتعلَّم. سؤال من كل خمسة يبقى مُتحقَّقا منه رغم ذلك.",
+    "proposed": "بدون هذا التحقّق لا يُرى الجواب الخاطئ: يُتعلَّم. سؤال من كل خمسة يبقى مُتحقَّقًا منه رغم ذلك.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.consentNotSent",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "ما لا يصل أبدا: اسم التلميذ وبريده الإلكتروني ومعرّف حسابه.",
+    "proposed": "ما لا يصل أبدًا: اسم التلميذ وبريده الإلكتروني ومعرّف حسابه.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.consentMoney",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "هذا المفتاح يصرف مالا حقيقيا، من حساب ليس حساب التطبيق.",
+    "proposed": "هذا المفتاح يصرف مالًا حقيقيًا، من حساب ليس حساب التطبيق.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.adultConfirm",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "أؤكّد أن شخصا بالغا مسؤولا موجود معي",
+    "proposed": "أؤكّد أن شخصًا بالغًا مسؤولًا موجود معي",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.launcherDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "اسأل عن فصل، أو اطلب تمرينا على مقاسك.",
+    "proposed": "اسأل عن فصل، أو اطلب تمرينًا على مقاسك.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.forgeChapterPlaceholder",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "اختر فصلا…",
+    "proposed": "اختر فصلًا…",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.forgeUnverifiedWhy",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "التحقّق المزدوج معطّل على هذا المفتاح: قد يكون هذا الجواب خاطئا. أبلغ عنه إن كان كذلك.",
+    "proposed": "التحقّق المزدوج معطّل على هذا المفتاح: قد يكون هذا الجواب خاطئًا. أبلغ عنه إن كان كذلك.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.errForgeOutputRejected",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "لم يُرجع النموذج تمرينا مقروءا. أعد المحاولة — وإن تكرّر ذلك فغيّر النموذج من الإعدادات.",
+    "proposed": "لم يُرجع النموذج تمرينًا مقروءًا. أعد المحاولة — وإن تكرّر ذلك فغيّر النموذج من الإعدادات.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.adviceTitle",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "هذا النموذج يخفق كثيرا",
+    "proposed": "هذا النموذج يخفق كثيرًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.feedbackSent",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "شكرا — سُجّل ذلك.",
+    "proposed": "شكرًا — سُجّل ذلك.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.adminCalls",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "الطلبات خلال 30 يوما",
+    "proposed": "الطلبات خلال 30 يومًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:ai.adminQuality",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "الجودة حسب النموذج (30 يوما)",
+    "proposed": "الجودة حسب النموذج (30 يومًا)",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.proofBandKicker",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "متوفّر فعلاً، مجانًا",
+    "proposed": "متوفّر فعلًا، مجانًا",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:public.landing.familleFeatInsights",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "نقاط القوة والفصول التي تحتاج تعزيزاً، مادة بمادة",
+    "proposed": "نقاط القوة والفصول التي تحتاج تعزيزًا، مادة بمادة",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:quotes[3].text",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "تقدمك لا يكذب أبداً. واصل.",
+    "proposed": "تقدمك لا يكذب أبدًا. واصل.",
+    "why": "Tanwin : trois graphies coexistent dans le catalogue (ـًا 71 fois, ـاً 35 fois, et sans tanwin surtout dans la section IA) ; alignement sur la forme majoritaire ـًا.",
+    "sure": true
+  },
+  {
+    "key": "app:parcoursInterest.interested",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Intéressé·e ✓",
+    "proposed": "Ça m’intéresse ✓",
+    "why": "Point médian proscrit par la charte (§2, exemple cité tel quel).",
+    "sure": true
+  },
+  {
+    "key": "app:parcoursInterest.count",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "{count} intéressé·e·s",
+    "proposed": "Intéressés : {count}",
+    "why": "Point médian proscrit par la charte (§2) ; tournure épicène ou neutre.",
+    "sure": false
+  },
+  {
+    "key": "app:auth.googleNotConfigured",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "autre",
+    "current": "Le provider Google n'est pas configuré dans Supabase Auth.",
+    "proposed": "Le fournisseur Google n'est pas configuré dans Supabase Auth.",
+    "why": "Anglicisme « provider ».",
+    "sure": true
+  },
+  {
+    "key": "app:onboarding.concoursDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Trouve ta classe, de la 1ère année de base au Baccalauréat.",
+    "proposed": "Trouve ta classe, de la 1re année de base au Baccalauréat.",
+    "why": "Abréviation ordinale : 1re / 2e (déjà écrite ainsi sur la landing : « 1re année », « 6e »).",
+    "sure": true
+  },
+  {
+    "key": "app:discover.familyDesc.tunisien",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Le programme scolaire officiel tunisien, de la 1ère année de base au Baccalauréat.",
+    "proposed": "Le programme scolaire officiel tunisien, de la 1re année de base au Baccalauréat.",
+    "why": "Abréviation ordinale : 1re / 2e (déjà écrite ainsi sur la landing : « 1re année », « 6e »).",
+    "sure": true
+  },
+  {
+    "key": "app:public.catalogue.programmeDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "De la 1ère année de base au Baccalauréat, en trois cycles — chacun préparant son concours national. Cours, résumés et exercices en accès libre, sans compte.",
+    "proposed": "De la 1re année de base au Baccalauréat, en trois cycles — chacun préparant son concours national. Cours, résumés et exercices en accès libre, sans compte.",
+    "why": "Abréviation ordinale : 1re / 2e (déjà écrite ainsi sur la landing : « 1re année », « 6e »).",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.year2",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "2ème année",
+    "proposed": "2e année",
+    "why": "Abréviation ordinale : 1re / 2e (déjà écrite ainsi sur la landing : « 1re année », « 6e »).",
+    "sure": true
+  },
+  {
+    "key": "app:lycee.year3",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "3ème année",
+    "proposed": "3e année",
+    "why": "Abréviation ordinale : 1re / 2e (déjà écrite ainsi sur la landing : « 1re année », « 6e »).",
+    "sure": true
+  },
+  {
+    "key": "app:quotes[6].text",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "1% de mieux chaque jour = 37x plus fort en un an.",
+    "proposed": "1 % de mieux chaque jour = 37× plus fort en un an.",
+    "why": "Espace insécable avant % ; signe × et non la lettre x.",
+    "sure": true
+  },
+  {
+    "key": "app:quest.resultScore",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "{correct} / {total} bonnes réponses · {pct}%",
+    "proposed": "{correct} / {total} bonnes réponses · {pct} %",
+    "why": "Espace insécable avant %, comme dans les autres clés.",
+    "sure": true
+  }
+]

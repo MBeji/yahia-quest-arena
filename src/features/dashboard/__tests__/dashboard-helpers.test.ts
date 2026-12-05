@@ -13,7 +13,7 @@ import { ar } from "@/lib/i18n/ar";
 describe("formatObjectiveType", () => {
   it("maps known types through the locale dictionary", () => {
     expect(formatObjectiveType("3_exercises", fr.dashboard.objectiveTypes)).toBe(
-      "Complète 3 exercices",
+      "Termine 3 missions",
     );
     expect(formatObjectiveType("perfect_score", fr.dashboard.objectiveTypes)).toBe(
       "Réussis un sans-faute",
