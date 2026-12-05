@@ -28,6 +28,38 @@ export function isNetworkFailure(err: unknown): boolean {
   return name === "AuthRetryableFetchError" && (status === 0 || status === undefined);
 }
 
+/**
+ * Au-delà, on cesse d'attendre le service Auth et on rend la main au formulaire.
+ *
+ * auth-js ne borne pas ses requêtes : sur un réseau mobile qui a perdu la connexion sans le dire,
+ * `signInWithPassword` peut pendre des minutes, et le bouton « Se connecter » reste grisé tout ce
+ * temps — un écran figé dont seul un rechargement sort (stabilisation 2026-12, S1). Vingt secondes
+ * laissent aboutir une connexion lente ; passé ce délai l'élève lit « pas de réseau » et peut
+ * réessayer. Même principe que `withAuthTimeout` (`auth-attacher.ts`), côté formulaire.
+ */
+export const AUTH_FORM_TIMEOUT_MS = 20_000;
+
+/**
+ * Borne un appel au service Auth lancé depuis un formulaire. Le dépassement lève un `TypeError`,
+ * que `friendlyAuthError` lit comme une panne de réseau.
+ */
+export async function boundedAuthCall<T>(
+  call: PromiseLike<T>,
+  timeoutMs: number = AUTH_FORM_TIMEOUT_MS,
+): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      call,
+      new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => reject(new TypeError("auth call timed out")), timeoutMs);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Map a raw Supabase auth error to a localized, user-actionable message. */
 export function friendlyAuthError(t: TranslationKeys, err: unknown): string {
   const msg = err instanceof Error ? err.message.toLowerCase() : "";

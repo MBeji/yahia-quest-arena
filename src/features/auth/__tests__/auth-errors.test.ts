@@ -1,9 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AuthApiError, AuthRetryableFetchError } from "@supabase/supabase-js";
 import { fr } from "@/lib/i18n/fr";
 import { ar } from "@/lib/i18n/ar";
 import { en } from "@/lib/i18n/en";
-import { friendlyAuthError, isNetworkFailure } from "../auth-errors";
+import {
+  AUTH_FORM_TIMEOUT_MS,
+  boundedAuthCall,
+  friendlyAuthError,
+  isNetworkFailure,
+} from "../auth-errors";
 
 describe("friendlyAuthError — lien d'e-mail expiré (stabilisation 2026-12, S1)", () => {
   // Ce que Supabase pose dans l'URL de retour : `#error=access_denied&error_code=otp_expired
@@ -59,5 +64,49 @@ describe("friendlyAuthError — ce qui ne doit pas bouger", () => {
     ["quelque chose d'inconnu", fr.auth.errorGeneric],
   ])("%s", (message, expected) => {
     expect(friendlyAuthError(fr, new Error(message))).toBe(expected);
+  });
+});
+
+describe("boundedAuthCall — un formulaire ne reste jamais figé (F5b)", () => {
+  it("rend la réponse d'un service Auth qui répond", async () => {
+    await expect(boundedAuthCall(Promise.resolve({ error: null }))).resolves.toEqual({
+      error: null,
+    });
+  });
+
+  it("au-delà du délai, lève une panne de RÉSEAU — et le message le dit", async () => {
+    vi.useFakeTimers();
+    try {
+      const never = new Promise<never>(() => {});
+      const outcome = boundedAuthCall(never).catch((error: unknown) => error);
+      await vi.advanceTimersByTimeAsync(AUTH_FORM_TIMEOUT_MS - 1);
+      await vi.advanceTimersByTimeAsync(1);
+      const error = await outcome;
+
+      expect(isNetworkFailure(error)).toBe(true);
+      expect(friendlyAuthError(fr, error)).toBe(fr.errors.offline);
+      expect(friendlyAuthError(ar, error)).toBe(ar.errors.offline);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("une réponse LENTE mais dans le délai aboutit", async () => {
+    vi.useFakeTimers();
+    try {
+      const slow = new Promise<string>((resolve) => setTimeout(() => resolve("ok"), 15_000));
+      const outcome = boundedAuthCall(slow);
+      await vi.advanceTimersByTimeAsync(15_000);
+      await expect(outcome).resolves.toBe("ok");
+      // La minuterie du délai est rendue : rien ne traîne derrière l'appel.
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("laisse remonter un refus tel quel", async () => {
+    const refusal = new AuthApiError("Invalid login credentials", 400, "invalid_credentials");
+    await expect(boundedAuthCall(Promise.reject(refusal))).rejects.toBe(refusal);
   });
 });

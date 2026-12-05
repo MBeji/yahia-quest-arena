@@ -12,6 +12,7 @@ import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { CrownMark } from "@/components/brand-mark";
 import { useT } from "@/lib/i18n";
 import {
+  boundedAuthCall,
   cooldownFromError,
   friendlyAuthError,
   isEmailNotConfirmed,
@@ -210,11 +211,13 @@ function AuthPage() {
     setFormError("");
     setResendBusy(true);
     try {
-      const { error } = await supabase.auth.resend({
-        type: "signup",
-        email: target,
-        options: { emailRedirectTo: `${window.location.origin}/auth` },
-      });
+      const { error } = await boundedAuthCall(
+        supabase.auth.resend({
+          type: "signup",
+          email: target,
+          options: { emailRedirectTo: `${window.location.origin}/auth` },
+        }),
+      );
       if (error) throw error;
       setSentTo(target);
       setEmailSent(true);
@@ -249,16 +252,18 @@ function AuthPage() {
     try {
       if (isSignup) {
         const displayName = name || email.split("@")[0];
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: `${window.location.origin}/auth`,
-            // `role` lets `handle_new_user` persist the parent/student choice even on
-            // the email-confirmation path where `bootstrapProfile` never runs (lot 10).
-            data: { display_name: displayName, role },
-          },
-        });
+        const { data, error } = await boundedAuthCall(
+          supabase.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: `${window.location.origin}/auth`,
+              // `role` lets `handle_new_user` persist the parent/student choice even on
+              // the email-confirmation path where `bootstrapProfile` never runs (lot 10).
+              data: { display_name: displayName, role },
+            },
+          }),
+        );
         if (error) throw error;
 
         // Email-enumeration protection: on an address that already has an account,
@@ -324,7 +329,9 @@ function AuthPage() {
         toast.success(t.auth.toastSignupSuccess);
         leave();
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await boundedAuthCall(
+          supabase.auth.signInWithPassword({ email, password }),
+        );
         if (error) throw error;
         // `reason: "expired"` arrive avec le lot 3 (la session qui meurt).
         trackProductEvent("login", { method: "password", ...context });
@@ -375,9 +382,11 @@ function AuthPage() {
     setFormError("");
     setBusy(true);
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/auth/reset`,
-      });
+      const { error } = await boundedAuthCall(
+        supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/auth/reset`,
+        }),
+      );
       if (error) throw error;
       // Confirmation never reveals whether the address has an account (privacy).
       setSentTo(email);
