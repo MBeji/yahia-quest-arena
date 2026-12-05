@@ -130,6 +130,9 @@ export function reportClientError(report: ClientErrorReport): void {
       ttlS: expiry === undefined ? null : secondsUntilExpiry(expiry),
       hiddenTotalMs: hidden.hiddenTotalMs,
       lastHiddenMs: hidden.lastHiddenMs,
+      // L'heure que croit l'appareil. Le serveur en tire le DÉCALAGE D'HORLOGE — la grandeur qui
+      // a manqué pendant trois mois pour trancher l'hypothèse de #914 (voir `client-log.server.ts`).
+      clientNowMs: Date.now(),
       payload: report.payload ?? null,
     });
 

@@ -13,7 +13,11 @@ export type PushConfiguration = "configured" | "unconfigured";
 
 export type HealthReport = {
   status: "ok" | "degraded";
-  checks: { database: "ok" | "fail" };
+  /**
+   * `auth` (stabilisation 2026-12, S1) : le service Auth répond-il ? Sans lui, plus personne ne se
+   * connecte ni ne renouvelle sa session, alors que la lecture anonyme de `database` reste verte.
+   */
+  checks: { database: "ok" | "fail"; auth: "ok" | "fail" };
   /**
    * Étude 40, lot 1 — le canal push est-il armé sur CE déploiement ? Ne dégrade jamais
    * `status` : un site sans rappels sert toujours ses pages, et un moniteur de disponibilité
@@ -61,6 +65,43 @@ export async function probeDatabase(
 }
 
 /**
+ * Sonde le service Auth par son propre point de santé (`/auth/v1/health`, clé publique).
+ *
+ * POURQUOI ELLE EXISTE. `probeDatabase` lit `themes` en anonyme par PostgREST : elle ne passe par
+ * aucun jeton. Le service Auth pouvait donc être arrêté — plus de connexion, plus d'inscription,
+ * plus de rafraîchissement de session — pendant que `/api/health` répondait 200. Un vert qui ne
+ * prouve pas qu'on peut ENTRER ne prouve pas grand-chose pour un produit à comptes.
+ *
+ * Même discipline que la sonde de base : bornée, et l'erreur va au journal, jamais dans la réponse.
+ */
+export async function probeAuth(
+  env: NodeJS.ProcessEnv = process.env,
+  fetchImpl: typeof fetch = fetch,
+  timeoutMs: number = HEALTH_TIMEOUT_MS,
+): Promise<boolean> {
+  const url = env.SUPABASE_URL;
+  const key = env.SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) {
+    logger.error("Health probe: auth env missing");
+    return false;
+  }
+  try {
+    const response = await fetchImpl(`${url}/auth/v1/health`, {
+      headers: { apikey: key },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!response.ok) {
+      logger.error("Health probe: auth service unhealthy", { status: response.status });
+      return false;
+    }
+    return true;
+  } catch (error) {
+    logger.error("Health probe: auth service unreachable", { error });
+    return false;
+  }
+}
+
+/**
  * Short SHA of the running deployment. Vercel injects `VERCEL_GIT_COMMIT_SHA` at
  * build time, so this is the one reliable way to answer "which code is live
  * right now?" from outside — the check the rollback runbook asks for after
@@ -102,14 +143,15 @@ export function pushConfiguration(env: NodeJS.ProcessEnv = process.env): PushCon
 export function buildHealthReport(
   databaseOk: boolean,
   {
+    authOk = true,
     commit = deploymentCommit(),
     now = new Date(),
     push = pushConfiguration(),
-  }: { commit?: string; now?: Date; push?: PushConfiguration } = {},
+  }: { authOk?: boolean; commit?: string; now?: Date; push?: PushConfiguration } = {},
 ): HealthReport {
   return {
-    status: databaseOk ? "ok" : "degraded",
-    checks: { database: databaseOk ? "ok" : "fail" },
+    status: databaseOk && authOk ? "ok" : "degraded",
+    checks: { database: databaseOk ? "ok" : "fail", auth: authOk ? "ok" : "fail" },
     push,
     commit,
     ts: now.toISOString(),
@@ -133,13 +175,18 @@ export function healthResponse(report: HealthReport): Response {
 
 /** Entry point used by `src/server.ts` for `GET /api/health`. */
 export async function handleHealthRequest(): Promise<Response> {
-  let databaseOk = false;
+  // Les deux sondes partent ENSEMBLE : la réponse reste bornée par un seul délai, pas par deux.
+  const [databaseOk, authOk] = await Promise.all([probeDatabaseSafely(), probeAuth()]);
+  return healthResponse(buildHealthReport(databaseOk, { authOk }));
+}
+
+async function probeDatabaseSafely(): Promise<boolean> {
   try {
-    databaseOk = await probeDatabase(createPublicSupabaseClient());
+    return await probeDatabase(createPublicSupabaseClient());
   } catch (error) {
     // readSupabaseEnv() throws when the env vars are missing — a deployment that
     // cannot build a client IS degraded, and must report so rather than 500.
     logger.error("Health probe: Supabase client unavailable", { error });
+    return false;
   }
-  return healthResponse(buildHealthReport(databaseOk));
 }
