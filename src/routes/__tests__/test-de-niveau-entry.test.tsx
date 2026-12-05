@@ -338,7 +338,11 @@ describe("/test-de-niveau — l'entrée (é39 US-1)", () => {
         "true",
       ),
     );
-    expect(listSubjects).toHaveBeenCalledWith({ data: { parcoursId: "concours-9eme" } });
+    // La lecture des matières part d'une requête lancée APRÈS le rendu de la sélection : sous la
+    // charge de la suite complète elle arrive plus tard — on l'attend, on ne la suppose pas.
+    await waitFor(() =>
+      expect(listSubjects).toHaveBeenCalledWith({ data: { parcoursId: "concours-9eme" } }),
+    );
   });
 
   it("une classe nommée par l'adresse passe avant celle du membre", async () => {
