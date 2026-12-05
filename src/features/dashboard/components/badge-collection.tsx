@@ -97,7 +97,7 @@ export function BadgeCollection({ collection }: { collection: BadgeCollectionEnt
                       className={
                         unlocked
                           ? "rounded-2xl border border-border/50 bg-surface-3 p-5 backdrop-blur-md"
-                          : "rounded-2xl border border-dashed border-border/50 bg-surface-2 p-5 opacity-80"
+                          : "rounded-2xl border border-dashed border-border/50 bg-surface-2 p-5"
                       }
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -105,7 +105,9 @@ export function BadgeCollection({ collection }: { collection: BadgeCollectionEnt
                           <BadgeMedal
                             iconName={badge.iconName}
                             rarity={unlocked ? badge.rarity : "common"}
-                            className={unlocked ? undefined : "grayscale"}
+                            // Seule la médaille s'estompe : une opacité sur toute la carte faisait
+                            // tomber la rareté et la condition sous le contraste AA (3,2:1 — S4).
+                            className={unlocked ? undefined : "opacity-70 grayscale"}
                           />
                           <div className="min-w-0">
                             <div className="font-display text-lg font-bold">{name}</div>
