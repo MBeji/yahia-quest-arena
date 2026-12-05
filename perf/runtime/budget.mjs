@@ -39,6 +39,10 @@
  * poids ne pouvait pas être différé. Quand un lot ALLÈGE une page, on ramène son plafond
  * près du nouveau réel dans le même lot : une marge rendue n'est pas un crédit à dépenser.
  *
+ * TBT et CLS (ajoutés le 2026-12-05, stabilisation S2) : TBT au double du critère (300 ms),
+ * pour la même raison que le LCP — il dépend de la machine ; CLS au critère (0,1), il est
+ * déterministe à cache froid.
+ *
  * PLAFONDS RELEVÉS, chacun avec sa ligne :
  *
  *   • 2026-11-12, étude 40 lot 0 — `/programme` : 40 → 41 requêtes. `main` (eca2a89) était à
@@ -57,6 +61,36 @@
 export const LCP_RUNS = 5;
 
 export const BUDGETS = {
-  "/": { requests: 37, transferredKb: 328, jsKb: 262, htmlKb: 8.5, lcpMs: 2000 },
-  "/programme": { requests: 41, transferredKb: 327, jsKb: 263, htmlKb: 5, lcpMs: 2000 },
+  "/": {
+    requests: 37,
+    transferredKb: 328,
+    jsKb: 262,
+    htmlKb: 8.5,
+    lcpMs: 2000,
+    tbtMs: 600,
+    cls: 0.1,
+  },
+  "/programme": {
+    requests: 41,
+    transferredKb: 327,
+    jsKb: 263,
+    htmlKb: 5,
+    lcpMs: 2000,
+    tbtMs: 600,
+    cls: 0.1,
+  },
+  // L'accueil EN ARABE (cookie de langue) : son catalogue et sa police ne sont pas ceux de
+  // la page française. Mesuré le 2026-12-05 : 36 req · 341,4 Ko · 275,1 Ko de JS · HTML 8,0 Ko
+  // · LCP ≈ 1,15 s · TBT 61 ms · CLS 0,091 (stable à 3 décimales sur 3 séries — un décalage
+  // propre à l'arabe, la page française est à 0,032 : constat S2-10 du rapport d'axe). Le
+  // plafond de CLS est le critère lui-même : déterministe ici, il ne bascule pas au hasard.
+  "/@ar": {
+    requests: 38,
+    transferredKb: 352,
+    jsKb: 284,
+    htmlKb: 8.5,
+    lcpMs: 2000,
+    tbtMs: 600,
+    cls: 0.1,
+  },
 };
