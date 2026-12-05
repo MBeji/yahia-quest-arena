@@ -28,7 +28,7 @@ describe("R-19 — le lien du bilan", () => {
 describe("R-19 — le message, dans les trois langues", () => {
   it("⭐ français : le texte de l'étude, mot pour mot", () => {
     expect(parentInviteText(fr.text, CODE)).toBe(
-      `👋 Je révise sur Na9ra Nal3ab. Tu peux suivre mon travail ici, sans compte : ${LINK}`,
+      `👋 Je révise sur Na9ra Nal3ab. Tu peux suivre mon travail ici, sans compte\u00a0: ${LINK}`,
     );
   });
 

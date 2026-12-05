@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { shown } from "@/__tests__/shown";
 /**
  * Étude 40, lot 5 — « INVITER MON PARENT » : la carte de l'écran de résultat (R-20), sa place dans
  * l'ordre des invitations (R-12), ce qui part par chaque canal (R-19) et ce qui est mesuré.
@@ -89,8 +90,8 @@ describe("R-20 — à qui la carte paraît", () => {
   it("⭐ réussite, élève sans parent lié ⇒ la carte, sans aucun champ de saisie", () => {
     const { container } = mount();
     expect(card()).not.toBeNull();
-    expect(screen.getByText(fr.cardTitle)).toBeInTheDocument();
-    expect(screen.getByText(fr.hint)).toBeInTheDocument();
+    expect(screen.getByText(shown(fr.cardTitle))).toBeInTheDocument();
+    expect(screen.getByText(shown(fr.hint))).toBeInTheDocument();
     expect(screen.getByTestId("parent-invite-cta")).toHaveTextContent("Inviter mon parent");
     expect(container.querySelector("input, textarea, select, form")).toBeNull();
     expect(memory().parent).toEqual({ shown: "2026-11-13", dismissed: 0 });
@@ -122,7 +123,7 @@ describe("R-20 — à qui la carte paraît", () => {
     mount();
     // Le catalogue arabe se charge à part : la carte suit dès qu'il est là.
     await waitFor(() => expect(card()).toHaveAttribute("dir", "rtl"));
-    expect(screen.getByTestId("parent-invite-cta")).toHaveTextContent(ar.cta);
+    expect(screen.getByTestId("parent-invite-cta")).toHaveTextContent(shown(ar.cta));
   });
 });
 
@@ -198,7 +199,7 @@ describe("R-19 — ce qui part, et ce qui est mesuré", () => {
     fireEvent.click(screen.getByTestId("parent-invite-cta"));
     await waitFor(() => expect(card()).toBeNull());
     expect(share).toHaveBeenCalledWith({
-      text: `👋 Je révise sur Na9ra Nal3ab. Tu peux suivre mon travail ici, sans compte : ${LINK}`,
+      text: `👋 Je révise sur Na9ra Nal3ab. Tu peux suivre mon travail ici, sans compte\u00a0: ${LINK}`,
     });
     expect(trackProductEvent).toHaveBeenCalledWith("content_shared", {
       intent: "parent",

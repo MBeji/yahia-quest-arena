@@ -1,0 +1,182 @@
+[
+  {
+    "key": "parent:parentReport.exSuffix",
+    "why": "sure:false des deux passes ; « تم. » ambigu mais « تمارين » dépend du nombre : composition à revoir, pas la chaîne"
+  },
+  {
+    "key": "parent:parentReport.verdictNeedsImprovementDesc",
+    "why": "P3 « متابعة أقرب » → « عن قرب » : style (seul le tanwin est appliqué)"
+  },
+  {
+    "key": "parent:parentReport.placementBands.reprendre",
+    "why": "P3 sure:false « نستأنف » vs « نعود » : préférence"
+  },
+  {
+    "key": "parent:parentReport.printCta",
+    "why": "P3 sure:false : bilan = التقرير ou الحصيلة, arbitrage produit"
+  },
+  {
+    "key": "parent:parentReport.digestLockNote",
+    "why": "Passes proposaient طفلكم : contraire à la décision 1 (ابنكم) — valeur déjà conforme"
+  },
+  {
+    "key": "parent:parentReport.goalUnit",
+    "why": "sure:false : unité après un nombre saisi, correction = composition (libellé avant la valeur)"
+  },
+  {
+    "key": "parent:parentReport.goalUnitDaily",
+    "why": "sure:false : idem goalUnit"
+  },
+  {
+    "key": "parent:parentReport.digestUnsupported",
+    "why": "P2 (ar2 seul) : nuance « ailleurs » ; non appliqué, budget d'octets du chunk parent (+13)"
+  },
+  {
+    "key": "parent:parentReport.compareScore",
+    "why": "ar1 proposait متوسّط : contraire au lexique (moyenne = المعدّل) ; c'est avgScore qui est aligné"
+  },
+  {
+    "key": "parent:parentDaily.tabSummary",
+    "why": "sure:false : bilan = الحصيلة ou التقرير, arbitrage produit"
+  },
+  {
+    "key": "parent:parentDaily.q2Serious",
+    "why": "sure:false : « وجادّ » ajouté mais cohérent avec la section « الالتزام والجدّية »"
+  },
+  {
+    "key": "parent:parentDaily.lessonProgressAria",
+    "why": "P3 : « consulté » implicite, libellé d'accessibilité compréhensible"
+  },
+  {
+    "key": "parent:parentDaily.attemptReviewHidden",
+    "why": "Passes proposaient طفلكم : contraire à la décision 1 (ابنكم) — valeur déjà conforme"
+  },
+  {
+    "key": "parent:parentDaily.performanceSubtitle",
+    "why": "P3 calque léger « ما تساويه »"
+  },
+  {
+    "key": "parent:parentDaily.compareHint",
+    "why": "P3 « الطول » vs « المدّة » : style"
+  },
+  {
+    "key": "parent:parentDaily.unitDays",
+    "why": "sure:false : abréviation « ي » à juger à l'écran"
+  },
+  {
+    "key": "parent:parentDaily.unitPoints",
+    "why": "sure:false : unité collée à un nombre signé, aucune forme unique juste — composition"
+  },
+  {
+    "key": "parent:parentDaily.unitTries",
+    "why": "sure:false : unité collée à une moyenne décimale — composition"
+  },
+  {
+    "key": "parent:parentDaily.subjectsStrong",
+    "why": "P3 chadda الموادّ (catalogue parent cohérent sans chadda, et budget d'octets)"
+  },
+  {
+    "key": "parent:parentDaily.subjectsFragile",
+    "why": "P3 chadda الموادّ"
+  },
+  {
+    "key": "parent:parentDaily.subjectsNeglected",
+    "why": "P3 chadda الموادّ"
+  },
+  {
+    "key": "parent:parentDaily.alertTimeWithoutProgress",
+    "why": "Passes proposaient جلسة : contraire au lexique (session de travail = حصّة) — déjà conforme"
+  },
+  {
+    "key": "parent:parentDaily.alertRevisionNeeded",
+    "why": "Passes proposaient جلسة : contraire au lexique (حصّة) — déjà conforme"
+  },
+  {
+    "key": "badges:badgeCollection.labels.parcours_covered.condition",
+    "why": "P3 chadda موادّ"
+  },
+  {
+    "key": "progress:progress.chapterStars.countedRule",
+    "why": "Remarque P3 sure:false sur la graphie مهمّة : la politique fixe مهمّة (seul le ٪ est corrigé)"
+  },
+  {
+    "key": "guide:guide.stepper.missions",
+    "why": "ar2 proposait المهامّ : contraire au lexique (مهمّات) — déjà conforme"
+  },
+  {
+    "key": "guide:guide.screens.dashboard.items[2].label",
+    "why": "sure:false : « شارة » est admis pour une pastille d'interface (décision 3)"
+  },
+  {
+    "key": "guide:guide.screens.parcours.items[0].text",
+    "why": "P3 accord « تدلّك » : lisible, style"
+  },
+  {
+    "key": "guide:guide.screens.parcours.items[1].label",
+    "why": "P3 masdar vs impératif : style"
+  },
+  {
+    "key": "guide:guide.screens.arena.items[1].text",
+    "why": "P3 « على نفس الأسئلة » : style"
+  },
+  {
+    "key": "guide:guide.screens.general.title",
+    "why": "sure:false : passes voulaient des guillemets ; la politique impose نقرا نلعب sans guillemets — déjà conforme"
+  },
+  {
+    "key": "guide:guide.screens.general.intro",
+    "why": "P3 « على إيقاعك » vs « بنسقك » : style"
+  },
+  {
+    "key": "guide:guide.screens.general.items[1].label",
+    "why": "Non signalé : cite l'onglet app:public.header.parentTracking (« متابعة الأبناء ») — à aligner sur la valeur finale du lot app (المتابعة ?)"
+  },
+  {
+    "key": "placement:placement.entry.lastResultOpen",
+    "why": "P3 « مراجعة الحصيلة » vs « عرض » : style"
+  },
+  {
+    "key": "placement:placement.summary.band.reprendre.name",
+    "why": "P3 sure:false : idem parentReport.placementBands.reprendre"
+  },
+  {
+    "key": "placement:placement.summary.lockedBody",
+    "why": "Passes proposaient الشارات : contraire au lexique (badges = أوسمة) — déjà conforme"
+  },
+  {
+    "key": "placement:placement.summary.parentCreate",
+    "why": "P3, proposait طفلي : contraire à la décision 1 (ابن)"
+  },
+  {
+    "key": "placement:placement.summary.shareTitle",
+    "why": "P3 sure:false « حصّلوا » : registre, à arbitrer"
+  },
+  {
+    "key": "placement:placement.summary.shareText",
+    "why": "sure:false : guillemets autour du nom, contraire à la politique — déjà conforme"
+  },
+  {
+    "key": "placement:placement.summary.shareTextNoScore",
+    "why": "sure:false : idem shareText"
+  },
+  {
+    "key": "install:studentBody",
+    "why": "P3 « sans rien chercher » omis : allègement voulu"
+  },
+  {
+    "key": "install:parentBody",
+    "why": "P3 « sans rien chercher » omis (seul ابنكم est appliqué)"
+  },
+  {
+    "key": "keep:shareSuccess",
+    "why": "P3/P2 impératif + possessif 1re personne : même tournure que « أرسل لي », cohérent dans keep"
+  },
+  {
+    "key": "study:study.title.parent",
+    "why": "sure:false : bilan = الحصيلة ou التقرير, arbitrage produit"
+  },
+  {
+    "key": "study:study.levels.level.a-renforcer",
+    "why": "P3 « يحتاج إلى دعم » vs « تعزيزًا » : style"
+  }
+]

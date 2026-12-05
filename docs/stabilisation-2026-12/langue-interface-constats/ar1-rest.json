@@ -1,0 +1,1602 @@
+[
+  {
+    "key": "parent:parentReport.subtitle",
+    "lang": "ar",
+    "sev": "P0",
+    "class": "accord",
+    "current": "نظرة عامة على نشاط طفلك",
+    "proposed": "نظرة عامة على نشاط طفلكم",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.linkFirstHint",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "اربط أول تلميذ برمز تحالفه لتفعيل المتابعة.",
+    "proposed": "اربطوا أوّل تلميذ برمز تحالفه لتفعيل المتابعة.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.verdictExcellentDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "طفلك مواظب جداً ويتقدم بسرعة!",
+    "proposed": "طفلكم مواظب جدًّا ويتقدّم بسرعة!",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…). Tanwin aligné (جدًّا).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.verdictAverageDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "نشاط غير منتظم. شجّع على جلسات أكثر تواتراً.",
+    "proposed": "نشاط غير منتظم. شجّعوه على جلسات أكثر تواترًا.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.verdictInactiveDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "لم يُرصد أي نشاط. تحقق من أن التلميذ يستخدم المنصة.",
+    "proposed": "لم يُرصد أي نشاط. تحقّقوا من أن التلميذ يستخدم المنصّة.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.strengthsEmpty",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "لا نقطة قوة واضحة بعد — شجّع على الممارسة المنتظمة.",
+    "proposed": "لا نقطة قوة واضحة بعد — شجّعوه على الممارسة المنتظمة.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.weaknessesEmpty",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "accord",
+    "current": "لم تُرصد أي ثغرة هذا الشهر. أحسنت!",
+    "proposed": "لم تُرصد أي ثغرة هذا الشهر. أحسنتم!",
+    "why": "« أحسنت » au singulier adressé au parent ; parentDaily.alertImprovement écrit « أحسنتم ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.tutorHelpSubtitle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "كم مرّة طلب طفلك المساعدة، وفي أيّ المواضيع. أمّا ما قاله فعلاً فيبقى بينه وبين الأستاذ.",
+    "proposed": "كم مرّة طلب طفلكم المساعدة، وفي أيّ المواضيع. أمّا ما قاله فعلًا فيبقى بينه وبين الأستاذ.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.adviceWeakness",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "اجعله يراجع «{chapter}» في مادة {subject}: قراءة الدرس ثم إعادة مهمّات الفصل.",
+    "proposed": "اجعلوه يراجع «{chapter}» في مادّة {subject}: قراءة الدرس ثمّ إعادة مهمّات الفصل.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.adviceKeepUp",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "لم تُرصد أي ثغرة هذا الشهر. شجّع {name} على المحافظة على هذا النسق — المواظبة تصنع الفرق.",
+    "proposed": "لم تُرصد أي ثغرة هذا الشهر. شجّعوا {name} على المحافظة على هذا النسق — المواظبة تصنع الفرق.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.adviceInactive",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "نشاط قليل مؤخراً: اقترح جلسة قصيرة من 15 دقيقة اليوم لاستعادة النسق.",
+    "proposed": "نشاط قليل مؤخرًا: اقترحوا جلسة قصيرة من 15 دقيقة اليوم لاستعادة النسق.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.pushTitle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "استلم التقرير كل يوم أحد",
+    "proposed": "استلموا التقرير كلّ يوم أحد",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.pushDesc",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "فعّل الإشعارات ليصلك تنبيه عندما يجهز التقرير الأسبوعي لطفلك.",
+    "proposed": "فعّلوا الإشعارات ليصلكم تنبيه عندما يجهز التقرير الأسبوعي لطفلكم.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalHint",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "حدّد عدد المهمّات — في اليوم أو في الأسبوع. سيراه طفلك كمهمّة عائلية في لوحته.",
+    "proposed": "حدّدوا عدد المهمّات — في اليوم أو في الأسبوع. سيراه طفلكم مهمّةً عائليّة في لوحته.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…). « كمهمّة » (كـ = comme) est un calque : complément d'état direct.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.exercisesSubtitle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "{passed} ناجحة من أصل {total}. اضغط على تمرين لرؤية الإجابات.",
+    "proposed": "التمارين الناجحة: {passed} من أصل {total}. اضغطوا على تمرين لرؤية الإجابات.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…). Et « {passed} ناجحة » sans nom : libellé explicite, indépendant du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.scopeExcluded",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "خارج قسمه في هذه الفترة: {time} و{exercises} تمرينًا — مراجعات مستويات أخرى، وإضافات، والقبو والمبارزات. بدّل إلى «الكلّ» لإدراجها.",
+    "proposed": "خارج قسمه في هذه الفترة: {time}، وعدد التمارين {exercises} — مراجعات مستويات أخرى، وإضافات، والقبو والمبارزات. بدّلوا إلى «الكلّ» لإدراجها.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…). « {exercises} تمرينًا » dépend du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.scopeExcluded",
+    "lang": "fr",
+    "sev": "P1",
+    "class": "autre",
+    "current": "Hors de sa classe sur cette période : {time} et {exercises} exercice(s) — révisions d’autres niveaux, extras, donjon et duels. Bascule sur « Tout » pour les inclure.",
+    "proposed": "Hors de sa classe sur cette période : {time} et {exercises} exercice(s) — révisions d’autres niveaux, extras, donjon et duels. Basculez sur « Tout » pour les inclure.",
+    "why": "Tutoiement (« Bascule ») dans le catalogue parent, vouvoyé partout ailleurs.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.pushDesc",
+    "lang": "fr",
+    "sev": "P2",
+    "class": "typographie",
+    "current": "Activez les notifications pour être prévenu·e quand le bilan hebdomadaire de votre enfant est prêt.",
+    "proposed": "Activez les notifications pour recevoir une alerte quand le bilan hebdomadaire de votre enfant est prêt.",
+    "why": "Point médian (« prévenu·e ») proscrit par la charte §2 : formulation épicène.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.tips.parentLink",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "الرمز موجود في حساب طفلك: الترس ⚙️ › «كلّ الإعدادات» › «حسابي» › «رمز التحالف». ينسخه ويعطيك إيّاه.",
+    "proposed": "الرمز موجود في حساب طفلكم: الترس ⚙️ › «كلّ الإعدادات» › «حسابي» › «رمز التحالف». ينسخه ويعطيكم إيّاه.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.entry.audienceParentHint",
+    "lang": "ar",
+    "sev": "P0",
+    "class": "accord",
+    "current": "تجتاز الاختبار بنفسك على برنامج ابنك. نتيجتك لا تدخل في أيّ ترتيب للتلاميذ.",
+    "proposed": "تجتازون الاختبار بأنفسكم على برنامج طفلكم. نتيجتكم لا تدخل في أيّ ترتيب للتلاميذ.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…). Écran d'entrée du test de niveau.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.parentTitle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "هل أنت وليّ؟",
+    "proposed": "هل أنتم وليّ؟",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.parentBody",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "حساب مجّاني لابنك يحفظ له هذه الحصيلة ويجعله يبدأ بما ينقصه. وأنت تتابع تقدّمه يومًا بيوم.",
+    "proposed": "حساب مجّاني لطفلكم يحفظ له هذه الحصيلة ويجعله يبدأ بما ينقصه. وأنتم تتابعون تقدّمه يومًا بيوم.",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…).",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.parentTracking",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "اكتشف متابعة الوليّ",
+    "proposed": "اكتشفوا متابعة الوليّ",
+    "why": "Parent adressé au singulier : la charte impose le pluriel de politesse (et les clés voisines l'emploient déjà : طفلكم، تحقّقوا…). NB : « Suivi parent » est rendu «متابعة الأبناء» dans guide.screens.general.items[1].label — un seul libellé à retenir.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.digestLockNote",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "تذكر الرسالة اسم ابنكم وقد تظهر على شاشة القفل.",
+    "proposed": "تذكر الرسالة اسم طفلكم وقد تظهر على شاشة القفل.",
+    "why": "« votre enfant » est rendu tantôt طفل tantôt ابن (qui exclut les filles) ; طفل est la forme majoritaire du catalogue.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.digestNoChild",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "contresens",
+    "current": "اربطوا ابنا أوّلا: يبدأ الملخّص فور وجود رابط.",
+    "proposed": "اربطوا طفلًا أوّلًا: يبدأ إرسال الملخّص فور إتمام الربط.",
+    "why": "« رابط » = lien hypertexte, pas la liaison parent-élève (الربط) ; « ابنا » exclut les filles ; tanwin non noté (ابنا أوّلا) alors qu'il l'est ailleurs.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.attemptReviewHidden",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "هذا اختبار فهم: لا تُكشف الإجابة الصحيحة أبدًا حتّى لا يُعاد اجتيازه عن ظهر قلب. تَرَون ما أجاب به ابنكم وهل كان صحيحًا.",
+    "proposed": "هذا اختبار فهم: لا تُكشف الإجابة الصحيحة أبدًا حتّى لا يُعاد اجتيازه عن ظهر قلب. تَرَون ما أجاب به طفلكم وهل كان صحيحًا.",
+    "why": "« votre enfant » est rendu tantôt طفل tantôt ابن (qui exclut les filles) ; طفل est la forme majoritaire du catalogue.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.q1Works",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "calque",
+    "current": "هل يعمل ابني؟",
+    "proposed": "هل يراجع طفلي دروسه؟",
+    "why": "« يعمل » pour un élève est un calque de « travaille » (se lit « a-t-il un emploi ? ») ; « ابني » exclut les filles.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.parentCreate",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "إنشاء حساب ابني",
+    "proposed": "إنشاء حساب طفلي",
+    "why": "« votre enfant » est rendu tantôt طفل tantôt ابن (qui exclut les filles) ; طفل est la forme majoritaire du catalogue.",
+    "sure": true
+  },
+  {
+    "key": "invite:cta",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "ادعُ والدي",
+    "proposed": "ادعُ وليّي",
+    "why": "« ton parent » rendu par والد (= le père seulement) ; le reste de l'interface dit وليّ (guide.screens.settings : لوليّك).",
+    "sure": true
+  },
+  {
+    "key": "invite:hint",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "هذا الرابط يفتح حصيلتك: أرسله إلى والدك فقط.",
+    "proposed": "هذا الرابط يفتح حصيلتك: أرسله إلى وليّك فقط.",
+    "why": "« ton parent » rendu par والد (= le père seulement) ; le reste de l'interface dit وليّ (guide.screens.settings : لوليّك).",
+    "sure": true
+  },
+  {
+    "key": "invite:copied",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "تم نسخ الرسالة — الصقها في محادثة مع والدك.",
+    "proposed": "تمّ نسخ الرسالة — الصقها في محادثة مع وليّك.",
+    "why": "« ton parent » rendu par والد (= le père seulement) ; le reste de l'interface dit وليّ (guide.screens.settings : لوليّك). « تم » → « تمّ » (graphie de placement.summary.copied).",
+    "sure": true
+  },
+  {
+    "key": "invite:cardTitle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "أرِ والدك عملك",
+    "proposed": "أرِ وليّك عملك",
+    "why": "« ton parent » rendu par والد (= le père seulement) ; le reste de l'interface dit وليّ (guide.screens.settings : لوليّك).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.boss_slayer.condition",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "اجتياز 10 طوابق من السرداب إجمالا",
+    "proposed": "اجتياز 10 طوابق من القبو إجمالًا",
+    "why": "Donjon = القبو (lexique §2) ; « السرداب » est un troisième mot. Tanwin non noté (إجمالا).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.rich_kid.condition",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "بلوغ 500 قطعة",
+    "proposed": "بلوغ 500 عملة",
+    "why": "Pièces = عملات (lexique §2), pas « قطعة ».",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.dashboard.items[2].text",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "المستوى، سلسلة الأيام، نقاط الخبرة والقطع النقدية. المس شارة لتعرف معناها.",
+    "proposed": "المستوى، سلسلة الأيّام، نقاط الخبرة والعملات. المس علامة لتعرف معناها.",
+    "why": "Pièces = عملات (lexique §2), pas « القطع النقدية ». « شارة » désigne déjà les badges (badges:collectionProgress) : ne pas l'employer pour « pastille ».",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.dashboard.items[2].label",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "الشارات تحت اسمك",
+    "proposed": "العلامات تحت اسمك",
+    "why": "« الشارات » = badges ailleurs (badges:collectionProgress) ; ici il s'agit des pastilles (niveau, série, XP, pièces). Mot de remplacement à arbitrer.",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.summary.lockedBody",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "تحتفظ بحصيلتك، تقرأ شرح كلّ سؤال والخطأ الذي يجب الانتباه إليه، وتبدأ بما ينقصك — مع نقاط الخبرة والأوسمة والترتيب.",
+    "proposed": "تحتفظ بحصيلتك، تقرأ شرح كلّ سؤال والخطأ الذي يجب الانتباه إليه، وتبدأ بما ينقصك — مع نقاط الخبرة والشارات والترتيب.",
+    "why": "Badges = شارات dans le catalogue badges ; « الأوسمة » est un second mot.",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_revisions.name",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "مراجعات مايو",
+    "proposed": "مراجعات ماي",
+    "why": "Calendrier tunisien : le mois s'appelle « ماي », pas « مايو » (usage oriental).",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_revisions.condition",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "النجاح في 5 مهامّ بنسبة 90٪ خلال أسبوعَي مراجعات مايو",
+    "proposed": "النجاح في 5 مهمّات بنسبة 90٪ خلال أسبوعَي مراجعات ماي",
+    "why": "Calendrier tunisien : le mois s'appelle « ماي », pas « مايو » (usage oriental). Pluriel de مهمّة unifié (مهمّات).",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.chapterStars.tier3",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "الوحش",
+    "proposed": "الزعيم",
+    "why": "« Boss » rendu par الزعيم (guide ×2, placement, parentDaily.modeBoss) et par الوحش ici : un seul mot.",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.boss_slayer.name",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "قاهر الوحوش",
+    "proposed": "قاهر الزعماء",
+    "why": "« Boss » rendu par الزعيم (guide ×2, placement, parentDaily.modeBoss) et par الوحش ici : un seul mot.",
+    "sure": false
+  },
+  {
+    "key": "progress:progress.seal.rule",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "contresens",
+    "current": "يسقط الختم عندما تنال كلّ فصول المادّة النجمة.",
+    "proposed": "تنال الختم عندما تحمل كلّ فصول المادّة النجمة.",
+    "why": "« Un sceau tombe » = on l'obtient ; « يسقط الختم » se lit « le sceau tombe / est annulé », soit l'inverse (et la charte interdit de formuler une perte).",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.entry.scopeHint",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "اقتراح حسب الروزنامة المدرسيّة. عدّله إن كان قسمك متقدّمًا أو متأخّرًا: الدروس التالية لا تُحتسب في عددك.",
+    "proposed": "اقتراح حسب الروزنامة المدرسيّة. عدّله إن كان قسمك متقدّمًا أو متأخّرًا: الفصول التالية لا تُحتسب في عددك.",
+    "why": "« chapitre » rendu par « درس » (= le cours) alors que le reste de l'app, et ce même catalogue (consolider.line, reprendre.line), dit « فصل » ; « اقرأ الدرس » désigne déjà le cours.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.band.solide.line",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "أنت تتقن أساسيّات هذه المادّة. يمكنك التوجّه إلى مهامّ الزعيم والدروس الموالية.",
+    "proposed": "أنت تتقن أساسيّات هذه المادّة. يمكنك التوجّه إلى مهمّات الزعيم والفصول الموالية.",
+    "why": "« chapitre » rendu par « درس » (= le cours) alors que le reste de l'app, et ce même catalogue (consolider.line, reprendre.line), dit « فصل » ; « اقرأ الدرس » désigne déjà le cours. Pluriel مهمّات unifié.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.band.en-route.line",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "الأساسيّات حاضرة. بعض الدروس تستحقّ مراجعة، وستكون مرتاحًا.",
+    "proposed": "الأساسيّات حاضرة. بعض الفصول تستحقّ مراجعة، وستكون مرتاحًا.",
+    "why": "« chapitre » rendu par « درس » (= le cours) alors que le reste de l'app, et ce même catalogue (consolider.line, reprendre.line), dit « فصل » ; « اقرأ الدرس » désigne déjà le cours.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.allHeld",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "كلّ الدروس المختبَرة متقَنة. أحسنت.",
+    "proposed": "كلّ الفصول المختبَرة مكتسبة. أحسنت.",
+    "why": "« chapitre » rendu par « درس » (= le cours) alors que le reste de l'app, et ce même catalogue (consolider.line, reprendre.line), dit « فصل » ; « اقرأ الدرس » désigne déjà le cours. « tenu » ≠ « maîtrisé » : متقَن est réservé à l'étoile 4 (lexique) ; le rapport parent dit « مكتسب » (placementHeld).",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.scopeLine",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "اختبار في البرنامج المدروس إلى حدّ «{chapter}» — {n} دروس من {total}.",
+    "proposed": "اختبار في البرنامج المدروس إلى حدّ «{chapter}» — الفصول: {n} من {total}.",
+    "why": "« chapitre » rendu par « درس » (= le cours) alors que le reste de l'app, et ce même catalogue (consolider.line, reprendre.line), dit « فصل » ; « اقرأ الدرس » désigne déjà le cours. Et « {n} دروس » dépend du nombre.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.upcomingHint",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "هذه الدروس لم تُدرَس بعد: لا تُحتسب في عددك.",
+    "proposed": "هذه الفصول لم تُدرَس بعد: لا تُحتسب في عددك.",
+    "why": "« chapitre » rendu par « درس » (= le cours) alors que le reste de l'app, et ce même catalogue (consolider.line, reprendre.line), dit « فصل » ; « اقرأ الدرس » désigne déjà le cours.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.hall.allHeld",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "كلّ الدروس المختبَرة متقَنة.",
+    "proposed": "كلّ الفصول المختبَرة مكتسبة.",
+    "why": "« chapitre » rendu par « درس » (= le cours) alors que le reste de l'app, et ce même catalogue (consolider.line, reprendre.line), dit « فصل » ; « اقرأ الدرس » désigne déjà le cours. متقَن réservé à l'étoile 4.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.placementScope",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "terminologie",
+    "current": "اختبار على البرنامج المدروس حتّى « {chapter} » ({n} محاور من {total}).",
+    "proposed": "اختبار على البرنامج المدروس حتّى «{chapter}» (الفصول: {n} من {total}).",
+    "why": "« chapitres » rendu par « محاور » (3e mot après فصل et درس) ; « {n} محاور » dépend du nombre ; espaces à l'intérieur de « » absentes partout ailleurs en arabe.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.held",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "متقَن ✓",
+    "proposed": "مكتسب ✓",
+    "why": "« tenu / ce que tu tiens » rendu par متقَن, mot de verdict réservé à « maîtrisé » (étoile 4, lexique §2) ; le rapport parent rend la même notion par « مكتسب » (parentReport.placementHeld).",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.heldTitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "ما تتقنه",
+    "proposed": "ما اكتسبته",
+    "why": "« tenu / ce que tu tiens » rendu par متقَن, mot de verdict réservé à « maîtrisé » (étoile 4, lexique §2) ; le rapport parent rend la même notion par « مكتسب » (parentReport.placementHeld).",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.entry.subtitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "اختر قسمك ومادّة: في النهاية ترى علامتك على 20، ما تتقنه، ما يبقى لمراجعته، ومن أين تبدأ.",
+    "proposed": "اختر قسمك ومادّة: في النهاية ترى عددك على 20، ما اكتسبته، ما بقي للمراجعة، ومن أين تبدأ.",
+    "why": "« note » rendu par علامة ici et par عدد (usage scolaire tunisien) dans scopeHint/upcomingHint et le rapport parent : un seul mot. Idem متقن/مكتسب.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.scoreLabel",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "علامتك",
+    "proposed": "عددك",
+    "why": "« note » : علامة ici, عدد dans entry.scopeHint, summary.upcomingHint et parentReport.placementHint ; « العدد » est le terme scolaire tunisien.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.subjectsEmpty",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "لم تُشتغل أيّ مادّة في هذه الفترة.",
+    "proposed": "لم يُشتغل على أيّ مادّة في هذه الفترة.",
+    "why": "« اشتغل » est intransitif (اشتغل على/بـ) : le passif « تُشتغل مادّة » est fautif.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertSubjectNeglected",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "accord",
+    "current": "لم تُشتغل مادّة {subjectName} في هذه الفترة، بعد {previousExercises} تمارين قبلها مباشرة.",
+    "proposed": "لم يُشتغل على مادّة {subjectName} في هذه الفترة، بينما كان عدد تمارينها قبل ذلك مباشرة {previousExercises}.",
+    "why": "Même passif fautif ; « {previousExercises} تمارين » dépend du nombre ; « alors que » rendu par « بعد ».",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.arena.items[0].text",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "أسئلة ضدّ الساعة، طابقًا بعد طابق.",
+    "proposed": "أسئلة في سباق مع الوقت، طابقًا بعد طابق.",
+    "why": "« ضدّ الساعة » est un calque de « contre la montre ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertStrongSubject",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "calque",
+    "current": "{subjectName} متينة: {avgScore}٪ نجاح.",
+    "proposed": "مادّة {subjectName} متينة: نسبة النجاح {avgScore}٪.",
+    "why": "« {avgScore}٪ نجاح » calque l'ordre français ; le nom de matière (souvent en français) reçoit un attribut féminin sans nom arabe porteur.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.settings.items[2].text",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "اللغة، المظهر الفاتح أو الداكن، الصوت، الخروج.",
+    "proposed": "اللغة، المظهر الفاتح أو الداكن، الصوت، تسجيل الخروج.",
+    "why": "« déconnexion » = تسجيل الخروج ; « الخروج » seul = quitter.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.compareScore",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "معدّل النتائج: {child}٪ · المنصّة {avg}٪",
+    "proposed": "متوسّط النتائج: {child}٪ · المنصّة {avg}٪",
+    "why": "« Score moyen » rendu « متوسط النتائج » (avgScore) et « معدّل النتائج » ici, sur le même écran.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.activeDays",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "أيام النشاط (7أ)",
+    "proposed": "أيّام النشاط (7 أيّام)",
+    "why": "Abréviation « 7أ » illisible ; par ailleurs « j » est abrégé « ي » dans parentDaily.unitDays : deux abréviations pour le même mot.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.unitDays",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "ي",
+    "proposed": "يوم",
+    "why": "Abréviation à une lettre « ي » peu lisible et différente de « أ » (parentReport.activeDays).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentReport.exSuffix",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "autre",
+    "current": "تم.",
+    "proposed": "تمارين",
+    "why": "« تم. » se lit « تمّ » (terminé) : abréviation inhabituelle de تمارين ; forme pleine conseillée (dépend aussi du nombre — voir composition à l'écran).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.alertTimeWithoutProgress",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "{subjectName}: {minutes} من العمل خلال الفترة، ومع ذلك تبقى نسبة النجاح في «{chapterTitle}» عند {chapterScore}٪. يُنصح بحصّة مراجعة.",
+    "proposed": "{subjectName}: {minutes} من العمل خلال الفترة، ومع ذلك تبقى نسبة النجاح في «{chapterTitle}» عند {chapterScore}٪. يُنصح بجلسة مراجعة.",
+    "why": "« session » : جلسة (verdictAverageDesc, adviceInactive, parentDaily.sessions) mais « حصّة » ici.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertRevisionNeeded",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "«{chapterTitle}» ما زال عند {avgScore}٪ ولم تُنجَز أيّ حصّة مراجعة. وضع المراجعة موجود لهذا بالضبط.",
+    "proposed": "«{chapterTitle}» ما زال عند {avgScore}٪ ولم تُنجَز أيّ جلسة مراجعة. وضع المراجعة موجود لهذا بالضبط.",
+    "why": "« session » : جلسة (verdictAverageDesc, adviceInactive, parentDaily.sessions) mais « حصّة » ici.",
+    "sure": true
+  },
+  {
+    "key": "study:study.classChapters.estimated",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "تقدير حسب الرزنامة المدرسيّة — يُصحَّح بلمسة.",
+    "proposed": "تقدير حسب الروزنامة المدرسيّة — يُصحَّح بلمسة.",
+    "why": "Même mot écrit « الرزنامة » ici et « الروزنامة » dans placement.entry.scopeHint.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.general.title",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "مرحبًا بك في نقرا نلعب",
+    "proposed": "مرحبًا بك في «نقرا نلعب»",
+    "why": "Nom du produit : Latin dans parentReport.printTitle (Na9ra Nal3ab), arabe entre « » dans install/keep/invite, arabe sans guillemets ici et dans placement.shareText : une seule graphie.",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.summary.shareText",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "حصلت على {score}/20 في اختبار مستوى {subject} ({grade}) على نقرا نلعب 🎯 وأنت؟ {url}",
+    "proposed": "حصلت على {score}/20 في اختبار مستوى {subject} ({grade}) على «نقرا نلعب» 🎯 وأنت؟ {url}",
+    "why": "Nom du produit sans « » alors que install/keep/invite l'encadrent.",
+    "sure": false
+  },
+  {
+    "key": "placement:placement.summary.shareTextNoScore",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "اجتزت اختبار مستوى {subject} ({grade}) على نقرا نلعب 🎯 عشرة أسئلة وتعرف أين وصلت. وأنت؟ {url}",
+    "proposed": "اجتزت اختبار مستوى {subject} ({grade}) على «نقرا نلعب» 🎯 عشرة أسئلة وتعرف أين وصلت. وأنت؟ {url}",
+    "why": "Idem.",
+    "sure": false
+  },
+  {
+    "key": "parent:parentReport.printTitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "تقرير العائلة — Na9ra Nal3ab",
+    "proposed": "تقرير العائلة — «نقرا نلعب»",
+    "why": "Nom du produit en latin ici, en arabe dans les autres catalogues arabes.",
+    "sure": false
+  },
+  {
+    "key": "study:study.goal.progress",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "{done} دق من {target}",
+    "proposed": "{done} د من {target}",
+    "why": "« min » abrégé « دق » dans study et « د » dans parent (compareTime, unitMinutesPerSuccess) : une seule abréviation.",
+    "sure": true
+  },
+  {
+    "key": "study:study.goal.option",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "{n} دق",
+    "proposed": "{n} د",
+    "why": "« min » abrégé « دق » dans study et « د » dans parent (compareTime, unitMinutesPerSuccess) : une seule abréviation.",
+    "sure": true
+  },
+  {
+    "key": "study:study.plan.minutes",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "≈ {n} دق",
+    "proposed": "≈ {n} د",
+    "why": "« min » abrégé « دق » dans study et « د » dans parent (compareTime, unitMinutesPerSuccess) : une seule abréviation.",
+    "sure": true
+  },
+  {
+    "key": "study:study.plan.stepMinutes",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "{n} دق",
+    "proposed": "{n} د",
+    "why": "« min » abrégé « دق » dans study et « د » dans parent (compareTime, unitMinutesPerSuccess) : une seule abréviation.",
+    "sure": true
+  },
+  {
+    "key": "study:study.goal.week",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "آخر 7 أيام: {minutes} دق، {days} يوم عمل",
+    "proposed": "آخر 7 أيّام: {minutes} د، أيّام العمل: {days}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre. « min » abrégé « دق » dans study et « د » dans parent (compareTime, unitMinutesPerSuccess) : une seule abréviation.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.coverageHint",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "يُحتسب الفصل عندما تُنجَز كلّ مهامّه بنجاح (≥ 60 ٪)، بما في ذلك اختبار الفهم.",
+    "proposed": "يُحتسب الفصل عندما تُنجَز كلّ مهمّاته بنجاح (≥ 60 ٪)، بما في ذلك اختبار الفهم.",
+    "why": "Pluriel de مهمّة : مهمّات (guide ×14, parentReport) et مهامّ ici ; une seule forme pour le même mot.",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_synthese.condition",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "النجاح في 3 مهامّ بنسبة 90٪ خلال أسبوعَي فروض التأليف",
+    "proposed": "النجاح في 3 مهمّات بنسبة 90٪ خلال أسبوعَي فروض التأليف",
+    "why": "Pluriel de مهمّة : مهمّات (guide ×14, parentReport) et مهامّ ici ; une seule forme pour le même mot.",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_ramadan.condition",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "إنجاز 3 مهامّ خلال أسبوعَي تحدّي رمضان",
+    "proposed": "إنجاز 3 مهمّات خلال أسبوعَي تحدّي رمضان",
+    "why": "Pluriel de مهمّة : مهمّات (guide ×14, parentReport) et مهامّ ici ; une seule forme pour le même mot.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.chapterStars.legend",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "تنال النجمة {star} بإنجاح كلّ المهامّ إلى غاية {tier}.",
+    "proposed": "تنال النجمة {star} بالنجاح في كلّ المهمّات إلى غاية {tier}.",
+    "why": "Pluriel de مهمّة : مهمّات (guide ×14, parentReport) et مهامّ ici ; une seule forme pour le même mot. « إنجاح المهامّ » : « النجاح في » est la tournure employée ailleurs.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.familyMissions",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "مهامّ العائلة {done}/{total}",
+    "proposed": "مهمّات العائلة {done}/{total}",
+    "why": "Pluriel de مهمّة : مهمّات (guide ×14, parentReport) et مهامّ ici ; une seule forme pour le même mot.",
+    "sure": true
+  },
+  {
+    "key": "study:study.levels.noRecent",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "terminologie",
+    "current": "المهامّ الحديثة غير كافية للحكم",
+    "proposed": "المهمّات الحديثة غير كافية للحكم",
+    "why": "Pluriel de مهمّة : مهمّات (guide ×14, parentReport) et مهامّ ici ; une seule forme pour le même mot.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.adminSubtitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} تلميذ(ـة) مسجّلون — اختر واحداً لرؤية التفاصيل",
+    "proposed": "التلاميذ المسجّلون: {n} — اختر تلميذًا لرؤية التفاصيل",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.namedErrorsCount",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{n} مرّات",
+    "proposed": "عدد المرّات: {n}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.compareSource",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "معدّل {n} تلميذا نشطا على المنصّة في «{parcours}»، 4 أسابيع. مؤشّر لا ترتيب.",
+    "proposed": "معدّل التلاميذ النشطين على المنصّة في «{parcours}» (عددهم {n}) خلال 4 أسابيع. مؤشّر لا ترتيب.",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre. « 4 أسابيع » sans préposition ; tanwin non noté (تلميذا نشطا).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.examsPoints",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{points} نقطة",
+    "proposed": "النقاط: {points}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.examsPercentile",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "أفضل من {pct}٪ من {n} مترشّحا.",
+    "proposed": "أفضل من {pct}٪ من المترشّحين (عددهم {n}).",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.examsPending",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "يظهر الترتيب ابتداء من {n} مترشّحا.",
+    "proposed": "يظهر الترتيب عندما يبلغ عدد المترشّحين {n}.",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.tutorHelp7d",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{n} طلب هذا الأسبوع",
+    "proposed": "طلبات المساعدة هذا الأسبوع: {n}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.insightAttempts",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{n} مهمّة",
+    "proposed": "المهمّات: {n}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalSaved",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "تم حفظ الهدف: {n} مهمّة هذا الأسبوع.",
+    "proposed": "تمّ حفظ الهدف: عدد المهمّات هذا الأسبوع {n}.",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre. « تم » → « تمّ ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalSavedDaily",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "تم حفظ الهدف: {n} مهمّة اليوم.",
+    "proposed": "تمّ حفظ الهدف: عدد المهمّات اليوم {n}.",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre. « تم » → « تمّ ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalProgress",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{done}/{target} مهمّة هذا الأسبوع",
+    "proposed": "مهمّات هذا الأسبوع: {done}/{target}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.goalProgressDaily",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{done}/{target} مهمّة اليوم",
+    "proposed": "مهمّات اليوم: {done}/{target}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.coverageShort",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{done}/{total} فصلا متقَنا",
+    "proposed": "الفصول المتقَنة: {done}/{total}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.q1Yes",
+    "lang": "ar",
+    "sev": "P0",
+    "class": "pluriel-nombre",
+    "current": "{exercises} تمرينًا · {lessons} درسًا",
+    "proposed": "التمارين: {exercises} · الدروس: {lessons}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.q3Answer",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{delta} نقطة · المعدّل {score}٪",
+    "proposed": "التغيّر: {delta} · المعدّل {score}٪",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre. « pts » = points d'écart ; « نقطة » singulier figé.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.lessonsSubtitle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{studied} درسًا دُرست فعلًا من أصل {opened} فُتحت.",
+    "proposed": "الدروس المدروسة فعلًا: {studied} من أصل {opened} مفتوحة.",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.lessonViews",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{n} مطالعة",
+    "proposed": "عدد المطالعات: {n}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.dayTooltip",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{date}: {minutes}، {exercises} تمرينًا، المعدّل {score}",
+    "proposed": "{date}: {minutes}، التمارين: {exercises}، المعدّل {score}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.gapsMissions",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "بقيت {n} مهمّة لإنجازها",
+    "proposed": "المهمّات المتبقّية: {n}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.gapsBoth",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{n} مهمّة لإنجازها، ثمّ الاختبار",
+    "proposed": "المهمّات المتبقّية: {n}، ثمّ الاختبار",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.gapsMissionCount",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{done}/{total} مهامّ",
+    "proposed": "المهمّات: {done}/{total}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre. Pluriel مهامّ/مهمّات à unifier.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.coverageAria",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{done} فصلًا مُنجزًا من أصل {total}",
+    "proposed": "الفصول المنجزة: {done} من أصل {total}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.coverageMastered",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{done} متقَنا من {total}",
+    "proposed": "المتقَنة: {done} من {total}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.coverageNew",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "✨ {n} فصلا جديدا",
+    "proposed": "✨ فصول جديدة: {n}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertPerformanceDrop",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "تراجع المعدّل بـ {drop} نقطة مقارنةً بالفترة السابقة ({previousAvgScore}٪ ← {avgScore}٪).",
+    "proposed": "تراجع المعدّل بمقدار {drop} (نقاط) مقارنةً بالفترة السابقة ({previousAvgScore}٪ ← {avgScore}٪).",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertChapterStruggle",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "صعوبات متكرّرة في «{chapterTitle}» ({subjectName}): {avgScore}٪ عبر {exercises} تمارين.",
+    "proposed": "صعوبات متكرّرة في «{chapterTitle}» ({subjectName}): نسبة النجاح {avgScore}٪ (عدد التمارين: {exercises}).",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre. « de réussite » omis ; « عبر » calque de « sur ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertAbandonedExercises",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{abandoned} تمرينًا من أصل {started} بُدئت ولم تُكمَل ({pct}٪).",
+    "proposed": "تمارين بُدئت ولم تُكمَل: {abandoned} من أصل {started} ({pct}٪).",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertLowRegularity",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{activeDays} أيّام نشطة فقط من أصل {days}: الانتظام أوّل رافعة للتقدّم.",
+    "proposed": "الأيّام النشطة: {activeDays} فقط من أصل {days}. الانتظام أوّل رافعة للتقدّم.",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertImprovement",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "تقدّم بـ {gain} نقطة: بلغ المعدّل {avgScore}٪. أحسنتم!",
+    "proposed": "تحسّن المعدّل بمقدار {gain} (نقاط): بلغ {avgScore}٪. أحسنتم!",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.alertGoalReached",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "تحقّق هدف الأسبوع: {done} مهمّة من أصل {target}.",
+    "proposed": "تحقّق هدف الأسبوع: المهمّات المنجزة {done} من أصل {target}.",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.collectionProgress",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{n} من {total} شارة",
+    "proposed": "الشارات: {n} من {total}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.chapterStars.gaugeLabel",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{star} نجمة من {total}",
+    "proposed": "النجوم: {star} من {total}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.newMissions",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "✨ {n} مهمّة جديدة",
+    "proposed": "✨ مهمّات جديدة: {n}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.seal.next",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "الختم القادم {stars}: {ready}/{total} فصلا جاهزا",
+    "proposed": "الختم القادم {stars}: الفصول الجاهزة {ready}/{total}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.seal.nextWithNew",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "الختم القادم {stars}: {ready}/{total} فصلا جاهزا، منها {n} جديدة",
+    "proposed": "الختم القادم {stars}: الفصول الجاهزة {ready}/{total}، والجديدة منها: {n}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.effort.missions",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{n} مهمّة ناجحة",
+    "proposed": "المهمّات الناجحة: {n}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.effort.xp",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{n} نقطة خبرة",
+    "proposed": "{n} XP",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre. Lexique §2 : sigle XP dans un compteur.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.effort.chaptersStarted",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{started} فصلا بدأته",
+    "proposed": "فصول بدأتها: {started}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.effort.chaptersMastered",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{mastered} متقَنا",
+    "proposed": "المتقَنة: {mastered}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "progress:progress.celebration.starTitlePlural",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "{n} نجوم دفعة واحدة!",
+    "proposed": "{n} من النجوم دفعة واحدة!",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre. Faux pour 2 (نجمتان).",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.rule.quiz.text",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "اجتز اختبار الفصل القصير 🧠. هو يتأكّد أنّك فهمت: اهدف إلى {pct}٪ من الإجابات الصحيحة، مع {sec} ثوانٍ على الأقل لكلّ سؤال.",
+    "proposed": "اجتز اختبار الفصل القصير 🧠. هو يتأكّد أنّك فهمت: اهدف إلى {pct}٪ من الإجابات الصحيحة، مع {sec} من الثواني على الأقلّ لكلّ سؤال.",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.tips.quizRow",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "هذا الاختبار القصير يتأكّد أنّك فهمت الدرس. انجح فيه بنسبة {pct}٪ ({sec} ثوانٍ على الأقل لكلّ سؤال) فتُفتح كلّ مهمّات الفصل.",
+    "proposed": "هذا الاختبار القصير يتأكّد أنّك فهمت الدرس. انجح فيه بنسبة {pct}٪ ({sec} من الثواني على الأقلّ لكلّ سؤال) فتُفتح كلّ مهمّات الفصل.",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.summary.correctOf",
+    "lang": "ar",
+    "sev": "P0",
+    "class": "pluriel-nombre",
+    "current": "{correct} إجابات صحيحة من {total}",
+    "proposed": "الإجابات الصحيحة: {correct} من {total}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "study:study.levels.recent",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{score} % نجاح في {n} مهمّة حديثة",
+    "proposed": "نسبة النجاح {score} % في المهمّات الحديثة (عددها {n})",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre. « ٪ نجاح » calque.",
+    "sure": true
+  },
+  {
+    "key": "study:study.levels.seen",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{done} فصل مكتسب من {seen} دُرست في القسم",
+    "proposed": "الفصول المكتسبة: {done} من {seen} دُرست في القسم",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "study:study.work.missing",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{n} خطوة قبل النجمة {star}",
+    "proposed": "الخطوات المتبقّية قبل النجمة {star}: {n}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "study:study.classChapters.declared",
+    "lang": "ar",
+    "sev": "P1",
+    "class": "pluriel-nombre",
+    "current": "{seen} فصل مؤشَّر عليه من {total}",
+    "proposed": "الفصول المؤشَّر عليها: {seen} من {total}",
+    "why": "Nom compté après une interpolation : la forme (مفرد/مثنّى/جمع/تمييز) dépend du nombre affiché ; tournure indépendante du nombre.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.unitPoints",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "نقطة",
+    "proposed": "نقطة",
+    "why": "Unité au singulier figé accolée à un nombre variable (« 3 محاولة ») : à vérifier à l'écran ; la correction passe par un libellé placé avant la valeur (changement de composition, pas de chaîne).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentDaily.unitTries",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "محاولة",
+    "proposed": "محاولة",
+    "why": "Unité au singulier figé accolée à un nombre variable (« 3 محاولة ») : à vérifier à l'écran ; la correction passe par un libellé placé avant la valeur (changement de composition, pas de chaîne).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentReport.goalUnit",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "مهمّة / أسبوع",
+    "proposed": "مهمّة / أسبوع",
+    "why": "Unité au singulier figé accolée à un nombre variable (« 3 محاولة ») : à vérifier à l'écran ; la correction passe par un libellé placé avant la valeur (changement de composition, pas de chaîne).",
+    "sure": false
+  },
+  {
+    "key": "parent:parentReport.goalUnitDaily",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "pluriel-nombre",
+    "current": "مهمّة / يوم",
+    "proposed": "مهمّة / يوم",
+    "why": "Unité au singulier figé accolée à un nombre variable (« 3 محاولة ») : à vérifier à l'écran ; la correction passe par un libellé placé avant la valeur (changement de composition, pas de chaîne).",
+    "sure": false
+  },
+  {
+    "key": "badges:badgeCollection.labels.streak_30.condition",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "المواظبة 30 يوما متتاليا",
+    "proposed": "المواظبة 30 يومًا متتاليًا",
+    "why": "Tanwin non noté alors qu'il l'est dans tout le catalogue (يومًا).",
+    "sure": true
+  },
+  {
+    "key": "keep:copied",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "تم نسخ الرابط — الصقه حيث تشاء.",
+    "proposed": "تمّ نسخ الرابط — الصقه حيث تشاء.",
+    "why": "« تم » sans chadda ici, « تمّ » dans placement.summary.copied, guide.stepper.done, parentReport.digestOn.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.linkSuccess",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "تم التحالف مع {name}.",
+    "proposed": "تمّ التحالف مع {name}.",
+    "why": "« تم » / « تمّ » : graphie à unifier (cf. digestOn).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.activityTitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "نشاط آخر 30 يوماً",
+    "proposed": "نشاط آخر 30 يومًا",
+    "why": "Tanwin écrit « اً » (après l'alif) ici, « ًا » partout ailleurs dans ces catalogues (يومًا، فعلًا، لاحقًا) : une seule graphie.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.verdictGoodDesc",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "انتظام جيد. القليل من الجهد الإضافي سيكون مفيداً.",
+    "proposed": "انتظام جيد. القليل من الجهد الإضافي سيكون مفيدًا.",
+    "why": "Tanwin écrit « اً » (après l'alif) ici, « ًا » partout ailleurs dans ces catalogues (يومًا، فعلًا، لاحقًا) : une seule graphie.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.verdictNeedsImprovement",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "يحتاج تحسيناً",
+    "proposed": "يحتاج تحسينًا",
+    "why": "Tanwin écrit « اً » (après l'alif) ici, « ًا » partout ailleurs dans ces catalogues (يومًا، فعلًا، لاحقًا) : une seule graphie.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.verdictNeedsImprovementDesc",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "نشاط قليل مؤخراً. يُنصح بمتابعة أقرب.",
+    "proposed": "نشاط قليل مؤخرًا. يُنصح بمتابعة أقرب.",
+    "why": "Tanwin écrit « اً » (après l'alif) ici, « ًا » partout ailleurs dans ces catalogues (يومًا، فعلًا، لاحقًا) : une seule graphie.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.insightsSubtitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "خلال آخر 30 يوماً · الفصول المُتمرَّن عليها مرتين على الأقل",
+    "proposed": "خلال آخر 30 يومًا · الفصول المُتمرَّن عليها مرتين على الأقل",
+    "why": "Tanwin écrit « اً » (après l'alif) ici, « ًا » partout ailleurs dans ces catalogues (يومًا، فعلًا، لاحقًا) : une seule graphie.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.weaknessesTitle",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "يحتاج تعزيزاً",
+    "proposed": "يحتاج تعزيزًا",
+    "why": "Tanwin écrit « اً » (après l'alif) ici, « ًا » partout ailleurs dans ces catalogues (يومًا، فعلًا، لاحقًا) : une seule graphie.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.tutorHelp30d",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "{n} خلال 30 يوماً",
+    "proposed": "{n} خلال 30 يومًا",
+    "why": "Tanwin écrit « اً » (après l'alif) ici, « ًا » partout ailleurs dans ces catalogues (يومًا، فعلًا، لاحقًا) : une seule graphie.",
+    "sure": true
+  },
+  {
+    "key": "invite:later",
+    "lang": "ar",
+    "sev": "P2",
+    "class": "orthographe",
+    "current": "لاحقاً",
+    "proposed": "لاحقًا",
+    "why": "Tanwin écrit « اً » (après l'alif) ici, « ًا » partout ailleurs dans ces catalogues (يومًا، فعلًا، لاحقًا) : une seule graphie.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.adminEmptyDesc",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "لا يوجد أي حساب تلميذ على المنصة بعد.",
+    "proposed": "لا يوجد أي حساب تلميذ على المنصّة بعد.",
+    "why": "« المنصة » / « المنصّة » (compareSource, compareScore) : chadda à unifier.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.subjectsStrong",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "المواد القويّة",
+    "proposed": "الموادّ القويّة",
+    "why": "« الموادّ » porte la chadda dans guide/placement (كلّ الموادّ) ; à unifier.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.subjectsFragile",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "المواد الهشّة",
+    "proposed": "الموادّ الهشّة",
+    "why": "« الموادّ » porte la chadda dans guide/placement (كلّ الموادّ) ; à unifier.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.subjectsNeglected",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "المواد المهمَلة",
+    "proposed": "الموادّ المهمَلة",
+    "why": "« الموادّ » porte la chadda dans guide/placement (كلّ الموادّ) ; à unifier.",
+    "sure": true
+  },
+  {
+    "key": "badges:badgeCollection.labels.parcours_covered.condition",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "نيل ختم ⭐ في كلّ مواد القسم",
+    "proposed": "نيل ختم ⭐ في كلّ موادّ القسم",
+    "why": "Idem (موادّ).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.periodLast7",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "orthographe",
+    "current": "آخر 7 أيام",
+    "proposed": "آخر 7 أيّام",
+    "why": "« أيام » / « أيّام » (parentDaily.activeDays, badges) : chadda à unifier.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.parcours.items[1].label",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "autre",
+    "current": "لمس مادّة",
+    "proposed": "المس مادّة",
+    "why": "Masdar ici, impératif pour les libellés voisins (اختر قسمًا، اختر مادّة).",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.arena.items[1].text",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "calque",
+    "current": "واجه تلميذًا آخر على نفس الأسئلة.",
+    "proposed": "واجه تلميذًا آخر في الأسئلة نفسها.",
+    "why": "« على نفس الأسئلة » : ordre et préposition calqués.",
+    "sure": true
+  },
+  {
+    "key": "guide:guide.screens.parent.items[2].text",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "contresens",
+    "current": "كلّ يوم: الوقت المستغرق، الفصول المُنجزة، النجاحات والصعوبات.",
+    "proposed": "كلّ يوم: الوقت المستغرق، الفصول التي اشتغل عليها، النجاحات والصعوبات.",
+    "why": "« travaillés » ≠ « المُنجزة » (terminés).",
+    "sure": true
+  },
+  {
+    "key": "install:studentBody",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "oubli",
+    "current": "مهمّتك القادمة على بُعد لمسة واحدة.",
+    "proposed": "مهمّتك القادمة على بُعد لمسة واحدة، دون أيّ بحث.",
+    "why": "« sans rien chercher » non traduit.",
+    "sure": true
+  },
+  {
+    "key": "install:parentBody",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "oubli",
+    "current": "تقرير طفلكم على بُعد لمسة واحدة.",
+    "proposed": "تقرير طفلكم على بُعد لمسة واحدة، دون أيّ بحث.",
+    "why": "« sans rien chercher » non traduit.",
+    "sure": true
+  },
+  {
+    "key": "keep:shareSuccess",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "autre",
+    "current": "شارك نجاحي",
+    "proposed": "مشاركة نجاحي",
+    "why": "Impératif + possessif 1re personne (« partage ma réussite ») : masdar comme « مشاركة » ailleurs.",
+    "sure": true
+  },
+  {
+    "key": "placement:placement.entry.lastResultOpen",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "مراجعة الحصيلة",
+    "proposed": "عرض الحصيلة",
+    "why": "« Revoir le bilan » = le rouvrir ; « مراجعة » évoque la révision ; « عرض الحصيلة » est déjà le libellé de hall.open.",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.lessonProgressAria",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "oubli",
+    "current": "{pct}٪ من الدرس",
+    "proposed": "تمّت مطالعة {pct}٪ من الدرس",
+    "why": "« consulté » omis (libellé d'accessibilité).",
+    "sure": true
+  },
+  {
+    "key": "parent:parentDaily.performanceSubtitle",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "calque",
+    "current": "ما تساويه الأنشطة المنجزة.",
+    "proposed": "قيمة الأنشطة المنجزة.",
+    "why": "« ما تساويه » calque de « ce que valent ».",
+    "sure": true
+  },
+  {
+    "key": "parent:parentReport.printCta",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "طباعة التقرير",
+    "proposed": "طباعة التقرير",
+    "why": "« bilan » : التقرير dans parentReport/guide/install, الحصيلة dans parentDaily.tabSummary, placement, study, invite (même objet pour invite:hint → bilan parent). Deux mots pour un même concept : à arbitrer (aucune valeur modifiée ici).",
+    "sure": false
+  },
+  {
+    "key": "progress:progress.chapterStars.countedRule",
+    "lang": "ar",
+    "sev": "P3",
+    "class": "terminologie",
+    "current": "تُحتسب المهمّة من 60 % فما فوق، شرط ألّا تستعجل.",
+    "proposed": "تُحتسب المهمّة من 60 % فما فوق، شرط ألّا تستعجل.",
+    "why": "Remarque transversale : ces neuf catalogues écrivent toujours « مهمّة » (avec chadda) alors que le lexique §2 note « مهمة » : vérifier la graphie des autres catalogues et n'en garder qu'une (aucune valeur modifiée ici).",
+    "sure": false
+  }
+]
