@@ -10,8 +10,10 @@
  *   5. `harness/*.json` parse; every policy family has a reason . isJsonValid, checkPolicyReasons
  *   6. Generated views match `harness:sync` ...................... buildViews (sync.mjs)
  *   7. Actions pinned to a SHA; `gh` knows its repo; lockfile
- *      writers run npm 10; no push past a red gate .............. findUnpinnedActions, findGhWithoutRepo,
- *                                                                 findApplyWithoutNpm10, findPushPastRedGate
+ *      writers run npm 10; no push past a red gate; no plain
+ *      DB dump in a (public) artifact ............................ findUnpinnedActions, findGhWithoutRepo,
+ *                                                                 findApplyWithoutNpm10, findPushPastRedGate,
+ *                                                                 findPlainDumpUpload
  *   8. `.github/**` YAML parses strictly ......................... check-workflow-yaml.mjs
  *   9. Every control script is run by a workflow or declared ..... checkControlCoverage (+ harness/controls.json)
  *  10. Every `<!--count:…-->` marker equals its fact ............. checkDeclaredCounts
@@ -741,6 +743,59 @@ export function findApplyWithoutNpm10(text) {
 }
 
 /**
+ * Un dump de base ne sort JAMAIS en clair dans un artefact de ce dépôt (constat R1-P0-01,
+ * chantier de stabilisation, 2026-12-02). Le moteur est PUBLIC : tout compte GitHub connecté
+ * peut télécharger ses artefacts. `db-backup.yml` et `db-migrate-prod.yml` y publiaient
+ * pourtant chaque jour un `pg_dump` de la prod (schémas `public` + `auth` : e-mails, hachés,
+ * jetons de session, données élèves) — le runbook, écrit quand le dépôt était privé, parlait
+ * encore d'un « artefact privé ». Personne ne l'a vu pendant des semaines : aucune garde ne
+ * reliait « ce job fait un dump » à « ce job publie un artefact ».
+ *
+ * Règle : dans un job qui appelle `pg_dump`, chaque `actions/upload-artifact` doit publier
+ * un chemin chiffré (`.gpg` ou `.age`), et le job doit contenir la commande qui chiffre.
+ * La sauvegarde quotidienne vit au dépôt privé `MBeji/yahia-quest-content`.
+ */
+export function findPlainDumpUpload(text) {
+  let doc;
+  try {
+    doc = parseYaml(text);
+  } catch {
+    return []; // Le YAML illisible est déjà le métier de `checkYamlFiles`.
+  }
+  const jobs = doc?.jobs;
+  if (!jobs || typeof jobs !== "object") return [];
+  const CHIFFRE =
+    /\bgpg\b[^\n]*(--symmetric|\s-c\b|--encrypt)|\bage\b[^\n]*\s(-r|-R|-p|--recipient|--passphrase)\b/;
+  const out = [];
+  for (const [jobName, job] of Object.entries(jobs)) {
+    if (!job || typeof job !== "object") continue;
+    const steps = Array.isArray(job.steps) ? job.steps : [];
+    const runs = steps
+      .map((st) => (typeof st?.run === "string" ? st.run : ""))
+      .join("\n")
+      .replace(/\\\n\s*/g, " "); // une commande continuée par `\` reste UNE ligne
+    if (!/\bpg_dump\b/.test(runs)) continue;
+    const jobChiffre = CHIFFRE.test(runs);
+    for (const [i, st] of steps.entries()) {
+      if (typeof st?.uses !== "string" || !st.uses.startsWith("actions/upload-artifact@")) continue;
+      const paths = String(st.with?.path ?? "")
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
+      const enClair = paths.length === 0 || paths.some((l) => !/\.(gpg|age)$/.test(l));
+      if (enClair || !jobChiffre) {
+        out.push({
+          job: jobName,
+          step: st.name ?? `#${i + 1}`,
+          path: paths.join(", ") || "(vide)",
+        });
+      }
+    }
+  }
+  return out;
+}
+
+/**
  * Un `git push` ne passe pas un gate rouge : le hook husky `pre-push` (= `npm run verify`) le
  * refuse. Or un `npm ci` (ou `npm install`) dans un job exécute le `prepare` du projet, qui
  * INSTALLE husky dans le checkout du runner — le hook y est donc actif comme en local.
@@ -1094,6 +1149,14 @@ function main() {
           "version as a trailing comment (docs/dependency-maintenance.md).",
       );
     }
+    for (const hit of findPlainDumpUpload(content)) {
+      problems.push(
+        `${rel(workflow)}: job \`${hit.job}\`, étape \`${hit.step}\` publie en artefact un dump ` +
+          `non chiffré (\`${hit.path}\`). Ce dépôt est PUBLIC : tout compte GitHub télécharge ` +
+          "ses artefacts. Chiffrer (`gpg --symmetric`, chemin `.gpg`) ou sauvegarder au dépôt " +
+          "privé `MBeji/yahia-quest-content` (`db-backup.yml`) — constat R1-P0-01.",
+      );
+    }
     for (const hit of findGhWithoutRepo(content)) {
       problems.push(
         `${rel(workflow)}: job \`${hit.job}\`, étape \`${hit.step}\` appelle \`gh\` sans contexte ` +
@@ -1254,6 +1317,7 @@ function main() {
       "[harness:check] OK — pointers intact, AGENTS.md in budget et son inventaire de " +
         "features à jour, no hidden Unicode, " +
         "no stray model ids, Actions pinned to SHAs, chaque `gh` sait sur quel dépôt il travaille, " +
+        "aucun dump en clair dans un artefact, " +
         "le lockfile ne s'écrit que sous npm 10, aucun push après un gate rouge, " +
         ".github YAML parses strictly, chaque contrôle exécuté ou déclaré, " +
         "generated views in sync.",

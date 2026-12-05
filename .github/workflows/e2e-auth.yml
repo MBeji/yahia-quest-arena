@@ -179,10 +179,12 @@ jobs:
         # public-anon-chromium has no dependency and no storageState (stays anon).
         run: npx playwright test --project=public-anon-chromium --project=authed-chromium
 
+      # Ce dépôt est PUBLIC : un rapport de comptes de test (traces avec jetons du projet TEST)
+      # ne se publie qu'en échec, 3 jours (constat R1-P2, chantier de stabilisation 2026-12-02).
       - name: Upload Playwright report
-        if: ${{ steps.guard.outputs.configured == 'true' && !cancelled() }}
+        if: ${{ steps.guard.outputs.configured == 'true' && failure() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report-auth
           path: playwright-report/
-          retention-days: 7
+          retention-days: 3

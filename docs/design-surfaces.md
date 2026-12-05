@@ -112,6 +112,31 @@ Règles qui en découlent :
 
 `src/__tests__/self-hosted-fonts.test.ts` épingle les deux rôles.
 
+### L'exception assumée : l'énoncé des petits lecteurs
+
+Depuis le 2026-12-02, l'**énoncé d'une question des quatre premières années de base**
+(6-9 ans, `isYoungReaderGrade` dans `src/shared/constants/young-readers.ts`, décidé par le
+niveau de la matière côté serveur — `getExercise().youngReader`) s'écrit dans une troisième
+face, **Baloo Bhaijaan 2** (`font-kids`), par le seul composant
+`features/quest/components/question-prompt.tsx` :
+
+- **pourquoi une autre face** : le corpus de ces niveaux est entièrement vocalisé pour que
+  l'enfant lise seul ; il lui faut des lettres rondes et ouvertes, des voyelles brèves
+  nettes, des chiffres sans ambiguïté — ce que la face de l'interface ne donne pas à 20 px ;
+- **le registre** : grand corps (28 → 36 px), interligne ≈ 2 pour que les signes de deux
+  lignes ne se touchent pas, **aucun interlettrage négatif** (il casse la liaison des lettres
+  arabes), dans une bulle colorée et chaleureuse — `border-flame` et un dégradé
+  `rarity-legendary → flame → rarity-epic` en lavis : les seuls tokens qui restent vifs
+  dans les deux thèmes (en clair, `gold`, `primary` et `neon-magenta` sont le même teal) ;
+- **le coût** : 38 ko (arabe) + 35 ko (latin, pour les chiffres), jamais préchargés ; le
+  navigateur ne les télécharge qu'au premier énoncé d'un petit.
+
+Les **options de réponse** (QCM) et la **saisie numérique** suivent le même registre
+(`QuestionInput` prop `youngReader`, classes `YOUNG` dans `components/game/question-input.tsx`) :
+`font-kids`, 20 → 24 px pour les options (interligne ≈ 1,9), 30 px pour le nombre tapé, la
+couleur d'état (sélection, verdict) restant celle de la surface. L'interface et les autres
+niveaux ne changent pas.
+
 ## Le sens d'écriture d'un libellé sur un écran posé dans le sens du contenu
 
 La page d'une matière en arabe est posée de droite à gauche — c'est son contenu qui décide.

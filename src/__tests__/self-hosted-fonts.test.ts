@@ -67,6 +67,19 @@ describe("Fontes auto-hébergées (levier 06)", () => {
     }
   });
 
+  // 2026-12-02 — l'énoncé des petits lecteurs (1ʳᵉ-4ᵉ de base) : face arrondie Baloo
+  // Bhaijaan 2, jamais préchargée (le test du préchargement ci-dessus l'exclut déjà) et
+  // posée par UN seul composant — elle n'a pas à déborder sur l'interface.
+  it("réserve `font-kids` à l'énoncé des petits lecteurs", () => {
+    expect(CSS).toContain('font-family: "Baloo Bhaijaan 2"');
+    expect(/--font-kids:\s*"Baloo Bhaijaan 2"/.test(CSS)).toBe(true);
+    const prompt = readFileSync(
+      resolve(ROOT, "src/features/quest/components/question-prompt.tsx"),
+      "utf-8",
+    );
+    expect(prompt).toContain("font-kids");
+  });
+
   it("ne charge plus rien depuis Google : ni feuille, ni preconnect", () => {
     expect(ROOT_ROUTE).not.toContain("fonts.googleapis.com");
     expect(ROOT_ROUTE).not.toContain("fonts.gstatic.com");

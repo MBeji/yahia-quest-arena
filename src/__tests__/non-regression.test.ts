@@ -615,6 +615,8 @@ describe("NON-REGRESSION: Data shape contracts", () => {
       // Additive (2026-09-05) : accès de test du compte admin — allume le navigateur de questions.
       "unrestricted",
       "variant",
+      // Additive (2026-12-02) : énoncé « petit lecteur » des 1ʳᵉ-4ᵉ de base.
+      "youngReader",
     ]);
     expect(result.questions).toBeInstanceOf(Array);
     expect(result.hintCharges).toBe(0);

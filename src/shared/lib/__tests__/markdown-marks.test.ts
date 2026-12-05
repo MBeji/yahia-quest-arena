@@ -121,3 +121,44 @@ describe("renderLesson — `\\.` : un numéro qui n'ouvre pas une liste", () => 
     expect(out).toBe("<p>1. Une phrase qui commence par un numéro.</p>");
   });
 });
+
+describe("renderSummary — une directive hors carte est rendue, pas affichée", () => {
+  it("rend `::: figure` d'un résumé en planche, sans `:::` résiduel", () => {
+    const html = renderSummary(
+      '- **A** : une idée\n::: figure Légende de la figure\n<svg viewBox="0 0 10 10"><path d="M0 0 L5 5"/></svg>\n:::\n- **B** : une autre',
+    ).html;
+    expect(html).not.toContain(":::");
+    expect(html).toContain("Légende de la figure");
+    expect(html).toContain("<svg");
+  });
+});
+
+describe("code — en ligne et en bloc", () => {
+  it("rend `x` en <code> et laisse ses * et _ tranquilles", () => {
+    const html = renderLesson("On écrit `ch[i] * 2` puis `Valeur_Chiffre` ici.").html;
+    expect(html).toContain('<code class="lesson-code" dir="ltr">ch[i] * 2</code>');
+    expect(html).toContain('<code class="lesson-code" dir="ltr">Valeur_Chiffre</code>');
+    expect(html).not.toContain("`");
+    expect(html).not.toContain("<em>");
+  });
+
+  it("rend un bloc ``` en <pre> en gardant l'indentation, échappé", () => {
+    const html = renderLesson("Avant\n\n```pascal\nIf a < b Then\n    x := 1;\n```\n\nAprès").html;
+    expect(html).toContain(
+      '<pre class="lesson-pre" dir="ltr"><code>If a &lt; b Then\n    x := 1;</code></pre>',
+    );
+    expect(html).not.toContain("```");
+  });
+
+  it("n'ouvre aucune porte : un <script> dans un bloc ou en ligne reste du texte", () => {
+    const html = renderLesson("`<img onerror=x>`\n\n```\n<script>alert(1)</script>\n```").html;
+    expect(html).not.toContain("<script");
+    expect(html).not.toContain("<img");
+    expect(html).toContain("&lt;script&gt;");
+  });
+
+  it("le résumé aussi", () => {
+    const html = renderSummary("- **Forme** : `had + participe`").html;
+    expect(html).toContain('<code class="lesson-code" dir="ltr">had + participe</code>');
+  });
+});
