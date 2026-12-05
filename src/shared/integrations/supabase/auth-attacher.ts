@@ -11,7 +11,7 @@
 // cookie-borne sessions first. See finding C1-fe in docs/performance-audit.md.
 //
 // Étant le seul poseur de jeton, il est aussi le seul témoin de son REFUS : il
-// le retient (`markTokenRejected`) pour que l'appel suivant force un jeton
+// le retient (`rejectedToken`) pour que l'appel suivant force un jeton
 // neuf. Il ne rejoue rien lui-même — voir le commentaire du `catch`, qui dit
 // pourquoi c'est structurellement impossible ici.
 import { createMiddleware } from "@tanstack/react-start";
@@ -62,26 +62,32 @@ async function withAuthTimeout<T>(call: Promise<T>): Promise<T | typeof TIMED_OU
 }
 
 /**
- * Le serveur a-t-il refusé le dernier jeton posé ? Mémoire d'un seul cran, lue
- * et effacée par le prochain `resolveAccessToken()`.
+ * Le jeton que le serveur vient de refuser — `undefined` tant que rien n'est armé, `""` pour un
+ * appel parti SANS jeton. Mémoire d'un seul cran, lue et effacée par le prochain
+ * `resolveAccessToken()` : le forçage ne vaut que pour l'appel suivant.
  */
-let rejectedToken = false;
+let rejectedToken: string | undefined;
 
-/** Retient qu'un jeton vient d'être refusé (voir le middleware plus bas). */
-export function markTokenRejected(): void {
-  rejectedToken = true;
-}
+/**
+ * Le jeton qu'un rafraîchissement forcé a REMPLACÉ (`""` : aucun).
+ *
+ * POURQUOI LE RETENIR. Un tableau de bord lance ses lectures en parallèle, toutes avec le même
+ * jeton. S'il est mort, elles échouent l'une après l'autre ; la première reprise force un jeton
+ * neuf, puis une lecture RETARDATAIRE revient avec le refus de l'ANCIEN jeton — et réarmait le
+ * drapeau, donc un second rafraîchissement forcé, pour un jeton qui n'a que deux secondes. Mesuré
+ * en production le 2026-12-01 (deux `grant_type=refresh_token` à 2,1 s d'écart) et reproduit en
+ * navigateur. Le refus d'un jeton déjà remplacé ne dit rien du neuf.
+ *
+ * On retient le jeton REMPLACÉ, pas « le dernier posé » : des reprises parallèles posent encore
+ * l'ancien jeton pendant que le rafraîchissement court, et le dernier posé redevenait l'ancien.
+ * Il est retenu dès le DÉBUT du rafraîchissement forcé, et oublié si celui-ci n'aboutit pas.
+ */
+let replacedToken = "";
 
-/** Lit ET efface le drapeau : le forçage ne vaut que pour l'appel suivant. */
-function consumeRejectedToken(): boolean {
-  const wasRejected = rejectedToken;
-  rejectedToken = false;
-  return wasRejected;
-}
-
-/** Remet le drapeau à zéro — réservé aux tests. */
+/** Remet le drapeau et la mémoire du dernier jeton à zéro — réservé aux tests. */
 export function resetRejectedTokenForTests(): void {
-  rejectedToken = false;
+  rejectedToken = undefined;
+  replacedToken = "";
 }
 
 /**
@@ -220,7 +226,12 @@ export async function resolveAccessToken(): Promise<string | null> {
   // pourtant tel quel — il ne juge de la péremption que sur `expires_at` et
   // l'horloge locale —, donc on force la seule chose qui ne dépend ni de l'une
   // ni de l'autre : un aller-retour de rafraîchissement.
-  if (consumeRejectedToken()) {
+  const refused = rejectedToken;
+  rejectedToken = undefined;
+  if (refused !== undefined) {
+    // Dès maintenant, et pas au retour : les reprises parallèles reposent l'ancien jeton et sont
+    // refusées PENDANT que ce rafraîchissement court. Annulé plus bas s'il n'aboutit pas.
+    replacedToken = refused;
     const forced = await withAuthTimeout(supabase.auth.refreshSession());
     if (forced !== TIMED_OUT) {
       const token = forced.data.session?.access_token;
@@ -236,6 +247,8 @@ export async function resolveAccessToken(): Promise<string | null> {
         return null;
       }
     }
+    // Rien n'a été remplacé : le prochain refus de ce jeton doit pouvoir réarmer le forçage.
+    replacedToken = "";
     // Échec NON terminal (délai dépassé, transport, 429, 5xx) : on ne déconnecte
     // personne pour une panne passagère. On retombe sur le chemin normal, qui
     // repartira du jeton stocké — c'est le comportement d'avant, et il est bon
@@ -277,7 +290,7 @@ export const attachSupabaseAuth = createMiddleware({ type: "function" }).client(
       if (isSessionRefusalError(error)) {
         // Étant le seul poseur de jeton, il est aussi le seul à voir TOUS les
         // refus — y compris ceux d'appels qui ne passent pas par la file. La
-        // mesure est prise ici, avant que `markTokenRejected` ne fasse forcer
+        // mesure est prise ici, avant que `rejectedToken` ne fasse forcer
         // un jeton neuf au prochain appel.
         //
         // « Refus » couvre les deux moitiés depuis le 2026-08-31 : le jeton
@@ -290,7 +303,10 @@ export const attachSupabaseAuth = createMiddleware({ type: "function" }).client(
           stage: "token-attach",
           errMessage: error instanceof Error ? error.message : String(error),
         });
-        markTokenRejected();
+        // Seul le refus du jeton COURANT arme le forçage : celui d'un jeton déjà remplacé
+        // (lecture retardataire) ne dit rien du neuf — voir `replacedToken`. Un appel parti SANS
+        // jeton arme toujours : il n'y a pas d'ancien jeton à reconnaître.
+        if (token !== replacedToken) rejectedToken = token ?? "";
       }
       throw error;
     }

@@ -12,6 +12,9 @@
 // différentes — la partie en cours, et la partie terminée.
 import { logger } from "@/shared/lib/logger";
 
+// ⚠️ Ce préfixe est AUSSI écrit dans `shared/lib/account-memory.ts`, qui oublie les brouillons à la
+// déconnexion. Recopié, pas importé (un fichier de plus à charger sinon) ; `account-memory.test.ts`
+// tombe si les deux divergent.
 const PREFIX = "nn:quest-draft:v1:";
 
 /**

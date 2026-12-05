@@ -17,6 +17,10 @@ import {
   type PlacementBand,
 } from "@/shared/constants/placement";
 
+// ⚠️ Ces deux clés sont AUSSI écrites dans `shared/lib/account-memory.ts`, qui les oublie à la
+// déconnexion. Recopiées, pas importées : un import ferait de ce petit module un fichier de plus à
+// charger sur chaque page publique (`perf:budget`, requêtes de `/programme`). Le test
+// `account-memory.test.ts` tombe si les deux écritures divergent.
 export const PLACEMENT_MEMORY_KEY = "na9ra.placement.v1";
 const DRAFT_KEY_PREFIX = "na9ra.placement.draft.";
 

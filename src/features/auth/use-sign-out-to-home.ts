@@ -39,6 +39,14 @@ export function useSignOutToHome(): (message: string) => Promise<void> {
       deliberate = true;
       try {
         await supabase.auth.signOut();
+        // Un départ VOULU rend le poste : brouillons de quête et tests de niveau retenus partent
+        // avec le compte (`account-memory.ts`). Une session qui meurt ne passe pas par ici.
+        // Chargé à la demande (ce fichier est dans le bundle d'entrée) ; un module qui ne vient
+        // pas n'empêche pas de se déconnecter.
+        await import("@/shared/lib/account-memory").then(
+          (memory) => memory.forgetAccountMemories(),
+          () => undefined,
+        );
         await navigate({ to: "/", replace: true });
         await queryClient.resetQueries();
         toast.success(message);

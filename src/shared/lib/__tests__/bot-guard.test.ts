@@ -96,3 +96,54 @@ describe("guardRequest", () => {
     expect(last?.headers.get("retry-after")).toBe("60");
   });
 });
+
+// Stabilisation 2026-12 (S1) — la moitié des sessions arrivent du navigateur intégré de Facebook.
+// Aucun de ces agents n'était dans un test : une sous-chaîne de plus dans une liste noire
+// (« fb », « okhttp », « wv »…) aurait fermé la porte à la moitié du trafic sans qu'aucun gate ne
+// tombe. Agents RÉELS, tels que les applications les envoient.
+describe("guardRequest — les navigateurs intégrés et les aperçus de lien passent", () => {
+  const ANDROID_WEBVIEW =
+    "Mozilla/5.0 (Linux; Android 13; SM-A546B Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/126.0.6478.134 Mobile Safari/537.36";
+  const IOS_WEBVIEW =
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/21F90";
+
+  it.each([
+    [
+      "Facebook iOS",
+      `${IOS_WEBVIEW} [FBAN/FBIOS;FBAV/470.0.0.38.105;FBBV/614233621;FBDV/iPhone14,5;FBMD/iPhone;FBSN/iOS;FBSV/17.5.1;FBSS/3;FBID/phone;FBLC/fr_FR;FBOP/5]`,
+    ],
+    ["Facebook Android", `${ANDROID_WEBVIEW} [FB_IAB/FB4A;FBAV/470.0.0.41.83;]`],
+    [
+      "Instagram Android",
+      `${ANDROID_WEBVIEW} Instagram 338.0.0.36.118 Android (33/13; 450dpi; 1080x2340; samsung; SM-A546B; a54x; s5e8835; fr_FR; 613067573)`,
+    ],
+    [
+      "Instagram iOS",
+      `${IOS_WEBVIEW} Instagram 338.0.2.26.83 (iPhone14,5; iOS 17_5_1; fr_FR; fr; scale=3.00; 1170x2532; 614064327)`,
+    ],
+    [
+      "Messenger iOS",
+      `${IOS_WEBVIEW} [FBAN/MessengerForiOS;FBAV/465.0.0.39.108;FBBV/611093217;FBDV/iPhone14,5;FBMD/iPhone;FBSN/iOS;FBSV/17.5.1;FBSS/3;FBLC/fr_FR;FBOP/5]`,
+    ],
+    ["Messenger Android", `${ANDROID_WEBVIEW} [FB_IAB/Orca-Android;FBAV/465.0.0.44.109;]`],
+    [
+      "TikTok Android",
+      `${ANDROID_WEBVIEW} trill_350003 JsSdk/1.0 NetType/4G Channel/googleplay AppName/musical_ly app_version/35.0.3 ByteLocale/fr ByteFullLocale/fr-FR Region/TN BytedanceWebview/d8a21c6`,
+    ],
+    // Les robots d'APERÇU : les refuser casserait la carte d'un lien partagé.
+    [
+      "aperçu Facebook",
+      "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+    ],
+    ["aperçu Facebook (Facebot)", "Facebot"],
+    ["aperçu WhatsApp", "WhatsApp/2.23.20.0 A"],
+  ])("%s", (_name, userAgent) => {
+    const response = guardRequest(
+      new Request("https://x.tn/", {
+        headers: { "user-agent": userAgent, "x-forwarded-for": "192.0.2.77" },
+      }),
+    );
+    expect(response).toBeNull();
+    expect(isBlockedUserAgent(userAgent)).toBe(false);
+  });
+});

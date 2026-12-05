@@ -18,6 +18,7 @@ import {
   mockExamId,
 } from "../sql-builder.ts";
 import { MOCK_EXAM_FIXTURE_V1, MOCK_EXAM_FIXTURE_V2 } from "./mock-exam-registry.fixture.ts";
+import { heavyLockStatements } from "./sql-lock-scan";
 
 /**
  * Étude 02, suite (2026-11-22) — les examens blancs composés par le corpus.
@@ -216,6 +217,10 @@ describe("mock-exam registry — contrôle croisé avec le corpus", () => {
 
 describe("buildMockExamRegistrySql", () => {
   const sql = buildMockExamRegistrySql(MOCK_EXAM_FIXTURE_V1);
+
+  it("ne prend aucun verrou lourd : écritures de lignes seulement (panne du 2026-12-02)", () => {
+    expect(heavyLockStatements(sql)).toEqual([]);
+  });
 
   it("voyage sous un nom de fichier stable, à côté des autres registres", () => {
     expect(MOCK_EXAMS_SQL_FILE_NAME).toBe("_mock_exams_registry.sql");

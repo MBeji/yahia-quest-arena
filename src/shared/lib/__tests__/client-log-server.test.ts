@@ -10,7 +10,11 @@ vi.mock("@/shared/integrations/supabase/client.server", () => ({
   supabaseAdmin: { from: mockFrom },
 }));
 
-import { MAX_CLIENT_LOG_BYTES, handleClientLogRequest } from "@/shared/lib/client-log.server";
+import {
+  clockSkewSeconds,
+  MAX_CLIENT_LOG_BYTES,
+  handleClientLogRequest,
+} from "@/shared/lib/client-log.server";
 
 function post(body: unknown, headers: Record<string, string> = {}): Request {
   return new Request("https://na9ra.test/api/client-log", {
@@ -61,6 +65,32 @@ describe("handleClientLogRequest", () => {
         user_agent: "Mozilla/5.0 (iPhone)",
       }),
     );
+  });
+
+  // Stabilisation 2026-12 (S1) : `ttl_s` dit ce que l'appareil CROIT ; le décalage dit s'il a raison.
+  it("mesure le décalage d'horloge de l'appareil et le range dans payload", async () => {
+    const oneHourLate = Date.now() - 3_600_000;
+    await handleClientLogRequest(post({ ...VALID, now: oneHourLate, payload: { a: 1 } }));
+
+    const row = mockInsert.mock.calls[0]![0] as { payload: { a: number; clock_skew_s: number } };
+    expect(row.payload.a).toBe(1);
+    expect(Math.abs(row.payload.clock_skew_s - 3600)).toBeLessThanOrEqual(2);
+  });
+
+  it("sans heure annoncée, payload reste ce qu'il était", async () => {
+    await handleClientLogRequest(post({ ...VALID, payload: null }));
+    expect((mockInsert.mock.calls[0]![0] as { payload: unknown }).payload).toBeNull();
+  });
+
+  it.each([
+    ["une heure juste", 1_000_000_000_000, 1_000_000_000_400, 0],
+    ["un appareil en retard d'une heure", 1_000_000_000_000 - 3_600_000, 1_000_000_000_000, 3600],
+    ["un appareil en avance de dix minutes", 1_000_000_600_000, 1_000_000_000_000, -600],
+    ["une valeur fabriquée (un an)", 1_000_000_000_000 - 365 * 86_400_000, 1_000_000_000_000, null],
+    ["pas un nombre", "1000000000000", 1_000_000_000_000, null],
+    ["NaN", Number.NaN, 1_000_000_000_000, null],
+  ])("clockSkewSeconds — %s", (_label, clientNowMs, serverNowMs, expected) => {
+    expect(clockSkewSeconds(clientNowMs, serverNowMs)).toBe(expected);
   });
 
   it("plafonne le corps à 8 ko, sur le Content-Length annoncé", async () => {

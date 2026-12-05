@@ -78,6 +78,50 @@ describe("shared supabase client", () => {
     }
   });
 
+  // Stabilisation 2026-12 (S1) — 103 « Invalid token » en 30 jours, d'un poste dont l'horloge
+  // retarde d'une heure. Le client DOIT passer par `fetchWithAuthCare` : sans ce branchement,
+  // `auth-fetch.ts` est juste et ne sert à rien.
+  it("recale l'expiration des sessions sur l'horloge de l'appareil", async () => {
+    vi.stubEnv("VITE_SUPABASE_URL", "https://example.supabase.co");
+    vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", "anon-key");
+    mockCreateClient.mockReturnValue({ from: vi.fn() });
+    const issuedAtServer = 1_796_148_634;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            access_token: "a.b.c",
+            refresh_token: "rt",
+            expires_in: 3600,
+            expires_at: issuedAtServer + 3600,
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        ),
+      ),
+    );
+    try {
+      const { supabase } = await import("@/shared/integrations/supabase/client");
+      void (supabase as unknown as Record<string, unknown>).from;
+      const [, , options] = mockCreateClient.mock.calls[0] as [
+        string,
+        string,
+        { global: { fetch: typeof fetch } },
+      ];
+
+      const before = Math.round(Date.now() / 1000);
+      const response = await options.global.fetch(
+        "https://example.supabase.co/auth/v1/token?grant_type=refresh_token",
+      );
+      const body = (await response.json()) as { expires_at: number };
+
+      expect(body.expires_at).not.toBe(issuedAtServer + 3600);
+      expect(Math.abs(body.expires_at - (before + 3600))).toBeLessThanOrEqual(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("throws for missing env vars in admin client", async () => {
     const { supabaseAdmin } = await import("@/shared/integrations/supabase/client.server");
     expect(() => (supabaseAdmin as unknown as Record<string, unknown>).from).toThrow(

@@ -32,7 +32,9 @@ test.describe("Active recall (étude 17)", () => {
     await expect(quest.options.first()).toBeVisible({ timeout: 25_000 });
     await quest.answerAllCorrectly(answerKey);
     await expect(quest.score).toBeVisible({ timeout: 15_000 });
-    await expect(quest.score).toContainText("100%");
+    // « 100 % » en français (espace insécable avant le signe, #1401), « 100% » ailleurs : la spec
+    // suit l'écran, quelle que soit la langue du run.
+    await expect(quest.score).toContainText(/100\s?%/);
 
     // 2. The subject hub now surfaces an UNLOCKED recall row (mastered → playable;
     //    the locked row is also shown to anon since the R-9 override of 2026-07-15).

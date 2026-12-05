@@ -15,6 +15,7 @@ import {
   type CompetencyVocabulary,
 } from "../../../../scripts/content/qa-checks.ts";
 import type { CompetencyRegistry, LoadedSubject } from "../schema.ts";
+import { heavyLockStatements } from "./sql-lock-scan";
 
 // Knowledge graph, lot 1 (étude 07): the competency registries + the per-question
 // `competencies` field + their compilation (registry migration, junction rows).
@@ -172,6 +173,8 @@ describe("sql-builder — registry migration + junction rows (D-1/D-2)", () => {
       registry() as CompetencyRegistry,
     ] as CompetencyRegistry[]);
     expect(sql).toContain("INSERT INTO public.competencies");
+    // Appliqué en plein trafic : écritures de lignes seulement (panne du 2026-12-02).
+    expect(heavyLockStatements(sql)).toEqual([]);
     expect(sql).toContain(`'${competencyId("math.frac.sens")}'`);
     expect(sql).toContain("DELETE FROM public.competencies WHERE family = 'math' AND slug NOT IN");
     expect(sql).toContain("DELETE FROM public.competency_prereqs");

@@ -45,9 +45,11 @@ async function signOutFailure(): Promise<unknown> {
  *   2. `resetQueries()` : ce que le compte avait servi (indices, rôle, progression) ne doit pas
  *      rester à l'écran. Les requêtes actives repartent en anonyme, les autres sont oubliées.
  *
- * Ce que le geste NE touche PAS : les mémoires de l'appareil (portes quiz réussies, retour
- * mémorisé). Un identifiant de chapitre n'est pas une donnée de compte (R-13) ; et le retour
- * mémorisé n'est écrit par la garde que pour qui n'a jamais eu de session ici.
+ * Ce que le geste NE touche PAS : les mémoires de l'appareil qui ne disent rien d'un compte
+ * (portes quiz réussies, retour mémorisé). Un identifiant de chapitre n'est pas une donnée de
+ * compte (R-13) ; et le retour mémorisé n'est écrit par la garde que pour qui n'a jamais eu de
+ * session ici. Celles qui portent ce que le compte vient de FAIRE — brouillons de quête, tests de
+ * niveau retenus — partent, elles (`account-memory.ts`, stabilisation 2026-12).
  */
 export function useSignOutInPlace(): () => Promise<void> {
   const t = useT();
@@ -69,6 +71,12 @@ export function useSignOutInPlace(): () => Promise<void> {
       logger.warn("auth.signOutInPlace", meta);
     }
 
+    // Chargé à la demande (ce fichier est dans le bundle d'entrée) ; un module qui ne vient
+    // pas n'empêche pas de se déconnecter.
+    await import("@/shared/lib/account-memory").then(
+      (memory) => memory.forgetAccountMemories(),
+      () => undefined,
+    );
     await queryClient.resetQueries();
     toast.success(t.layout.logoutToast);
   }, [queryClient, t]);

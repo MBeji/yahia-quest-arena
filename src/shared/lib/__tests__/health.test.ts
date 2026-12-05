@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const { mockLoggerError, mockCreatePublicClient } = vi.hoisted(() => ({
   mockLoggerError: vi.fn(),
@@ -16,6 +16,7 @@ vi.mock("@/shared/integrations/supabase/public-client", () => ({
 
 import {
   probeDatabase,
+  probeAuth,
   deploymentCommit,
   buildHealthReport,
   healthResponse,
@@ -95,7 +96,7 @@ describe("buildHealthReport", () => {
   it("is ok when the database answers", () => {
     expect(buildHealthReport(true, { commit: "abc1234", now, push: "configured" })).toEqual({
       status: "ok",
-      checks: { database: "ok" },
+      checks: { database: "ok", auth: "ok" },
       push: "configured",
       commit: "abc1234",
       ts: "2026-07-20T18:30:00.000Z",
@@ -106,6 +107,53 @@ describe("buildHealthReport", () => {
     const report = buildHealthReport(false, { commit: "abc1234", now });
     expect(report.status).toBe("degraded");
     expect(report.checks.database).toBe("fail");
+  });
+});
+
+describe("probeAuth — stabilisation 2026-12 (S1)", () => {
+  const env = { SUPABASE_URL: "https://ref.supabase.co", SUPABASE_PUBLISHABLE_KEY: "pk" };
+
+  beforeEach(() => {
+    mockLoggerError.mockReset();
+  });
+
+  it("est ok quand le service Auth répond 200, interrogé avec la clé publique", async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+
+    await expect(probeAuth(env, fetchImpl)).resolves.toBe(true);
+
+    const [url, init] = fetchImpl.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe("https://ref.supabase.co/auth/v1/health");
+    expect(init.headers).toEqual({ apikey: "pk" });
+    expect(init.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it.each([502, 503, 401])("échoue quand le service Auth répond %i", async (status) => {
+    const fetchImpl = vi.fn().mockResolvedValue(new Response("down", { status }));
+    await expect(probeAuth(env, fetchImpl)).resolves.toBe(false);
+    expect(mockLoggerError).toHaveBeenCalledWith("Health probe: auth service unhealthy", {
+      status,
+    });
+  });
+
+  it("échoue, sans lever, quand le service Auth est injoignable ou trop lent", async () => {
+    const fetchImpl = vi.fn().mockRejectedValue(new DOMException("timeout", "TimeoutError"));
+    await expect(probeAuth(env, fetchImpl)).resolves.toBe(false);
+  });
+
+  it("échoue sans appeler personne quand l'environnement manque", async () => {
+    const fetchImpl = vi.fn();
+    await expect(probeAuth({}, fetchImpl)).resolves.toBe(false);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe("buildHealthReport — le service Auth compte", () => {
+  it("base verte, Auth en panne : dégradé, et la réponse dit lequel", () => {
+    const report = buildHealthReport(true, { authOk: false, now: new Date(0) });
+    expect(report.status).toBe("degraded");
+    expect(report.checks).toEqual({ database: "ok", auth: "fail" });
+    expect(healthResponse(report).status).toBe(503);
   });
 });
 
@@ -179,6 +227,27 @@ describe("handleHealthRequest", () => {
   beforeEach(() => {
     mockLoggerError.mockReset();
     mockCreatePublicClient.mockReset();
+    vi.stubEnv("SUPABASE_URL", "https://ref.supabase.co");
+    vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", "pk");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 200 })));
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("answers 503 when the database reads but the Auth service is down", async () => {
+    mockCreatePublicClient.mockReturnValue(fakeClient(async () => ({ error: null })));
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("down", { status: 503 })));
+
+    const response = await handleHealthRequest();
+
+    expect(response.status).toBe(503);
+    await expect(response.json()).resolves.toMatchObject({
+      status: "degraded",
+      checks: { database: "ok", auth: "fail" },
+    });
   });
 
   it("answers 200 when the probe succeeds", async () => {

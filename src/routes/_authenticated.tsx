@@ -7,7 +7,7 @@ import {
   useMatches,
 } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
   useAuth,
@@ -26,6 +26,7 @@ import { useClaimPlacementSessions } from "@/features/placement";
 import { ClipboardList, Shield } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { rememberReturnTo } from "@/shared/lib/return-to";
+import { sessionEndedByServer } from "@/shared/integrations/supabase/auth-fetch";
 import { isImmersivePath, isStudentOnlyPath } from "@/shared/lib/screens";
 import { NetworkBanner } from "@/components/ui/network-banner";
 import { MAIN_CONTENT_ID, SkipToContent } from "@/components/ui/route-announcer";
@@ -121,6 +122,7 @@ function AuthenticatedLayout() {
   // sur un poste partagé, la page du précédent n'est pas pour le suivant.
   const signOutToHome = useSignOutToHome();
   const hadUser = useRef(false);
+  const queryClient = useQueryClient();
   useEffect(() => {
     if (user) {
       hadUser.current = true;
@@ -130,13 +132,24 @@ function AuthenticatedLayout() {
       // Une déconnexion VOULUE mène à l'accueil (`useSignOutToHome`) : la garde ne lui dispute pas
       // la navigation (audit du 2026-11-21, N-7 · arbitrage Q-4).
       if (isDeliberateSignOut()) return;
-      if (!hadUser.current) rememberReturnTo(location.pathname + location.searchStr);
+      // Une session que le SERVEUR vient de terminer (révoquée, déconnectée depuis un autre
+      // appareil, rafraîchissement refusé) n'a pas été quittée : elle est morte sous les doigts de
+      // l'élève. `/auth` le dit, et la reconnexion ramène ici — même règle que
+      // `useExitOnRefusedSession`, qui ne voyait que les refus arrivés jusqu'à un écran d'erreur.
+      if (sessionEndedByServer()) {
+        rememberReturnTo(location.pathname + location.searchStr, Date.now(), "expired");
+      } else if (!hadUser.current) rememberReturnTo(location.pathname + location.searchStr);
       // `replace` : l'écran de compte demandé ne reste pas dans l'historique. Poussé, il piégeait
       // le bouton Retour — revenir dessus relançait la garde, qui repoussait `/auth` (audit du
       // 2026-11-21, N-3).
-      navigate({ to: "/auth", search: { mode: "login" }, replace: true });
+      const left = navigate({ to: "/auth", search: { mode: "login" }, replace: true });
+      // Une session qui MEURT ne passait par aucune des deux déconnexions voulues : ce que le
+      // compte avait servi restait en cache, et le compte SUIVANT sur ce poste le voyait le temps
+      // d'une relecture. Après le départ, comme `useSignOutToHome` — pour que les écrans du compte
+      // ne relancent pas leurs lectures sans session.
+      if (hadUser.current) void Promise.resolve(left).then(() => queryClient.resetQueries());
     }
-  }, [loading, user, navigate, location.pathname, location.searchStr]);
+  }, [loading, user, navigate, queryClient, location.pathname, location.searchStr]);
 
   // Profile-first onboarding guard: a signed-in STUDENT with no active parcours is
   // sent to /onboarding. Gated on the profile query having loaded (no flash) and

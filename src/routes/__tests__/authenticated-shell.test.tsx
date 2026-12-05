@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
 import { render } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { peekReturnTo } from "@/shared/lib/return-to";
+import { peekReturnTo, peekReturnReason } from "@/shared/lib/return-to";
+import {
+  noteRefreshRefused,
+  resetSessionEndForTests,
+} from "@/shared/integrations/supabase/session-end";
 import React from "react";
 
 /**
@@ -41,7 +45,11 @@ vi.mock("@tanstack/react-router", () => ({
     select([{ pathname: "/" }, { pathname: renderedPathname ?? currentLocation.pathname }]),
 }));
 
-vi.mock("@tanstack/react-query", () => ({ useQuery: () => ({ data: undefined }) }));
+const resetQueries = vi.fn(() => Promise.resolve());
+vi.mock("@tanstack/react-query", () => ({
+  useQuery: () => ({ data: undefined }),
+  useQueryClient: () => ({ resetQueries }),
+}));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 
 vi.mock("@/features/auth", () => ({
@@ -122,6 +130,8 @@ beforeEach(() => {
   renderedPathname = null;
   deliberateSignOut = false;
   window.localStorage.clear();
+  resetSessionEndForTests();
+  resetQueries.mockClear();
 });
 
 describe("coquille connectée — le mur de connexion", () => {
@@ -200,6 +210,72 @@ describe("coquille connectée — le retour au point de départ (é38 lot 1, R-4
       search: { mode: "login" },
       replace: true,
     });
+    expect(peekReturnTo()).toBeNull();
+  });
+});
+
+describe("coquille connectée — la session terminée par le serveur (stabilisation 2026-12, S1)", () => {
+  // Session révoquée, déconnexion depuis un autre appareil, rafraîchissement refusé : auth-js
+  // efface la session et émet le même `SIGNED_OUT` qu'une déconnexion ordinaire. La garde
+  // renvoyait à la connexion sans un mot, et l'élève perdait sa page.
+  it("en cours de route : la page est retenue, avec la raison « expirée »", async () => {
+    currentLocation = { pathname: "/quest/ex-1", searchStr: "?variant=recall" };
+    authState = { user: { id: "u1" }, loading: false };
+    const view = await renderShell();
+
+    noteRefreshRefused();
+    authState = { user: null, loading: false };
+    view.rerender(React.createElement(captured as React.ComponentType));
+
+    expect(peekReturnTo()).toBe("/quest/ex-1?variant=recall");
+    expect(peekReturnReason()).toBe("expired");
+    expect(navigate).toHaveBeenCalledWith({
+      to: "/auth",
+      search: { mode: "login" },
+      replace: true,
+    });
+  });
+
+  it("ce que le compte avait servi est oublié, APRÈS le départ (poste partagé)", async () => {
+    authState = { user: { id: "u1" }, loading: false };
+    const view = await renderShell();
+    expect(resetQueries).not.toHaveBeenCalled();
+
+    authState = { user: null, loading: false };
+    view.rerender(React.createElement(captured as React.ComponentType));
+
+    await vi.waitFor(() => expect(resetQueries).toHaveBeenCalledTimes(1));
+    expect(navigate.mock.invocationCallOrder[0]).toBeLessThan(
+      resetQueries.mock.invocationCallOrder[0]!,
+    );
+  });
+
+  it("un visiteur qui n'a jamais eu de session n'a rien à faire oublier", async () => {
+    authState = { user: null, loading: false };
+    await renderShell();
+    await Promise.resolve();
+    expect(resetQueries).not.toHaveBeenCalled();
+  });
+
+  it("à l'ouverture de la page : la raison « expirée » est posée aussi", async () => {
+    currentLocation = { pathname: "/dashboard", searchStr: "" };
+    noteRefreshRefused();
+    authState = { user: null, loading: false };
+    await renderShell();
+
+    expect(peekReturnTo()).toBe("/dashboard");
+    expect(peekReturnReason()).toBe("expired");
+  });
+
+  it("un refus ANCIEN n'explique pas une déconnexion d'aujourd'hui", async () => {
+    currentLocation = { pathname: "/quest/ex-1", searchStr: "" };
+    authState = { user: { id: "u1" }, loading: false };
+    const view = await renderShell();
+
+    noteRefreshRefused(Date.now() - 5 * 60_000);
+    authState = { user: null, loading: false };
+    view.rerender(React.createElement(captured as React.ComponentType));
+
     expect(peekReturnTo()).toBeNull();
   });
 });

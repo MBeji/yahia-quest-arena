@@ -48,10 +48,45 @@ function text(value: unknown, max: number): string | null {
   return typeof value === "string" && value.length > 0 ? value.slice(0, max) : null;
 }
 
+/**
+ * Range la mesure dans `payload` (JSONB) : pas de colonne de plus pour une grandeur de diagnostic.
+ * Sans mesure, le `payload` reste exactement ce qu'il était.
+ */
+function withClockSkew(
+  payload: { [key: string]: Json | undefined } | null,
+  skewS: number | null,
+): Json | null {
+  if (skewS === null) return payload;
+  return { ...payload, clock_skew_s: skewS };
+}
+
 /** Un entier fini, ou `null`. Les non-nombres du client ne polluent pas la table. */
 function int(value: unknown): number | null {
   if (typeof value !== "number" || !Number.isFinite(value)) return null;
   return Math.trunc(value);
+}
+
+/**
+ * Au-delà, ce n'est plus une horloge qui dérive, c'est une valeur fabriquée ou un appareil sans
+ * date : on n'enregistre pas de mesure. Une semaine couvre largement le pire cas réel (une date
+ * système fausse d'un jour ou deux).
+ */
+const MAX_PLAUSIBLE_SKEW_S = 7 * 24 * 3600;
+
+/**
+ * Le décalage de l'horloge de l'appareil, en secondes : POSITIF = l'appareil RETARDE.
+ *
+ * POURQUOI LE SERVEUR LE CALCULE. `ttl_s` dit ce que l'appareil CROIT du jeton ; il ne dit pas si
+ * l'appareil a raison. Pendant trois mois, « jeton cru valide et pourtant refusé » est resté une
+ * hypothèse (#914) : il a fallu les journaux du service Auth, gardés un jour, pour la prouver
+ * (stabilisation 2026-12). L'heure du serveur moins celle que l'appareil annonce donne la réponse
+ * à chaque ligne, sans rien demander d'autre au navigateur. La latence du trajet (un beacon,
+ * quelques centaines de ms) est du bruit devant ce qu'on cherche : des minutes ou des heures.
+ */
+export function clockSkewSeconds(clientNowMs: unknown, serverNowMs: number): number | null {
+  if (typeof clientNowMs !== "number" || !Number.isFinite(clientNowMs)) return null;
+  const skew = Math.round((serverNowMs - clientNowMs) / 1000);
+  return Math.abs(skew) <= MAX_PLAUSIBLE_SKEW_S ? skew : null;
 }
 
 export async function handleClientLogRequest(request: Request): Promise<Response> {
@@ -87,10 +122,12 @@ export async function handleClientLogRequest(request: Request): Promise<Response
       // L'agent vient de L'EN-TÊTE, pas du corps : une seule source, celle que
       // le serveur observe lui-même.
       user_agent: text(request.headers.get("user-agent"), 500),
-      payload:
+      payload: withClockSkew(
         body.payload && typeof body.payload === "object" && !Array.isArray(body.payload)
-          ? (body.payload as Json)
+          ? (body.payload as { [key: string]: Json | undefined })
           : null,
+        clockSkewSeconds(body.now, Date.now()),
+      ),
     });
 
     return accepted();
