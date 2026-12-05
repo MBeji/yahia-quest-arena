@@ -22,6 +22,7 @@ import {
   sqlString,
   uuidV5,
 } from "../sql-builder.ts";
+import { heavyLockStatements } from "./sql-lock-scan";
 
 describe("schema validation", () => {
   it("accepts a well-formed subject", () => {
@@ -549,6 +550,14 @@ describe("buildMigrationSql", () => {
     );
     // Every ALTER TABLE sits inside the guard, never before it.
     expect(block.indexOf("ALTER TABLE")).toBeGreaterThan(guard);
+  });
+
+  // Stabilisation 2026-12 (S1) — le test ci-dessus ne regarde que le premier `ALTER` du bloc gardé.
+  // Celui-ci lit TOUT le SQL du sujet : hors cette garde, aucun DDL, aucun verrou lourd.
+  it("takes no heavy lock anywhere else: row writes only (prod outage of 2026-12-02)", () => {
+    expect(heavyLockStatements(sql, { allowGuardedModeCheck: true })).toEqual([]);
+    // La garde elle-même est indispensable : sans elle, le même SQL est refusé.
+    expect(heavyLockStatements(sql)).toContain("ALTER");
   });
 
   it("serializes question options as jsonb", () => {

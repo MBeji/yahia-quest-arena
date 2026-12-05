@@ -11,14 +11,16 @@
 // quota, politique). Toute erreur dégrade en « rien de mémorisé » — le test marche, seule la
 // commodité saute.
 
+import { PLACEMENT_DRAFT_PREFIX, PLACEMENT_MEMORY_KEY } from "@/shared/lib/account-memory";
 import {
   PLACEMENT_MEMORY_MAX,
   PLACEMENT_MEMORY_TTL_MS,
   type PlacementBand,
 } from "@/shared/constants/placement";
 
-export const PLACEMENT_MEMORY_KEY = "na9ra.placement.v1";
-const DRAFT_KEY_PREFIX = "na9ra.placement.draft.";
+// Les clés vivent dans `account-memory.ts` : la déconnexion les oublie, elle doit lire les mêmes.
+export { PLACEMENT_MEMORY_KEY };
+const DRAFT_KEY_PREFIX = PLACEMENT_DRAFT_PREFIX;
 
 /** Un test retenu : de quoi le rouvrir, le rattacher, et dire « ton dernier résultat ». */
 export type RememberedPlacement = {

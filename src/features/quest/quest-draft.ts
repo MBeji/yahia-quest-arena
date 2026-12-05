@@ -10,9 +10,11 @@
 // l'affaire de `outbox.ts`, la file qui garde la soumission finale jusqu'à ce
 // qu'elle passe. Les deux étages sont séparés parce qu'ils protègent deux choses
 // différentes — la partie en cours, et la partie terminée.
+import { QUEST_DRAFT_PREFIX } from "@/shared/lib/account-memory";
 import { logger } from "@/shared/lib/logger";
 
-const PREFIX = "nn:quest-draft:v1:";
+// La clé vit dans `account-memory.ts` : la déconnexion oublie les brouillons, elle lit la même.
+const PREFIX = QUEST_DRAFT_PREFIX;
 
 /**
  * Au-delà, un brouillon ne décrit plus une partie que l'élève a en tête. Le

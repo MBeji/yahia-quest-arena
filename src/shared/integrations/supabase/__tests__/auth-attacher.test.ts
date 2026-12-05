@@ -287,6 +287,46 @@ describe("attachSupabaseAuth — jeton refusé par le serveur", () => {
     expect(next).toHaveBeenCalledWith({ headers: { Authorization: "Bearer token-neuf" } });
   });
 
+  it("des reprises PARALLÈLES qui reposent l'ancien jeton ne forcent pas un second jeton neuf", async () => {
+    // Ce que la spec e2e a attrapé : pendant que le rafraîchissement forcé court, les autres
+    // reprises lisent encore l'ancien jeton, le reposent, et sont refusées APRÈS la guérison.
+    let stored = "périmé";
+    mockGetSession.mockImplementation(() =>
+      Promise.resolve({ data: { session: { access_token: stored } } }),
+    );
+    let finishRefresh: () => void = () => {};
+    mockRefreshSession.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          finishRefresh = () => {
+            stored = "token-neuf";
+            resolve({ data: { session: { access_token: stored } }, error: null });
+          };
+        }),
+    );
+    const refused = () => vi.fn().mockRejectedValue(new Error("Unauthorized: Invalid token"));
+    await expect(callMiddleware({ next: refused() } as never)).rejects.toThrow();
+
+    // Reprise n° 1 : force le rafraîchissement, encore en vol.
+    const healed = vi.fn().mockResolvedValue("ok");
+    const first = callMiddleware({ next: healed } as never);
+    // Reprise n° 2, en parallèle : `getSession()` rend encore l'ancien jeton.
+    const stale = refused();
+    const second = callMiddleware({ next: stale } as never).catch((error: unknown) => error);
+    await vi.waitFor(() => expect(stale).toHaveBeenCalled());
+    // Elle est refusée AVANT que le rafraîchissement ne revienne.
+    expect(await second).toBeInstanceOf(Error);
+    finishRefresh();
+    await first;
+    expect(stale).toHaveBeenCalledWith({ headers: { Authorization: "Bearer périmé" } });
+
+    const next = vi.fn().mockResolvedValue("ok");
+    await callMiddleware({ next } as never);
+
+    expect(mockRefreshSession).toHaveBeenCalledTimes(1);
+    expect(next).toHaveBeenCalledWith({ headers: { Authorization: "Bearer token-neuf" } });
+  });
+
   it("un échec ORDINAIRE n'arme rien — sinon chaque panne réseau paierait un refresh", async () => {
     mockGetSession.mockResolvedValue({ data: { session: { access_token: "bon" } } });
 

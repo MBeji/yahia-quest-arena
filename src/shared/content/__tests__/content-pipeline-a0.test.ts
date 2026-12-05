@@ -10,6 +10,7 @@ import {
   buildMisconceptionRegistryMigrationSql,
 } from "../sql-builder.ts";
 import { ContentValidationError, loadMisconceptionRegistry } from "../loader.ts";
+import { heavyLockStatements } from "./sql-lock-scan";
 
 // Adaptive-engine A0.3 (étude 04): the server-only misconception tagging path —
 // the zod field + the registry + sql-builder routing (tags → distractor_tags,
@@ -231,6 +232,8 @@ describe("buildMisconceptionRegistryMigrationSql", () => {
   it("écrit les trois langues de chaque tag", () => {
     const sql = buildMisconceptionRegistryMigrationSql(registry);
     expect(sql).toContain("INSERT INTO public.misconceptions");
+    // Appliqué en plein trafic : écritures de lignes seulement (panne du 2026-12-02).
+    expect(heavyLockStatements(sql)).toEqual([]);
     expect(sql).toContain("Tu additionnes les dénominateurs");
     expect(sql).toContain("You add the denominators");
     expect(sql).toContain("تجمع المقامات");

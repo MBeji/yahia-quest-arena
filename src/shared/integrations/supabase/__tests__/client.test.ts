@@ -79,7 +79,7 @@ describe("shared supabase client", () => {
   });
 
   // Stabilisation 2026-12 (S1) — 103 « Invalid token » en 30 jours, d'un poste dont l'horloge
-  // retarde d'une heure. Le client DOIT passer par `withAuthResponseCare` : sans ce branchement,
+  // retarde d'une heure. Le client DOIT passer par `fetchWithAuthCare` : sans ce branchement,
   // `auth-fetch.ts` est juste et ne sert à rien.
   it("recale l'expiration des sessions sur l'horloge de l'appareil", async () => {
     vi.stubEnv("VITE_SUPABASE_URL", "https://example.supabase.co");

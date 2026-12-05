@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { withAuthResponseCare } from "@/shared/integrations/supabase/auth-fetch";
+import { careForAuthResponse } from "@/shared/integrations/supabase/auth-fetch";
 import {
   resetSessionEndForTests,
   sessionEndedByServer,
@@ -31,6 +31,19 @@ function json(body: unknown, init: ResponseInit = {}): Response {
 
 function answering(status: number): typeof fetch {
   return vi.fn().mockResolvedValue(new Response("{}", { status }));
+}
+
+/**
+ * Le `fetch` du client tel que `client.ts` le compose : seules les adresses du service Auth passent
+ * par le soin. Le branchement réel (chargement à la demande compris) est épinglé par
+ * `client.test.ts` ; ici on teste le soin lui-même sur toutes ses entrées.
+ */
+function withAuthResponseCare(base: typeof fetch): typeof fetch {
+  return async (input, init) => {
+    const response = await base(input, init);
+    const href = (input as Request).url ?? String(input);
+    return href.includes("/auth/v1/") ? careForAuthResponse(response, href) : response;
+  };
 }
 
 beforeEach(() => {

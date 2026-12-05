@@ -45,7 +45,11 @@ vi.mock("@tanstack/react-router", () => ({
     select([{ pathname: "/" }, { pathname: renderedPathname ?? currentLocation.pathname }]),
 }));
 
-vi.mock("@tanstack/react-query", () => ({ useQuery: () => ({ data: undefined }) }));
+const resetQueries = vi.fn(() => Promise.resolve());
+vi.mock("@tanstack/react-query", () => ({
+  useQuery: () => ({ data: undefined }),
+  useQueryClient: () => ({ resetQueries }),
+}));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 
 vi.mock("@/features/auth", () => ({
@@ -127,6 +131,7 @@ beforeEach(() => {
   deliberateSignOut = false;
   window.localStorage.clear();
   resetSessionEndForTests();
+  resetQueries.mockClear();
 });
 
 describe("coquille connectée — le mur de connexion", () => {
@@ -229,6 +234,27 @@ describe("coquille connectée — la session terminée par le serveur (stabilisa
       search: { mode: "login" },
       replace: true,
     });
+  });
+
+  it("ce que le compte avait servi est oublié, APRÈS le départ (poste partagé)", async () => {
+    authState = { user: { id: "u1" }, loading: false };
+    const view = await renderShell();
+    expect(resetQueries).not.toHaveBeenCalled();
+
+    authState = { user: null, loading: false };
+    view.rerender(React.createElement(captured as React.ComponentType));
+
+    await vi.waitFor(() => expect(resetQueries).toHaveBeenCalledTimes(1));
+    expect(navigate.mock.invocationCallOrder[0]).toBeLessThan(
+      resetQueries.mock.invocationCallOrder[0]!,
+    );
+  });
+
+  it("un visiteur qui n'a jamais eu de session n'a rien à faire oublier", async () => {
+    authState = { user: null, loading: false };
+    await renderShell();
+    await Promise.resolve();
+    expect(resetQueries).not.toHaveBeenCalled();
   });
 
   it("à l'ouverture de la page : la raison « expirée » est posée aussi", async () => {

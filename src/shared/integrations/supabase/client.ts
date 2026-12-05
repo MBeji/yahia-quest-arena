@@ -9,8 +9,31 @@
 // loader cannot fetch authenticated data: the server has no token. See finding
 // C1-fe in docs/performance-audit.md before proposing SSR prefetching.
 import { createClient } from "@supabase/supabase-js";
-import { withAuthResponseCare } from "./auth-fetch";
 import type { Database } from "./types";
+
+/**
+ * Le `fetch` du client : les réponses du service Auth passent par `auth-fetch.ts`.
+ *
+ * L'expiration d'une session se compte sur l'horloge de L'APPAREIL (un poste en retard d'une heure
+ * envoyait, une heure durant, un jeton déjà mort — 103 « Invalid token », stabilisation 2026-12),
+ * et un rafraîchissement refusé est retenu pour la garde de l'espace connecté.
+ *
+ * Le soin est chargé À LA DEMANDE, et seulement pour un appel au service Auth : ce fichier-ci est
+ * dans le bundle d'entrée de chaque page. Si le module ne vient pas (réseau coupé au mauvais
+ * moment), la réponse d'origine est rendue telle quelle — le comportement d'avant, jamais pire.
+ *
+ * `fetch` est lu à l'appel, pas à la création : un `fetch` remplacé plus tard reste celui qui sert.
+ */
+async function fetchWithAuthCare(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const response = await fetch(input, init);
+  const href = (input as Request).url ?? String(input);
+  return href.includes("/auth/v1/")
+    ? import("./auth-fetch").then(
+        (care) => care.careForAuthResponse(response, href),
+        () => response,
+      )
+    : response;
+}
 
 function createSupabaseClient() {
   // Use import.meta.env for client-side (Vite build-time replacement)
@@ -30,12 +53,7 @@ function createSupabaseClient() {
   }
 
   return createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-    // Les réponses du service Auth passent par `auth-fetch.ts` : l'expiration d'une session se
-    // compte sur l'horloge de L'APPAREIL (un poste en retard d'une heure envoyait, une heure
-    // durant, un jeton déjà mort), et un rafraîchissement refusé est retenu pour la garde.
-    // La fonction fléchée lit `fetch` à l'appel, pas à la création : un `fetch` remplacé plus tard
-    // (tests, service worker) reste celui qui sert.
-    global: { fetch: withAuthResponseCare((input, init) => fetch(input, init)) },
+    global: { fetch: fetchWithAuthCare },
     auth: {
       // Pas d'option `storage` : la bibliothèque prend `localStorage` quand il est joignable et
       // inscriptible, et la mémoire de l'onglet sinon. Lui passer le global `localStorage` lisait
