@@ -348,6 +348,17 @@ describe("coquille connectée — le bouton Retour n'est pas piégé (audit du 2
     });
   });
 
+  it("ne relance pas l'accueil pendant que la navigation vers lui est en vol (boucle S4, 2026-12-02)", async () => {
+    // L'adresse est déjà /onboarding?redirect=/parcours, l'écran rendu encore /parcours : relancer
+    // ici imbriquait `redirect` d'un cran à chaque tour, jusqu'au « Maximum update depth exceeded ».
+    needsOnboarding = true;
+    currentLocation = { pathname: "/onboarding", searchStr: "?redirect=%2Fparcours" };
+    renderedPathname = "/parcours";
+    authState = { user: { id: "u1" }, loading: false };
+    await renderShell();
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
   it("l'élève et l'admin gardent le Hall", async () => {
     for (const role of ["student", "admin"]) {
       navigate.mockReset();

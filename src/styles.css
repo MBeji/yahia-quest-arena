@@ -444,7 +444,9 @@ html.reference {
   --rarity-common: oklch(0.55 0.02 250);
   --rarity-rare: oklch(0.52 0.14 240);
   --rarity-epic: oklch(0.48 0.2 300);
-  --rarity-legendary: oklch(0.58 0.13 75);
+  --rarity-legendary: oklch(
+    0.54 0.13 75
+  ); /* 0.58 → 0.54 : 4,4:1 en 12 px, sous AA (S4, 2026-12-02) */
   --media-scrim: oklch(0 0 0);
   --ink-on-media: oklch(1 0 0);
 

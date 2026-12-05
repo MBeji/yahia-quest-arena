@@ -160,6 +160,12 @@ function AuthenticatedLayout() {
   // /parent-report (their whole feature set is unreachable).
   useEffect(() => {
     if (!user || !meLoaded) return;
+    // Une navigation est en vol (l'adresse a déjà bougé, l'écran rendu pas encore) : on attend
+    // qu'elle aboutisse. Sans cela, l'écran encore rendu (/parcours) et la requête de l'adresse
+    // visée (`?redirect=/parcours`) relançaient la garde à chaque tour, chaque fois avec un
+    // `redirect` imbriqué d'un cran de plus — boucle infinie (« Maximum update depth exceeded »)
+    // pour tout élève sans parcours hors du Hall (stabilisation S4, 2026-12-02).
+    if (location.pathname.replace(/(.)\/$/, "$1") !== guardPath) return;
     if (
       shouldRedirectToOnboarding({
         hasProfile,
@@ -188,6 +194,7 @@ function AuthenticatedLayout() {
     userRole,
     currentParcoursId,
     guardPath,
+    location.pathname,
     location.searchStr,
     navigate,
   ]);
