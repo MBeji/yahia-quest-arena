@@ -141,14 +141,16 @@ jobs:
 
       - name: SONDE TEMPORAIRE (R1b) — rétention des journaux du cron push
         run: |
-          set -uo pipefail
+          set -u
           V="npx -y vercel@68.6.0 --token $VERCEL_TOKEN --scope $VERCEL_ORG_ID"
-          for src in "requests -q requestPath:/api/cron/notify" "function-invocations -q requestPath:/api/cron/notify" "runtime -q \"Push cron\""; do
-            for since in 1h 6h 12h 24h; do
+          for src in requests function-invocations; do
+            for since in 3h 9h 12h 23h; do
               echo "=== $src since $since"
-              eval "$V logs $src --project $VERCEL_PROJECT_ID --since $since --json -n 5" 2>&1 \
-                | jq -c 'del(.message?) | {type, timestamp, requestPath, httpStatus, statusCode, status, level, error, summary, count, durationMs} | with_entries(select(.value != null))' 2>/dev/null | head -8
+              $V logs $src -q 'requestPath:"/api/cron/notify"' --project "$VERCEL_PROJECT_ID" --since $since --json -n 3 > out.txt 2> err.txt
+              echo "exit=$?"
+              jq -c 'with_entries(select(.key | test("ip|Ip|IP|agent|Agent|header|Header|query") | not))' out.txt 2>/dev/null | cut -c1-600 | head -4
+              head -c 600 err.txt; echo
             done
           done
-          echo "=== brut (1 ligne, champs seulement)"
-          $V logs requests -q requestPath:/api/cron/notify --project $VERCEL_PROJECT_ID --since 24h --json -n 1 2>&1 | head -3 | jq -c 'keys? // .' 2>/dev/null || true
+          echo "=== runtime 'Push cron' since 23h"
+          $V logs -q '"Push cron"' --project "$VERCEL_PROJECT_ID" --since 23h --json -n 3 2>&1 | cut -c1-400 | head -5
