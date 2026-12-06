@@ -2,6 +2,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   errorMessage,
+  failRateLimited,
   failWithClientError,
   isRateLimitedError,
   RATE_LIMITED_FR,
@@ -61,6 +62,19 @@ describe("failWithClientError", () => {
     expect(mockLoggerError).toHaveBeenCalledWith("getDashboard.profile", {
       error: "relation does not exist",
     });
+  });
+});
+
+describe("failRateLimited", () => {
+  beforeEach(() => {
+    mockLoggerError.mockClear();
+    mockLoggerWarn.mockClear();
+  });
+
+  it("throws the stable code the client translates, logged as a warning only", () => {
+    expect(() => failRateLimited("quest.checkAnswersPublic")).toThrow("RATE_LIMITED");
+    expect(mockLoggerWarn).toHaveBeenCalledWith("quest.checkAnswersPublic: rate limited");
+    expect(mockLoggerError).not.toHaveBeenCalled();
   });
 });
 

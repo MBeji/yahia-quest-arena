@@ -74,6 +74,12 @@ export const LOCK_TIMEOUT = "10s";
  * pgx (la CLI Supabase, `db push`) comme par libpq. Prouvé le 2026-12-06 sur un Postgres local
  * avec la CLI de la prod (2.109.1) : verrou tenu par une autre session → `db push` échoue en
  * ~10 s sur « canceling statement due to lock timeout » au lieu d'attendre. Pure, testée.
+ *
+ * ⚠️ Le pooler de Supabase (Supavisor), par lequel passe l'URL de la prod, NE transmet PAS ce
+ * paramètre de démarrage (premier vrai run du pré-vol, 2026-12-06 : `lock_timeout = 0`). En
+ * prod, le plafond vient du défaut du rôle de connexion, posé par `db-migrate-prod.yml`
+ * (« Plafond de verrou — défaut du rôle de migration ») et vérifié par son pré-vol. L'option
+ * reste ici : elle vaut pour une connexion directe et ne coûte rien à travers le pooler.
  */
 export function withLockTimeout(url, timeout = LOCK_TIMEOUT) {
   const option = `options=${encodeURIComponent(`-c lock_timeout=${timeout}`)}`;
