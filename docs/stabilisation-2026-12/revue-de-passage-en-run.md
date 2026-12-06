@@ -142,7 +142,7 @@ Légende : **tenu** · **partiel** · **non tenu**.
 - **pgTAP hors des checks requis du ruleset** — **décidé par cette clôture** : le 2026-12-06,
   l'auto-merge a fusionné trois PR avec la suite rouge (#1416, #1422, #1424, réparées par
   #1426). Le ruleset n'étant pas à portée d'une session, la suite **bloque désormais l'auto-merge**
-  des PR qui touchent `supabase/migrations` ou `supabase/tests` côté workflows (#1430 : `auto-pr`
+  des PR qui touchent `supabase/migrations` ou `supabase/tests` côté workflows (#1431 : `auto-pr`
   et `automerge` ne les arment plus, `db-tests.yml` les arme seulement sur une suite verte). Reste
   accepté : le ruleset lui-même ne l'exige pas ; une fusion manuelle passerait outre.
 - **Budgets serrés** : chunk `index` et `/programme` à leur plafond ; tout module partagé de plus
