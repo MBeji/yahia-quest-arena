@@ -81,9 +81,10 @@ SELECT lives_ok(
 );
 
 -- Un anonyme qui pose l'en-tête lui-même : compté au palier source, pas au visiteur.
+-- (Pour le limiteur, « anonyme » = aucun jeton ; le RÔLE anon n'exécute plus check_answers
+-- depuis 20261206170000, l'appel se fait donc sans jeton sous le rôle du test.)
 RESET ROLE;
 DELETE FROM public.rate_limit_events;
-SET LOCAL ROLE anon;
 SET LOCAL "request.jwt.claims" = '';
 SET LOCAL "request.headers" = '{"x-nn-visitor-ip":"203.0.113.99","cf-connecting-ip":"198.51.100.5"}';
 SELECT is(pg_temp.check_once(), 1, 'un anonyme qui forge l''en-tête est corrigé...');

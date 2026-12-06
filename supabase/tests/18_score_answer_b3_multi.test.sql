@@ -100,7 +100,11 @@ SELECT is(
   'answer_key_display: multi serializes as the SORTED id CSV (choice wire format)'
 );
 
-SET LOCAL ROLE anon;
+-- The visitor, as our server serves them since 20261206170000 (service key + visitor
+-- IP ; the anon ROLE no longer executes check_answers — pgTAP 121).
+SET LOCAL ROLE service_role;
+SET LOCAL "request.jwt.claims" = '{"role":"service_role"}';
+SET LOCAL "request.headers" = '{"x-nn-visitor-ip":"203.0.113.1"}';
 SELECT is(
   (SELECT c.is_correct FROM public.check_answers(
      'a3200000-0000-0000-0000-000000000001',
