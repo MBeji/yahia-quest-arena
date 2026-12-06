@@ -233,29 +233,6 @@ describe("gamification.quest — « n'existe pas » n'est pas « lecture en éch
     expect(isNotFound(thrown)).toBe(false);
     expect((thrown as Error).message).toBe("Impossible de charger la leçon.");
   });
-
-  async function callCheckSubjectExists(): Promise<boolean> {
-    const { checkSubjectExists } = await import("@/features/quest/quest.lesson.server");
-    return (checkSubjectExists as unknown as (d: unknown) => Promise<boolean>)({
-      subjectId: "math-6eme",
-    });
-  }
-
-  it("checkSubjectExists : une ligne → true ; aucune → false ; une seule colonne lue", async () => {
-    const found = mockQuery({ id: "math-6eme" });
-    mockFrom.mockImplementation(() => found);
-    await expect(callCheckSubjectExists()).resolves.toBe(true);
-    expect(mockFrom).toHaveBeenCalledWith("subjects");
-    expect(found.select).toHaveBeenCalledWith("id");
-
-    mockFrom.mockImplementation(() => mockQuery(null));
-    await expect(callCheckSubjectExists()).resolves.toBe(false);
-  });
-
-  it("checkSubjectExists : lecture en échec → lève, ne dit jamais « absente »", async () => {
-    mockFrom.mockImplementation(() => mockQuery(null, { message: "timeout" }));
-    await expect(callCheckSubjectExists()).rejects.toThrow("Impossible de charger la matière.");
-  });
 });
 
 describe("gamification.quest — le niveau d'une matière, lisible sans compte", () => {

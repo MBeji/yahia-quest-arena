@@ -817,6 +817,44 @@ describe("parent-report — getStudentReportByCode", () => {
       }),
     ).rejects.toThrow("REPORT_CODE_ERROR:not_student");
   });
+
+  // S4b (relevé de prod du 2026-12-02) : un code faux est une erreur de SAISIE, que
+  // l'écran explique déjà — il ne doit pas nourrir l'alerte d'erreurs serveur.
+  it("an invalid alliance code is an expected input error: logged as info, never as error", async () => {
+    mockRpc.mockResolvedValue({
+      data: null,
+      error: { message: "Invalid student alliance code." },
+    });
+
+    const { getStudentReportByCode } =
+      await import("@/features/parent-report/parent-report.server");
+    const { logger } = await import("@/shared/lib/logger");
+    await expect(
+      (getStudentReportByCode as unknown as (d: unknown) => Promise<unknown>)({
+        studentCode: "AABB-CCDD-1122-3344-5566-7788-9900-1122",
+      }),
+    ).rejects.toThrow("REPORT_CODE_ERROR:invalid_code");
+    expect(logger.error).not.toHaveBeenCalled();
+    expect(logger.info).toHaveBeenCalledWith("parentReport.getStudentReportByCode: refused", {
+      code: "invalid_code",
+    });
+  });
+
+  it("an unrecognised RPC failure stays an error, with its real reason", async () => {
+    mockRpc.mockResolvedValue({ data: null, error: { message: "canceling statement" } });
+
+    const { getStudentReportByCode } =
+      await import("@/features/parent-report/parent-report.server");
+    const { logger } = await import("@/shared/lib/logger");
+    await expect(
+      (getStudentReportByCode as unknown as (d: unknown) => Promise<unknown>)({
+        studentCode: "AABB-CCDD-1122-3344-5566-7788-9900-1122",
+      }),
+    ).rejects.toThrow("REPORT_CODE_ERROR:generic");
+    expect(logger.error).toHaveBeenCalledWith("parentReport.getStudentReportByCode: RPC failed", {
+      error: "canceling statement",
+    });
+  });
 });
 
 // =============================================================================

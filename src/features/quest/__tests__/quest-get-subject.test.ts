@@ -172,6 +172,33 @@ describe("gamification.quest — getSubject", () => {
     }
   });
 
+  // Prod, 2026-11-12 → 2026-12-02 : 24 « quest.getSubject — Cannot coerce the result to
+  // a single JSON object » en `error`. Chaque fois une adresse `/matiere/<id inconnu>` :
+  // `.single()` transformait « aucune ligne » en erreur. Le mock reproduit PostgREST —
+  // `.single()` lève PGRST116 sur zéro ligne, `.maybeSingle()` rend `null`.
+  it("matière absente : notFound(), rien en `error`", async () => {
+    mockFrom.mockImplementation((table: string) => {
+      if (table !== "subjects") return mockQuery([]);
+      const chain = mockQuery(null);
+      chain.single = vi.fn().mockReturnValue({
+        data: null,
+        error: { code: "PGRST116", message: "Cannot coerce the result to a single JSON object" },
+      });
+      return chain;
+    });
+    mockRpc.mockReturnValue({ data: null, error: null });
+
+    const { getSubject } = await import("@/features/quest");
+    const { isNotFound } = await import("@tanstack/react-router");
+    const outcome = await (getSubject as unknown as (d: unknown) => Promise<unknown>)({
+      subjectId: "math-9eme",
+    }).catch((e: unknown) => e);
+
+    expect(isNotFound(outcome)).toBe(true);
+    const { logger } = await import("@/shared/lib/logger");
+    expect(logger.error).not.toHaveBeenCalled();
+  });
+
   it("throws on subject fetch error", async () => {
     mockFrom.mockImplementation((table: string) => {
       if (table === "subjects") return mockQuery(null, { message: "Not found" });
