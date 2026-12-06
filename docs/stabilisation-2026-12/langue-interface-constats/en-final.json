@@ -1,0 +1,1874 @@
+[
+  {
+    "key": "app:public.landing.heroTitle",
+    "lang": "en",
+    "current": "Every lesson of the Tunisian school. From Year 1 to the Bac.",
+    "proposed": "Every lesson in the Tunisian school curriculum. From Year 1 to the Bac.",
+    "class": "calque",
+    "sev": "P0",
+    "why": "\"of the Tunisian school\" is a calque of « de l'école tunisienne »; in English \"the Tunisia"
+  },
+  {
+    "key": "app:public.landing.heroSubtitle",
+    "lang": "en",
+    "current": "Lessons, summaries and corrected exercises in open access — free, for the whole family.",
+    "proposed": "Lessons, summaries and exercises with answers, open to everyone — free, for the whole family.",
+    "class": "calque",
+    "sev": "P0",
+    "why": "\"corrected exercises\" (exercices corrigés) and \"in open access\" (en accès libre) are galli"
+  },
+  {
+    "key": "app:public.landing.familleFeatPrint",
+    "lang": "en",
+    "current": "A printable report, like a school bulletin to keep",
+    "proposed": "A printable report, like a report card to keep",
+    "class": "contresens",
+    "sev": "P0",
+    "why": "amendée — Faux ami: a \"bulletin\" is a news bulletin; « bulletin (scolaire) » = report card / school "
+  },
+  {
+    "key": "app:public.landing.proofExercisesTitle",
+    "lang": "en",
+    "current": "Corrected exercises",
+    "proposed": "Exercises with answers",
+    "class": "calque",
+    "sev": "P0",
+    "why": "\"Corrected exercises\" = calque of « exercices corrigés »."
+  },
+  {
+    "key": "app:public.landing.proofStatExercises",
+    "lang": "en",
+    "current": "corrected missions",
+    "proposed": "missions with answers",
+    "class": "calque",
+    "sev": "P0",
+    "why": "Same calque (« missions corrigées »)."
+  },
+  {
+    "key": "app:public.landing.familleFeatTrack",
+    "lang": "en",
+    "current": "Study time, scores and diligence, in real time",
+    "proposed": "Study time, scores and consistency, in real time",
+    "class": "calque",
+    "sev": "P1",
+    "why": "amendée — « assiduité » here = how regularly the child works; \"diligence\" is a formal near-faux-ami "
+  },
+  {
+    "key": "app:public.footer.tagline",
+    "lang": "en",
+    "current": "100% free · all of Tunisian school",
+    "proposed": "100% free · the whole Tunisian school curriculum",
+    "class": "calque",
+    "sev": "P1",
+    "why": "\"all of Tunisian school\" is not idiomatic English (calque of « toute l'école tunisienne »)"
+  },
+  {
+    "key": "app:public.catalogue.programmeTitle",
+    "lang": "en",
+    "current": "All of Tunisian school",
+    "proposed": "The whole Tunisian school curriculum",
+    "class": "calque",
+    "sev": "P1",
+    "why": "Same calque as public.footer.tagline."
+  },
+  {
+    "key": "app:public.catalogue.programmeDesc",
+    "lang": "en",
+    "current": "From the first year of primary to the Baccalaureate, in three cycles — each leading to its national exam. Lessons, summaries and exercises in open access, no account.",
+    "proposed": "From the first year of primary to the Baccalaureate, in three cycles — each leading to its national exam. Lessons, summaries and exercises open to everyone, no account needed.",
+    "class": "calque",
+    "sev": "P1",
+    "why": "\"in open access\" = calque of « en accès libre »; public.catalogue.lyceeYearDesc already sa"
+  },
+  {
+    "key": "app:public.header.parentTracking",
+    "lang": "en",
+    "current": "Parent tracking",
+    "proposed": "Parent report",
+    "class": "terminologie",
+    "sev": "P1",
+    "why": "« suivi » is rendered \"tracking\" here, \"Report\" in app:layout.parentReport, \"progress\" in "
+  },
+  {
+    "key": "app:public.landing.personaParentCta",
+    "lang": "en",
+    "current": "Open the tracking",
+    "proposed": "Open the report",
+    "class": "calque",
+    "sev": "P1",
+    "why": "\"Open the tracking\" is not English; same concept is \"Open the parent report\" in app:public"
+  },
+  {
+    "key": "app:public.reader.videoReviewTitle",
+    "lang": "en",
+    "current": "Review the notion on video",
+    "proposed": "Review the concept on video",
+    "class": "calque",
+    "sev": "P1",
+    "why": "\"notion\" is a gallicism for « notion » (= concept, idea)."
+  },
+  {
+    "key": "app:quest.feedbackMsg",
+    "lang": "en",
+    "current": "Pick your answer — you can change it — then tap Validate.",
+    "proposed": "Pick your answer — you can change it — then tap Check.",
+    "class": "calque",
+    "sev": "P1",
+    "why": "\"Validate\" is a calque of « Valider »; English quiz UIs say \"Check\". The same action is \"S"
+  },
+  {
+    "key": "app:quest.nextQuestion",
+    "lang": "en",
+    "current": "Validate",
+    "proposed": "Check",
+    "class": "calque",
+    "sev": "P1",
+    "why": "Calque of « Valider »; must match app:quest.feedbackMsg and app:ai.forgeValidate."
+  },
+  {
+    "key": "app:dungeon.validate",
+    "lang": "en",
+    "current": "⚔️ Validate",
+    "proposed": "⚔️ Check",
+    "class": "calque",
+    "sev": "P1",
+    "why": "Calque of « Valider »; four different labels for one action (Validate / Submit / Check / C"
+  },
+  {
+    "key": "app:dungeon.failedValidateAnswer",
+    "lang": "en",
+    "current": "Failed to validate the answer",
+    "proposed": "Couldn't check the answer",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"validate the answer\" = calque; also aligns with the \"Couldn't…\" error pattern used elsewh"
+  },
+  {
+    "key": "app:quest.recallUnlockedBody",
+    "lang": "en",
+    "current": "Replay this mission without the options — type your answers, XP ×1.5 at stake.",
+    "proposed": "Replay this mission without the options — type your answers and earn XP ×1.5.",
+    "class": "contresens",
+    "sev": "P1",
+    "why": "« à la clé » = as a reward; \"at stake\" means something you may lose."
+  },
+  {
+    "key": "app:onboarding.parcoursTitleConcours",
+    "lang": "en",
+    "current": "Which class are you preparing this year?",
+    "proposed": "Which class are you in this year?",
+    "class": "calque",
+    "sev": "P1",
+    "why": "amendée — \"Which class are you preparing\" is a calque of « préparer une classe »; not English."
+  },
+  {
+    "key": "app:onboarding.concoursDesc",
+    "lang": "en",
+    "current": "Find your class, from 1st year of basic education to the Baccalauréat.",
+    "proposed": "Find your class, from Year 1 to the Baccalaureate.",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French spelling « Baccalauréat » left in English (Baccalaureate in app:lycee.yearBac, app:"
+  },
+  {
+    "key": "app:dashboard.noQuestTarget",
+    "lang": "en",
+    "current": "No quest target available yet. Complete one subject quest first.",
+    "proposed": "No quest available yet. Complete a subject quest first.",
+    "class": "calque",
+    "sev": "P1",
+    "why": "\"quest target\" is leaked developer wording (key name); FR says « Aucune quête disponible »"
+  },
+  {
+    "key": "app:subscription.premiumDesc",
+    "lang": "en",
+    "current": "Premium access is unlocked per Concours parcours, granted by the administrator (no monthly subscription). Contact them to unlock your parcours.",
+    "proposed": "Access is unlocked per exam track, granted by the administrator. Contact them to unlock your track.",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:subscription.contactTitle",
+    "lang": "en",
+    "current": "To unlock a parcours, contact the administrator",
+    "proposed": "To unlock a track, contact the administrator",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:subscription.colParcours",
+    "lang": "en",
+    "current": "Parcours",
+    "proposed": "Track",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:subscription.adminTitle",
+    "lang": "en",
+    "current": "Parcours access management",
+    "proposed": "Track access management",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:subscription.adminDesc",
+    "lang": "en",
+    "current": "Grant or revoke premium access per parcours.",
+    "proposed": "Grant or revoke access track by track.",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:subscription.grantTitle",
+    "lang": "en",
+    "current": "Grant parcours access",
+    "proposed": "Grant track access",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:subscription.grantParcours",
+    "lang": "en",
+    "current": "Parcours",
+    "proposed": "Track",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:subscription.granted",
+    "lang": "en",
+    "current": "Parcours access granted.",
+    "proposed": "Track access granted.",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:subscription.revoked",
+    "lang": "en",
+    "current": "Parcours access revoked.",
+    "proposed": "Track access revoked.",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:subscription.entitlementsEmpty",
+    "lang": "en",
+    "current": "No parcours access yet.",
+    "proposed": "No track access yet.",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:subscription.updateError",
+    "lang": "en",
+    "current": "Failed to update parcours access.",
+    "proposed": "Failed to update track access.",
+    "class": "mauvaise-langue",
+    "sev": "P1",
+    "why": "French word « parcours » left untranslated (lexicon: track). Dormant/internal surface (sub"
+  },
+  {
+    "key": "app:public.catalogue.themeDescEducationIslamique",
+    "lang": "en",
+    "current": "Maliki fiqh from Kairouan's « Risâla » — worship, values, everyday life.",
+    "proposed": "Maliki fiqh from Kairouan's “Risâla” — worship, values, everyday life.",
+    "class": "ponctuation",
+    "sev": "P1",
+    "why": "French guillemets « » in English text; the catalogue uses “ ” elsewhere (auth.errorAccount"
+  },
+  {
+    "key": "app:subscription.premiumTitle",
+    "lang": "en",
+    "current": "Premium Feature",
+    "proposed": "Restricted access",
+    "class": "payant",
+    "sev": "P1",
+    "why": "amendée — \"Premium\" is banned during the free phase. Dormant surface. Also Title Case."
+  },
+  {
+    "key": "app:layout.subscriptions",
+    "lang": "en",
+    "current": "Subscriptions",
+    "proposed": "Track access",
+    "class": "payant",
+    "sev": "P1",
+    "why": "Nav label \"Subscriptions\" (admin, internal) — banned word during the free phase; the page "
+  },
+  {
+    "key": "app:betaAccess.desc",
+    "lang": "en",
+    "current": "Try all premium features for free as a beta tester.",
+    "proposed": "Try all features for free as a beta tester.",
+    "class": "payant",
+    "sev": "P1",
+    "why": "\"premium\" banned in free phase. Dormant surface (betaAccess.*)."
+  },
+  {
+    "key": "app:betaAccess.approvedDesc",
+    "lang": "en",
+    "current": "Congratulations! Your free premium access is active.",
+    "proposed": "Congratulations! Your beta access is active.",
+    "class": "payant",
+    "sev": "P1",
+    "why": "\"premium\" banned in free phase. Dormant surface."
+  },
+  {
+    "key": "app:betaAccess.adminDesc",
+    "lang": "en",
+    "current": "Approve or reject free premium access requests.",
+    "proposed": "Approve or reject beta access requests.",
+    "class": "payant",
+    "sev": "P1",
+    "why": "\"premium\" banned in free phase. Internal/dormant surface."
+  },
+  {
+    "key": "app:betaAccess.approveOk",
+    "lang": "en",
+    "current": "Request approved — premium access granted.",
+    "proposed": "Request approved — access granted.",
+    "class": "payant",
+    "sev": "P1",
+    "why": "\"premium\" banned in free phase. Internal/dormant surface."
+  },
+  {
+    "key": "app:explorer.subtitle",
+    "lang": "en",
+    "current": "Follow the Tunisian school program or freely explore the Academy's paths.",
+    "proposed": "Follow the Tunisian school curriculum or freely explore the Academy's tracks.",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "amendée — US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, "
+  },
+  {
+    "key": "app:explorer.concoursTitle",
+    "lang": "en",
+    "current": "School program",
+    "proposed": "School programme",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, "
+  },
+  {
+    "key": "app:onboarding.concoursTitle",
+    "lang": "en",
+    "current": "Follow the school program",
+    "proposed": "Follow the school programme",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, "
+  },
+  {
+    "key": "app:parcoursInterest.adminTitle",
+    "lang": "en",
+    "current": "Program interest",
+    "proposed": "Programme interest",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, "
+  },
+  {
+    "key": "app:parcoursInterest.colProgram",
+    "lang": "en",
+    "current": "Program",
+    "proposed": "Programme",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, "
+  },
+  {
+    "key": "app:discover.heading",
+    "lang": "en",
+    "current": "Discover our programs",
+    "proposed": "Discover our programmes",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, "
+  },
+  {
+    "key": "app:discover.center",
+    "lang": "en",
+    "current": "Our programs",
+    "proposed": "Our programmes",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, "
+  },
+  {
+    "key": "app:discover.families.tunisien",
+    "lang": "en",
+    "current": "Tunisian school program",
+    "proposed": "Tunisian school curriculum",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "amendée — US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, "
+  },
+  {
+    "key": "app:discover.backToPrograms",
+    "lang": "en",
+    "current": "Back to programs",
+    "proposed": "Back to programmes",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "US \"program\"; the catalogue is mostly British (programme ×9, practise, revise, catalogue, "
+  },
+  {
+    "key": "app:discover.subtitle",
+    "lang": "en",
+    "current": "Pick your path: hover a program, then click to explore.",
+    "proposed": "Pick your track: hover over a programme, then click to explore.",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "amendée — US \"program\" + missing preposition (\"hover over\")."
+  },
+  {
+    "key": "app:discover.comingSoonDesc",
+    "lang": "en",
+    "current": "This program is under construction. Tell us if you're interested so we can prioritize it.",
+    "proposed": "This programme is under construction. Tell us if you're interested so we can prioritise it.",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "US \"program\"/\"prioritize\" in a British-majority catalogue."
+  },
+  {
+    "key": "app:dashboard.competencyTrainCta",
+    "lang": "en",
+    "current": "Practice",
+    "proposed": "Practise",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "Verb: UK \"practise\" (as in app:quest.reviewTrainCta \"Practise this\", same FR « S'entraîner"
+  },
+  {
+    "key": "app:public.landing.familleStep1",
+    "lang": "en",
+    "current": "Your child creates their student account and practices",
+    "proposed": "Your child creates their student account and practises",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "Verb spelled the US way; \"practise\" everywhere else."
+  },
+  {
+    "key": "app:discover.familyDesc.cerveau",
+    "lang": "en",
+    "current": "Logic, memory, mental math: train your brain every day.",
+    "proposed": "Logic, memory, mental arithmetic: train your brain every day.",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "US \"math\"; and the same theme says \"mental arithmetic\" in app:public.catalogue.themeDescMu"
+  },
+  {
+    "key": "app:quotes[6].author",
+    "lang": "en",
+    "current": "Math",
+    "proposed": "Maths",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "US \"Math\" in a British-majority catalogue."
+  },
+  {
+    "key": "app:dungeon.noMoreQuestions",
+    "lang": "en",
+    "current": "No more questions available in the dungeon. Finalizing your run…",
+    "proposed": "No more questions available in the dungeon. Finalising your run…",
+    "class": "orthographe",
+    "sev": "P3",
+    "why": "-ize spelling vs \"recognised\" (auth.allianceLinkFailed); pick one."
+  },
+  {
+    "key": "app:discover.familyDesc.tunisien",
+    "lang": "en",
+    "current": "The official Tunisian school curriculum, from 1st grade to the Baccalaureate.",
+    "proposed": "The official Tunisian school curriculum, from Year 1 to the Baccalaureate.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "\"1st grade\" (US) vs \"Year 1\" in public.cycles.* / public.landing.heroTitle."
+  },
+  {
+    "key": "app:public.catalogue.lyceeYearDesc",
+    "lang": "en",
+    "current": "The official sections of this secondary-school year. Lessons, summaries and exercises, free to access.",
+    "proposed": "The official sections of this high-school year. Lessons, summaries and exercises, free to access.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« lycée » is \"High school\" in app:cycles.secondaire and app:public.cycles.lycee."
+  },
+  {
+    "key": "app:public.titles.level",
+    "lang": "en",
+    "current": "Grade",
+    "proposed": "Class",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "amendée — School level is \"Grade\" here, \"Year N\" in public.cycles.*, \"class\" in onboarding.*, \"level"
+  },
+  {
+    "key": "app:explorer.heading",
+    "lang": "en",
+    "current": "Choose your path",
+    "proposed": "Choose your track",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.ni"
+  },
+  {
+    "key": "app:explorer.switching",
+    "lang": "en",
+    "current": "Switching path…",
+    "proposed": "Switching track…",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.ni"
+  },
+  {
+    "key": "app:explorer.switchError",
+    "lang": "en",
+    "current": "Couldn't switch path. Try again.",
+    "proposed": "Couldn't switch track. Try again.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.ni"
+  },
+  {
+    "key": "app:explorer.failedLoad",
+    "lang": "en",
+    "current": "Couldn't load the paths.",
+    "proposed": "Couldn't load the tracks.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.ni"
+  },
+  {
+    "key": "app:explorer.empty",
+    "lang": "en",
+    "current": "No path available right now.",
+    "proposed": "No track available right now.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.ni"
+  },
+  {
+    "key": "app:onboarding.saveError",
+    "lang": "en",
+    "current": "Couldn't save your path. Try again.",
+    "proposed": "Couldn't save your track. Try again.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« parcours » = \"track\" (lexicon; app:settings.parcoursChange \"Change track\", app:public.ni"
+  },
+  {
+    "key": "app:layout.ranking",
+    "lang": "en",
+    "current": "Ranking",
+    "proposed": "Leaderboard",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« Classement » = \"Leaderboard\" (lexicon, app:common.leaderboard, app:leaderboard.titleRest"
+  },
+  {
+    "key": "app:arena.subtitle",
+    "lang": "en",
+    "current": "Take on other heroes: timed runs, duels and the national ranking.",
+    "proposed": "Take on other heroes: timed runs, duels and the Academy's leaderboard.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "amendée — \"ranking\" vs lexicon \"leaderboard\"."
+  },
+  {
+    "key": "app:leaderboard.subtitleSubject",
+    "lang": "en",
+    "current": "XP ranking · {subject}",
+    "proposed": "XP leaderboard · {subject}",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "\"ranking\" vs lexicon \"leaderboard\"."
+  },
+  {
+    "key": "app:public.header.login",
+    "lang": "en",
+    "current": "Log in",
+    "proposed": "Sign in",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "\"Log in\" here, \"Sign in\" in app:common.signIn, app:auth.submitLogin, app:auth.forgotBack."
+  },
+  {
+    "key": "app:public.catalogue.programmeKicker",
+    "lang": "en",
+    "current": "Official programme",
+    "proposed": "Official curriculum",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« programme officiel » is \"Official programme\" here but \"The official curriculum\" in app:p"
+  },
+  {
+    "key": "app:tutor.digest.parentTitle",
+    "lang": "en",
+    "current": "This week's review",
+    "proposed": "This week's report",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« bilan » = \"report\" (app:dashboard.studyReportTitle \"My report\", app:public.landing.famil"
+  },
+  {
+    "key": "app:tutor.digest.notYet",
+    "lang": "en",
+    "current": "Your review lands on Sunday — everything you play this week will be in it.",
+    "proposed": "Your report lands on Sunday — everything you play this week will be in it.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« bilan » = \"report\" (app:dashboard.studyReportTitle \"My report\", app:public.landing.famil"
+  },
+  {
+    "key": "app:tutor.digest.parentNotYet",
+    "lang": "en",
+    "current": "This week's review is written on Sunday evening.",
+    "proposed": "This week's report is written on Sunday evening.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« bilan » = \"report\" (app:dashboard.studyReportTitle \"My report\", app:public.landing.famil"
+  },
+  {
+    "key": "app:tutor.digest.unavailable",
+    "lang": "en",
+    "current": "The review could not be shown this week. Your progress is safely recorded.",
+    "proposed": "The report could not be shown this week. Your progress is safely recorded.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« bilan » = \"report\" (app:dashboard.studyReportTitle \"My report\", app:public.landing.famil"
+  },
+  {
+    "key": "app:tutor.digest.notLinked",
+    "lang": "en",
+    "current": "The link to this student account is no longer active. Restore it to get reviews.",
+    "proposed": "The link to this student account is no longer active. Restore it to get reports.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« bilan » = \"report\" (app:dashboard.studyReportTitle \"My report\", app:public.landing.famil"
+  },
+  {
+    "key": "app:dashboard.weeklyRecapEmpty",
+    "lang": "en",
+    "current": "Your week is just starting — the first mission opens the recap.",
+    "proposed": "Your week is just starting — the first mission starts your report.",
+    "class": "terminologie",
+    "sev": "P3",
+    "why": "amendée — « bilan » rendered \"recap\" here, \"report\"/\"review\"/\"digest\" elsewhere."
+  },
+  {
+    "key": "app:quotes[4].text",
+    "lang": "en",
+    "current": "An S-Rank is just a Civilian who never gave up.",
+    "proposed": "An S-Rank Legend is just a Civil Candidate who never gave up.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "amendée — Hero class « Candidat Civil » is \"Civil Candidate\" in app:dashboard.heroClasses.candidat, "
+  },
+  {
+    "key": "app:settings.allianceHint",
+    "lang": "en",
+    "current": "Share this code with your parent to unlock mentor tracking.",
+    "proposed": "Share this code with your parent to turn on the parent report.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« suivi » → \"mentor tracking\" (4th rendering); and « activer » is \"turn on\", not \"unlock\" "
+  },
+  {
+    "key": "app:tutor.ask",
+    "lang": "en",
+    "current": "Ask the Prof",
+    "proposed": "Ask El Ostedh",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — \"Prof\" in English means a university professor; « le Prof » = the teacher. (The same chara"
+  },
+  {
+    "key": "app:ai.launcherLabel",
+    "lang": "en",
+    "current": "The Prof",
+    "proposed": "El Ostedh",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — \"Prof\" in English means a university professor; « le Prof » = the teacher. (The same chara"
+  },
+  {
+    "key": "app:ai.launcherTitle",
+    "lang": "en",
+    "current": "The Prof, your AI help",
+    "proposed": "El Ostedh, your AI help",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — \"Prof\" in English means a university professor; « le Prof » = the teacher. (The same chara"
+  },
+  {
+    "key": "app:ai.launcherChat",
+    "lang": "en",
+    "current": "Chat with the Prof",
+    "proposed": "Chat with El Ostedh",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — \"Prof\" in English means a university professor; « le Prof » = the teacher. (The same chara"
+  },
+  {
+    "key": "app:dashboard.backToSchool.body",
+    "lang": "en",
+    "current": "Still preparing {current}? Move up to {next} and your XP, badges and streak come with you — {current} stays there whenever you want to revise.",
+    "proposed": "Still in {current}? Move up to {next} and your XP, badges and streak come with you — {current} stays there whenever you want to revise.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"preparing {current}\" = calque of « préparer la {current} »."
+  },
+  {
+    "key": "app:dashboard.backToSchool.ctaSection",
+    "lang": "en",
+    "current": "Choose my {next} track",
+    "proposed": "Choose my {next} section",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« section » (lycée stream) is \"section\" in app:lycee.pickSection / app:lycee.sections; \"tr"
+  },
+  {
+    "key": "app:public.landing.languesSubtitle",
+    "lang": "en",
+    "current": "Two tracks aligned with international standards — to strengthen the language regardless of your school class, from beginner to advanced.",
+    "proposed": "Two tracks aligned with international standards — to strengthen the language whatever your school year, from beginner to advanced.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"your school class\" = calque of « ta classe »; app:ai.consentSent already says \"school yea"
+  },
+  {
+    "key": "app:public.niveau.soonNote",
+    "lang": "en",
+    "current": "These official subjects of the class are not open yet.",
+    "proposed": "These official subjects for this year are not open yet.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"subjects of the class\" = calque of « matières de la classe »."
+  },
+  {
+    "key": "app:exam.subtitle",
+    "lang": "en",
+    "current": "The real thing: one clock, no help — the correction comes afterwards. A full mock exam mixes the subjects; a paper trains a single one.",
+    "proposed": "The real thing: one clock, no help — the answers come afterwards. A full mock exam mixes the subjects; a paper covers a single one.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"the correction\" = calque of « la correction »; \"a paper trains a single one\" = calque of "
+  },
+  {
+    "key": "app:exam.noHelp",
+    "lang": "en",
+    "current": "No correction during the exam.",
+    "proposed": "No answers shown during the exam.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"No correction\" = calque."
+  },
+  {
+    "key": "app:exam.review",
+    "lang": "en",
+    "current": "Correction",
+    "proposed": "Answers",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"Correction\" = calque of « Corrigé »; the same idea is \"Review\" in app:duel.reviewTitle."
+  },
+  {
+    "key": "app:quest.revealedKept",
+    "lang": "en",
+    "current": "Mission resumed — an answer that was already corrected can't be changed.",
+    "proposed": "Mission resumed — an answer that was already checked can't be changed.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"corrected\" = calque of « corrigée » (= marked/checked)."
+  },
+  {
+    "key": "app:adaptive.stateHint.en-cours",
+    "lang": "en",
+    "current": "Almost. One or two more proofs and it is yours.",
+    "proposed": "Almost. Prove it once or twice more and it is yours.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"proofs\" (countable) = calque of « preuves »."
+  },
+  {
+    "key": "app:adaptive.zone.hors-portee",
+    "lang": "en",
+    "current": "A basic is missing",
+    "proposed": "A basic skill is missing",
+    "class": "accord",
+    "sev": "P2",
+    "why": "\"a basic\" is not a noun in the singular."
+  },
+  {
+    "key": "app:adaptive.blockedNotice",
+    "lang": "en",
+    "current": "You are missing a basic for this one. You can still try — but we suggest going back upstream first.",
+    "proposed": "You are missing a basic skill for this one. You can still try — but we suggest going back to the basics first.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"a basic\" (not a singular noun) and \"going back upstream\" (calque of « en amont »)."
+  },
+  {
+    "key": "app:adaptive.stateHint.lacune",
+    "lang": "en",
+    "current": "This one blocks what comes next. Let us take it from the top.",
+    "proposed": "This one blocks what comes next. Let's take it from the top.",
+    "class": "autre",
+    "sev": "P2",
+    "why": "\"Let us\" is ceremonial/archaic for a child; the rest of the app uses \"Let's\" (app:tutor.mi"
+  },
+  {
+    "key": "app:tutor.coach.comeback1",
+    "lang": "en",
+    "current": "Good to see you again! Let us pick it up gently.",
+    "proposed": "Good to see you again! Let's pick it up gently.",
+    "class": "autre",
+    "sev": "P2",
+    "why": "\"Let us\" vs \"Let's\" elsewhere."
+  },
+  {
+    "key": "app:tutor.coach.steady1",
+    "lang": "en",
+    "current": "Ready? Let us start with the most useful one.",
+    "proposed": "Ready? Let's start with the most useful one.",
+    "class": "autre",
+    "sev": "P2",
+    "why": "\"Let us\" vs \"Let's\" elsewhere."
+  },
+  {
+    "key": "app:tutor.coach.weak2",
+    "lang": "en",
+    "current": "This is where it really jams. Shall we?",
+    "proposed": "This is where you really get stuck. Shall we?",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"it really jams\" = calque of « ça coince »."
+  },
+  {
+    "key": "app:tutor.coach.today2",
+    "lang": "en",
+    "current": "Five minutes now are worth an hour later.",
+    "proposed": "Five minutes now is worth an hour later.",
+    "class": "accord",
+    "sev": "P2",
+    "why": "A quantity of time takes a singular verb."
+  },
+  {
+    "key": "app:settings.helpDesc",
+    "lang": "en",
+    "current": "Report a problem and read the notices.",
+    "proposed": "Report a problem and read the legal notice.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"the notices\" = calque of « les mentions »; app:public.footer.legalLink says \"Legal notice"
+  },
+  {
+    "key": "app:dashboard.podiumTitle",
+    "lang": "en",
+    "current": "Your league week",
+    "proposed": "Your league this week",
+    "class": "calque",
+    "sev": "P2",
+    "why": "\"Your league week\" is not idiomatic (« Ta ligue de la semaine »; app:duel.leagueTitle says"
+  },
+  {
+    "key": "app:public.subject.quizToPass",
+    "lang": "en",
+    "current": "quiz to pass",
+    "proposed": "quiz to take",
+    "class": "contresens",
+    "sev": "P2",
+    "why": "« passer un quiz » = take a quiz (faux ami \"pass\"); \"pass\" = « réussir »."
+  },
+  {
+    "key": "app:ai.limitsOffHint",
+    "lang": "en",
+    "current": "No automatic cut-off. Spending is still counted and you are still alerted (50 / 80 / 100 % of the reference, and as soon as a day exceeds 3× the usual), but nothing stops on its own — it is your bill at the provider.",
+    "proposed": "No automatic cut-off. Spending is still counted and you are still alerted (50 / 80 / 100% of the reference, and as soon as a day exceeds 3× the usual), but nothing stops on its own — it is your bill at the provider.",
+    "class": "typographie",
+    "sev": "P2",
+    "why": "French spacing before % (\"100 %\"); English has \"100%\" everywhere else."
+  },
+  {
+    "key": "app:dashboard.streakLostDesc",
+    "lang": "en",
+    "current": "Recover your streak for {cost} Coins (you had {n} days)",
+    "proposed": "Recover your streak for {cost} coins (days in your streak: {n})",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "\"{n} days\" breaks for n = 1; and \"Coins\" is capitalised here only (lexicon: coins)."
+  },
+  {
+    "key": "app:dashboard.weeklyRecapStars",
+    "lang": "en",
+    "current": "⭐ {stars} stars · {seals} seals this week",
+    "proposed": "⭐ Stars: {stars} · Seals: {seals} this week",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:dashboard.weakSpotOccurrences",
+    "lang": "en",
+    "current": "{n} times",
+    "proposed": "×{n}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:quest.resultScore",
+    "lang": "en",
+    "current": "{correct} / {total} correct answers · {pct}%",
+    "proposed": "Correct answers: {correct} / {total} · {pct}%",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:exam.papers",
+    "lang": "en",
+    "current": "{n} papers",
+    "proposed": "Papers: {n}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:exam.maxPoints",
+    "lang": "en",
+    "current": "{n} points",
+    "proposed": "Points: {n}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:adaptive.provenBy",
+    "lang": "en",
+    "current": "proved {n} times, in {m} forms",
+    "proposed": "times proved: {n} · forms: {m}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:contentReport.reportCount",
+    "lang": "en",
+    "current": "{n} reports",
+    "proposed": "Reports: {n}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:settings.exportDone",
+    "lang": "en",
+    "current": "File downloaded — {rows} rows of data about you.",
+    "proposed": "File downloaded — rows of data about you: {rows}.",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:lycee.sections",
+    "lang": "en",
+    "current": "{n} sections",
+    "proposed": "Sections: {n}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:discover.hintClasses",
+    "lang": "en",
+    "current": "{count} classes",
+    "proposed": "Classes: {count}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:discover.hintLanguages",
+    "lang": "en",
+    "current": "{count} languages",
+    "proposed": "Languages: {count}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:parcours.nodeSealAria",
+    "lang": "en",
+    "current": "{subject} — seal {stars}, {ready} chapters ready out of {total}",
+    "proposed": "{subject} — seal {stars}, chapters ready: {ready} out of {total}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:explain.questResultScore",
+    "lang": "en",
+    "current": "{correct} correct answers out of {total}.",
+    "proposed": "Correct answers: {correct} out of {total}.",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:ai.forgeQuota",
+    "lang": "en",
+    "current": "{left} quizzes left today",
+    "proposed": "Quizzes left today: {left}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:ai.spendCalls",
+    "lang": "en",
+    "current": "{n} calls this month",
+    "proposed": "Calls this month: {n}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:public.catalogue.cardSubjects",
+    "lang": "en",
+    "current": "{count} subjects",
+    "proposed": "Subjects: {count}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Frozen plural after an interpolation: wrong when the value is 1 (\"1 stars\", \"1 papers\"…). "
+  },
+  {
+    "key": "app:quest.questReview",
+    "lang": "en",
+    "current": "Quest Review",
+    "proposed": "Quest review",
+    "class": "typographie",
+    "sev": "P3",
+    "why": "Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots\", \"Mock e"
+  },
+  {
+    "key": "app:public.landing.personaStudentTitle",
+    "lang": "en",
+    "current": "I’m a student",
+    "proposed": "I'm a student",
+    "class": "typographie",
+    "sev": "P3",
+    "why": "Curly apostrophe; every other English string uses the straight one."
+  },
+  {
+    "key": "app:public.landing.personaParentTitle",
+    "lang": "en",
+    "current": "I’m a parent",
+    "proposed": "I'm a parent",
+    "class": "typographie",
+    "sev": "P3",
+    "why": "Curly apostrophe; every other English string uses the straight one."
+  },
+  {
+    "key": "app:public.landing.personaTeacherTitle",
+    "lang": "en",
+    "current": "I’m a teacher",
+    "proposed": "I'm a teacher",
+    "class": "typographie",
+    "sev": "P3",
+    "why": "Curly apostrophe; every other English string uses the straight one."
+  },
+  {
+    "key": "app:public.practice.checkError",
+    "lang": "en",
+    "current": "Couldn’t check right now. Try again in a moment.",
+    "proposed": "Couldn't check right now. Try again in a moment.",
+    "class": "typographie",
+    "sev": "P3",
+    "why": "Curly apostrophe; every other English string uses the straight one."
+  },
+  {
+    "key": "parent:parentDaily.q2Serious",
+    "lang": "en",
+    "current": "Is it regular and serious?",
+    "proposed": "Is my child working regularly?",
+    "class": "contresens",
+    "sev": "P0",
+    "why": "FR « Est-ce qu'il est régulier ? » : « it » ne désigne pas l'enfant (q1/q3 disent « my chi"
+  },
+  {
+    "key": "parent:parentDaily.alertSubjectNeglected",
+    "lang": "en",
+    "current": "{subjectName} was not worked at all this period, after {previousExercises} exercises just before.",
+    "proposed": "{subjectName}: no work this period (exercises just before: {previousExercises}).",
+    "class": "contresens",
+    "sev": "P2",
+    "why": "amendée — « worked » sans « on » est fautif ; FR dit « {previousExercises} fois », pas « exercices »"
+  },
+  {
+    "key": "parent:parentReport.rememberHint",
+    "lang": "en",
+    "current": "Avoid on a shared computer: this code opens your child's report.",
+    "proposed": "Not on a shared computer: this code opens your child's report.",
+    "class": "calque",
+    "sev": "P1",
+    "why": "amendée — « avoid » exige un complément en anglais (calque de « Évitez sur »)."
+  },
+  {
+    "key": "guide:guide.screens.suivi.items[2].text",
+    "lang": "en",
+    "current": "Tick it so you don't retype the code on every visit (avoid on a shared computer).",
+    "proposed": "Tick it so you don't retype the code on every visit (avoid this on a shared computer).",
+    "class": "calque",
+    "sev": "P1",
+    "why": "Même calque : « avoid » sans complément."
+  },
+  {
+    "key": "parent:parentDaily.subjectsEmpty",
+    "lang": "en",
+    "current": "No subject worked in this period.",
+    "proposed": "No subject worked on in this period.",
+    "class": "autre",
+    "sev": "P1",
+    "why": "Grammaire : « work on a subject »."
+  },
+  {
+    "key": "guide:guide.screens.quest.items[0].text",
+    "lang": "en",
+    "current": "Tap the answer you think is right, then validate.",
+    "proposed": "Tap the answer you think is right, then tap Check.",
+    "class": "calque",
+    "sev": "P1",
+    "why": "amendée — « validate » intransitif = calque de « valide » ; guide.screens.suivi.items[1].text dit dé"
+  },
+  {
+    "key": "guide:guide.screens.quest.items[2].text",
+    "lang": "en",
+    "current": "From 60% correct answers, the mission counts and you earn XP. You can redo it to beat your score.",
+    "proposed": "With 60% correct answers or more, the mission counts and you earn XP. You can redo it to beat your score.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "« From 60% » calque « À partir de »."
+  },
+  {
+    "key": "placement:placement.runner.noFeedbackHint",
+    "lang": "en",
+    "current": "The correction comes at the end, with your results.",
+    "proposed": "The answers come at the end, with your results.",
+    "class": "calque",
+    "sev": "P1",
+    "why": "« correction » au sens scolaire français est un faux ami (UK : « marking » / « answers »)."
+  },
+  {
+    "key": "placement:placement.summary.correctionTitle",
+    "lang": "en",
+    "current": "Your correction",
+    "proposed": "The answers",
+    "class": "calque",
+    "sev": "P1",
+    "why": "amendée — Faux ami « correction » sur l'écran de résultat du test de niveau."
+  },
+  {
+    "key": "placement:placement.entry.subtitle",
+    "lang": "en",
+    "current": "Pick your grade and a subject: at the end you see your mark out of 20, what you already hold, what to review, and where to start.",
+    "proposed": "Pick your class and a subject: at the end you see your mark out of 20, what is already solid, what to review, and where to start.",
+    "class": "calque",
+    "sev": "P1",
+    "why": "amendée — « what you already hold » calque de « tenir » ; « grade » → « class » (voir constat termin"
+  },
+  {
+    "key": "placement:placement.summary.heldTitle",
+    "lang": "en",
+    "current": "What you hold",
+    "proposed": "What is solid",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — « hold/held » pour un chapitre = calque de « tenir » ; le rapport parent rend « Ce qui tie"
+  },
+  {
+    "key": "placement:placement.summary.held",
+    "lang": "en",
+    "current": "held ✓",
+    "proposed": "solid ✓",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — « hold/held » pour un chapitre = calque de « tenir » ; le rapport parent rend « Ce qui tie"
+  },
+  {
+    "key": "placement:placement.summary.allHeld",
+    "lang": "en",
+    "current": "Every tested chapter is held. Well done.",
+    "proposed": "Every tested chapter is solid. Well done.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — « hold/held » pour un chapitre = calque de « tenir » ; le rapport parent rend « Ce qui tie"
+  },
+  {
+    "key": "placement:placement.hall.allHeld",
+    "lang": "en",
+    "current": "Every tested chapter is held.",
+    "proposed": "Every tested chapter is solid.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — « hold/held » pour un chapitre = calque de « tenir » ; le rapport parent rend « Ce qui tie"
+  },
+  {
+    "key": "placement:placement.summary.band.solide.line",
+    "lang": "en",
+    "current": "You hold the essentials of this subject. Aim for the boss missions and the next chapters.",
+    "proposed": "The essentials of this subject are solid. Aim for the boss missions and the next chapters.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — « hold/held » pour un chapitre = calque de « tenir » ; le rapport parent rend « Ce qui tie"
+  },
+  {
+    "key": "placement:placement.entry.noSubject",
+    "lang": "en",
+    "current": "No subject of this grade has enough questions for a test yet. They are coming.",
+    "proposed": "No subject in this class has enough questions for a test yet. They are coming.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "« of this grade » calque « de cette classe »."
+  },
+  {
+    "key": "parent:parentReport.compareSource",
+    "lang": "en",
+    "current": "Average of the {n} active students of the platform on “{parcours}”, 4 weeks. A benchmark, not a ranking.",
+    "proposed": "Average of the {n} active students on “{parcours}” over 4 weeks. A benchmark, not a ranking.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — « students of the platform » calque ; « 4 weeks » sans préposition."
+  },
+  {
+    "key": "parent:parentReport.goalHint",
+    "lang": "en",
+    "current": "Set a missions target — per day or for the week. Your child sees it as a family quest on their dashboard.",
+    "proposed": "Set a mission target — per day or for the week. Your child sees it as a family quest on their dashboard.",
+    "class": "autre",
+    "sev": "P2",
+    "why": "amendée — Nom épithète au singulier (« mission target ») ; FR « verra » = futur."
+  },
+  {
+    "key": "parent:parentDaily.progressionTitle",
+    "lang": "en",
+    "current": "Progression",
+    "proposed": "Progress",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "Gallicisme ; la même page dit « Progress » (parentDaily.colProgress). Voir aussi parentDai"
+  },
+  {
+    "key": "parent:parentDaily.factorProgress",
+    "lang": "en",
+    "current": "Score progression",
+    "proposed": "Score progress",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "Cohérence avec parentDaily.colProgress."
+  },
+  {
+    "key": "study:study.focus.hint.student",
+    "lang": "en",
+    "current": "Up to two priority subjects: your plan serves them every day, first.",
+    "proposed": "Up to two priority subjects: your plan puts them first every day.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "« serves them » calque de « les sert »."
+  },
+  {
+    "key": "study:study.focus.hint.parent",
+    "lang": "en",
+    "current": "Up to two priority subjects: the plan serves them every day, first.",
+    "proposed": "Up to two priority subjects: the plan puts them first every day.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "Idem."
+  },
+  {
+    "key": "study:study.work.status.acquis",
+    "lang": "en",
+    "current": "Acquired",
+    "proposed": "Solid",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — « Acquired » pour un chapitre = calque d'« acquis »."
+  },
+  {
+    "key": "study:study.levels.seen",
+    "lang": "en",
+    "current": "{done} chapter(s) acquired out of {seen} covered in class",
+    "proposed": "Solid chapters: {done} of {seen} covered in class",
+    "class": "calque",
+    "sev": "P2",
+    "why": "amendée — Idem « acquired »."
+  },
+  {
+    "key": "guide:guide.screens.parent.title",
+    "lang": "en",
+    "current": "Follow your child",
+    "proposed": "Follow your child's progress",
+    "class": "calque",
+    "sev": "P2",
+    "why": "« Follow your child » se lit littéralement ; l'anglais suit « progress/work » (cf. guide.s"
+  },
+  {
+    "key": "guide:guide.screens.general.items[1].text",
+    "lang": "en",
+    "current": "For parents: follow your child with their code, no account needed.",
+    "proposed": "For parents: follow your child's progress with their code, no account needed.",
+    "class": "calque",
+    "sev": "P2",
+    "why": "Idem."
+  },
+  {
+    "key": "parent:parentReport.insightsSubtitle",
+    "lang": "en",
+    "current": "Over the last 30 days · chapters practiced at least twice",
+    "proposed": "Over the last 30 days · chapters practised at least twice",
+    "class": "orthographe",
+    "sev": "P2",
+    "why": "Seule graphie US du lot ; le verbe est « practise » en UK (cf. guide.tips.lessonPracticeCt"
+  },
+  {
+    "key": "parent:parentReport.placementHint",
+    "lang": "en",
+    "current": "The latest test in each subject: a starting point, not a school grade.",
+    "proposed": "The latest test in each subject: a starting point, not a school mark.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« grade » = note en US ; le reste du lot dit « mark » (placement.summary.scoreLabel, entry"
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_revisions.name",
+    "lang": "en",
+    "current": "May revisions",
+    "proposed": "May Revision",
+    "class": "autre",
+    "sev": "P2",
+    "why": "Idem casse."
+  },
+  {
+    "key": "parent:parentDaily.coverageHint",
+    "lang": "en",
+    "current": "A chapter counts once EVERY mission is passed (≥ 60 %), comprehension quiz included.",
+    "proposed": "A chapter counts once EVERY mission is passed (≥ 60%), comprehension quiz included.",
+    "class": "typographie",
+    "sev": "P2",
+    "why": "Espace devant % (typographie française) ; partout ailleurs l'anglais écrit « 60% »."
+  },
+  {
+    "key": "parent:parentDaily.gapsQuizHint",
+    "lang": "en",
+    "current": "The quiz needs 80 % AND at least 4 seconds per question — answering too fast does not validate it.",
+    "proposed": "The quiz needs 80% AND at least 4 seconds per question — answering too fast does not count.",
+    "class": "typographie",
+    "sev": "P2",
+    "why": "Espace devant % (typographie française) ; partout ailleurs l'anglais écrit « 60% ». « vali"
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_synthese.condition",
+    "lang": "en",
+    "current": "Pass 3 missions at 90 % during the synthesis-exam fortnight",
+    "proposed": "Pass 3 missions at 90% during the end-of-term exam fortnight",
+    "class": "typographie",
+    "sev": "P2",
+    "why": "amendée — Espace devant % (typographie française) ; partout ailleurs l'anglais écrit « 60% »."
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_revisions.condition",
+    "lang": "en",
+    "current": "Pass 5 missions at 90 % during the May revision fortnight",
+    "proposed": "Pass 5 missions at 90% during the May revision fortnight",
+    "class": "typographie",
+    "sev": "P2",
+    "why": "Espace devant % (typographie française) ; partout ailleurs l'anglais écrit « 60% »."
+  },
+  {
+    "key": "progress:progress.chapterStars.countedRule",
+    "lang": "en",
+    "current": "A mission counts from 60 % up, as long as you take your time.",
+    "proposed": "A mission counts from 60% up, as long as you take your time.",
+    "class": "typographie",
+    "sev": "P2",
+    "why": "Espace devant % (typographie française) ; partout ailleurs l'anglais écrit « 60% »."
+  },
+  {
+    "key": "parent:parentReport.namedErrorsCount",
+    "lang": "en",
+    "current": "{n} times",
+    "proposed": "×{n}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "amendée — Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentReport.examsPoints",
+    "lang": "en",
+    "current": "{points} points",
+    "proposed": "Points: {points}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentReport.goalProgress",
+    "lang": "en",
+    "current": "{done}/{target} missions this week",
+    "proposed": "Missions this week: {done}/{target}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentReport.goalProgressDaily",
+    "lang": "en",
+    "current": "{done}/{target} missions today",
+    "proposed": "Missions today: {done}/{target}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentDaily.q1Yes",
+    "lang": "en",
+    "current": "{exercises} exercises · {lessons} lessons",
+    "proposed": "Exercises: {exercises} · lessons: {lessons}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "amendée — Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentDaily.lessonsSubtitle",
+    "lang": "en",
+    "current": "{studied} lessons actually studied out of {opened} opened.",
+    "proposed": "Lessons actually studied: {studied} out of {opened} opened.",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentDaily.coverageAria",
+    "lang": "en",
+    "current": "{done} chapters completed out of {total}",
+    "proposed": "Chapters completed: {done} out of {total}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentDaily.gapsMissionCount",
+    "lang": "en",
+    "current": "{done}/{total} missions",
+    "proposed": "Missions: {done}/{total}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentDaily.alertPerformanceDrop",
+    "lang": "en",
+    "current": "The average dropped {drop} points compared with the previous period ({previousAvgScore}% → {avgScore}%).",
+    "proposed": "The average dropped compared with the previous period: −{drop} pts ({previousAvgScore}% → {avgScore}%).",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentDaily.alertChapterStruggle",
+    "lang": "en",
+    "current": "Repeated difficulty on “{chapterTitle}” ({subjectName}): {avgScore}% across {exercises} exercises.",
+    "proposed": "Repeated difficulty on “{chapterTitle}” ({subjectName}): {avgScore}% (exercises: {exercises}).",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentDaily.alertAbandonedExercises",
+    "lang": "en",
+    "current": "{abandoned} of {started} exercises were started but never finished ({pct}%).",
+    "proposed": "Exercises started but never finished: {abandoned} of {started} ({pct}%).",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentDaily.alertLowRegularity",
+    "lang": "en",
+    "current": "Only {activeDays} active days out of {days}: regularity is the first lever for progress.",
+    "proposed": "Active days: only {activeDays} out of {days}. Consistency is the first lever for progress.",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentDaily.alertImprovement",
+    "lang": "en",
+    "current": "Up {gain} points: the average reaches {avgScore}%. Well done!",
+    "proposed": "Up {gain} pts: the average reaches {avgScore}%. Well done!",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentDaily.alertGoalReached",
+    "lang": "en",
+    "current": "Weekly goal reached: {done} missions out of {target}.",
+    "proposed": "Weekly goal reached: {done} out of {target}.",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "amendée — Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "progress:progress.effort.missions",
+    "lang": "en",
+    "current": "{n} missions cleared",
+    "proposed": "Missions passed: {n}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "progress:progress.effort.chaptersStarted",
+    "lang": "en",
+    "current": "{started} chapters started",
+    "proposed": "Chapters started: {started}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "placement:placement.summary.correctOf",
+    "lang": "en",
+    "current": "{correct} correct answers out of {total}",
+    "proposed": "Correct answers: {correct} out of {total}",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "placement:placement.summary.scopeLine",
+    "lang": "en",
+    "current": "Test on the syllabus covered up to “{chapter}” — {n} chapters out of {total}.",
+    "proposed": "Test on the syllabus covered up to “{chapter}” — {n} of {total} chapters.",
+    "class": "pluriel-nombre",
+    "sev": "P2",
+    "why": "Pluriel figé après interpolation : faux quand la valeur vaut 1 (« 1 chapters », « 1 times "
+  },
+  {
+    "key": "parent:parentReport.adminTitle",
+    "lang": "en",
+    "current": "Admin — Student tracking",
+    "proposed": "Admin — Student reports",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "amendée — « suivi » rendu de 4 façons : tracking (parentReport.adminTitle, linkFirstHint ; guide.scr"
+  },
+  {
+    "key": "parent:parentReport.linkFirstHint",
+    "lang": "en",
+    "current": "Link your first student with their alliance code to unlock tracking.",
+    "proposed": "Link your first student with their alliance code to unlock the report.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "amendée — Idem (suivi → report/monitoring, pas « tracking »)."
+  },
+  {
+    "key": "guide:guide.screens.suivi.title",
+    "lang": "en",
+    "current": "Tracking without an account",
+    "proposed": "The parent report, no account needed",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "amendée — Idem."
+  },
+  {
+    "key": "guide:guide.screens.general.items[1].label",
+    "lang": "en",
+    "current": "“Parent tracking”",
+    "proposed": "“Parent report”",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "amendée — Idem ; à aligner sur le libellé réel du bouton dans le catalogue principal."
+  },
+  {
+    "key": "placement:placement.summary.parentTracking",
+    "lang": "en",
+    "current": "Discover parent tracking",
+    "proposed": "Discover the parent report",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "amendée — Idem."
+  },
+  {
+    "key": "parent:parentReport.placementTitle",
+    "lang": "en",
+    "current": "Level tests",
+    "proposed": "Placement tests",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« test de niveau » = « placement test » dans placement.summary.shareText, shareTextNoScore"
+  },
+  {
+    "key": "parent:parentReport.placementBands.reprendre",
+    "lang": "en",
+    "current": "Starting again from the lesson",
+    "proposed": "Start again from the lesson",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "Même libellé de bande que placement.summary.band.reprendre.name (« Start again from the le"
+  },
+  {
+    "key": "placement:placement.entry.pickGrade",
+    "lang": "en",
+    "current": "Your grade",
+    "proposed": "Your class",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« classe » = « class » dans guide (≈15 clés : guide.screens.programme.items[0].label « Pic"
+  },
+  {
+    "key": "progress:progress.familyMissionsHint",
+    "lang": "en",
+    "current": "They earn XP; stars stay tied to the school programme.",
+    "proposed": "They earn XP; stars stay tied to the curriculum.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "amendée — « programme (scolaire) » rendu par « syllabus » (parentReport.placementScope, placementWho"
+  },
+  {
+    "key": "progress:progress.chapterStars.legend",
+    "lang": "en",
+    "current": "Earn star {star} by clearing every mission up to {tier}.",
+    "proposed": "Earn star {star} by passing every mission up to {tier}.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« réussir une mission » = « pass » partout (guide.screens.dashboard.items[1].text, guide.s"
+  },
+  {
+    "key": "guide:guide.screens.dashboard.title",
+    "lang": "en",
+    "current": "Your Heroes Hall",
+    "proposed": "Your Heroes' Hall",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« Hall des Héros » : « Heroes Hall » (guide.screens.dashboard.title, items[3].text) vs « H"
+  },
+  {
+    "key": "guide:guide.screens.dashboard.items[3].text",
+    "lang": "en",
+    "current": "Heroes Hall = home · Adventure = the map of your subjects · Discover = the whole programme · Arena = challenges against others.",
+    "proposed": "Heroes' Hall = home · Adventure = the map of your subjects · Discover = the whole programme · Arena = challenges against others.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "Graphie du Hall (voir ci-dessus). NB : « Parcours » y est rendu « Adventure » (libellé de "
+  },
+  {
+    "key": "parent:parentDaily.kpiRegularity",
+    "lang": "en",
+    "current": "Regularity",
+    "proposed": "Consistency",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« régularité » : « Regularity » (parentDaily.kpiRegularity, factorRegularity, alertLowRegu"
+  },
+  {
+    "key": "parent:parentDaily.factorRegularity",
+    "lang": "en",
+    "current": "Regularity",
+    "proposed": "Consistency",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "Idem."
+  },
+  {
+    "key": "parent:parentReport.verdictGoodDesc",
+    "lang": "en",
+    "current": "Good regularity. A little extra effort will pay off.",
+    "proposed": "Good consistency. A little extra effort will pay off.",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "Idem."
+  },
+  {
+    "key": "study:study.levels.exam",
+    "lang": "en",
+    "current": "Latest mock paper: {mark}",
+    "proposed": "Latest mock exam: {mark}",
+    "class": "terminologie",
+    "sev": "P2",
+    "why": "« examen blanc/épreuve » = « mock exam » dans parentReport.examsTitle, examsNone, examsHin"
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_synthese.name",
+    "lang": "en",
+    "current": "Synthesis exams",
+    "proposed": "End-of-Term Exams",
+    "class": "autre",
+    "sev": "P2",
+    "why": "amendée — Idem casse (indépendamment du choix de terme)."
+  },
+  {
+    "key": "badges:badgeCollection.labels.event_rentree.name",
+    "lang": "en",
+    "current": "Back to school 2026",
+    "proposed": "Back to School 2026",
+    "class": "autre",
+    "sev": "P2",
+    "why": "Casse des noms de badges : Title Case partout (First Quest, 7-Day Flame, Class Covered…) s"
+  },
+  {
+    "key": "install:parentBody",
+    "lang": "en",
+    "current": "Your child’s report, one tap away.",
+    "proposed": "Your child's report, one tap away.",
+    "class": "typographie",
+    "sev": "P3",
+    "why": "Apostrophe courbe ’ dans install/keep/invite, droite ' dans parent/guide/placement/study :"
+  },
+  {
+    "key": "keep:sendNext",
+    "lang": "en",
+    "current": "Send me what’s next",
+    "proposed": "Send me what's next",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "keep:resumeText",
+    "lang": "en",
+    "current": "📚 {chapter} — {subject}. I’m picking up here: {url}",
+    "proposed": "📚 {chapter} — {subject}. I'm picking up here: {url}",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "invite:text",
+    "lang": "en",
+    "current": "👋 I’m studying on Na9ra Nal3ab. You can follow my work here, no account needed: {url}",
+    "proposed": "👋 I'm studying on Na9ra Nal3ab. You can follow my work here, no account needed: {url}",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "app:dashboard.title",
+    "lang": "en",
+    "current": "Heroes Hall · Na9ra Nal3ab",
+    "proposed": "Heroes' Hall · Na9ra Nal3ab",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "app:dungeon.heroesHall",
+    "lang": "en",
+    "current": "Heroes Hall",
+    "proposed": "Heroes' Hall",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "app:layout.heroesHall",
+    "lang": "en",
+    "current": "Heroes Hall",
+    "proposed": "Heroes' Hall",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "app:tutor.digest.title",
+    "lang": "en",
+    "current": "Your week in review",
+    "proposed": "Your weekly report",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "app:ai.featDigestStudent",
+    "lang": "en",
+    "current": "Student digest",
+    "proposed": "Student weekly report",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "app:ai.featDigestParent",
+    "lang": "en",
+    "current": "Parent digest",
+    "proposed": "Parent weekly report",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "parent:parentReport.seriousness",
+    "lang": "en",
+    "current": "Diligence score:",
+    "proposed": "Consistency score:",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "app:exam.percentilePending",
+    "lang": "en",
+    "current": "Ranking shown from {n} candidates onwards.",
+    "proposed": "Ranking shown once there are {n} candidates.",
+    "class": "balayage",
+    "sev": "P2",
+    "why": "balayage politique §1/2/5"
+  },
+  {
+    "key": "app:dashboard.shopInStock",
+    "lang": "en",
+    "current": "In stock x{n}",
+    "proposed": "In stock ×{n}",
+    "class": "typographie",
+    "sev": "P2",
+    "why": "balayage politique §5 (× ; guillemets majoritaires)"
+  },
+  {
+    "key": "app:encouragement.combo",
+    "lang": "en",
+    "current": "Combo x{n}!",
+    "proposed": "Combo ×{n}!",
+    "class": "typographie",
+    "sev": "P2",
+    "why": "balayage politique §5 (× ; guillemets majoritaires)"
+  },
+  {
+    "key": "app:quotes[6].text",
+    "lang": "en",
+    "current": "1% better each day = 37x stronger in a year.",
+    "proposed": "1% better each day = 37× stronger in a year.",
+    "class": "typographie",
+    "sev": "P2",
+    "why": "balayage politique §5 (× ; guillemets majoritaires)"
+  },
+  {
+    "key": "app:ai.providerHint",
+    "lang": "en",
+    "current": "These shortcuts fill in the address and the models — you can change everything afterwards. \"Other\" accepts any OpenAI-compatible API (Mistral, OpenRouter, Groq, Qwen…), as long as it is https and publicly reachable.",
+    "proposed": "These shortcuts fill in the address and the models — you can change everything afterwards. “Other” accepts any OpenAI-compatible API (Mistral, OpenRouter, Groq, Qwen…), as long as it is https and publicly reachable.",
+    "class": "typographie",
+    "sev": "P2",
+    "why": "balayage politique §5 (× ; guillemets majoritaires)"
+  }
+]

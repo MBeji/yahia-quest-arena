@@ -4,8 +4,9 @@
 > 2026-12-02). Session S5, close le 2026-12-05 sur consigne (« une session qui a fini sa mission
 > se clôture ») : **la relecture est faite dans les trois langues, le français est corrigé et
 > gardé (#1401) ; l'arabe l'est aussi (session S5b, 2026-12-06 — [§6.1](#61-arabe--livré-session-s5b-2026-12-06)) ;
-> l'anglais et le hors-catalogue sont à appliquer** depuis les listes versionnées ici. La section [Reprise](#6-reprise--ce-quune-session-neuve-fait-sans-relire) dit
-> comment, sans refaire la relecture.
+> l'anglais aussi, avec les titres d'onglet et les chaînes en dur visibles hors catalogue
+> (session S5c, 2026-12-06 — [§6.3](#63-anglais-et-hors-catalogue--livré-session-s5c-2026-12-06)).**
+> Ce qui reste (messages serveur, pages légales, écrans connectés) est dans la [Reprise](#6-reprise--ce-quune-session-neuve-fait-sans-relire).
 
 ## 1. Méthode
 
@@ -29,12 +30,12 @@
 
 ## 2. Volumes
 
-| Langue         | Lignes relues | Passes | Constats bruts | Retenus après arbitrage  | État                         |
-| -------------- | ------------- | ------ | -------------- | ------------------------ | ---------------------------- |
-| Français       | 2 035 clés    | 2      | 168 + 237      | 196 + 292 typographiques | **appliqué** (#1401)         |
-| Arabe          | 2 035 clés    | 2      | 405 + 313      | 281 + 160 = **441**      | **appliqué** (S5b, §6.1)     |
-| Anglais        | 2 035 clés    | 1      | 165 + 87       | ≈ 200 (hors P3)          | constats bruts, à consolider |
-| Hors catalogue | 9 surfaces    | 1      | 274            | à trier (voir §6.4)      | constats bruts               |
+| Langue         | Lignes relues | Passes | Constats bruts | Retenus après arbitrage         | État                        |
+| -------------- | ------------- | ------ | -------------- | ------------------------------- | --------------------------- |
+| Français       | 2 035 clés    | 2      | 168 + 237      | 196 + 292 typographiques        | **appliqué** (#1401)        |
+| Arabe          | 2 035 clés    | 2      | 405 + 313      | 281 + 160 = **441**             | **appliqué** (S5b, §6.1)    |
+| Anglais        | 2 035 clés    | 1      | 165 + 87       | **208** (dont 14 balayage)      | **appliqué** (S5c, §6.3)    |
+| Hors catalogue | 9 surfaces    | 1      | 274            | titres, chaînes en dur visibles | **partiel** (S5c, §6.3-6.4) |
 
 Les deux passes se recoupent largement : 118 clés communes en français, dont 80 avec la même
 correction au mot près — c'est ce recoupement qui donne confiance dans les constats.
@@ -48,15 +49,15 @@ classement / code alliance » tenu par `lexicon.test.ts`.
 
 ### 3.1 P0 — écran d'entrée ou texte qui trompe
 
-| Classe                 | Langue     | Où                                                                                 | Avant                                                                     | Après                                       | État        |
-| ---------------------- | ---------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------- | ----------- |
-| Symbole inversé en RTL | AR         | `quest.quizContract`, `public.subject.quizContract`                                | « انجح بـ ≥ {pct}٪ » — s'affiche « ≤ 80٪ » : l'élève lit « au plus 80 % » | « … {pct}٪ على الأقل »                      | fait        |
-| Parent tutoyé          | FR         | `auth.allianceCodeHint`                                                            | « Entre le code de ton enfant… »                                          | « Entrez le code de votre enfant… »         | fait        |
-| Parent tutoyé          | FR         | `parentDaily.scopeExcluded`                                                        | « Bascule sur « Tout » »                                                  | « Passez sur « Tout » »                     | fait        |
-| Parent au singulier    | AR         | ≈ 45 clés (rapport parent, bloc famille de l'accueil, test de niveau)              | « طفلك », « تابع »                                                        | pluriel de politesse, « ابنكم »             | fait        |
-| Faux ami               | AR         | `auth.heroNameLabel`                                                               | « الاسم أو الكنية » (kunya)                                               | « الاسم أو اسم مستعار »                     | fait        |
-| Nom compté faux        | FR, AR, EN | `parentDaily.q1Yes`, `placement.summary.correctOf`, `dashboard.weeklyRecapStars`   | « {exercises} exercices » → « 1 exercices »                               | « Exercices : {exercises} »                 | FR, AR fait |
-| Calque                 | EN         | accueil : `public.landing.heroSubtitle`, `proofExercisesTitle`, `familleFeatPrint` | « corrected exercises », « school bulletin »                              | « exercises with answers », « report card » | à appliquer |
+| Classe                 | Langue     | Où                                                                                 | Avant                                                                     | Après                                       | État |
+| ---------------------- | ---------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------- | ---- |
+| Symbole inversé en RTL | AR         | `quest.quizContract`, `public.subject.quizContract`                                | « انجح بـ ≥ {pct}٪ » — s'affiche « ≤ 80٪ » : l'élève lit « au plus 80 % » | « … {pct}٪ على الأقل »                      | fait |
+| Parent tutoyé          | FR         | `auth.allianceCodeHint`                                                            | « Entre le code de ton enfant… »                                          | « Entrez le code de votre enfant… »         | fait |
+| Parent tutoyé          | FR         | `parentDaily.scopeExcluded`                                                        | « Bascule sur « Tout » »                                                  | « Passez sur « Tout » »                     | fait |
+| Parent au singulier    | AR         | ≈ 45 clés (rapport parent, bloc famille de l'accueil, test de niveau)              | « طفلك », « تابع »                                                        | pluriel de politesse, « ابنكم »             | fait |
+| Faux ami               | AR         | `auth.heroNameLabel`                                                               | « الاسم أو الكنية » (kunya)                                               | « الاسم أو اسم مستعار »                     | fait |
+| Nom compté faux        | FR, AR, EN | `parentDaily.q1Yes`, `placement.summary.correctOf`, `dashboard.weeklyRecapStars`   | « {exercises} exercices » → « 1 exercices »                               | « Exercices : {exercises} »                 | fait |
+| Calque                 | EN         | accueil : `public.landing.heroSubtitle`, `proofExercisesTitle`, `familleFeatPrint` | « corrected exercises », « school bulletin »                              | « exercises with answers », « report card » | fait |
 
 ### 3.2 P1 — faute visible, contresens, mauvaise langue
 
@@ -114,15 +115,15 @@ voyelles. Ils sont dans les fichiers `*-laisses.json` et, pour le français, dan
 
 ## 4. Critères de sortie
 
-| Critère                                                                                        | État                                                                                                    | Preuve                                     |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| 100 % des chaînes visibles relues dans les trois langues, double passe en arabe et en français | **tenu** pour les catalogues ; hors catalogue : une passe                                               | fichiers de constats, 2 035 clés par passe |
-| Zéro faute connue restante                                                                     | **non tenu** — tenu en français et en arabe ; ≈ 200 corrections anglaises restent à appliquer           | §6                                         |
-| Zéro clé manquante, zéro repli de langue                                                       | tenu pour les catalogues ; **non tenu** hors catalogue (messages serveur, pages légales)                | §3.5                                       |
-| Zéro chaîne visible écrite en dur                                                              | **non tenu** — 264 relevées, dont 123 dans les pages légales et ≈ 110 dans les consoles admin           | §3.5                                       |
-| Glossaire versionné et respecté                                                                | versionné ; respecté en français et en arabe (gardé par test)                                           | `glossaire-interface.md`                   |
-| Vingt écrans relus en capture dans les trois langues                                           | **non tenu** — 15 écrans publics faits, aucun écran connecté                                            | §6.6                                       |
-| Gardes automatiques dans le gate et vertes                                                     | français et arabe : tenu (`typography.test.ts`, `lexicon.test.ts`) ; anglais, chaînes en dur : à écrire | §6.5                                       |
+| Critère                                                                                        | État                                                                                          | Preuve                                     |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| 100 % des chaînes visibles relues dans les trois langues, double passe en arabe et en français | **tenu** pour les catalogues ; hors catalogue : une passe                                     | fichiers de constats, 2 035 clés par passe |
+| Zéro faute connue restante                                                                     | tenu pour les catalogues (FR, AR, EN) ; hors catalogue : messages serveur restants            | §6                                         |
+| Zéro clé manquante, zéro repli de langue                                                       | tenu pour les catalogues ; **non tenu** hors catalogue (messages serveur, pages légales)      | §3.5                                       |
+| Zéro chaîne visible écrite en dur                                                              | **non tenu** — 264 relevées, dont 123 dans les pages légales et ≈ 110 dans les consoles admin | §3.5                                       |
+| Glossaire versionné et respecté                                                                | versionné ; respecté en français et en arabe (gardé par test)                                 | `glossaire-interface.md`                   |
+| Vingt écrans relus en capture dans les trois langues                                           | **non tenu** — 15 écrans publics faits, aucun écran connecté                                  | §6.6                                       |
+| Gardes automatiques dans le gate et vertes                                                     | FR, AR, EN : tenu (`typography.test.ts`, `lexicon.test.ts`) ; chaînes en dur : à écrire       | §6.3                                       |
 
 ## 5. Arbitrages laissés au propriétaire
 
@@ -228,15 +229,92 @@ porte le titre de l'accueil (§6.4.5) ; /extras affiche « البكالوريا 
   serveur — §6.4.
 - Captures des écrans connectés en arabe — §6.6.
 
-### 6.3 PR anglaise — à consolider puis appliquer
+**Ce qui reste, toutes langues** (après S5c) : les captures des écrans connectés dans les
+trois langues (§6.6) ; les messages serveur affichés bruts (§6.4.1, avec l'axe S1) ; les
+pages légales si le propriétaire les veut traduites (arbitrage 2) ; les unités du rapport
+parent (§6.4.3) ; les noms de niveaux semés en base (§6.4.10) ; la règle de lint contre les
+chaînes en dur (§6.4.8).
 
-1. Source : `en-app.json` (165) et `en-rest.json` (87), une seule passe. Politique déjà
-   écrite : `politique-consolidation-en.md` (variante britannique, lexique, pluriels, octets).
-2. Produire `en-final.json` (une entrée par clé, P3 et `sure:false` écartés sauf confirmation),
-   le vérifier comme les listes arabes, l'appliquer avec `appliquer.cjs`.
-3. Contrainte d'octets : les clés `parent:*` doivent **perdre** au moins 150 octets au total.
-4. Garde : bloc « anglais » dans `typography.test.ts` (` %`, `’`, `«`, `program\b`, `\bmath\b`,
-   `Log in`).
+### 6.3 Anglais et hors catalogue — livré (session S5c, 2026-12-06)
+
+**Anglais des catalogues : 208 corrections appliquées** (`en-final.json`, une entrée par clé,
+valeur en place exacte, relue en lecteur natif AVANT application ; `en-final-laisses.json` : 57
+non appliquées). Source : les 252 constats bruts de `en-app.json` / `en-rest.json`, consolidés
+selon `politique-consolidation-en.md` ; 40 propositions amendées à la relecture, 14 corrections
+ajoutées par balayage mécanique du catalogue entier (les formes bannies que la passe n'avait
+pas relevées). Défauts fermés :
+
+- **Calques de l'accueil** : « Every lesson in the Tunisian school curriculum », « exercises
+  with answers » (titre, sous-titre, chiffre « missions with answers »), « like a report card
+  to keep », « The whole Tunisian school curriculum » (pied de page, programme).
+- **Variante unique, britannique** : programme (×11), practise (verbe), maths, prioritise,
+  finalising ; `100%` collé ; une seule apostrophe (8 « ’ » retirées) ; « × » au lieu de « x ».
+- **Glossaire** : track (jamais « path » ni « parcours »), leaderboard, parent report (plus de
+  « tracking » / « mentor tracking »), report (plus de « review » / « digest » / « recap »
+  pour le bilan), consistency, Check (plus de « Validate »), Sign in, El Ostedh (plus de « the
+  Prof »), Heroes' Hall, placement test, class (plus de « grade » pour une classe ; « mark »
+  pour une note), solid pour « tenu » au test de niveau, answers pour une correction,
+  end-of-term exams, mock exam, Year 1.
+- **Phase gratuite** : `subscription.*`, `betaAccess.*`, `layout.subscriptions` sans
+  « premium » ni mot français (« Track access », « Restricted access »).
+- **Noms comptés** (≈ 35 clés) : « Papers: {n} », « Missions this week: {done}/{target} »,
+  « ×{n} » — même tournure que le français et l'arabe, faute de mécanisme de pluriel.
+- **Majuscules** : casse de phrase (« Quest review », « Restricted access ») ; noms de badges
+  en casse de titre (« Back to School 2026 », « End-of-Term Exams », « May Revision »).
+
+**Écartées à la relecture** (non appliquées, `en-final-laisses.json`) : `subscription.purchase`
+et `layout.parcours` (« Adventure », décision du propriétaire), consigne de la politique ;
+`parentDaily.alertNoActivity` (le nombre de jours est toujours ≥ 2) ; neuf retouches
+`parentReport.*` / `parentDaily.*` justes mais non nécessaires, rendues au budget (« detail » →
+« details », « No gap » → « No gaps »…), et `parentDaily.engagementTitle` (pas une faute). Les 44 constats P3 restent listés. Les résumés
+juridiques `public.legal.*` (« unauthorized ») ne sont pas touchés : pages légales en attente
+d'arbitrage (n° 2), la garde les exclut nommément.
+
+**Budgets** (build local) : `i18n-parent` 45,95 Ko pour 46 (solde anglais **−46 octets**) ;
+`i18n-en` 55,91 pour 60 ; `i18n-fr` 63,41 pour 64 (+1 clé `public.titles.mission`) ; `i18n-ar`
+75,74 pour 76 ; `index` 242,83 pour 243 (+0,06 Ko sur `main` : titres d'onglet et 404).
+
+**Garde anglaise, dans le gate** : `typography.test.ts`, bloc « anglais » sur les dix
+catalogues (` %`, `’ ‘ « » "`, `...`, `x{n}`, variante américaine : `program(s)`, `math`,
+`color`, `center`, `favorite`, `behavior`, `practices/practiced/practicing`, `-ize`) ;
+`lexicon.test.ts`, 17 règles du glossaire (calques, « tracking », « regularity », « Validate »,
+« the Prof », « Heroes Hall », « level test », « grade », « held », « synthesis », « Log in »,
+« Baccalauréat », « parcours » / « Concours », « premium » / « subscription »).
+
+**Hors catalogue, appliqué** :
+
+- **Titres d'onglet** : `/niveau`, `/matiere`, `/chapitre` nomment le niveau par
+  `parcoursName()` dans la langue de la requête, et `publicPageHead` écrit la marque dans
+  cette langue (« نقرا نلعب ») — vérifié au rendu serveur, cookie `ar` :
+  « الرياضيات — السنة الثامنة أساسي · نقرا نلعب ». La description et le JSON-LD restent en
+  français (la langue que reçoit un robot, sans cookie) ; `/exercice` n'avait que des titres
+  de contenu, il prend la marque localisée. `/quest` : « Mission · … » par
+  `public.titles.mission` (3 langues). **404** : l'onglet dit « Page not found » /
+  « الصفحة غير موجودة » / « Page introuvable » au lieu du titre de l'accueil (`_notFound` de
+  la racine).
+- **Rapport parent** : la classe de héros n'est plus le code brut (`novice`, `s_rank`) mais
+  `t.dashboard.heroClasses` ; la série n'a plus le « j » français ; l'infobulle d'activité ne
+  dit plus « exercice(s) » (`parentReport.exercisesLabel`).
+- **« Premium » en dur** (`subject-path-card.tsx`) : la puce garde son cadenas, son nom
+  accessible vient du catalogue (« Accès réservé »).
+- **Toast** « Unable to start the quest » → `errors.sessionStartFailed`.
+- **`push-copy.ts`** (arabe) : trois accords faux remplacés par « libellé : {n} »
+  (« أيّام متتالية: {n} », « مراجعات اليوم: {n} », « توقّفت سلسلتك (الأيّام: {n}) ») ; le
+  parent au pluriel (« افتحوا متابعة ابنكم »).
+- **Page d'erreur SSR** (`error-page.ts`) : anglais seul → FR · EN · AR empilés, l'arabe en
+  `dir="rtl"`, comme `offline.html`. **Méta EN du document** (`meta.ts`) : « exercises with
+  answers », « Year 1 », « Baccalaureate ». `programme.tsx` : « 1re année ».
+
+**Captures relues** (anglais, 360 × 740, serveur local sur le projet de TEST, aucun compte
+créé) : accueil, programme, niveau, matière, chapitre, exercice public, extras, suivi,
+connexion, test de niveau, 404 — aucun débordement, aucune erreur de page hormis S4-06
+(hydratation du cours, connue). Titres au rendu serveur relevés en FR, EN, AR pour niveau,
+matière, chapitre, exercice et 404. Aucune attente de texte exact de `e2e/**` ne portait sur
+une valeur changée ; deux tests unitaires alignés (`subject-path-card`, `error-page`).
+Constats à l'écran, hors catalogue et hors mission : les **noms de niveaux semés en base**
+restent calqués en anglais (« 1st year of basic education », « 6th-grade national exam prep »
+— le glossaire dit « Year 1 », « Year 6 exam ») et en français ancien (« 8ème année ») ; la
+barre de navigation coupe « Placement test » à 360 px (défilement, S4).
 
 ### 6.4 PR hors catalogue — par ordre de gravité (`surfaces.json`, `surfaces.md`)
 
@@ -246,21 +324,31 @@ porte le titre de l'accueil (§6.4.5) ; /extras affiche « البكالوريا 
    `userFacingError` par les composants qui rendent `error.message` (liste en §2 de
    `surfaces.md`). Coordonner avec l'axe S1, qui touche les mêmes chemins.
 2. ~~`src/features/quest/no-xp-reason.ts`~~ — fait (S5b, `progress.noXp.*`).
-3. Rapport parent : `report-content.tsx:126` (libellé de classe de héros via
-   `t.dashboard.heroClasses`), `:139`, `:411`, `:735` et `insights/kpis.ts:95,105` (unités).
-4. `push-copy.ts:77,110,128,194` (accords arabes, parent au pluriel) — le fichier a déjà
-   `arCount`.
-5. `quest.$exerciseId.tsx:60` → `pageTitle(…)` ; titres de `/niveau`, `/matiere` (nom de
-   parcours localisé par `parcoursName()`, marque par `BRAND`) ; titre propre pour la 404.
-6. « Premium » en dur : `subject-path-card.tsx:90`, `quest.server.ts:47,50`.
+3. Rapport parent : ~~`report-content.tsx:126`, `:139`, `:411`~~ (S5c). Restent les unités
+   « min », « h », « s » (`report-content.tsx` `formatTime`, `insights/kpis.ts`
+   `formatMinutes`/`formatSeconds`, `daily-dashboard.tsx`) : il faut passer les unités du
+   catalogue parent à des fonctions pures, et `i18n-parent` est au plafond (45,95 / 46).
+4. ~~`push-copy.ts` (accords arabes, parent au pluriel)~~ — fait (S5c). Reste : « {n} days »
+   en anglais et « {n} jours » en français pour une série perdue ou menacée à 1 jour.
+5. ~~Titres d'onglet et 404~~ — fait (S5c, §6.3). Restent les **descriptions** `head()` en
+   français en dur (`auth`, `programme`, `extras`, `test-de-niveau`, `suivi`, `lycee`,
+   `niveau`, `matiere`, `exercice`) et le titre `lycee` (« toutes les sections du lycée »).
+6. « Premium » en dur : ~~`subject-path-card.tsx:90`~~ (S5c) ; reste `quest.server.ts:47,50`
+   (message serveur, avec le point 1).
 7. Pages légales : 34 insécables ; traduction selon l'arbitrage n° 2.
-8. **Règle de lint** `local/no-hardcoded-jsx-text` (modèle : `scripts/lint/eslint-rules/`,
+8. **Règle de lint** `local/no-hardcoded-jsx-text` (non écrite par S5c : elle demande une
+   règle ESLint et sa liste blanche, plus qu'un test simple) (modèle : `scripts/lint/eslint-rules/`,
    testée par `RuleTester`) : texte JSX et attributs `aria-label`, `title`, `placeholder`,
    `alt` littéraux contenant deux lettres ; liste blanche : la marque, « XP », les fichiers
    `admin.*`, `*-admin.tsx`, `return-block.tsx`, et les pages légales tant qu'elles ne sont pas
    traduites. La faire naître verte.
 9. Garde du vocabulaire payant sur tous les catalogues (liste blanche :
    `subscription.purchase`, `ai.consentProvider`, `ai.sectionDesc`).
+10. **Noms de niveaux semés en base** (`parcours.name_en` : « 1st year of basic education »,
+    « 6th-grade national exam prep » ; `name_fr` : « 8ème année ») et « البكالوريا الدولية IB »
+    (§6.1) : données de référence, à corriger par une migration additive selon le glossaire.
+11. `error-page.ts`, `offline.html` : faits ; `manifest.webmanifest` (description FR seule,
+    P3) non touché.
 
 ### 6.5 Signalements à d'autres axes
 
@@ -275,7 +363,8 @@ porte le titre de l'accueil (§6.4.5) ; /extras affiche « البكالوريا 
 
 Faits : accueil, programme, niveau, matière, chapitre, exercice public, extras, suivi,
 connexion, inscription, test de niveau, confidentialité, conditions, 404, redirection du
-tableau de bord — en FR, AR, EN à 360 px. À faire : tableau de bord, parcours, quête, donjon,
+tableau de bord — en FR, AR, EN à 360 px ; refaits en arabe après S5b et en anglais après
+S5c (§6.1, §6.3). À faire : tableau de bord, parcours, quête, donjon,
 duel, classement, boutique, paramètres, rapport parent, examens — les secrets du projet de TEST
 n'existent que dans GitHub Actions : écrire une spec de capture et lancer `e2e-auth.yml` sur
 la branche, puis relire les captures de l'artefact. Refaire les quinze publics après les PR
@@ -283,17 +372,17 @@ arabe et anglaise.
 
 ## 7. Routines de run — quelle garde tient la langue
 
-| Défaut                        | Garde                                                 | État              |
-| ----------------------------- | ----------------------------------------------------- | ----------------- |
-| Clé manquante dans une langue | `tsc` (contrat `TranslationKeys`)                     | en place          |
-| Mot banni du lexique          | `src/lib/i18n/__tests__/lexicon.test.ts`              | en place (FR, AR) |
-| Typographie française         | `src/lib/i18n/__tests__/typography.test.ts`           | en place (#1401)  |
-| Typographie arabe             | même fichier                                          | en place (S5b)    |
-| Typographie anglaise          | même fichier                                          | à écrire (§6.3)   |
-| Chaîne écrite en dur          | `local/no-hardcoded-jsx-text`                         | à écrire (§6.4)   |
-| Vocabulaire payant            | test sur les catalogues                               | à écrire (§6.4)   |
-| Poids des catalogues          | `scripts/check-bundle-budget.mjs` (CI, `build:check`) | en place          |
-| Terme nouveau                 | `glossaire-interface.md` : l'ajouter avant la clé     | convention        |
+| Défaut                        | Garde                                                 | État                  |
+| ----------------------------- | ----------------------------------------------------- | --------------------- |
+| Clé manquante dans une langue | `tsc` (contrat `TranslationKeys`)                     | en place              |
+| Mot banni du lexique          | `src/lib/i18n/__tests__/lexicon.test.ts`              | en place (FR, AR, EN) |
+| Typographie française         | `src/lib/i18n/__tests__/typography.test.ts`           | en place (#1401)      |
+| Typographie arabe             | même fichier                                          | en place (S5b)        |
+| Typographie anglaise          | même fichier                                          | en place (S5c)        |
+| Chaîne écrite en dur          | `local/no-hardcoded-jsx-text`                         | à écrire (§6.4)       |
+| Vocabulaire payant            | test sur les catalogues                               | à écrire (§6.4)       |
+| Poids des catalogues          | `scripts/check-bundle-budget.mjs` (CI, `build:check`) | en place              |
+| Terme nouveau                 | `glossaire-interface.md` : l'ajouter avant la clé     | convention            |
 
 Toute nouvelle clé i18n suit le glossaire et passe ces gardes ; une faute signalée par un
 utilisateur (`content_reports`, `bug_reports`) se corrige avec la règle qui l'aurait vue.

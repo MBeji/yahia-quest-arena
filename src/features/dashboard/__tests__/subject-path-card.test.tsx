@@ -79,14 +79,15 @@ describe("SubjectPathCard", () => {
     expect(screen.queryByTestId("card-next-seal")).not.toBeInTheDocument();
   });
 
-  it("shows a Premium (lock) badge on a premium-locked subject", () => {
+  it("shows a lock badge, named by the catalogue (never « Premium »), on a locked subject", () => {
     render(<SubjectPathCard subject={base} stat={undefined} premiumLocked />);
-    expect(screen.getByText("Premium")).toBeInTheDocument();
+    expect(screen.getByText("Accès réservé")).toBeInTheDocument();
+    expect(screen.queryByText("Premium")).not.toBeInTheDocument();
   });
 
-  it("does not show a Premium badge when the subject is not locked (entitled or free)", () => {
+  it("does not show the lock badge when the subject is not locked (entitled or free)", () => {
     render(<SubjectPathCard subject={base} stat={undefined} premiumLocked={false} />);
-    expect(screen.queryByText("Premium")).not.toBeInTheDocument();
+    expect(screen.queryByText("Accès réservé")).not.toBeInTheDocument();
   });
 
   it("resolves the subject colour var without double-prefixing a prefixed token", () => {

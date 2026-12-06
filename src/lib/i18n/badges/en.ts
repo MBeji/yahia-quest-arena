@@ -39,20 +39,20 @@ export const enBadges: BadgeTranslations = {
         condition: "Finish a league week in gold, platinum or diamond",
       },
       event_rentree: {
-        name: "Back to school 2026",
+        name: "Back to School 2026",
         condition: "Complete the back-to-school challenge during its window",
       },
       event_synthese: {
-        name: "Synthesis exams",
-        condition: "Pass 3 missions at 90 % during the synthesis-exam fortnight",
+        name: "End-of-Term Exams",
+        condition: "Pass 3 missions at 90% during the end-of-term exam fortnight",
       },
       event_ramadan: {
         name: "Ramadan 1448",
         condition: "Play 3 missions during the Ramadan challenge fortnight",
       },
       event_revisions: {
-        name: "May revisions",
-        condition: "Pass 5 missions at 90 % during the May revision fortnight",
+        name: "May Revision",
+        condition: "Pass 5 missions at 90% during the May revision fortnight",
       },
       first_seal: {
         name: "First Seal",

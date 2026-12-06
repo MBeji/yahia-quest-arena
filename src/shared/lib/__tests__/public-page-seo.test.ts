@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { notFound } from "@tanstack/react-router";
+import type { Locale } from "@/lib/i18n";
+
+// La langue de la requête (cookie) : française par défaut, comme pour un robot.
+const shellLocale = vi.hoisted(() => ({ current: "fr" as Locale }));
+vi.mock("@/lib/i18n/shell-locale", () => ({ getShellLocale: () => shellLocale.current }));
 import {
   META_DESCRIPTION_MAX,
   breadcrumbJsonLd,
@@ -171,6 +176,16 @@ describe("plainExcerpt", () => {
 });
 
 describe("publicPageHead", () => {
+  it("writes the brand in the visitor's language — « نقرا نلعب » for an Arabic cookie", () => {
+    shellLocale.current = "ar";
+    try {
+      const { meta } = publicPageHead({ title: "الرياضيات", path: "/matiere/x" });
+      expect(meta).toContainEqual({ title: "الرياضيات · نقرا نلعب" });
+    } finally {
+      shellLocale.current = "fr";
+    }
+  });
+
   it("names the page in the title and the social card, with the site suffix", () => {
     const { meta } = publicPageHead({ title: "Les fractions — Maths 6ᵉ", path: "/chapitre/x" });
     const title = `Les fractions — Maths 6ᵉ${SITE_TITLE_SUFFIX}`;

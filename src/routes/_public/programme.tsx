@@ -35,7 +35,7 @@ export const Route = createFileRoute("/_public/programme")({
       {
         name: "description",
         content:
-          "Tout le programme scolaire tunisien, de la 1ère année de base au Baccalauréat, en accès libre : cours, résumés et exercices gratuits, sans compte.",
+          "Tout le programme scolaire tunisien, de la 1re année de base au Baccalauréat, en accès libre : cours, résumés et exercices gratuits, sans compte.",
       },
     ],
     scripts: [

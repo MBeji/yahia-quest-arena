@@ -17,7 +17,7 @@ import { getShellLocale } from "./shell-locale";
  * les titres français des pages publiques sont repris tels quels dans
  * `public.titles`, le référencement ne bouge pas.
  */
-const BRAND: Record<Locale, string> = {
+export const BRAND: Record<Locale, string> = {
   fr: "Na9ra Nal3ab",
   en: "Na9ra Nal3ab",
   ar: "نقرا نلعب",

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { useT } from "@/lib/i18n";
 import type {
   ExercisePlayerStrategy,
   PlayerAnswer,
@@ -63,6 +64,7 @@ export function useExerciseSession({
   /** Appelé quand une session vient de s'ouvrir (chrono de la partie, son). */
   onStarted: () => void;
 }): ExerciseSession {
+  const t = useT();
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [revealed, setRevealed] = useState<readonly PlayerAnswer[]>(NO_REVEALS);
   const [startGate, setStartGate] = useState<Exclude<StartOutcome, { ok: true }> | null>(null);
@@ -92,7 +94,7 @@ export function useExerciseSession({
         setStartGate(outcome);
       }
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Unable to start the quest"),
+    onError: (e) => toast.error(e instanceof Error ? e.message : t.errors.sessionStartFailed),
   });
   const { mutate, reset: resetMutation } = mutation;
 

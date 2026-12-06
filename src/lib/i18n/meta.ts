@@ -31,10 +31,10 @@ export const metaByLocale: Record<Locale, DocumentMeta> = {
   en: {
     title: "Na9ra Nal3ab — all of Tunisia's school curriculum, for free",
     description:
-      "Courses, summaries and corrected exercises for the whole Tunisian school curriculum, from 1st grade to the Baccalauréat. Free and open access, no sign-up — for the whole family.",
+      "Lessons, summaries and exercises with answers for the whole Tunisian school curriculum, from Year 1 to the Baccalaureate. Free and open to everyone, no sign-up — for the whole family.",
     ogTitle: "Na9ra Nal3ab — the Tunisian school curriculum, free and open",
     ogDescription:
-      "The full official programme, from primary school to the Bac: courses, summaries and corrected exercises, for free.",
+      "The full official curriculum, from primary school to the Bac: lessons, summaries and exercises with answers, for free.",
   },
   ar: {
     title: "نقرا نلعب — كامل دروس المدرسة التونسية، مجّانًا",
