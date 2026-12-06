@@ -11,10 +11,9 @@ import { optionalSupabaseAuth } from "@/shared/integrations/supabase/optional-au
 import { supabaseAdmin } from "@/shared/integrations/supabase/client.server";
 import { VISITOR_IP_HEADER, visitorIp } from "@/shared/integrations/supabase/visitor-ip";
 import { isRateLimited, isRateLimitedLocal } from "@/shared/lib/rate-limit";
-import { failWithClientError } from "@/shared/lib/safe-error";
+import { failRateLimited, failWithClientError, isRateLimitedError } from "@/shared/lib/safe-error";
 import { logger } from "@/shared/lib/logger";
 import type { Database } from "@/shared/integrations/supabase/types";
-import { RATE_LIMITED_CODE } from "@/shared/lib/client-error-codes";
 import { MAX_CHOICE_LENGTH } from "@/shared/lib/answer-formats";
 import { assertAnswerFormats } from "@/features/quest/answer-format-guard";
 
@@ -54,15 +53,16 @@ export const checkAnswersPublic = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     // Anti-abuse. Signed-in callers use the persistent limiter (keyed by user);
-    // anonymous ones use a best-effort in-memory limiter by IP (check_rate_limit
-    // requires auth.uid()). A distributed anon limiter is a Transverse follow-up.
+    // anonymous ones first meet an in-memory limiter by IP (check_rate_limit
+    // requires auth.uid()), then the durable per-visitor tier in the database
+    // (60/min per address — an address can be shared: CGNAT, a family box).
     const limited = userId
       ? await isRateLimited(supabase, `check_answers_${userId}`, 30, 60_000)
-      : isRateLimitedLocal(`check_answers_ip_${visitorIp()}`, 30, 60_000);
+      : isRateLimitedLocal(`check_answers_ip_${visitorIp()}`, 60, 60_000);
     if (limited) {
       // Un code stable, que le client traduit (étude 38, R-15) — jamais une phrase
       // en français dans un `throw` : l'élève lit peut-être l'arabe.
-      failWithClientError("quest.checkAnswersPublic", "rate limited", RATE_LIMITED_CODE);
+      failRateLimited("quest.checkAnswersPublic");
     }
 
     await assertAnswerFormats(supabase, "quest.checkAnswersPublic", data.exerciseId, data.answers);
@@ -74,6 +74,9 @@ export const checkAnswersPublic = createServerFn({ method: "POST" })
     const { data: rows, error } = await (userId
       ? supabase.rpc("check_answers", args)
       : supabaseAdmin.rpc("check_answers", args).setHeader(VISITOR_IP_HEADER, visitorIp()));
+    // La borne durable (palier visiteur, compte ou global) : le même code traduit que
+    // le premier étage, pour que l'élève lise « réessaie dans un instant » dans sa langue.
+    if (isRateLimitedError(error)) failRateLimited("quest.checkAnswersPublic");
     if (error) {
       failWithClientError(
         "quest.checkAnswersPublic",
@@ -144,11 +147,11 @@ export const scoreQuizPublic = createServerFn({ method: "POST" })
     // signed-in callers, best-effort in-memory IP limiter for anonymous ones.
     const limited = userId
       ? await isRateLimited(supabase, `score_quiz_${userId}`, 30, 60_000)
-      : isRateLimitedLocal(`score_quiz_ip_${visitorIp()}`, 30, 60_000);
+      : isRateLimitedLocal(`score_quiz_ip_${visitorIp()}`, 60, 60_000);
     if (limited) {
       // Un code stable, que le client traduit (étude 38, R-15) — jamais une phrase
       // en français dans un `throw` : l'élève lit peut-être l'arabe.
-      failWithClientError("quest.scoreQuizPublic", "rate limited", RATE_LIMITED_CODE);
+      failRateLimited("quest.scoreQuizPublic");
     }
 
     await assertAnswerFormats(supabase, "quest.scoreQuizPublic", data.exerciseId, data.answers);
@@ -158,6 +161,7 @@ export const scoreQuizPublic = createServerFn({ method: "POST" })
     const { data: rows, error } = await (userId
       ? supabase.rpc("score_quiz", args)
       : supabaseAdmin.rpc("score_quiz", args).setHeader(VISITOR_IP_HEADER, visitorIp()));
+    if (isRateLimitedError(error)) failRateLimited("quest.scoreQuizPublic");
     if (error) {
       failWithClientError("quest.scoreQuizPublic", error, "Impossible de corriger le quiz.");
     }

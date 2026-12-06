@@ -1,4 +1,5 @@
 import { logger } from "./logger";
+import { RATE_LIMITED_CODE } from "@/shared/lib/client-error-codes";
 
 /**
  * Extract a human-useful string from an unknown thrown value. Handles `Error`,
@@ -37,6 +38,17 @@ export function isRateLimitedError(error: unknown): boolean {
   if (!error || typeof error !== "object") return false;
   const { code, message } = error as { code?: unknown; message?: unknown };
   return code === "PT429" || message === "RATE_LIMITED";
+}
+
+/**
+ * Refus de cadence, côté serveur, dit au client par le code stable `RATE_LIMITED`
+ * (que `error-message.ts` traduit dans la langue de l'élève) et journalisé en `warn`,
+ * sans donnée personnelle : un faux positif (adresse partagée, CGNAT) se voit au journal
+ * sans compter comme une panne.
+ */
+export function failRateLimited(context: string): never {
+  logger.warn(`${context}: rate limited`);
+  throw new Error(RATE_LIMITED_CODE);
 }
 
 export function failWithClientError(context: string, error: unknown, clientMessage: string): never {
