@@ -2321,6 +2321,7 @@ export type Database = {
         Row: {
           anon_global_max: number;
           anon_source_max: number;
+          anon_visitor_max: number;
           note: string | null;
           scope: string;
           user_max: number;
@@ -2329,6 +2330,7 @@ export type Database = {
         Insert: {
           anon_global_max: number;
           anon_source_max: number;
+          anon_visitor_max?: number;
           note?: string | null;
           scope: string;
           user_max: number;
@@ -2337,6 +2339,7 @@ export type Database = {
         Update: {
           anon_global_max?: number;
           anon_source_max?: number;
+          anon_visitor_max?: number;
           note?: string | null;
           scope?: string;
           user_max?: number;

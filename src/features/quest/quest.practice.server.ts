@@ -6,9 +6,10 @@
 
 import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { optionalSupabaseAuth } from "@/shared/integrations/supabase/optional-auth-middleware";
+import { supabaseAdmin } from "@/shared/integrations/supabase/client.server";
+import { VISITOR_IP_HEADER, visitorIp } from "@/shared/integrations/supabase/visitor-ip";
 import { isRateLimited, isRateLimitedLocal } from "@/shared/lib/rate-limit";
 import { failWithClientError } from "@/shared/lib/safe-error";
 import { logger } from "@/shared/lib/logger";
@@ -25,16 +26,6 @@ export type PracticeReviewItem = {
   correctChoice: string | null;
   explanation: string | null;
 };
-
-function clientIpKey(): string {
-  try {
-    const headers = getRequest()?.headers;
-    const forwarded = headers?.get("x-forwarded-for");
-    return forwarded?.split(",")[0]?.trim() || headers?.get("x-real-ip") || "unknown";
-  } catch {
-    return "unknown";
-  }
-}
 
 /**
  * Public, stateless correction for anonymous (or signed-in) practice. Calls the
@@ -67,7 +58,7 @@ export const checkAnswersPublic = createServerFn({ method: "POST" })
     // requires auth.uid()). A distributed anon limiter is a Transverse follow-up.
     const limited = userId
       ? await isRateLimited(supabase, `check_answers_${userId}`, 30, 60_000)
-      : isRateLimitedLocal(`check_answers_ip_${clientIpKey()}`, 30, 60_000);
+      : isRateLimitedLocal(`check_answers_ip_${visitorIp()}`, 30, 60_000);
     if (limited) {
       // Un code stable, que le client traduit (étude 38, R-15) — jamais une phrase
       // en français dans un `throw` : l'élève lit peut-être l'arabe.
@@ -76,10 +67,13 @@ export const checkAnswersPublic = createServerFn({ method: "POST" })
 
     await assertAnswerFormats(supabase, "quest.checkAnswersPublic", data.exerciseId, data.answers);
 
-    const { data: rows, error } = await supabase.rpc("check_answers", {
-      p_exercise_id: data.exerciseId,
-      p_answers: data.answers,
-    });
+    // Un visiteur sans compte est corrigé par la clé service, son IP posée : la borne
+    // durable le compte alors comme UN visiteur (voir `visitor-ip.ts`). Un compte connecté
+    // appelle sous sa propre identité (palier compte).
+    const args = { p_exercise_id: data.exerciseId, p_answers: data.answers };
+    const { data: rows, error } = await (userId
+      ? supabase.rpc("check_answers", args)
+      : supabaseAdmin.rpc("check_answers", args).setHeader(VISITOR_IP_HEADER, visitorIp()));
     if (error) {
       failWithClientError(
         "quest.checkAnswersPublic",
@@ -150,7 +144,7 @@ export const scoreQuizPublic = createServerFn({ method: "POST" })
     // signed-in callers, best-effort in-memory IP limiter for anonymous ones.
     const limited = userId
       ? await isRateLimited(supabase, `score_quiz_${userId}`, 30, 60_000)
-      : isRateLimitedLocal(`score_quiz_ip_${clientIpKey()}`, 30, 60_000);
+      : isRateLimitedLocal(`score_quiz_ip_${visitorIp()}`, 30, 60_000);
     if (limited) {
       // Un code stable, que le client traduit (étude 38, R-15) — jamais une phrase
       // en français dans un `throw` : l'élève lit peut-être l'arabe.
@@ -159,10 +153,11 @@ export const scoreQuizPublic = createServerFn({ method: "POST" })
 
     await assertAnswerFormats(supabase, "quest.scoreQuizPublic", data.exerciseId, data.answers);
 
-    const { data: rows, error } = await supabase.rpc("score_quiz", {
-      p_exercise_id: data.exerciseId,
-      p_answers: data.answers,
-    });
+    // Même partage que checkAnswersPublic : visiteur → clé service + son IP.
+    const args = { p_exercise_id: data.exerciseId, p_answers: data.answers };
+    const { data: rows, error } = await (userId
+      ? supabase.rpc("score_quiz", args)
+      : supabaseAdmin.rpc("score_quiz", args).setHeader(VISITOR_IP_HEADER, visitorIp()));
     if (error) {
       failWithClientError("quest.scoreQuizPublic", error, "Impossible de corriger le quiz.");
     }
