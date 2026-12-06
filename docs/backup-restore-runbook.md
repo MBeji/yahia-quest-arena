@@ -48,7 +48,8 @@ client tools ≥ 17.
   **26 h**, plus an issue `sauvegarde-perimee` mentioning the owner, closed automatically once a
   fresh backup exists. Exercise: `gh workflow run db-backup.yml -R MBeji/yahia-quest-content -f
 target=aucune -f max_age_hours=0.01` → red + an `[EXERCICE]` issue to close by hand.
-  Requires `PROD_SUPABASE_DB_URL` there.
+  To prove the skip without waiting for the scheduler: `-f comme_planifie=true` (behaves as a
+  scheduled slot). Requires `PROD_SUPABASE_DB_URL` there.
 - **Manual dump**: `gh workflow run db-backup.yml -R MBeji/yahia-quest-content -f target=prod`
   (or `test`; a prod dump is always restored, `drill` only applies to `test`).
 - **Pre-migration dump** (this repo, `db-migrate-prod.yml`, before every apply): artifact
