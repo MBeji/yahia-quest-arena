@@ -4,8 +4,8 @@
 > par langue, partout** (écrans, toasts, erreurs, notifications). Ce glossaire prolonge le
 > lexique normatif de [`docs/content-voice-and-composition.md`](../content-voice-and-composition.md)
 > §2 (qui gagne en cas de désaccord) avec les termes que la relecture de décembre 2026 a
-> trouvés nommés de deux à quatre façons. **État** : la colonne FR est appliquée (#1401) ; les
-> colonnes AR et EN disent la cible — les catalogues arabe et anglais ne la respectent pas
+> trouvés nommés de deux à quatre façons. **État** : les colonnes FR (#1401) et AR (S5b, 2026-12-06) sont appliquées
+> et gardées par test ; la colonne EN dit la cible — le catalogue anglais ne la respecte pas
 > encore partout (voir « Reprise » dans [`langue-interface.md`](./langue-interface.md)).
 
 ## 1. Le produit et le jeu
@@ -89,7 +89,7 @@
 - **Français** (`src/lib/i18n/__tests__/typography.test.ts`, dans le gate) : espace insécable
   U+00A0 devant `? ! : ; » %` et après `«` ; guillemets « » ; apostrophe droite (une seule
   graphie) ; `…` ; `1re`, `2e` ; `×` ; pas de point médian.
-- **Arabe** (garde à écrire) : ponctuation arabe `، ؛ ؟` ; aucun `≥ ≤ < >` dans une phrase
+- **Arabe** (`typography.test.ts` et `lexicon.test.ts`, dans le gate) : ponctuation arabe `، ؛ ؟` ; aucun `≥ ≤ < >` dans une phrase
   (ils s'inversent en RTL — écrire « على الأقل ») ; pour cent `٪` collé au nombre ; tanwin
   `ًا` (jamais `اً`) ; un signe devant un nombre interpolé porte `‎`.
 - **Anglais** (garde à écrire) : variante britannique (programme, practise, maths) ; `100%`
