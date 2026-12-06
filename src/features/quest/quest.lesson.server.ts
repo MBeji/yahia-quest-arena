@@ -202,34 +202,6 @@ export const getSubjectParcours = createServerFn({ method: "GET" })
     return readSubjectParcours(context.supabase, subject.theme_id, subject.grade_id);
   });
 
-// ---------- Does this subject exist? (the public page's 404) ----------
-
-/**
- * Une matière existe-t-elle ? Une ligne, une colonne — de quoi répondre 404 sur
- * `/matiere/<id inconnu>` au rendu serveur.
- *
- * Pourquoi une fonction à part : `getSubject` lit la matière par `.single()` et
- * lève la MÊME erreur qu'elle soit absente ou que la lecture ait échoué. La page
- * publique n'appelle donc celle-ci que lorsque `getSubject` a échoué, pour trancher :
- * `false` (lecture réussie, aucune ligne) = 404 ; une erreur levée = panne, la page
- * reste un 200 que le client recharge. `subjects` est lisible par tous : l'absence
- * vaut pour tout visiteur.
- */
-export const checkSubjectExists = createServerFn({ method: "GET" })
-  .middleware([optionalSupabaseAuth])
-  .validator((d) => z.object({ subjectId: z.string().min(1) }).parse(d))
-  .handler(async ({ data, context }): Promise<boolean> => {
-    const { data: row, error } = await context.supabase
-      .from("subjects")
-      .select("id")
-      .eq("id", data.subjectId)
-      .maybeSingle();
-    if (error) {
-      failWithClientError("quest.checkSubjectExists", error, "Impossible de charger la matière.");
-    }
-    return row !== null;
-  });
-
 // ---------- Manuel élève pages (login-gated) ----------
 
 /** A single official-textbook page available to display under a chapter. */

@@ -50,10 +50,8 @@ vi.mock("@/features/dashboard/components/parcours-subjects", () => ({
 
 // Les fonctions serveur que les loaders importent À LA DEMANDE, par leur fichier.
 const getChapterLesson = vi.fn();
-const checkSubjectExists = vi.fn();
 vi.mock("@/features/quest/quest.lesson.server", () => ({
   getChapterLesson: (...a: unknown[]) => getChapterLesson(...a),
-  checkSubjectExists: (...a: unknown[]) => checkSubjectExists(...a),
   getSubjectParcours: vi.fn().mockResolvedValue(null),
 }));
 const getSubject = vi.fn();
@@ -103,26 +101,17 @@ describe("/chapitre/$chapterId", () => {
 });
 
 describe("/matiere/$subjectId", () => {
-  it("matière absente : la lecture d'existence tranche, la page répond 404", async () => {
-    getSubject.mockRejectedValue(new Error("Impossible de charger la matière."));
-    checkSubjectExists.mockResolvedValue(false);
+  it("matière absente : le notFound() de la fonction serveur atteint le routeur", async () => {
+    getSubject.mockRejectedValue(NOT_FOUND);
     await expect(loadMatiere({ params: { subjectId: "inexistante" } })).rejects.toEqual(NOT_FOUND);
-    expect(checkSubjectExists).toHaveBeenCalledWith({ data: { subjectId: "inexistante" } });
   });
 
-  it("matière présente mais lecture en panne : pas de 404", async () => {
+  it("lecture en panne : pas de 404, le client recharge", async () => {
     getSubject.mockRejectedValue(new Error("db down"));
-    checkSubjectExists.mockResolvedValue(true);
     await expect(loadMatiere({ params: { subjectId: "math-6eme" } })).resolves.toBeNull();
   });
 
-  it("base injoignable — la lecture d'existence échoue aussi : pas de 404", async () => {
-    getSubject.mockRejectedValue(new Error("db down"));
-    checkSubjectExists.mockRejectedValue(new Error("db down"));
-    await expect(loadMatiere({ params: { subjectId: "math-6eme" } })).resolves.toBeNull();
-  });
-
-  it("matière servie : aucune lecture d'existence en plus", async () => {
+  it("matière servie : la page et son <head>", async () => {
     getSubject.mockResolvedValue({
       subject: { name_fr: "Mathématiques", description: "Les maths de 6e." },
       parcours: null,
@@ -131,7 +120,6 @@ describe("/matiere/$subjectId", () => {
     await expect(loadMatiere({ params: { subjectId: "math-6eme" } })).resolves.toMatchObject({
       head: expect.anything(),
     });
-    expect(checkSubjectExists).not.toHaveBeenCalled();
   });
 });
 

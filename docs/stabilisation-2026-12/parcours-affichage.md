@@ -1,8 +1,8 @@
 # Stabilisation 2026-12 — Axe S4 : parcours de bout en bout, affichage & accessibilité
 
-> État : **audit partiel, premier lot de corrections livré**. Rapport tenu à jour par la session
-> S4 du chantier « Stabilisation & passage en mode run » (commande du 2026-12-02).
-> Reprise : § 7.
+> État : **audit partiel, premier lot de corrections livré ; erreurs de prod `quest` traitées
+> (S4b, 2026-12-06, § 3 bis)**. Rapport tenu à jour par les sessions S4 puis S4b du chantier
+> « Stabilisation & passage en mode run » (commande du 2026-12-02). Reprise : § 7.
 
 ## 1. Méthode
 
@@ -51,10 +51,19 @@ partage, thème sombre.
 | S4-08 | **P1** | résultat de quête/quiz (« aucune XP »)                                   | AR, EN | tous             | `noXpReason()` (`features/quest/no-xp-reason.ts`) renvoie 5 phrases **codées en dur en français** (« ⏱️ Trop rapide — aucune XP… »)                                                                                                                                                                 | nécessite 5 clés de catalogue                                                                                                           | **→ S5**         |
 | S4-09 | P2     | lecteur d'exercice (en-tête du quiz)                                     | AR     | tous             | « ≥ 80٪ »                                                                                                                                                                                                                                                                                           | déjà relevé par S5                                                                                                                      | → S5             |
 
-Défauts de prod remontés par l'orchestratrice (journal Vercel), **à traiter en priorité au
-redémarrage** : `quest.getSubject` « Cannot coerce the result to a single JSON object »
-(24 occ., 23 utilisateurs) ; `quest.startExerciseSession` erreur `null` (12 occ.) ; P3
-`parentReport.*ByCode` journalisé en `error` sur un code invalide.
+Défauts de prod remontés par l'orchestratrice (journal Vercel) : traités par S4b, § 3 bis.
+
+## 3 bis. Erreurs de production `quest` (S4b, 2026-12-06)
+
+| Id     | Grav. | Défaut (journal Vercel)                                                                                           | Cause prouvée                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Ce que voyait l'utilisateur                                                                                                                                                                                                                                  | Correction (garde)                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------ | ----- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S4b-01 | P2    | `quest.getSubject` « Cannot coerce the result to a single JSON object » — 24 occ., 23 utilisateurs, 11-12 → 12-02 | **Une adresse `/matiere/<id inconnu>`.** `getSubject` lisait la matière par `.single()`, qui transforme « zéro ligne » en erreur PGRST116, journalisée en `error` par `failWithClientError`. Reproduit en prod le 2026-12-06 en visiteur : `GET /matiere/n-existe-pas` et `/matiere/math-9eme` → 404, et le journal Vercel porte à la seconde près `{"level":"error","message":"quest.getSubject","error":"Cannot coerce the result to a single JSON object"}`. **Pas** le sitemap (136 `/matiere/*`, exactement les 136 matières en base), **pas** la RLS (`subjects` lisible par tous), **pas** une matière en double (aucun id dupliqué), **pas** un lien mort de l'app (les 14 liens `/matiere/$subjectId` lisent un id en base ; aucun id orphelin dans les 13 colonnes `subject*` de la prod ; aucune matière retirée dans `content_releases`). Reste : des adresses venues de l'extérieur — robots, index ou liens anciens, saisie — d'où 23 « utilisateurs » pour 24 occurrences. | Au rendu serveur : déjà une vraie page 404 (`seedMatiere` → `checkSubjectExists` → `notFound()`), mais une erreur journalisée à chaque fois. En **navigation client** : « Impossible de charger cette matière » + « Réessayer », qui ne pouvait pas aboutir. | `getSubject` : `.maybeSingle()`, puis `notFound()` si la matière n'existe pas (la règle de `getChapterLesson`) ; la page affiche `CatalogueNotFound` (« Page introuvable », traduit FR/AR/EN) sans nouvel essai ; `checkSubjectExists`, devenu inutile, est retiré. Gardes : `quest-get-subject` (PGRST116 simulé), `catalogue-404`, `waiting-for-network` (navigation client) — rouges sans le correctif. |
+| S4b-02 | P2    | `quest.startExerciseSession` erreur `null` — 12 occ., 5 utilisateurs, depuis le 2026-09-03                        | **Des portes fermées journalisées comme des pannes.** Chaque jeton levé par la RPC `start_exercise_session` (`QUIZ_LOCKED`, `RECALL_LOCKED`, `RECALL_NOT_ELIGIBLE`, `PARCOURS_*`) passait par `failWithClientError(…, null, message)`, qui écrit `error` avec `errorMessage(null)` = `"null"`. La branche « aucune ligne » faisait de même, mais la RPC rend toujours une ligne (`RETURN QUERY`). En prod : **0 parcours premium** (les portes `PARCOURS_*` ne peuvent pas lever) et **1 seul** élève a joué en Rappel depuis le 2026-09-03 (8 sessions) — les 12 refus sont donc, pour l'essentiel, la porte du **quiz de compréhension** : une mission d'un chapitre dont le quiz n'est pas réussi (typiquement « mission suivante » qui franchit la fin d'un chapitre, ou un lien direct). Le parcours connecté n'apprend cette porte que par ce refus serveur : c'est le chemin prévu.                                                                                                | L'écran de verrou prévu (« Réussis d'abord le quiz de compréhension… », bouton vers le quiz, retour à la matière) — ou celui du Rappel. Pas de panne visible.                                                                                                | Un refus de porte se journalise en `info` (`quest.startExerciseSession: refused`, `{ signal, exerciseId, variant }`) ; une porte parcours, dormante en phase gratuite, en `warn` pour qu'on la voie si elle se rouvre ; une vraie erreur de la RPC garde `error` et son motif réel ; « aucune ligne » porte un motif explicite. Garde : `quest.test.ts` (4 cas, rouges sans le correctif).                 |
+| S4b-03 | P3    | `parentReport.linkStudentByCode` / `getStudentReportByCode` en `error` sur un code invalide                       | `logCodeFailure` n'épargnait que le refus de cadence.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Le message de saisie (inchangé).                                                                                                                                                                                                                             | Code reconnu (faux, inconnu, le sien, compte non parent, non élève) → `info` ; cadence → `warn` (inchangé) ; raison non reconnue → `error` avec son motif. Garde : `parent-report.test.ts`.                                                                                                                                                                                                                |
+
+Hors périmètre, à noter : `/chapitre`, `/exercice` et `/niveau` suivaient déjà la règle
+« absent = `notFound()` », sauf `submitAttempt` qui lit encore `exercises.mode` par `.single()`
+(il dégrade en `null`, sans journaliser : pas de défaut observé).
 
 Hors périmètre / à d'autres axes : mémoires d'appareil après changement de compte → S1.
 
@@ -119,32 +128,26 @@ ref=<branche>` (résultats et captures dans l'artefact du rapport Playwright).
 
 Dans cet ordre. Chaque correction voyage avec sa garde (test co-localisé ou e2e).
 
-1. **Prod — `quest.getSubject` « Cannot coerce the result to a single JSON object »** (journal
-   Vercel du projet de prod `prj_wxeRqEsB2l8tZdcb3WkTlG0p9nYV` : 24 occurrences, 23 utilisateurs,
-   du 2026-11-12 au 2026-12-02). Un `.single()` reçoit 0 ou plusieurs lignes. Chercher le
-   `.single()` dans `getSubject` (`src/features/quest/`), établir quel identifiant le déclenche
-   (lien mort dans l'app ? URL de sitemap ? matière compilée en plusieurs sections ? robot ?) via
-   les journaux (l'orchestratrice a l'accès lecture), dire ce que l'élève voit, corriger la cause ;
-   une matière introuvable doit rendre la page « introuvable » (`notFound()`), jamais une erreur.
-2. **Prod — `quest.startExerciseSession` erreur `null`** (12 occurrences, 5 utilisateurs, depuis
-   le 2026-09-03). L'élève qui ouvre une mission n'obtient pas de session : reproduire, dire ce
-   qu'il voit, corriger, et faire porter au journal le vrai motif (aujourd'hui `null`).
-3. **P3 — journal** : `parentReport.linkStudentByCode` et `getStudentReportByCode` journalisent en
-   `error` un code d'alliance invalide, erreur de saisie attendue → `warn`/`info`.
-4. **Symboles miroirs en RTL** : chercher dans `src/components/**` et `src/features/**` les
+1. ~~Prod — `quest.getSubject`, `quest.startExerciseSession` erreur `null`, P3
+   `parentReport.*ByCode`~~ : **traités par S4b** (§ 3 bis). À la reprise, contrôler le journal
+   Vercel de prod (une heure de rétention) : plus aucun `quest.getSubject` en `error` sur
+   `/matiere/<inconnu>` ; les refus de porte apparaissent en `info`
+   `quest.startExerciseSession: refused` avec leur `signal` — un `PARCOURS_*` en `warn` voudrait
+   dire que le paywall dormant s'est rouvert.
+2. **Symboles miroirs en RTL** : chercher dans `src/components/**` et `src/features/**` les
    `≥ ≤ < > → ←`, parenthèses et pourcentages codés en dur dans une phrase arabe (S5 a corrigé
    « ≥ 80٪ » du lecteur d'exercice) ; isoler les suites LTR (`src/shared/lib/bidi.ts`) ou passer
    par `rtl:` / icônes miroir. Vérifier en capture AR 360.
-5. **Barre de navigation publique en arabe à 360 px** : l'onglet « اختبار المستوى » est coupé
+3. **Barre de navigation publique en arabe à 360 px** : l'onglet « اختبار المستوى » est coupé
    (constat de l'orchestratrice). Reproduire avec la sonde (`LOCALES=ar VPS=m SHOTS=1`), corriger
    sans débordement, garde e2e `public` (360 px, `ar`).
-6. **Deux élèves successifs sur le même appareil** : aucun écran ne doit montrer à l'un une donnée
+4. **Deux élèves successifs sur le même appareil** : aucun écran ne doit montrer à l'un une donnée
    de l'autre. Les mémoires d'appareil (`na9ra.placement.v1`, `xp-scholars-suivi-code`,
    brouillons de quête) sont corrigées par S1 : ne pas y toucher, mais jouer le cas et signaler
    tout autre reste.
-7. **S4-08 → S5** : `noXpReason()` en français codé en dur — câbler le composant quand les clés
+5. **S4-08 → S5** : `noXpReason()` en français codé en dur — câbler le composant quand les clés
    existent si S5 ne prend pas tout le fichier.
-8. **Spec e2e de matrice** (§ 5, point 5), puis les parcours non joués du § 2 : quête notée
+6. **Spec e2e de matrice** (§ 5, point 5), puis les parcours non joués du § 2 : quête notée
    complète (étoiles, sceaux), types numeric/ordering/matching/multi en AR mobile, garde
    d'exercice, parent (lien, `/suivi`, suivi quotidien, objectifs), test de niveau complet →
    bilan → partage, signalements, notifications, admin en fumée, thème sombre.

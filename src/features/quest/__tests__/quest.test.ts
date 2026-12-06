@@ -277,6 +277,45 @@ describe("gamification.quest — startExerciseSession", () => {
   it("throws a generic message when the RPC returns no row", async () => {
     mockRpc.mockReturnValue({ data: [], error: null });
     await expect(start()).rejects.toThrow("Impossible de démarrer la session.");
+    const { logger } = await import("@/shared/lib/logger");
+    expect(logger.error).toHaveBeenCalledWith("quest.startExerciseSession", {
+      error: "start_exercise_session returned no row",
+    });
+  });
+
+  // Prod, 2026-09-03 → 2026-12-02 : 12 « quest.startExerciseSession » en `error`, motif
+  // `null`. C'étaient des portes fermées (l'élève voit l'écran de verrou prévu), que
+  // `failWithClientError(…, null, …)` journalisait comme des pannes, sans leur jeton.
+  it("a closed gate is logged as a refusal with its signal — never an `error` saying `null`", async () => {
+    mockRpc.mockReturnValue({ data: null, error: { message: "QUIZ_LOCKED" } });
+    await expect(start()).rejects.toThrow(/quiz de compréhension/);
+    const { logger } = await import("@/shared/lib/logger");
+    expect(logger.error).not.toHaveBeenCalled();
+    expect(logger.info).toHaveBeenCalledWith("quest.startExerciseSession: refused", {
+      signal: "QUIZ_LOCKED",
+      exerciseId: EXID,
+      variant: "classic",
+    });
+  });
+
+  it("a dormant parcours gate that fires again stays visible, as a warning", async () => {
+    mockRpc.mockReturnValue({ data: null, error: { message: "PARCOURS_LOCKED" } });
+    await expect(start()).rejects.toThrow(/Parcours premium/);
+    const { logger } = await import("@/shared/lib/logger");
+    expect(logger.error).not.toHaveBeenCalled();
+    expect(logger.warn).toHaveBeenCalledWith(
+      "quest.startExerciseSession: refused",
+      expect.objectContaining({ signal: "PARCOURS_LOCKED" }),
+    );
+  });
+
+  it("a real RPC failure keeps the `error` level and carries the real reason", async () => {
+    mockRpc.mockReturnValue({ data: null, error: { message: "deadlock detected" } });
+    await expect(start()).rejects.toThrow("Impossible de démarrer la session.");
+    const { logger } = await import("@/shared/lib/logger");
+    expect(logger.error).toHaveBeenCalledWith("quest.startExerciseSession", {
+      error: "deadlock detected",
+    });
   });
 });
 
