@@ -44,13 +44,14 @@ BEGIN
 
   -- Le reste de l'historique ne doit pas fausser les comptes : on part de nos seules lignes.
   DELETE FROM cron.job_run_details;
-  INSERT INTO cron.job_run_details (jobid, command, status, start_time, end_time) VALUES
-    (1, 'f122-vieux',   'succeeded', now() - interval '9 days', now() - interval '9 days'),
-    (1, 'f122-vieux',   'succeeded', now() - interval '8 days', now() - interval '8 days'),
-    (1, 'f122-vieux',   'failed',    now() - interval '30 days', now() - interval '30 days'),
-    (1, 'f122-recent',  'succeeded', now() - interval '1 day',  now() - interval '1 day'),
-    (1, 'f122-recent',  'succeeded', now() - interval '6 days', now() - interval '6 days'),
-    (1, 'f122-en-cours','running',   now() - interval '10 days', NULL);
+  -- `runid` explicite : la base de CI refuse la séquence au rôle de test.
+  INSERT INTO cron.job_run_details (jobid, runid, command, status, start_time, end_time) VALUES
+    (1, 9122000001, 'f122-vieux',   'succeeded', now() - interval '9 days', now() - interval '9 days'),
+    (1, 9122000002, 'f122-vieux',   'succeeded', now() - interval '8 days', now() - interval '8 days'),
+    (1, 9122000003, 'f122-vieux',   'failed',    now() - interval '30 days', now() - interval '30 days'),
+    (1, 9122000004, 'f122-recent',  'succeeded', now() - interval '1 day',  now() - interval '1 day'),
+    (1, 9122000005, 'f122-recent',  'succeeded', now() - interval '6 days', now() - interval '6 days'),
+    (1, 9122000006, 'f122-en-cours','running',   now() - interval '10 days', NULL);
 
   RETURN NEXT is(public.purge_cron_history(), 3,
     '⭐ les trois exécutions terminées depuis plus de 7 jours partent');
@@ -62,16 +63,16 @@ BEGIN
     '⭐ idempotente : un second passage ne supprime rien');
 
   -- Par lots : 5 vieilles lignes, lots de 2 → trois lots, tout part.
-  INSERT INTO cron.job_run_details (jobid, command, status, start_time, end_time)
-  SELECT 1, 'f122-lot', 'succeeded', now() - interval '20 days', now() - interval '20 days'
-    FROM generate_series(1, 5);
+  INSERT INTO cron.job_run_details (jobid, runid, command, status, start_time, end_time)
+  SELECT 1, 9122000100 + i, 'f122-lot', 'succeeded', now() - interval '20 days', now() - interval '20 days'
+    FROM generate_series(1, 5) AS i;
   RETURN NEXT is(public.purge_cron_history(interval '7 days', 2, 1000), 5,
     'par lots de 2 : les cinq partent');
 
   -- Bornée : 5 vieilles lignes, lots de 2, plafond 3 → arrêt au lot qui franchit le plafond.
-  INSERT INTO cron.job_run_details (jobid, command, status, start_time, end_time)
-  SELECT 1, 'f122-plafond', 'succeeded', now() - interval '20 days', now() - interval '20 days'
-    FROM generate_series(1, 5);
+  INSERT INTO cron.job_run_details (jobid, runid, command, status, start_time, end_time)
+  SELECT 1, 9122000200 + i, 'f122-plafond', 'succeeded', now() - interval '20 days', now() - interval '20 days'
+    FROM generate_series(1, 5) AS i;
   RETURN NEXT is(public.purge_cron_history(interval '7 days', 2, 3), 4,
     '⭐ bornée par appel : arrêt au lot qui franchit le plafond');
   RETURN NEXT is(public.purge_cron_history(interval '7 days', 2, 3), 1,
