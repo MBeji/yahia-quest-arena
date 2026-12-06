@@ -1,19 +1,20 @@
 -- =========================================================
 -- Borne durable : le palier PAR VISITEUR — stabilisation 2026-12, S3
--- (migrations 20261206110000_rpc_rate_limit_visitor_tier.sql, 20261206130000 ;
+-- (migrations 20261206110000_rpc_rate_limit_visitor_tier.sql, 20261206130000, 20261206140000 ;
 --  docs/stabilisation-2026-12/securite-base.md)
 -- ---------------------------------------------------------
 --   ⭐ notre serveur (clé service + x-nn-visitor-ip) est compté PAR VISITEUR ;
 --   ⭐ un visiteur plein ne gêne pas un autre visiteur ;
 --   ⭐ le plafond global anonyme tient aussi sur ce chemin ;
 --   ⭐ la clé service SANS l'en-tête reste non bornée (cron, scripts) ;
---   ⭐ un anonyme qui pose lui-même l'en-tête n'en tire rien : il reste au palier source.
+--   ⭐ un anonyme ou un compte connecté qui pose lui-même l'en-tête n'en tire rien ;
+--   ⭐ 60/min par adresse pour la correction et le score publics (adresses partagées).
 -- Espace de noms des fixtures : préfixe `f120…`.
 -- =========================================================
 
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(10);
+SELECT plan(13);
 
 INSERT INTO public.subjects (id, name_fr, attribute, color_token, icon, theme_id)
 VALUES ('f120-subj', 'Visiteur', 'Esprit', 'subject-math', 'Brain', 'ecole-tn');
@@ -25,6 +26,13 @@ VALUES ('f1200000-0000-4000-8000-0000000000e1',
 INSERT INTO public.questions (id, exercise_id, prompt, options, correct_option)
 VALUES ('f1200000-0000-4000-8000-0000000000f1', 'f1200000-0000-4000-8000-0000000000e1',
         'Q', '[{"id":"a"},{"id":"b"}]'::jsonb, 'a');
+
+SELECT is(
+  (SELECT string_agg(scope || '=' || anon_visitor_max, ',' ORDER BY scope)
+     FROM public.rpc_rate_limit_policies WHERE scope IN ('check_answers', 'score_quiz')),
+  'check_answers=60,score_quiz=60',
+  '⭐ 60 par minute et par adresse : une adresse peut être partagée (CGNAT, box familiale)'
+);
 
 DELETE FROM public.rate_limit_events;
 UPDATE public.rpc_rate_limit_policies
@@ -85,6 +93,20 @@ SELECT is(
      FROM public.rate_limit_events),
   'anon,ip',
   '⭐ ... mais compté au palier source et au global, jamais à un seau visiteur'
+);
+
+-- Un compte connecté qui pose l'en-tête : compté sur SON palier compte, jamais au visiteur.
+INSERT INTO auth.users (id, email) VALUES ('f1200000-0000-4000-8000-000000000001', 'f120@test.local');
+DELETE FROM public.rate_limit_events;
+SET LOCAL ROLE authenticated;
+SET LOCAL "request.jwt.claims" = '{"sub":"f1200000-0000-4000-8000-000000000001","role":"authenticated"}';
+SET LOCAL "request.headers" = '{"x-nn-visitor-ip":"203.0.113.99"}';
+SELECT is(pg_temp.check_once(), 1, 'un compte connecté qui forge l''en-tête est corrigé...');
+RESET ROLE;
+SELECT is(
+  (SELECT string_agg(split_part(scope_key, ':', 3), ',') FROM public.rate_limit_events),
+  'u',
+  '⭐ ... mais compté sur son palier compte, jamais à un seau visiteur'
 );
 
 SELECT * FROM finish();

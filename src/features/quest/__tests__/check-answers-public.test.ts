@@ -81,6 +81,11 @@ vi.mock("@/shared/lib/safe-error", () => ({
   failWithClientError: (_ctx: string, _err: unknown, msg: string) => {
     throw new Error(msg);
   },
+  failRateLimited: () => {
+    throw new Error("RATE_LIMITED");
+  },
+  isRateLimitedError: (e: unknown) =>
+    !!e && typeof e === "object" && (e as { code?: unknown }).code === "PT429",
   errorMessage: (e: unknown) => String(e),
 }));
 
@@ -282,5 +287,11 @@ describe("quest.checkAnswersPublic", () => {
       p_answers: [{ questionId: Q1, choice: "a" }],
     });
     expect(mockAdminRpc).not.toHaveBeenCalled();
+  });
+  it("answers the translated rate-limit code when the database tier refuses", async () => {
+    mockRpc.mockResolvedValue({ data: null, error: { code: "PT429", message: "RATE_LIMITED" } });
+    await expect(
+      call({ exerciseId: EX, answers: [{ questionId: Q1, choice: "a" }] }),
+    ).rejects.toThrow(RATE_LIMITED_CODE);
   });
 });

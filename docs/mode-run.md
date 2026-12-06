@@ -133,6 +133,29 @@ cible simulée échoue, une issue `[EXERCICE]` labellisée `exercice-sonde` s'ou
 le propriétaire. On vérifie que **la notification est arrivée** (e-mail ou push), puis on ferme
 l'issue. Jamais d'exercice par une panne provoquée en prod.
 
+### 4.6 Un réglage persistant de la prod : le plafond de verrou du rôle de migration
+
+**Le rôle de connexion des migrations (`postgres`) porte un `lock_timeout` de 10 s par défaut
+dans la base.** Toute opération lancée sous ce rôle (migrations, application du contenu, tâches
+pg_cron, requête depuis la console SQL) qui attend un verrou plus de 10 s **échoue**. C'est
+voulu : elle échoue vite au lieu de mettre l'API en file derrière elle (panne du 2026-12-02).
+L'API n'est pas concernée (`authenticator`), et `pg_dump` pose lui-même `lock_timeout = 0`.
+Posé et revérifié à chaque run par `db-migrate-prod.yml` (étape « Plafond de verrou — défaut du
+rôle de migration », puis pré-vol bloquant).
+
+```sql
+-- le lire
+select r.rolname, d.datname, s.setconfig
+  from pg_db_role_setting s
+  join pg_roles r on r.oid = s.setrole
+  left join pg_database d on d.oid = s.setdatabase
+ where r.rolname = 'postgres';
+-- une opération ponctuelle qui doit attendre plus longtemps : dans SA session seulement
+set lock_timeout = '60s';
+-- le retirer (décision écrite au journal ; le prochain run de db-migrate-prod le repose)
+alter role postgres in database postgres reset lock_timeout;
+```
+
 ## 5. Capacité et quotas (relevé du 2026-12-02, offres gratuites)
 
 | Ressource                        | Limite (offre)                                                                        | Usage mesuré                                                                               | Marge     | Surveillé par                                                     |

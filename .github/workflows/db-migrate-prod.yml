@@ -98,20 +98,51 @@ jobs:
       # migration is always the newest local one, so `local > remote` is the
       # pending signal. (A remote-only phantom is unaffected: the tracking-issue
       # path + the repair-revert dispatch mode own that case.)
-      # Pré-vol, CHAQUE run (lecture seule) : le plafond d'attente de verrou que
-      # `push-prod.mjs` ajoute à l'URL (`options=-c lock_timeout=10s`) arrive-t-il bien
-      # jusqu'à la base, à travers le pooler ? Sans lui, une migration qui attend un verrou
-      # met en file toutes les lectures derrière elle (panne du 2026-12-02 : 503). Prouvé en
-      # local pour la CLI (pgx) le 2026-12-06 ; ce pré-vol prouve le chemin réel de la prod
-      # toutes les heures, et arrête tout AVANT une migration s'il cesse d'être honoré.
-      - name: Pré-vol — plafond de verrou honoré (lock_timeout)
+      # Le plafond d'attente de verrou de la session qui applique les migrations.
+      #
+      # POURQUOI PAS L'URL. `push-prod.mjs` ajoute `options=-c lock_timeout=10s` à l'URL :
+      # paramètre de DÉMARRAGE, honoré par une connexion directe (prouvé en local), mais que
+      # le pooler de Supabase (Supavisor), par lequel passe la prod, n'a pas transmis : le
+      # premier vrai run du pré-vol (2026-12-06, run 47620039618) a lu `lock_timeout = 0`.
+      #
+      # CE QUI EST POSÉ ICI : le défaut DU RÔLE de connexion, dans cette base
+      # (`ALTER ROLE CURRENT_USER IN DATABASE … SET lock_timeout`). C'est Postgres lui-même qui
+      # l'applique à chaque session qui démarre sous ce rôle, quel que soit le chemin
+      # (pooler ou non). Idempotent ; rejoué à chaque run pour qu'une remise à zéro se répare.
+      #
+      # PESÉ — qui d'autre se connecte sous ce rôle (`postgres`) et ce que 10 s y changent :
+      #   - l'application du contenu (dépôt privé) : VOULU, c'est le point 3 du post-mortem
+      #     du 2026-12-02 (un DDL qui attend un verrou échoue vite au lieu d'empiler l'API) ;
+      #   - les tâches pg_cron (purges, rafraîchissement des classements, fin des duels) :
+      #     elles ne prennent que des verrous courts ; une tâche qui attendrait plus de 10 s
+      #     derrière un DDL échoue et repasse au tour suivant, au lieu de bloquer les lectures ;
+      #   - pg_dump (sauvegarde ci-dessous, sauvegarde nocturne) : il pose lui-même
+      #     `lock_timeout = 0` dans sa session — inchangé ;
+      #   - l'API n'est PAS concernée : PostgREST se connecte sous `authenticator`, Auth et
+      #     Storage sous leurs propres rôles ; une fonction SECURITY DEFINER s'exécute dans la
+      #     session de l'appelant, avec SES réglages.
+      # Une migration qui verrouille une table chaude pose en plus son propre
+      # `SET LOCAL lock_timeout` (`npm run db:check-locks`, dans `verify`) : deux ceintures.
+      - name: Plafond de verrou — défaut du rôle de migration
+        if: ${{ env.MODE != 'list' }}
         run: |
           set -euo pipefail
-          LT_URL="$(node --input-type=module -e 'const m = await import("./scripts/db/push-prod.mjs"); process.stdout.write(m.withLockTimeout(process.env.PROD_SUPABASE_DB_URL))')"
-          got="$(psql "$LT_URL" -tAc "show lock_timeout" | tr -d '[:space:]')"
-          echo "lock_timeout vu par la session : $got"
+          psql "${PROD_SUPABASE_DB_URL}" -v ON_ERROR_STOP=1 -qc \
+            "DO \$\$ BEGIN EXECUTE format('ALTER ROLE CURRENT_USER IN DATABASE %I SET lock_timeout = %L', current_database(), '10s'); END \$\$;"
+
+      # Pré-vol (lecture seule) : une NOUVELLE session voit-elle bien 10 s ? Sans plafond, une
+      # migration qui attend un verrou met en file toutes les lectures derrière elle (panne du
+      # 2026-12-02 : 503). La garde reste BLOQUANTE : si la session ne voit pas 10 s, rien
+      # n'est appliqué (le rattrapage horaire réessaie).
+      - name: Pré-vol — plafond de verrou honoré (lock_timeout)
+        if: ${{ env.MODE != 'list' }}
+        run: |
+          set -euo pipefail
+          got="$(psql "${PROD_SUPABASE_DB_URL}" -tAc "show lock_timeout" | tr -d '[:space:]')"
+          role_default="$(psql "${PROD_SUPABASE_DB_URL}" -tAc "select coalesce(string_agg(c, ' '), '-') from pg_db_role_setting s, unnest(s.setconfig) c where s.setrole = (select oid from pg_roles where rolname = current_user) and s.setdatabase = (select oid from pg_database where datname = current_database()) and c like 'lock_timeout=%'" | tr -d '[:space:]')"
+          echo "lock_timeout vu par la session : $got (défaut du rôle dans cette base : $role_default)"
           if [ "$got" != "10s" ]; then
-            echo "::error title=lock_timeout non honoré::La session de migration voit lock_timeout=$got au lieu de 10s : une migration pourrait bloquer la prod derrière un verrou. Rien n'est appliqué."
+            echo "::error title=lock_timeout non honoré::La session de migration voit lock_timeout=$got au lieu de 10s (défaut du rôle : $role_default) : une migration pourrait bloquer la prod derrière un verrou. Rien n'est appliqué."
             exit 1
           fi
 
