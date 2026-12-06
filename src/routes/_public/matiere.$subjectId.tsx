@@ -10,7 +10,8 @@ import { getSubject, getSubjectParcours } from "@/features/quest";
 import { useAuth } from "@/features/auth";
 import { SubjectHub } from "@/features/quest/components/subject-hub";
 import { PageShell } from "@/components/ui/page-shell";
-import { headLocale, pageTitle } from "@/lib/i18n/head";
+import { pageTitle } from "@/lib/i18n/head";
+import { getShellLocale } from "@/lib/i18n/shell-locale";
 import { parcoursName } from "@/shared/lib/parcours-locale";
 import { isRtlText } from "@/shared/lib/utils";
 import {
@@ -68,7 +69,7 @@ async function seedMatiere(subjectId: string) {
   // que reçoit un robot (sans cookie).
   const named = (name: string) => (parcours ? `${subject.name_fr} — ${name}` : subject.name_fr);
   const head = publicPageHead({
-    title: named(parcours ? parcoursName(parcours, headLocale()) : ""),
+    title: named(parcours ? parcoursName(parcours, getShellLocale()) : ""),
     description:
       subject.description || `Cours, résumés et exercices corrigés, gratuits : ${chapterTitles}`,
     path,

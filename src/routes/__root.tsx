@@ -16,7 +16,7 @@ import { I18nProvider, useT } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 import { GuideProvider } from "@/components/guide/guide-provider";
 import { dirForLocale } from "@/lib/i18n/context";
-import { headCatalogue, pageTitle } from "@/lib/i18n/head";
+import { headCatalogue } from "@/lib/i18n/head";
 import { getShellLocale } from "@/lib/i18n/shell-locale";
 import { metaByLocale } from "@/lib/i18n/meta";
 import { SOCIAL_IMAGE } from "@/shared/constants/site";
@@ -156,9 +156,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; loca
         // Aucune route n'a répondu (`_notFound` : la 404 globale) : l'onglet dit « Page
         // introuvable », pas le titre de l'accueil.
         {
-          title: matches.some((x) => x._notFound)
-            ? pageTitle((t) => t.errors.notFoundTitle)
-            : m.title,
+          title: matches.some((x) => x._notFound) ? headCatalogue().errors.notFoundTitle : m.title,
         },
         { name: "description", content: m.description },
         { name: "author", content: "Na9ra Nal3ab" },

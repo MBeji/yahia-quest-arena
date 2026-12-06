@@ -17,21 +17,11 @@ import { getShellLocale } from "./shell-locale";
  * les titres français des pages publiques sont repris tels quels dans
  * `public.titles`, le référencement ne bouge pas.
  */
-const BRAND: Record<Locale, string> = {
+export const BRAND: Record<Locale, string> = {
   fr: "Na9ra Nal3ab",
   en: "Na9ra Nal3ab",
   ar: "نقرا نلعب",
 };
-
-/** La langue de la requête (cookie), pour un `head()` qui compose son titre lui-même. */
-export function headLocale(): Locale {
-  return getShellLocale();
-}
-
-/** « · {marque} » dans la langue de la requête : la marque s'écrit « نقرا نلعب » en arabe. */
-export function brandSuffix(): string {
-  return ` · ${BRAND[getShellLocale()]}`;
-}
 
 /** Le catalogue de la langue de la requête (français si son chunk a manqué). */
 export function headCatalogue(): TranslationKeys {

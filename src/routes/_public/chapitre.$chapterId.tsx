@@ -18,7 +18,8 @@ import { ForgeEntry } from "@/features/ai/components/forge-entry";
 // Même raison, même précaution : import direct du seul composant utilisé.
 import { TutorChatPanel } from "@/features/tutor/components/tutor-chat-panel";
 import { PageShell } from "@/components/ui/page-shell";
-import { headLocale, pageTitle } from "@/lib/i18n/head";
+import { pageTitle } from "@/lib/i18n/head";
+import { getShellLocale } from "@/lib/i18n/shell-locale";
 import { LessonReader } from "@/features/quest/components/lesson-reader";
 import { SITE_URL } from "@/shared/constants/site";
 import { dropLastChapter, rememberLastChapter } from "@/shared/lib/anon-continuity";
@@ -78,7 +79,7 @@ async function seedChapitre(chapterId: string) {
   const path = `/chapitre/${chapterId}`;
   // Le titre nomme le NIVEAU : « Les fractions — Mathématiques · 6ème année ». Sans
   // lui, le même chapitre enseigné à deux niveaux donnait deux pages au même titre.
-  const where = [subject?.name_fr, parcours ? parcoursName(parcours, headLocale()) : null]
+  const where = [subject?.name_fr, parcours ? parcoursName(parcours, getShellLocale()) : null]
     .filter(Boolean)
     .join(" · ");
   const head = publicPageHead({

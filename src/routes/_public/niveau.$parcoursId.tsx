@@ -1,5 +1,6 @@
 import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
-import { headLocale, pageTitle } from "@/lib/i18n/head";
+import { pageTitle } from "@/lib/i18n/head";
+import { getShellLocale } from "@/lib/i18n/shell-locale";
 import { parcoursName } from "@/shared/lib/parcours-locale";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -62,7 +63,7 @@ async function seedNiveau(parcoursId: string) {
   const head = publicPageHead({
     // L'onglet dans la langue de la requête ; la description et le JSON-LD restent
     // en français, la langue que reçoit un robot (sans cookie).
-    title: parcoursName(parcours, headLocale()),
+    title: parcoursName(parcours, getShellLocale()),
     description: `Cours, résumés et exercices corrigés, gratuits : ${subjects.map((s) => s.name_fr).join(" · ")}`,
     path: `/niveau/${parcoursId}`,
     jsonLd: [

@@ -1,5 +1,6 @@
 import { isNotFound } from "@tanstack/react-router";
-import { brandSuffix } from "@/lib/i18n/head";
+import { BRAND } from "@/lib/i18n/head";
+import { getShellLocale } from "@/lib/i18n/shell-locale";
 import { SITE_URL } from "@/shared/constants/site";
 import { logger } from "@/shared/lib/logger";
 
@@ -231,7 +232,7 @@ export type PublicPageMetaInput = {
 /**
  * Le suffixe de marque des titres d'onglet du site public, tel qu'un robot le reçoit
  * (sans cookie, donc en français). `publicPageHead` l'écrit dans la langue de la
- * requête : « نقرا نلعب » pour un visiteur arabophone (`brandSuffix`).
+ * requête (« نقرا نلعب » en arabe).
  */
 export const SITE_TITLE_SUFFIX = " · Na9ra Nal3ab";
 
@@ -241,7 +242,7 @@ export const SITE_TITLE_SUFFIX = " · Na9ra Nal3ab";
  * celles, génériques, de la racine, sans les dupliquer.
  */
 export function publicPageHead(input: PublicPageMetaInput): PublicPageHead {
-  const fullTitle = `${input.title}${brandSuffix()}`;
+  const fullTitle = `${input.title} · ${BRAND[getShellLocale()]}`;
   const description = plainExcerpt(input.description);
   const meta: MetaTag[] = [
     { title: fullTitle },
