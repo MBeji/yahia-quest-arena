@@ -44,6 +44,25 @@ vi.mock("@tanstack/react-start", () => ({
 }));
 
 vi.mock("@tanstack/react-start/server", () => ({ getRequest: mockGetRequest }));
+// Visiteur sans compte : la RPC part par la clé service, l'IP du visiteur en en-tête. Le
+// builder rend la même promesse que `mockRpc`, pour que les cas existants restent lisibles.
+const { mockAdminRpc, mockSetHeader } = vi.hoisted(() => ({
+  mockAdminRpc: vi.fn(),
+  mockSetHeader: vi.fn(),
+}));
+vi.mock("@/shared/integrations/supabase/client.server", () => ({
+  supabaseAdmin: {
+    rpc: (...args: unknown[]) => {
+      mockAdminRpc(...args);
+      return {
+        setHeader: (name: string, value: string) => {
+          mockSetHeader(name, value);
+          return mockRpc(...args);
+        },
+      };
+    },
+  },
+}));
 vi.mock("@/shared/integrations/supabase/auth-middleware", () => ({
   requireSupabaseAuth: "mock-middleware",
 }));
@@ -76,6 +95,8 @@ describe("quest.scoreQuizPublic", () => {
   beforeEach(() => {
     ctxUserId = null;
     mockRpc.mockReset();
+    mockAdminRpc.mockReset();
+    mockSetHeader.mockReset();
     // Default: the quiz question is a plain mcq (format validation passes).
     mockFrom.mockReset().mockReturnValue(questionTypesQuery([{ id: Q1, question_type: "mcq" }]));
     mockIsRateLimited.mockReset().mockResolvedValue(false);
@@ -148,5 +169,25 @@ describe("quest.scoreQuizPublic", () => {
     await expect(
       call({ exerciseId: EX, answers: [{ questionId: Q1, choice: "a" }] }),
     ).rejects.toThrow("Impossible de corriger le quiz.");
+  });
+  it("calls the RPC for an anonymous visitor through the service key, with the visitor IP", async () => {
+    mockRpc.mockResolvedValue({ data: [], error: null });
+    await call({ exerciseId: EX, answers: [{ questionId: Q1, choice: "a" }] });
+    expect(mockAdminRpc).toHaveBeenCalledWith("score_quiz", {
+      p_exercise_id: EX,
+      p_answers: [{ questionId: Q1, choice: "a" }],
+    });
+    expect(mockSetHeader).toHaveBeenCalledWith("x-nn-visitor-ip", "1.2.3.4");
+  });
+
+  it("calls the RPC as the signed-in user, never through the service key", async () => {
+    ctxUserId = "user-9";
+    mockRpc.mockResolvedValue({ data: [], error: null });
+    await call({ exerciseId: EX, answers: [{ questionId: Q1, choice: "a" }] });
+    expect(mockRpc).toHaveBeenCalledWith("score_quiz", {
+      p_exercise_id: EX,
+      p_answers: [{ questionId: Q1, choice: "a" }],
+    });
+    expect(mockAdminRpc).not.toHaveBeenCalled();
   });
 });
