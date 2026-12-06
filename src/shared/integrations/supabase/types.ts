@@ -4531,6 +4531,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: undefined;
       };
+      purge_cron_history: {
+        Args: { p_batch?: number; p_keep?: string; p_max?: number };
+        Returns: number;
+      };
       purge_learning_pulses: {
         Args: Record<PropertyKey, never>;
         Returns: undefined;
