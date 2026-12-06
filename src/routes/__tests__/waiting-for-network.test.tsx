@@ -32,6 +32,7 @@ vi.mock("@tanstack/react-router", () => ({
   createLink: () => () => null,
   useNavigate: () => () => undefined,
   notFound: () => ({ isNotFound: true }),
+  isNotFound: (e: unknown) => (e as { isNotFound?: boolean } | null)?.isNotFound === true,
 }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
@@ -200,3 +201,21 @@ describe.each(CASES.filter((c) => c.name !== "le hall"))(
     });
   },
 );
+
+// S4b (2026-12-06) : une navigation CLIENT vers `/matiere/<id inconnu>` montrait
+// « Impossible de charger cette matière » + « réessayer », qui ne pouvait pas aboutir.
+// `getSubject` lève maintenant `notFound()` ; la page dit « introuvable ».
+describe("la page matière — matière inconnue", () => {
+  const matiere = () =>
+    renderRoute("/_public/matiere/$subjectId", () => import("@/routes/_public/matiere.$subjectId"));
+
+  it("introuvable : la page le dit, sans proposer de réessayer", async () => {
+    getSubject.mockRejectedValue({ isNotFound: true });
+    await matiere();
+    await waitFor(() => expect(screen.getByText("Page introuvable")).toBeInTheDocument());
+    expect(screen.queryByText("Impossible de charger cette matière.")).toBeNull();
+    // Aucun nouvel essai : trois de plus ne feraient pas exister la matière (une vraie
+    // panne, elle, garde ses essais et son écran « réessayer »).
+    expect(getSubject).toHaveBeenCalledTimes(1);
+  });
+});

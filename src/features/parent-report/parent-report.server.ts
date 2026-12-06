@@ -34,13 +34,18 @@ import {
 } from "./parent-report.schemas";
 
 /**
- * Journalise l'échec d'une RPC au code alliance. Un refus de cadence (borne
- * durable des RPC, audit S-1) n'est pas une panne serveur : il part au niveau
- * `warn`, comme dans `failWithClientError`, pour ne pas nourrir l'alerte d'erreurs.
+ * Journalise l'échec d'une RPC au code alliance. Seule une raison NON reconnue
+ * (`generic`) est une panne et part en `error`. Un refus de cadence (borne durable
+ * des RPC, audit S-1) part en `warn`, comme dans `failWithClientError`. Un code
+ * faux, inconnu, le sien, ou un compte qui n'est pas parent sont des erreurs de
+ * saisie attendues, que l'écran explique déjà : `info` — elles nourrissaient
+ * l'alerte d'erreurs de prod (relevé du 2026-12-02, S4b).
  */
 function logCodeFailure(context: string, error: unknown, code: ParentCodeErrorCode): void {
   if (code === "rate_limited") logger.warn(`${context}: rate limited`);
-  else logger.error(`${context}: RPC failed`, { error: errorMessage(error) });
+  else if (code === "generic")
+    logger.error(`${context}: RPC failed`, { error: errorMessage(error) });
+  else logger.info(`${context}: refused`, { code });
 }
 
 type ParentStudent = {

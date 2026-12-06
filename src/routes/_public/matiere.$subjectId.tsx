@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, isNotFound, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CloudOff } from "lucide-react";
@@ -47,18 +47,9 @@ async function seedMatiere(subjectId: string) {
     const server = await import("@/features/quest/quest.server");
     return server.getSubject({ data: { subjectId } });
   });
-  if (!data?.subject) {
-    // `getSubject` lève la même erreur pour une matière absente et pour une lecture
-    // en échec. On tranche par une lecture d'une ligne, sur ce chemin d'échec
-    // seulement : `false` = elle n'existe pas → 404 ; `null` = la panne est
-    // confirmée (ou cette lecture-ci a échoué aussi) → 200, le client recharge.
-    const exists = await seedOnServer("matiere-existe", async () => {
-      const server = await import("@/features/quest/quest.lesson.server");
-      return server.checkSubjectExists({ data: { subjectId } });
-    });
-    if (exists === false) throw notFound();
-    return null;
-  }
+  // Matière absente : `getSubject` a levé `notFound()`, que `seedOnServer` laisse
+  // passer — la page répond 404. `null` ici = lecture en panne → 200, le client recharge.
+  if (!data) return null;
   const { subject, chapters } = data;
   // Le niveau : `getSubject` ne le rend JAMAIS à l'anonyme (sa RPC lui est refusée),
   // donc jamais au rendu serveur — lecture directe, d'appoint (`null` si elle échoue).
@@ -105,10 +96,12 @@ function MatierePage() {
   const fetchSubject = useServerFn(getSubject);
   const t = useT();
   const seed = Route.useLoaderData();
-  const { data, isLoading, isError, refetch, fetchStatus } = useQuery({
+  const { data, isLoading, isError, error, refetch, fetchStatus } = useQuery({
     queryKey: ["subject", subjectId],
     queryFn: () => fetchSubject({ data: { subjectId } }),
     placeholderData: seed?.data,
+    // Trois nouveaux essais ne feront pas exister une matière (même règle que le cours).
+    retry: (failures, err) => !isNotFound(err) && failures < 3,
   });
   // Le niveau du visiteur SANS compte : `getSubject` ne le lui rend pas (voir
   // `seedMatiere`). Sans cette lecture, le lien de retour vers le niveau
@@ -121,6 +114,10 @@ function MatierePage() {
     enabled: !!data && !data.parcours,
     staleTime: Infinity,
   });
+
+  // Navigation client vers une matière qui n'existe pas : « introuvable », pas
+  // « réessayer » — un nouvel essai ne mènerait nulle part.
+  if (isError && isNotFound(error)) return <CatalogueNotFound />;
 
   if (isError) {
     return (

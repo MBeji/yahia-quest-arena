@@ -61,7 +61,6 @@ const getSubjectParcours = vi.fn();
 vi.mock("@/features/quest/quest.lesson.server", () => ({
   getChapterLesson: (...a: unknown[]) => getChapterLesson(...a),
   getSubjectParcours: (...a: unknown[]) => getSubjectParcours(...a),
-  checkSubjectExists: vi.fn(),
 }));
 const getSubject = vi.fn();
 vi.mock("@/features/quest/quest.server", () => ({

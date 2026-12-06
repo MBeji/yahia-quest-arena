@@ -1,3 +1,4 @@
+import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middleware";
@@ -276,7 +277,7 @@ export const getSubject = createServerFn({ method: "GET" })
     // Le builder postgrest est un thenable PARESSEUX, exécuté à chaque `then` : il est
     // donc figé en vraie promesse avant d'être attendu deux fois (ici et par l'ancre).
     const subjPromise = Promise.resolve(
-      supabase.from("subjects").select("*").eq("id", data.subjectId).single(),
+      supabase.from("subjects").select("*").eq("id", data.subjectId).maybeSingle(),
     );
     // Parcours that owns this subject — powers the hub's level anchor + back link
     // (étude 15 lot 7, D-6 : the kicker shows the CLASS, not the RPG attribute, and
@@ -284,7 +285,7 @@ export const getSubject = createServerFn({ method: "GET" })
     // a resolution failure degrades to "no anchor", never a broken page.
     // Une seule définition de la dérivation, partagée avec la quête (é38 lot 2).
     const parcoursPromise: Promise<SubjectParcours | null> = subjPromise.then((res) =>
-      res.error
+      res.error || !res.data
         ? null
         : resolveSubjectParcours(
             supabase,
@@ -324,6 +325,14 @@ export const getSubject = createServerFn({ method: "GET" })
     if (subj.error) {
       failWithClientError("quest.getSubject", subj.error, "Impossible de charger la matière.");
     }
+    // « N'existe pas » n'est pas « lecture en échec » — même règle que `getChapterLesson`.
+    // Jusqu'au 2026-12-06, `.single()` confondait les deux : chaque `/matiere/<id inconnu>`
+    // (robot, ancien lien) journalisait « Cannot coerce the result to a single JSON
+    // object » en `error` — 24 fois en trois semaines — alors que la page répondait
+    // déjà 404, et la navigation client montrait « réessayer » au lieu de
+    // « introuvable ». `subjects` est lisible par tous : l'absence vaut pour tout
+    // visiteur. `notFound()` traverse la fonction serveur telle quelle.
+    if (!subj.data) throw notFound();
 
     // Comprehension-quiz gate: a chapter's exercises stay locked until the
     // user passes that chapter's mode='quiz' exercise at/above the threshold.
@@ -575,6 +584,26 @@ export const getExercise = createServerFn({ method: "GET" })
 // direct client INSERTs on exercise_sessions are revoked, so a session can no
 // longer be forged to bypass either gate. This wrapper just invokes the RPC and
 // maps its raised gate signals to the localized client messages.
+/**
+ * Le jeton de porte que lève `start_exercise_session`, traduit en message client.
+ * L'ordre compte : `PARCOURS_COMING_SOON` avant `PARCOURS_LOCKED`. `null` : ce n'est
+ * pas un refus de porte, mais une vraie erreur.
+ */
+function startSessionRefusal(
+  raised: string,
+): { signal: string; message: string; dormant: boolean } | null {
+  const gates: Array<[string, string, boolean]> = [
+    ["PARCOURS_COMING_SOON", PARCOURS_COMING_SOON_MESSAGE, true],
+    ["PARCOURS_LOCKED", PARCOURS_LOCKED_MESSAGE, true],
+    ["QUIZ_LOCKED", QUIZ_LOCKED_MESSAGE, false],
+    ["RECALL_LOCKED", RECALL_LOCKED_MESSAGE, false],
+    ["RECALL_NOT_ELIGIBLE", RECALL_NOT_ELIGIBLE_MESSAGE, false],
+    ["INVALID_VARIANT", RECALL_NOT_ELIGIBLE_MESSAGE, false],
+  ];
+  const hit = gates.find(([signal]) => raised.includes(signal));
+  return hit ? { signal: hit[0], message: hit[1], dormant: hit[2] } : null;
+}
+
 export const startExerciseSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((d) =>
@@ -597,21 +626,18 @@ export const startExerciseSession = createServerFn({ method: "POST" })
 
     if (error) {
       // The RPC raises a stable token per gate; surface the matching message.
-      const signal = error.message ?? "";
-      if (signal.includes("PARCOURS_COMING_SOON")) {
-        failWithClientError("quest.startExerciseSession", null, PARCOURS_COMING_SOON_MESSAGE);
-      }
-      if (signal.includes("PARCOURS_LOCKED")) {
-        failWithClientError("quest.startExerciseSession", null, PARCOURS_LOCKED_MESSAGE);
-      }
-      if (signal.includes("QUIZ_LOCKED")) {
-        failWithClientError("quest.startExerciseSession", null, QUIZ_LOCKED_MESSAGE);
-      }
-      if (signal.includes("RECALL_LOCKED")) {
-        failWithClientError("quest.startExerciseSession", null, RECALL_LOCKED_MESSAGE);
-      }
-      if (signal.includes("RECALL_NOT_ELIGIBLE") || signal.includes("INVALID_VARIANT")) {
-        failWithClientError("quest.startExerciseSession", null, RECALL_NOT_ELIGIBLE_MESSAGE);
+      const refusal = startSessionRefusal(error.message ?? "");
+      if (refusal) {
+        // Une porte fermée n'est pas une panne : l'élève voit l'écran de verrou prévu
+        // (quiz, Rappel). Jusqu'au 2026-12-06 chaque refus passait par
+        // `failWithClientError(…, null, …)` et s'écrivait en `error` avec pour seul
+        // motif `null` (12 fois depuis le 2026-09-03). Le journal porte désormais le
+        // jeton de la porte ; une porte parcours, dormante en phase gratuite, reste
+        // en `warn` pour qu'on la voie si elle se rouvre.
+        const meta = { signal: refusal.signal, exerciseId: data.exerciseId, variant: data.variant };
+        if (refusal.dormant) logger.warn("quest.startExerciseSession: refused", meta);
+        else logger.info("quest.startExerciseSession: refused", meta);
+        throw new Error(refusal.message);
       }
       failWithClientError(
         "quest.startExerciseSession",
@@ -622,7 +648,11 @@ export const startExerciseSession = createServerFn({ method: "POST" })
 
     const session = rows?.[0];
     if (!session) {
-      failWithClientError("quest.startExerciseSession", null, "Impossible de démarrer la session.");
+      failWithClientError(
+        "quest.startExerciseSession",
+        new Error("start_exercise_session returned no row"),
+        "Impossible de démarrer la session.",
+      );
     }
 
     return {
