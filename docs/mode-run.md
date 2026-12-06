@@ -63,6 +63,17 @@ Contacts, vérifie que ton e-mail est confirmé et rattaché au moniteur ; cliqu
 Notification » et dis-moi si l'e-mail arrive. »_ Tant que cet e-mail de test n'est pas reçu,
 l'engagement « ≤ 10 min » est **non tenu**.
 
+**Le défi de sécurité de Vercel (constaté le 2026-12-06).** Des requêtes répétées depuis un
+centre de données reçoivent par intermittence un 403 « Vercel Security Checkpoint »
+(`x-vercel-mitigated: challenge`), `/api/health` compris — sans règle de pare-feu personnalisée
+ni attaque active. Un visiteur réel passe le défi dans son navigateur et n'est pas touché ; une
+sonde automatique peut y voir une panne. `uptime-watch.yml` le classe **non concluant** (réessai,
+ni succès ni panne, avertissement dans le résumé du run) et ne devient rouge que sur une vraie
+panne (`scripts/ci/uptime-probe.mjs`, testé). **La sonde externe UptimeRobot peut rencontrer le
+même défi** : une alerte UptimeRobot en 403 se vérifie d'abord dans un navigateur (le site
+s'ouvre-t-il ?) et dans les en-têtes (`x-vercel-mitigated: challenge` = défi, pas panne) avant
+d'ouvrir le runbook.
+
 ## 3. Le calendrier des routines
 
 Ce qui tourne seul (heures UTC). Une garde rouge ouvre ou nourrit une issue ; **`guard-watch`**

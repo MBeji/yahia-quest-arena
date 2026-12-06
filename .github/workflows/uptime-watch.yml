@@ -15,10 +15,12 @@
 #   3. `/matiere/arabic-2eme` → 200 et au moins un lien `/chapitre/` (une vraie page rendue
 #      depuis la base : catalogue lu, pas seulement un serveur vivant).
 # Une couche est « en panne » si elle échoue à deux tours consécutifs (un hoquet ne réveille
-# personne). Quatre tours à 60 s d'intervalle par run, un run « toutes les 5 minutes »
-# demandé — MAIS l'ordonnanceur de GitHub ne l'honore pas sur ce dépôt : 6 runs en 3 jours
-# mesurés (écart médian 8,6 h, maximum 14 h). C'est un filet lent, pas la détection en dix
-# minutes : celle-ci exige la sonde externe UptimeRobot (docs/mode-run.md § 2).
+# personne). Un 403 « Vercel Security Checkpoint » (`x-vercel-mitigated: challenge`) est NON
+# CONCLUANT — réessai, ni succès ni panne (R1c, 2026-12-06 : Vercel challenge par intermittence
+# les requêtes répétées d'un centre de données, `/api/health` compris). Quatre tours à 60 s
+# d'intervalle par run, un run « toutes les 5 minutes » demandé — MAIS l'ordonnanceur de
+# GitHub ne l'honore pas sur ce dépôt : 6 runs en 3 jours mesurés (écart médian 8,6 h,
+# maximum 14 h). C'est un filet lent, pas la détection en dix minutes : celle-ci exige la sonde externe UptimeRobot (docs/mode-run.md § 2).
 #
 # CE QU'ELLE FAIT : en panne → ouvre (ou complète) UNE issue `prod-down` qui mentionne le
 # propriétaire, puis échoue (le rouge est aussi relevé par `guard-watch`). Rétablie → commente
@@ -65,49 +67,35 @@ jobs:
       ROUNDS: ${{ github.event.inputs.rounds || '4' }}
       OWNER_HANDLE: MBeji
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # La logique (couches, séries, défi de Vercel « non concluant ») vit dans un script testé :
+      # scripts/ci/uptime-probe.mjs et son test. Code 1 = au moins une couche en panne.
       - name: Sonder (trois couches, tours de 60 s)
         id: probe
         run: |
           set -uo pipefail
-          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 na9ra-uptime-watch"
-          base="${BASE_URL%/}"
-          check() { # $1 = couche → 0 si saine ; écrit la cause dans /tmp/cause-$1
-            local body code
-            case "$1" in
-              health)
-                body=$(curl -sS -L --max-time 15 -A "$UA" -w '\n%{http_code}' "$base/api/health" 2>&1) || { echo "réseau : $(tail -1 <<<"$body")" > /tmp/cause-health; return 1; }
-                code=$(tail -1 <<<"$body"); body=$(sed '$d' <<<"$body")
-                [ "$code" = 200 ] || { echo "HTTP $code" > /tmp/cause-health; return 1; }
-                jq -e '.status == "ok" and .checks.database == "ok" and .checks.auth == "ok"' >/dev/null 2>&1 <<<"$body" || { echo "réponse : $(tr -s "[:space:]" " " <<<"$body" | head -c 160)" > /tmp/cause-health; return 1; } ;;
-              home)
-                body=$(curl -sS -L --max-time 20 -A "$UA" -w '\n%{http_code}' "$base/" 2>&1) || { echo "réseau" > /tmp/cause-home; return 1; }
-                code=$(tail -1 <<<"$body")
-                [ "$code" = 200 ] || { echo "HTTP $code" > /tmp/cause-home; return 1; }
-                grep -q "Na9ra Nal3ab" <<<"$body" || { echo "200 mais page sans la marque (rendu cassé ?)" > /tmp/cause-home; return 1; } ;;
-              catalogue)
-                body=$(curl -sS -L --max-time 20 -A "$UA" -w '\n%{http_code}' "$base/matiere/arabic-2eme" 2>&1) || { echo "réseau" > /tmp/cause-catalogue; return 1; }
-                code=$(tail -1 <<<"$body")
-                [ "$code" = 200 ] || { echo "HTTP $code" > /tmp/cause-catalogue; return 1; }
-                grep -q 'href="/chapitre/' <<<"$body" || { echo "200 mais aucun chapitre rendu (base injoignable ?)" > /tmp/cause-catalogue; return 1; } ;;
-            esac
-          }
-          declare -A streak=([health]=0 [home]=0 [catalogue]=0) down=()
-          for r in $(seq 1 "$ROUNDS"); do
-            line="tour $r ($(date -u +%H:%M:%S)) :"
-            for c in health home catalogue; do
-              if check "$c"; then streak[$c]=0; line+=" $c=ok"; else streak[$c]=$(( ${streak[$c]} + 1 )); line+=" $c=KO($(cat /tmp/cause-$c))"; fi
-              [ "${streak[$c]}" -ge 2 ] && down[$c]="$(cat /tmp/cause-$c)"
-            done
-            echo "$line"
-            [ "$r" -lt "$ROUNDS" ] && sleep 60
-          done
+          code=0
+          node scripts/ci/uptime-probe.mjs --base "$BASE_URL" --rounds "$ROUNDS" > probe.json || code=$?
+          [ "$code" -le 1 ] || { echo "::error::sonde illisible (code $code)"; exit 1; }
+          causes="$(jq -r .causes probe.json)"
+          inconclusive="$(jq -r '.inconclusive | to_entries | map("\(.key) ×\(.value)") | join(", ")' probe.json)"
           {
-            echo "### Sonde \`$base\` — $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            if [ "${#down[@]}" -eq 0 ]; then echo "✅ trois couches saines"; else for c in "${!down[@]}"; do echo "- ❌ **$c** : ${down[$c]}"; done; fi
+            echo "### Sonde \`${BASE_URL%/}\` — $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            if [ "$code" -eq 0 ]; then echo "✅ aucune couche en panne"; else printf '%s\n' "$causes"; fi
+            if [ -n "$inconclusive" ]; then
+              echo ""
+              echo "⚠️ Tours non concluants (défi de sécurité de Vercel, \`x-vercel-mitigated: challenge\`) : $inconclusive — ni succès ni panne."
+              echo "::warning title=Sonde non concluante::Vercel a présenté son défi à la sonde ($inconclusive) — ni succès ni panne."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
-          causes=""; for c in "${!down[@]}"; do causes+="- **$c** : ${down[$c]}"$'\n'; done
-          { echo "causes<<EOF"; printf '%s' "$causes"; echo "EOF"; } >> "$GITHUB_OUTPUT"
-          [ "${#down[@]}" -eq 0 ] && echo "down=false" >> "$GITHUB_OUTPUT" || echo "down=true" >> "$GITHUB_OUTPUT"
+          { echo "causes<<EOF"; printf '%s\n' "$causes"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+          [ "$code" -eq 0 ] && echo "down=false" >> "$GITHUB_OUTPUT" || echo "down=true" >> "$GITHUB_OUTPUT"
 
       - name: Alerter ou lever l'alerte
         env:
