@@ -166,6 +166,13 @@ end-of-dev → production walkthrough lives in [passation.md](./passation.md).)
 > nightly build (`nightly.yml`), on demand, and inside the upgrade guard's own gate.
 > The `pgTAP suite` check still proves every migration applies cleanly on a fresh DB
 > before it can reach prod (nightly + upgrade-guard), just not per-PR.
+>
+> **Exception since 2026-12-06 (R1c): pgTAP blocks the auto-merge of a PR that touches
+> `supabase/migrations/**` or `supabase/tests/**`.** It is still not a required check of the
+> ruleset (out of a session's reach), but `auto-pr.yml` and `automerge.yml` no longer arm such a
+> PR; `db-tests.yml` disarms it at the start of each run (`hold`) and arms it only when the suite
+> is green on that head (`release`). Why: on 2026-12-06 auto-merge shipped three PRs with the
+> suite red (#1416, #1422, #1424). Cost: 5-8 min more before a migration PR merges.
 
 > **Authenticated E2E** (`e2e-auth.yml`) is **not** a PR gate: it runs on `main`/manually and
 > **skips green** until the four `TEST_SUPABASE_*` / `E2E_USER_PASSWORD` repo secrets are set

@@ -63,7 +63,7 @@ Légende : **tenu** · **partiel** · **non tenu**.
 | -------------------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Chaque signal du conseiller Supabase corrigé ou expliqué | **tenu**     | prod lue le 2026-12-06 18:41 UTC : `anon` n'exécute plus `check_answers` ni `score_quiz` (#1416, #1418, #1419, #1427) ; SD exécutables par `anon` 21 → 16, par `authenticated` 163 → 160, toutes classées ; `search_path` mutables 18 → 0 ; `btree_gist` dans `extensions` |
 | Chaque correction prouvée par un test qui échouait avant | **tenu**     | pgTAP ajoutés ou réécrits (§ 3 du rapport) ; cliquets « aucune trigger SD exécutable par un client », « toute fonction de `public` fixe son `search_path` »                                                                                                                |
-| Mots de passe compromis refusés                          | **non tenu** | réglage Auth du propriétaire (offre Pro), § 5 du rapport                                                                                                                                                                                                                   |
+| Mots de passe compromis refusés                          | **non tenu** | réglage réservé à l'offre Pro et au-delà ; l'organisation est en offre gratuite : limite de l'offre (§ 2 c), pas un oubli                                                                                                                                                  |
 | Migrations appliquées sans attente de verrou sans fin    | **tenu**     | `lock_timeout=10s` porté par le rôle `postgres` dans la base ; pré-vol bloquant ; `db-migrate-prod` rouge 4 fois le 06/12 (06:52-07:28, pré-vol non honoré par le pooler), réparé par #1419, vert sur les merges de #1422 et #1427                                         |
 
 ### 1.6 Exploitation — [`exploitation-run.md`](./exploitation-run.md), [`../mode-run.md`](../mode-run.md)
@@ -100,8 +100,10 @@ Légende : **tenu** · **partiel** · **non tenu**.
 3. **UptimeRobot** — la ligne exacte est dans [`mode-run.md`](../mode-run.md) § 2.1 (« Connecte-toi
    à uptimerobot.com… clique « Test Notification » et dis-moi si l'e-mail arrive »). Tant que
    l'e-mail de test n'arrive pas, la détection en ≤ 10 min reste non tenue.
-4. **Activer la protection des mots de passe compromis** (Supabase → Authentication → Email →
-   « Prevent use of leaked passwords », offre Pro).
+4. **Protection des mots de passe compromis** (Supabase → Authentication → Sign In / Providers →
+   Email → « Prevent use of leaked passwords ») : **réservée à l'offre Pro et au-delà**, or
+   l'organisation est en offre gratuite. Ce n'est donc pas un simple geste : c'est une
+   conséquence de l'offre, qui se tranche avec la taille de l'instance (§ 2 c).
 5. **Date d'expiration du domaine `.tn`** à relever et inscrire.
 6. **Arbitrages** : trigonométrie de maths 9ᵉ ; déconnexion sur un appareil ou sur tous (F12) ;
    pages légales en arabe et en anglais ; nom arabe de « La Forge » ; mécanisme de pluriel après
@@ -118,8 +120,9 @@ Légende : **tenu** · **partiel** · **non tenu**.
 - Parcours : spec e2e de la matrice ; palier `authed` réel de la connexion.
 - Performance : `submit_exercise_attempt` (R-2), INP du lecteur, conseiller à J+7 (R-4), cause
   du CLS arabe (S2-10).
-- Exploitation : la garde « migration mergée mais non appliquée depuis plus de 2 h » (aucune ne
-  le dit aujourd'hui tant qu'un run n'a pas échoué) ; confirmer le premier passage de la purge
+- Exploitation : **la garde manquante** « migration mergée mais non appliquée depuis plus de
+  2 h » (relevée par l'axe sécurité : aucune ne le dit tant qu'un run n'a pas échoué, et le
+  rattrapage planifié ne passe que deux ou trois fois par jour) ; confirmer le premier passage de la purge
   pg_cron (03:23 UTC) et le premier vert de `push-cron-watch` sur un déploiement corrigé.
 
 ### c) Accepté en l'état
@@ -132,7 +135,16 @@ Légende : **tenu** · **partiel** · **non tenu**.
   classe non concluant (#1430) ; la sonde externe peut le rencontrer (`mode-run.md` § 2.1).
 - **Rétention des journaux Vercel Hobby** : 1 h d'exécution, 12 h de requêtes. Les gardes lisent
   dans cette fenêtre.
-- **Borne d'un compte jetable** : 120 corrections par minute (`securite-base.md` § 6).
+- **Limites de l'offre gratuite de Supabase** : pas de protection des mots de passe compromis,
+  aucune sauvegarde côté plateforme (la nôtre est restaurée toutes les 4 h, privé#984), base
+  plafonnée à 500 Mo, mise en pause après inactivité. Acceptées tant que le propriétaire ne
+  change pas d'offre (arbitrage « taille de l'instance de base », § 2 a-6).
+- **pgTAP hors des checks requis du ruleset** — **décidé par cette clôture** : le 2026-12-06,
+  l'auto-merge a fusionné trois PR avec la suite rouge (#1416, #1422, #1424, réparées par
+  #1426). Le ruleset n'étant pas à portée d'une session, la suite **bloque désormais l'auto-merge**
+  des PR qui touchent `supabase/migrations` ou `supabase/tests` côté workflows (#1430 : `auto-pr`
+  et `automerge` ne les arment plus, `db-tests.yml` les arme seulement sur une suite verte). Reste
+  accepté : le ruleset lui-même ne l'exige pas ; une fusion manuelle passerait outre.
 - **Budgets serrés** : chunk `index` et `/programme` à leur plafond ; tout module partagé de plus
   se paie sur chaque page publique.
 - **Pages légales et consoles admin** écrites en dur (en attente de l'arbitrage a-6 pour les
