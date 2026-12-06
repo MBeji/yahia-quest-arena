@@ -106,7 +106,7 @@ describe("I18nProvider — le sens posé par le shell SSR survit à l'hydratatio
 
     gate.open();
 
-    await waitFor(() => expect(screen.getByTestId("state").textContent).toBe("ar:جاري التحميل…"));
+    await waitFor(() => expect(screen.getByTestId("state").textContent).toBe("ar:جارٍ التحميل…"));
     expect(document.documentElement.dir).toBe("rtl");
     expect(document.documentElement.lang).toBe("ar");
   });

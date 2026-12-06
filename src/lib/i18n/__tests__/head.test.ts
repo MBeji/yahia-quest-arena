@@ -32,7 +32,7 @@ describe("pageTitle", () => {
     expect(pageTitle((t) => t.common.leaderboard)).toBe(`${ar.common.leaderboard} · نقرا نلعب`);
     expect(pageTitle((t) => t.common.leaderboard)).not.toContain("Classement");
     // Les titres de secours des pages de contenu, lus à chaque navigation client.
-    expect(pageTitle((t) => t.public.titles.subject)).toBe("المادة · نقرا نلعب");
+    expect(pageTitle((t) => t.public.titles.subject)).toBe("المادّة · نقرا نلعب");
     expect(pageTitle((t) => t.public.titles.practice)).toBe("تمرين · نقرا نلعب");
   });
 

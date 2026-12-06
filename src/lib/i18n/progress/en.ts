@@ -45,5 +45,14 @@ export const enProgress: ProgressTranslations = {
       sealHint: "Tap to go back to your result.",
     },
     anonPromise: "Sign in to keep your stars.",
+    noXp: {
+      tooFast: "⏱️ Too fast — no XP. Take the time to read and understand each question.",
+      leftWindow:
+        "🚪 Too many exits from the window — no XP, and this run counts neither towards the stars nor towards passing the quiz. Stay on the exercise page from start to finish.",
+      underThreshold: "🎯 Under {pct}% — no XP. Guessing earns nothing: aim to understand.",
+      notImproved:
+        "✅ Already mastered — no new XP. Beat your best score on this exercise to earn more.",
+      fallback: "No XP earned this time.",
+    },
   },
 };

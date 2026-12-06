@@ -291,7 +291,7 @@
     "key": "parent:parentReport.adviceInactive",
     "lang": "ar",
     "current": "نشاط قليل مؤخراً: اقترح جلسة قصيرة من 15 دقيقة اليوم لاستعادة النسق.",
-    "proposed": "نشاط قليل مؤخرًا: اقترحوا حصّة قصيرة بـ15 دقيقة اليوم لاستعادة النسق.",
+    "proposed": "نشاط قليل مؤخرًا: اقترحوا حصّة قصيرة من 15 دقيقة اليوم لاستعادة النسق.",
     "class": "accord",
     "sev": "P0",
     "why": "Parent tutoyé → pluriel ; session = حصّة"
@@ -597,7 +597,7 @@
     "key": "parent:parentDaily.alertSubjectNeglected",
     "lang": "ar",
     "current": "لم تُشتغل مادّة {subjectName} في هذه الفترة، بعد {previousExercises} تمارين قبلها مباشرة.",
-    "proposed": "لم تُدرس مادّة {subjectName} في هذه الفترة (تمارينها قبلها مباشرة: {previousExercises}).",
+    "proposed": "لم تُدرس مادّة {subjectName} في هذه الفترة (تمارين الفترة السابقة: {previousExercises}).",
     "class": "accord",
     "sev": "P1",
     "why": "Passif fautif ; nom compté ; « alors que » perdu"

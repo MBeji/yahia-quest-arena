@@ -110,5 +110,17 @@ export type ProgressTranslations = {
     };
     /** La promesse faite à l'anonyme (R-16) — jamais un verrou de plus. */
     anonPromise: string;
+    /**
+     * Pourquoi une partie n'a rapporté aucune XP — la ligne de l'écran de résultat
+     * (`features/quest/no-xp-reason.ts`). Une phrase par raison, dans l'ordre du serveur.
+     */
+    noXp: {
+      tooFast: string;
+      leftWindow: string;
+      /** `{pct}` : le seuil de réussite — jamais « 60 » en dur. */
+      underThreshold: string;
+      notImproved: string;
+      fallback: string;
+    };
   };
 };

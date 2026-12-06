@@ -8,8 +8,12 @@ export interface NoXpResult {
   improved: boolean;
 }
 
+/** Les cinq phrases du catalogue (`t.quest.*`) — une par raison. */
+export type NoXpReasonKey =
+  "tooFast" | "leftWindow" | "underThreshold" | "notImproved" | "fallback";
+
 /**
- * Explains, in one short playful sentence, why an attempt earned no XP.
+ * Names why an attempt earned no XP — the catalogue key of one short sentence.
  *
  * Mirrors the server-side anti-rush / anti-farm gate (XP is awarded only when
  * the attempt is not too fast, did not leave the exercise window too often,
@@ -17,18 +21,18 @@ export interface NoXpResult {
  * precedence: too-fast → left-window → under-threshold → not improved. Kept as a pure helper so it is unit-testable and keeps the result
  * route thin.
  */
-export function noXpReason(result: NoXpResult): string {
-  if (result.tooFast) {
-    return "⏱️ Trop rapide — aucune XP. Prends le temps de lire et de comprendre chaque question.";
-  }
-  if (result.leftWindow) {
-    return "🚪 Trop de sorties de la fenêtre — aucune XP, et cette partie ne compte ni pour les étoiles ni pour valider le quiz. Reste sur la page de l'exercice du début à la fin.";
-  }
-  if (result.scorePct < PASS_THRESHOLD_PCT) {
-    return "🎯 Sous 60 % — aucune XP. Répondre au hasard ne rapporte rien : vise la compréhension.";
-  }
-  if (!result.improved) {
-    return "✅ Déjà maîtrisé — pas de nouvelle XP. Bats ton meilleur score sur cet exercice pour en regagner.";
-  }
-  return "Aucune XP gagnée cette fois.";
+export function noXpReasonKey(result: NoXpResult): NoXpReasonKey {
+  if (result.tooFast) return "tooFast";
+  if (result.leftWindow) return "leftWindow";
+  if (result.scorePct < PASS_THRESHOLD_PCT) return "underThreshold";
+  if (!result.improved) return "notImproved";
+  return "fallback";
+}
+
+/**
+ * The sentence itself, in the interface language. `{pct}` is the pass threshold
+ * — the catalogue never hardcodes « 60 ».
+ */
+export function noXpReason(result: NoXpResult, labels: Record<NoXpReasonKey, string>): string {
+  return labels[noXpReasonKey(result)].replace("{pct}", String(PASS_THRESHOLD_PCT));
 }

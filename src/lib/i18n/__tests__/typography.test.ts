@@ -1,5 +1,15 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { ar } from "../ar";
+import { arBadges } from "../badges/ar";
+import { arGuide } from "../guide/ar";
+import { arInstall } from "../install/ar";
+import { arInvite } from "../invite/ar";
+import { arKeep } from "../keep/ar";
+import { arParent } from "../parent/ar";
+import { arPlacement } from "../placement/ar";
+import { arProgress } from "../progress/ar";
+import { arStudy } from "../study/ar";
 import { fr } from "../fr";
 import { frBadges } from "../badges/fr";
 import { frGuide } from "../guide/fr";
@@ -53,6 +63,19 @@ const FR = catalogue({
   study: frStudy as unknown as Tree,
 });
 
+const AR = catalogue({
+  app: ar as unknown as Tree,
+  parent: arParent as unknown as Tree,
+  badges: arBadges as unknown as Tree,
+  progress: arProgress as unknown as Tree,
+  guide: arGuide as unknown as Tree,
+  placement: arPlacement as unknown as Tree,
+  install: arInstall as unknown as Tree,
+  keep: arKeep as unknown as Tree,
+  invite: arInvite as unknown as Tree,
+  study: arStudy as unknown as Tree,
+});
+
 /** Les clés dont la valeur enfreint `banned`, avec la valeur — le message d'échec dit quoi corriger. */
 function offenders(values: Map<string, string>, banned: RegExp): string[] {
   return [...values].filter(([, value]) => banned.test(value)).map(([key, v]) => `${key}: ${v}`);
@@ -104,5 +127,52 @@ describe("typographie — français", () => {
 
   it("la multiplication s'écrit « × », pas la lettre x", () => {
     expect(offenders(FR, /\bx\{|\}x\b|\dx\b/)).toEqual([]);
+  });
+});
+
+/**
+ * L'arabe (relecture de décembre 2026, 441 corrections appliquées). Chaque règle ferme un
+ * défaut constaté : « ≥ {pct}٪ » qui s'affichait « ≤ 80٪ » sur le lecteur d'exercice, trois
+ * graphies du tanwin, « % » et « ٪ » mêlés. Les MOTS bannis sont dans `lexicon.test.ts`.
+ */
+describe("typographie — arabe", () => {
+  it("le catalogue est bien lu (sinon chaque règle passerait à vide)", () => {
+    expect(AR.size).toBeGreaterThan(1900);
+    expect(AR.get("app.common.loading")).toBe("جارٍ التحميل…");
+  });
+
+  it("aucun signe de comparaison : en RTL « ≥ » se retourne et l'élève lit « au plus »", () => {
+    // Écrire « على الأقل » / « على الأكثر ».
+    expect(offenders(AR, /[≥≤<>]/)).toEqual([]);
+  });
+
+  it("une flèche de progression pointe à gauche ; « → » ne sert qu'au retour, en tête de libellé", () => {
+    // Une flèche ne se retourne pas toute seule : « 60٪ → 80٪ » se lirait « de 80 à 60 ».
+    expect(offenders(AR, /.→/su)).toEqual([]);
+    expect(offenders(AR, /^←/)).toEqual([]);
+  });
+
+  it("le tanwin s'écrit « ًا », jamais « اً »", () => {
+    expect(offenders(AR, /اً/)).toEqual([]);
+  });
+
+  it("le pour cent est « ٪ », collé au nombre — jamais « % » ni une espace devant", () => {
+    expect(offenders(AR, /%|\s٪/)).toEqual([]);
+  });
+
+  it("les chiffres sont occidentaux (0-9), jamais arabo-indiens", () => {
+    expect(offenders(AR, /[٠-٩۰-۹]/)).toEqual([]);
+  });
+
+  it("la ponctuation est arabe (، ؛ ؟) : aucune « , ; ? » latine après une lettre arabe", () => {
+    expect(offenders(AR, /[\u0600-\u06FF]\s?[,;?]/)).toEqual([]);
+  });
+
+  it("aucune espace devant « ! » ou « ؟ » (usage français, pas arabe)", () => {
+    expect(offenders(AR, /[\u0600-\u06FF]\s[!؟]/)).toEqual([]);
+  });
+
+  it("la multiplication s'écrit « × », pas la lettre x", () => {
+    expect(offenders(AR, /\bx\{|\}x\b|\dx\b/)).toEqual([]);
   });
 });
