@@ -32,12 +32,15 @@ name: DB integration tests
 # this suite only ran nightly and on demand — every breakage surfaced AFTER its
 # merge, by hand. A PR touching migrations or the suite is worth 5-8 minutes.
 #
-# NOTE: REPORTING check, not required. The `main-protection` ruleset lists
-# `verify`, `Migration presence`, `Migration order` and `CodeQL`; auto-merge
-# waits only on those, so a red run here surfaces a problem without blocking the
-# merge. Promoting it to required is a deliberate call — it adds 5-8 min to every
-# migration PR. This file is CODEOWNER-gated (workflows), so the trigger lands
-# only with an owner's review.
+# NOT a required check of the `main-protection` ruleset (`verify`, `Migration
+# presence`, `Migration order`, `CodeQL`) — and the ruleset is out of a session's
+# reach. Until 2026-12-06 a red run here did not block anything: auto-merge left
+# with pgTAP red three times that day (#1416, #1422, #1424). Since R1c it BLOCKS
+# the auto-merge of the PRs it runs on: `auto-pr.yml` and `automerge.yml` no longer
+# arm a PR touching `supabase/migrations/**` or `supabase/tests/**`; the `hold` job
+# below disarms it at the start of every run, and `release` arms it only when the
+# suite is green on that head (drafts, `no-automerge` and `MERGE_FREEZE` respected).
+# A red suite leaves the PR disarmed: its owner fixes it (DoD §8).
 on:
   pull_request:
     paths: ["supabase/migrations/**", "supabase/tests/**"]
@@ -147,3 +150,61 @@ jobs:
       - name: Tear down
         if: always()
         run: supabase stop --no-backup
+
+  # ── Le verrou d'auto-merge (R1c, 2026-12-06) — voir l'en-tête ─────────────────
+  hold:
+    name: auto-merge suspendu à pgTAP
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GH_AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - name: Désarmer jusqu'au verdict de la suite
+        run: |
+          gh pr merge "$PR" --repo "$REPO" --disable-auto >/dev/null 2>&1 \
+            && echo "Auto-merge désarmé sur #$PR jusqu'au verdict de pgTAP." \
+            || echo "Rien à désarmer sur #$PR."
+
+  release:
+    name: auto-merge réarmé si pgTAP est vert
+    needs: [pgtap, hold]
+    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ secrets.GH_AUTOMATION_PAT || secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      BRANCH: ${{ github.event.pull_request.head.ref }}
+      PGTAP: ${{ needs.pgtap.result }}
+      MERGE_FREEZE: ${{ vars.MERGE_FREEZE }}
+    steps:
+      - name: Armer seulement sur une suite verte
+        run: |
+          set -euo pipefail
+          if [ "$PGTAP" != "success" ]; then
+            echo "::error title=Auto-merge suspendu::pgTAP $PGTAP sur cette tête — #$PR reste désarmée jusqu'à une suite verte."
+            exit 1
+          fi
+          case "${MERGE_FREEZE:-}" in
+            1|true|TRUE|yes|on)
+              case "$BRANCH" in hotfix/*|revert/*) ;; *) echo "MERGE_FREEZE actif — pas d'armement."; exit 0 ;; esac ;;
+          esac
+          read -r is_draft optout state <<<"$(gh api "repos/$REPO/pulls/$PR" \
+            --jq '[.draft, any(.labels[]; .name == "no-automerge"), .state] | @tsv')"
+          if [ "$state" != "open" ] || [ "$is_draft" = "true" ] || [ "$optout" = "true" ]; then
+            echo "#$PR : état $state, brouillon $is_draft, no-automerge $optout — pas d'armement."
+            exit 0
+          fi
+          gh pr merge "$PR" --repo "$REPO" --auto --squash --delete-branch \
+            && echo "pgTAP vert — auto-merge armé sur #$PR." \
+            || echo "::warning title=Auto-merge non armé::#$PR déjà mergeable ou fermée."

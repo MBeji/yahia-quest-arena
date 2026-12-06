@@ -130,6 +130,15 @@ jobs:
             exit 0
           fi
 
+          # pgTAP n'est pas un check requis du ruleset (réglage hors de portée d'une session) :
+          # une PR qui touche la suite de base n'est armée QUE par `db-tests.yml`, quand la suite
+          # est verte sur sa tête (R1c, 2026-12-06 : trois merges avec pgTAP rouge le même jour).
+          if gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename' \
+            | grep -qE '^supabase/(migrations|tests)/'; then
+            echo "PR touche supabase/migrations ou supabase/tests — armée par db-tests.yml quand pgTAP est vert."
+            exit 0
+          fi
+
           # Squash + delete-branch: same merge shape as the upgrade guard's lot.
           if gh pr merge "$PR" --repo "$REPO" --auto --squash --delete-branch; then
             echo "Auto-merge armed on #$PR — merges when all required checks are green."
