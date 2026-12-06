@@ -20,6 +20,7 @@ const SPLIT_DIRS = [
   "install",
   "keep",
   "invite",
+  "study",
 ];
 
 function sources(locale: "fr" | "en" | "ar"): { file: string; values: string[] }[] {
@@ -66,6 +67,28 @@ describe("lexique — arabe", () => {
 
   it("une flèche « retour » en tête de libellé pointe à droite", () => {
     expect(offenders("ar", /^←/)).toEqual([]);
+  });
+
+  // Glossaire de l'interface (docs/stabilisation-2026-12/glossaire-interface.md) : les
+  // graphies que la relecture de décembre 2026 a trouvées en concurrence avec le mot retenu.
+  it.each([
+    ["le donjon est « القبو », jamais « السرداب »", /السرداب/],
+    ["le boss est « الزعيم », jamais « البوس » ni « الوحش »", /البوس|الوحش/],
+    ["le pseudo est « اسم مستعار » ; « الكنية » (kunya) est un faux ami", /الكنية/],
+    ["la mission s'écrit « مهمّة », pluriel « مهمّات »", /مهامّ?|مهمة|مهمات/],
+    [
+      "les pièces sont « عملات », jamais « قطع »",
+      /(?<![\u0600-\u06FF])(?:ال)?قطع[ةا]?(?![\u0600-\u06FF])/,
+    ],
+    ["le bac s'écrit « الباكالوريا »", /البكالوريا/],
+    ["« votre enfant » est « ابنكم » (le parent est vouvoyé)", /طفلكم?(?![\u0600-\u06FF])/],
+    ["« ton parent » est « وليّك »", /والديك|والدك|والدي(?![\u0600-\u06FF])/],
+    ["le tableau de bord est « لوحة القيادة »", /لوحة التحكّ?م/],
+    ["le spam est « الرسائل غير المرغوب فيها »", /السبام/],
+    ["mai est « ماي », le calendrier « الروزنامة »", /مايو|الرزنامة/],
+    ["le nom du produit s'écrit sans guillemets", /«نقرا نلعب»/],
+  ])("%s", (_rule, banned) => {
+    expect(offenders("ar", banned)).toEqual([]);
   });
 });
 

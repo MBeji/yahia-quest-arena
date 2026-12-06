@@ -50,5 +50,16 @@ export const frProgress: ProgressTranslations = {
       sealHint: "Touche pour revenir à ton résultat.",
     },
     anonPromise: "Connecte-toi pour garder tes étoiles.",
+    noXp: {
+      tooFast:
+        "⏱️ Trop rapide — aucune XP. Prends le temps de lire et de comprendre chaque question.",
+      leftWindow:
+        "🚪 Trop de sorties de la fenêtre — aucune XP, et cette partie ne compte ni pour les étoiles ni pour valider le quiz. Reste sur la page de l'exercice du début à la fin.",
+      underThreshold:
+        "🎯 Sous {pct}\u00A0% — aucune XP. Répondre au hasard ne rapporte rien\u00A0: vise la compréhension.",
+      notImproved:
+        "✅ Déjà maîtrisé — pas de nouvelle XP. Bats ton meilleur score sur cet exercice pour en regagner.",
+      fallback: "Aucune XP gagnée cette fois.",
+    },
   },
 };

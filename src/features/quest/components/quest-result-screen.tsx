@@ -314,7 +314,7 @@ export function QuestResultScreen({
           {isQuiz && reviewVideo}
           {rewards && result.xpEarned === 0 && (
             <div className="mt-6 rounded-xl border border-gold/30 bg-gold/5 p-3 text-center text-xs text-gold">
-              {noXpReason(result)}
+              {noXpReason(result, pt.progress.noXp)}
             </div>
           )}
           {rewards && result.potionApplied && (

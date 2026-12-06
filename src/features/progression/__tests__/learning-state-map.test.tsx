@@ -249,8 +249,8 @@ describe("LearningStateMap — la carte à 4 états", () => {
     });
 
     it("RTL : une phrase mixte texte/chiffres est UN SEUL nœud de texte", async () => {
-      // Le piège documenté de `docs/design-surfaces.md` : « أُثبتت 4 مرات، بـ 2 أشكال » mêle
-      // arabe et chiffres. Découpée en plusieurs nœuds (« أُثبتت », {n}, « مرات »…), elle
+      // Le piège documenté de `docs/design-surfaces.md` : « أُثبتت — المرّات: 4، الأشكال: 2 » mêle
+      // arabe et chiffres. Découpée en plusieurs nœuds (« أُثبتت », {n}, « المرّات »…), elle
       // s'inverse à l'affichage — les nombres partent au mauvais bout de la phrase. La parade
       // n'est pas une classe CSS, c'est de composer la chaîne AVANT de la rendre. Ce test
       // vérifie le résultat, donc il survivrait à une réécriture du composant.
@@ -267,7 +267,7 @@ describe("LearningStateMap — la carte à 4 états", () => {
       expect(proven).toBeDefined();
       expect(proven?.childNodes).toHaveLength(1);
       expect(proven?.childNodes[0]?.nodeType).toBe(Node.TEXT_NODE);
-      expect(proven?.textContent).toBe("أُثبتت 4 مرات، بـ 2 أشكال");
+      expect(proven?.textContent).toBe("أُثبتت — المرّات: 4، الأشكال: 2");
     });
 
     it("groupe par domaine", async () => {

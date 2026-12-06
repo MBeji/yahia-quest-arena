@@ -147,7 +147,7 @@
     "key": "app:auth.emailSentSpam",
     "lang": "ar",
     "current": "📬 تحقق أيضاً من مجلد السبام إذا لم تجد الرسالة في بريدك الرئيسي.",
-    "proposed": "📬 تحقق أيضًا من مجلد الرسائل غير المرغوب فيها إذا لم تجد الرسالة في بريدك الرئيسي.",
+    "proposed": "📬 تحقق أيضًا من الرسائل غير المرغوب فيها إذا لم تجد الرسالة في بريدك الرئيسي.",
     "class": "mauvaise-langue",
     "sev": "P2",
     "why": "السبام translittéré ; lexique : الرسائل غير المرغوب فيها"
@@ -156,7 +156,7 @@
     "key": "app:auth.emailSentResendDone",
     "lang": "ar",
     "current": "تمت إعادة الإرسال — تحقق من بريدك (ومن مجلد السبام).",
-    "proposed": "تمّت إعادة الإرسال — تحقق من بريدك (ومن مجلد الرسائل غير المرغوب فيها).",
+    "proposed": "تمّت إعادة الإرسال — تحقق من بريدك (ومن الرسائل غير المرغوب فيها).",
     "class": "mauvaise-langue",
     "sev": "P2",
     "why": "السبام translittéré ; lexique : الرسائل غير المرغوب فيها"
@@ -183,7 +183,7 @@
     "key": "app:auth.forgotSentSpam",
     "lang": "ar",
     "current": "📬 تذكّر التحقق من مجلد السبام.",
-    "proposed": "📬 تذكّر التحقق من مجلد الرسائل غير المرغوب فيها.",
+    "proposed": "📬 تذكّر التحقق من الرسائل غير المرغوب فيها.",
     "class": "mauvaise-langue",
     "sev": "P2",
     "why": "السبام translittéré ; lexique : الرسائل غير المرغوب فيها"
@@ -291,7 +291,7 @@
     "key": "app:dashboard.podiumCoins",
     "lang": "ar",
     "current": "‎+{coins} قطعة",
-    "proposed": "‎+{coins} من العملات",
+    "proposed": "‎+{coins} 🪙",
     "class": "pluriel-nombre",
     "sev": "P1",
     "why": "Pièces = عملات ; tournure indépendante du nombre"
@@ -579,7 +579,7 @@
     "key": "app:quest.bossHp",
     "lang": "ar",
     "current": "HP البوس",
-    "proposed": "حياة الزعيم",
+    "proposed": "نقاط حياة الزعيم",
     "class": "terminologie",
     "sev": "P1",
     "why": "Boss = الزعيم ; « HP » latin en tête de libellé"
@@ -813,7 +813,7 @@
     "key": "app:exam.rewards",
     "lang": "ar",
     "current": "‎+{xp} نقطة خبرة · ‎+{coins} قطعة",
-    "proposed": "‎+{xp} من نقاط الخبرة · ‎+{coins} من العملات",
+    "proposed": "‎+{xp} XP · ‎+{coins} 🪙",
     "class": "pluriel-nombre",
     "sev": "P2",
     "why": "Pièces = عملات ; noms comptés neutralisés"
@@ -939,7 +939,7 @@
     "key": "app:adaptive.provenBy",
     "lang": "ar",
     "current": "أُثبتت {n} مرات، بـ {m} أشكال",
-    "proposed": "أُثبتت — عدد المرّات: {n}، عدد الأشكال: {m}",
+    "proposed": "أُثبتت — المرّات: {n}، الأشكال: {m}",
     "class": "pluriel-nombre",
     "sev": "P2",
     "why": "Nom compté faux selon le nombre : tournure neutre (مرات، أشكال)"
@@ -1038,7 +1038,7 @@
     "key": "app:tutor.cacheStats.window",
     "lang": "ar",
     "current": "على الشروح المنتَجة في آخر {n} يومًا",
-    "proposed": "على الشروح المنتَجة خلال الأيّام الأخيرة (عددها: {n})",
+    "proposed": "على الشروح المنتَجة في الأيّام الأخيرة ({n})",
     "class": "pluriel-nombre",
     "sev": "P2",
     "why": "يومًا juste seulement pour 11+ : tournure neutre"
@@ -1317,7 +1317,7 @@
     "key": "app:settings.helpTitle",
     "lang": "ar",
     "current": "المساعدة ومعلومات",
-    "proposed": "المساعدة وحول المنصّة",
+    "proposed": "المساعدة والمعلومات",
     "class": "accord",
     "sev": "P2",
     "why": "Coordination bancale d’un défini et d’un indéfini"
@@ -1614,7 +1614,7 @@
     "key": "app:arena.dungeonReward",
     "lang": "ar",
     "current": "‎+{xp} نقطة خبرة لكل طابق",
-    "proposed": "‎+{xp} من نقاط الخبرة لكل طابق",
+    "proposed": "‎+{xp} XP لكل طابق",
     "class": "pluriel-nombre",
     "sev": "P2",
     "why": "Nom compté faux selon le nombre : tournure neutre"
@@ -1623,7 +1623,7 @@
     "key": "app:arena.duelReward",
     "lang": "ar",
     "current": "حتى ‎+{xp} نقطة خبرة لكل فوز — المشاركة تُكافأ دائمًا",
-    "proposed": "حتى ‎+{xp} من نقاط الخبرة لكل فوز — المشاركة تُكافأ دائمًا",
+    "proposed": "حتى ‎+{xp} XP لكل فوز — المشاركة تُكافأ دائمًا",
     "class": "pluriel-nombre",
     "sev": "P2",
     "why": "Nom compté faux selon le nombre : tournure neutre"
@@ -1989,15 +1989,6 @@
     "why": "Nom compté faux selon le nombre : tournure neutre"
   },
   {
-    "key": "app:ai.errForgeNoContext",
-    "lang": "ar",
-    "current": "هذا الفصل لا يحتوي مادة كافية لطرق تمرين.",
-    "proposed": "هذا الفصل لا يحتوي مادّة كافية لطرق تمرين.",
-    "class": "orthographe",
-    "sev": "P2",
-    "why": "Chadda cohérente dans le catalogue (décision 5)"
-  },
-  {
     "key": "app:ai.spendTitle",
     "lang": "ar",
     "current": "إنفاقك",
@@ -2298,7 +2289,7 @@
     "key": "app:public.catalogue.programmeDesc",
     "lang": "ar",
     "current": "من السنة الأولى ابتدائي إلى الباكالوريا، في ثلاث مراحل — كل واحدة تُحضّر لمناظرتها الوطنية. دروس وملخّصات وتمارين في متناول الجميع وبدون حساب.",
-    "proposed": "من السنة الأولى أساسي إلى الباكالوريا، في ثلاث مراحل — كل واحدة تُحضّر لمناظرتها الوطنية. دروس وملخّصات وتمارين في متناول الجميع وبدون حساب.",
+    "proposed": "من السنة الأولى أساسي إلى الباكالوريا، في ثلاث مراحل — كل واحدة تُحضّر لامتحانها الوطني. دروس وملخّصات وتمارين في متناول الجميع وبدون حساب.",
     "class": "terminologie",
     "sev": "P1",
     "why": "École de base = أساسي، jamais ابتدائي"

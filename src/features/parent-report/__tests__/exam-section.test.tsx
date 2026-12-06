@@ -114,7 +114,9 @@ describe("ExamSection — étude 08 lot 1 (US-5)", () => {
     render(<ExamSection summary={summary()} />);
     const ar = parentTranslations("ar").parentReport;
     const row = within(screen.getByTestId("report-exam"));
-    const points = row.getByText(`${LRI}120 / 150${PDI} نقطة`);
+    const points = row.getByText(
+      shown(ar.examsPoints.replace("{points}", `${LRI}120 / 150${PDI}`)),
+    );
     expect(points.childNodes).toHaveLength(1);
     const rank = row.getByText(
       shown(ar.examsPercentile.replace("{pct}", "65").replace("{n}", "42")),
