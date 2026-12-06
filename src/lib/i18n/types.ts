@@ -1153,6 +1153,7 @@ export type TranslationKeys = {
       subject: string;
       level: string;
       practice: string;
+      mission: string;
     };
     landing: {
       freeBadge: string;

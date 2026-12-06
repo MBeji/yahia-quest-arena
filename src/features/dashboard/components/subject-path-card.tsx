@@ -64,7 +64,7 @@ export function SubjectPathCard(props: {
   const { subject, stat, stars } = props;
   const t = useT();
   const Icon = ICONS[subject.icon] ?? Sword;
-  // Show the Premium (lock) badge only when the subject is locked (the student is
+  // Show the lock badge only when the subject is locked (the student is
   // not yet entitled); an entitled student needs no badge.
   const premiumLocked = props.premiumLocked;
   const color = colorVar(subject.color_token);
@@ -86,8 +86,8 @@ export function SubjectPathCard(props: {
           (the gold token is dark teal under Référence). */}
       {premiumLocked && (
         <div className="absolute end-3 top-3 z-10 flex items-center gap-1 rounded-full border border-[color:var(--gold)]/50 bg-card px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-foreground shadow-sm">
-          <Lock className="h-3 w-3 text-[color:var(--gold)]" />
-          Premium
+          <Lock className="h-3 w-3 text-[color:var(--gold)]" aria-hidden="true" />
+          <span className="sr-only">{t.subscription.premiumTitle}</span>
         </div>
       )}
       <div

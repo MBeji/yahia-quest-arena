@@ -63,7 +63,7 @@ export const enGuide: GuideTranslations = {
     footer: "Lost? The “Help” button at the top of the screen is always there.",
     screens: {
       dashboard: {
-        title: "Your Heroes Hall",
+        title: "Your Heroes' Hall",
         intro: "This is your home page. It tells you what to do now.",
         items: [
           {
@@ -84,7 +84,7 @@ export const enGuide: GuideTranslations = {
           {
             icon: "🧭",
             label: "The 4 navigation buttons",
-            text: "Heroes Hall = home · Adventure = the map of your subjects · Discover = the whole programme · Arena = challenges against others.",
+            text: "Heroes' Hall = home · Adventure = the map of your subjects · Discover = the whole programme · Arena = challenges against others.",
           },
         ],
       },
@@ -210,7 +210,7 @@ export const enGuide: GuideTranslations = {
           {
             icon: "👆",
             label: "Pick an answer",
-            text: "Tap the answer you think is right, then validate.",
+            text: "Tap the answer you think is right, then tap Check.",
           },
           {
             icon: "⏱️",
@@ -220,12 +220,12 @@ export const enGuide: GuideTranslations = {
           {
             icon: "✅",
             label: "The result",
-            text: "From 60% correct answers, the mission counts and you earn XP. You can redo it to beat your score.",
+            text: "With 60% correct answers or more, the mission counts and you earn XP. You can redo it to beat your score.",
           },
         ],
       },
       parent: {
-        title: "Follow your child",
+        title: "Follow your child's progress",
         intro: "Three steps are enough to see what your child is doing.",
         items: [
           {
@@ -251,7 +251,7 @@ export const enGuide: GuideTranslations = {
         ],
       },
       suivi: {
-        title: "Tracking without an account",
+        title: "The parent report, no account needed",
         intro: "You don't need an account: your child's code is enough.",
         items: [
           {
@@ -267,7 +267,7 @@ export const enGuide: GuideTranslations = {
           {
             icon: "💾",
             label: "“Remember this code on this device”",
-            text: "Tick it so you don't retype the code on every visit (avoid on a shared computer).",
+            text: "Tick it so you don't retype the code on every visit (avoid this on a shared computer).",
           },
         ],
       },
@@ -303,8 +303,8 @@ export const enGuide: GuideTranslations = {
           },
           {
             icon: "👨‍👩‍👧",
-            label: "“Parent tracking”",
-            text: "For parents: follow your child with their code, no account needed.",
+            label: "“Parent report”",
+            text: "For parents: follow your child's progress with their code, no account needed.",
           },
           {
             icon: "⚙️",

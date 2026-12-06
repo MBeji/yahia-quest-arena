@@ -21,6 +21,7 @@ import {
 import { useI18n } from "@/lib/i18n";
 import { useParentT } from "@/lib/i18n/parent";
 import { useEntrance } from "@/shared/lib/motion";
+import { isHeroClass } from "@/shared/constants/hero-identity";
 import { isolateLtrRuns, signedNumber } from "@/shared/lib/bidi";
 import { buildWeeklyAdvice, type ReportData } from "../report-share";
 import type { TutorParentCounters } from "../parent-report.server";
@@ -123,8 +124,12 @@ export function ReportContent({
           <div>
             <h2 className="text-xl font-bold text-foreground">{student.displayName}</h2>
             <p className="text-muted-foreground text-sm mt-1">
-              {t.parentReport.classLabel} {student.heroClass ?? t.parentReport.classNone} ·{" "}
-              {t.parentReport.memberSince} {new Date(student.createdAt).toLocaleDateString(locale)}
+              {t.parentReport.classLabel}{" "}
+              {student.heroClass && isHeroClass(student.heroClass)
+                ? t.dashboard.heroClasses[student.heroClass]
+                : t.parentReport.classNone}{" "}
+              · {t.parentReport.memberSince}{" "}
+              {new Date(student.createdAt).toLocaleDateString(locale)}
             </p>
           </div>
           <div className="flex items-center gap-4">
@@ -136,7 +141,7 @@ export function ReportContent({
             <StatBadge
               icon={<Flame className="w-4 h-4" />}
               label={t.quest.streakLabel}
-              value={`${student.currentStreak}j`}
+              value={student.currentStreak}
             />
           </div>
         </div>
@@ -408,7 +413,7 @@ export function ReportContent({
               <div
                 key={day.date}
                 className="flex h-full min-w-[6px] flex-1 items-end"
-                title={`${day.date}: ${day.exercises} exercice(s), ${day.minutes} min, ${day.avgScore}%`}
+                title={`${day.date} · ${t.parentReport.exercisesLabel} ${day.exercises} · ${day.minutes} min · ${day.avgScore}%`}
               >
                 <div
                   className={`w-full rounded-t transition-colors ${

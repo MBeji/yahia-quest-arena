@@ -1,0 +1,230 @@
+[
+  {
+    "key": "app:duel.validate",
+    "why": "P3 — Same « Valider » button is \"Submit\" here, \"Validate\" in quest/dungeon, \"Check\" i"
+  },
+  {
+    "key": "app:subscription.purchase",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "app:ai.consentProvider",
+    "why": "P3 — \"paid tier\" — refers to the family's own AI provider, not to the app; flagged fo"
+  },
+  {
+    "key": "app:ai.sectionDesc",
+    "why": "P3 — \"charges / pay\" refer to the third-party AI provider, not to the app; flagged fo"
+  },
+  {
+    "key": "app:dashboard.purchaseFailed",
+    "why": "P3 — \"Purchase\" here is an in-game coin purchase, not real money; flagged for the rec"
+  },
+  {
+    "key": "app:public.legal.useBody",
+    "why": "P3 — -ize vs -ise (\"recognised\" elsewhere)."
+  },
+  {
+    "key": "app:public.legal.contactBody",
+    "why": "P3 — -ize vs -ise (\"recognised\" elsewhere)."
+  },
+  {
+    "key": "app:duel.leagueSubtitle",
+    "why": "P3 — US \"Duelist\"; UK \"duellist\"."
+  },
+  {
+    "key": "app:layout.parcours",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "app:dashboard.changeClass",
+    "why": "P3 — \"class\" alone collides with \"hero class\" (app:explain.heroClass) on the same das"
+  },
+  {
+    "key": "app:dashboard.heroClasses.elite",
+    "why": "P3 — « concours » is \"exam\" everywhere else (public.cycles.concours6, public.catalogu"
+  },
+  {
+    "key": "app:duel.leaguePts",
+    "why": "P3 — Frozen plural; only wrong if the count/total can be 1 (to confirm in code)."
+  },
+  {
+    "key": "app:exam.answered",
+    "why": "P3 — Frozen plural; only wrong if the count/total can be 1 (to confirm in code)."
+  },
+  {
+    "key": "app:dashboard.familyGoalProgress",
+    "why": "P3 — Frozen plural; only wrong if the count/total can be 1 (to confirm in code)."
+  },
+  {
+    "key": "app:dashboard.familyGoalProgressDaily",
+    "why": "P3 — Frozen plural; only wrong if the count/total can be 1 (to confirm in code)."
+  },
+  {
+    "key": "app:public.subject.missionsProgress",
+    "why": "P3 — Frozen plural; only wrong if the count/total can be 1 (to confirm in code)."
+  },
+  {
+    "key": "app:public.subject.chaptersProgress",
+    "why": "P3 — Frozen plural; only wrong if the count/total can be 1 (to confirm in code)."
+  },
+  {
+    "key": "app:public.placementDoor.factQuestions",
+    "why": "P3 — Frozen plural; only wrong if the count/total can be 1 (to confirm in code)."
+  },
+  {
+    "key": "app:tutor.cacheStats.window",
+    "why": "P3 — Frozen plural; only wrong if the count/total can be 1 (to confirm in code)."
+  },
+  {
+    "key": "app:dashboard.xpProgress",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:dashboard.dailyQuests",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:dashboard.weeklyQuests",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:dashboard.badgesTitle",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:dashboard.shopTitle",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:dashboard.radarTitle",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:quest.bossFight",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:dungeon.collapsed",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:parcours.worldTitle",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:explorer.libreTitle",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:public.landing.familleKicker",
+    "why": "P3 — Title Case in a sentence-case catalogue (e.g. \"Dungeon locked\", \"Your weak spots"
+  },
+  {
+    "key": "app:ai.providerHint",
+    "why": "P3 — Straight double quotes; curly “ ” elsewhere."
+  },
+  {
+    "key": "app:auth.passwordLabel",
+    "why": "P3 — Abbreviation point missing."
+  },
+  {
+    "key": "app:auth.resetPasswordLabel",
+    "why": "P3 — Abbreviation point missing."
+  },
+  {
+    "key": "app:dungeon.fellAt",
+    "why": "P3 — Preposition: \"on floor\"."
+  },
+  {
+    "key": "app:duel.leagueEmpty",
+    "why": "P3 — More natural word order."
+  },
+  {
+    "key": "app:quest.recallLockedHint",
+    "why": "P3 — Preposition."
+  },
+  {
+    "key": "app:quest.recallLockedHintAnon",
+    "why": "P3 — Preposition."
+  },
+  {
+    "key": "app:public.landing.languesKicker",
+    "why": "P3 — \"cross-cutting\" is consultancy jargon (« transverse »)."
+  },
+  {
+    "key": "app:subscription.perpetual",
+    "why": "P3 — FR « Permanent »; \"Perpetual\" is legalese."
+  },
+  {
+    "key": "app:subscription.grantMonthsPlaceholder",
+    "why": "P3 — Same."
+  },
+  {
+    "key": "app:contentReport.adminDesc",
+    "why": "P3 — « élèves » = \"students\" everywhere else; « erreurs » = \"errors\" in app:contentRe"
+  },
+  {
+    "key": "app:ai.doubleSolveHint",
+    "why": "P3 — FR « avant de vous être proposée »; EN changed the recipient to \"your student\"."
+  },
+  {
+    "key": "app:auth.sessionRemembered",
+    "why": "P3 — \"credentials\" is beyond a 10-year-old non-native reader."
+  },
+  {
+    "key": "parent:parentDaily.engagementTitle",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "install:studentBody",
+    "why": "P3 — « sans rien chercher » omis (idem install:parentBody)."
+  },
+  {
+    "key": "parent:parentReport.examsPending",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "parent:parentReport.adminSubtitle",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "parent:parentDaily.attemptDetailTitle",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "parent:parentDaily.attemptDetailFailed",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "parent:parentReport.verdictInactiveDesc",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "parent:parentReport.weaknessesEmpty",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "parent:parentReport.adviceKeepUp",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "parent:parentReport.codeErrors.not_found",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "parent:parentReport.linkHint",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "parent:parentDaily.alertNoActivity",
+    "why": "écartée à la relecture"
+  },
+  {
+    "key": "parent:parentReport.codeErrors.generic_link",
+    "why": "P3 — Contractions : « Couldn't » (generic_link, generic_report) vs « Could not » (par"
+  },
+  {
+    "key": "parent:parentReport.exSuffix",
+    "why": "P3 — « ex. » se lit « ex- » / « e.g. » en anglais, pas « exercises »."
+  }
+]

@@ -4,9 +4,8 @@
 > par langue, partout** (écrans, toasts, erreurs, notifications). Ce glossaire prolonge le
 > lexique normatif de [`docs/content-voice-and-composition.md`](../content-voice-and-composition.md)
 > §2 (qui gagne en cas de désaccord) avec les termes que la relecture de décembre 2026 a
-> trouvés nommés de deux à quatre façons. **État** : les colonnes FR (#1401) et AR (S5b, 2026-12-06) sont appliquées
-> et gardées par test ; la colonne EN dit la cible — le catalogue anglais ne la respecte pas
-> encore partout (voir « Reprise » dans [`langue-interface.md`](./langue-interface.md)).
+> trouvés nommés de deux à quatre façons. **État** : les trois colonnes sont appliquées et gardées par test — FR (#1401),
+> AR (S5b) et EN (S5c, 2026-12-06 ; voir [`langue-interface.md`](./langue-interface.md) §6.3).
 
 ## 1. Le produit et le jeu
 
@@ -92,7 +91,7 @@
 - **Arabe** (`typography.test.ts` et `lexicon.test.ts`, dans le gate) : ponctuation arabe `، ؛ ؟` ; aucun `≥ ≤ < >` dans une phrase
   (ils s'inversent en RTL — écrire « على الأقل ») ; pour cent `٪` collé au nombre ; tanwin
   `ًا` (jamais `اً`) ; un signe devant un nombre interpolé porte `‎`.
-- **Anglais** (garde à écrire) : variante britannique (programme, practise, maths) ; `100%`
+- **Anglais** (`typography.test.ts` et `lexicon.test.ts`, dans le gate) : variante britannique (programme, practise, maths) ; `100%`
   sans espace ; apostrophe droite ; jamais « » ; titres en casse de phrase.
 - **Nom compté après un nombre interpolé** : il n'existe pas de mécanisme de pluriel. Tant
   que l'arbitrage n° 1 n'est pas tranché, écrire une tournure indépendante du nombre —

@@ -142,7 +142,7 @@ function ErrorComponent({ error: thrown, reset }: { error: unknown; reset: () =>
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient; locale: Locale }>()({
-  head: () => {
+  head: ({ matches }) => {
     // Per-request locale for the document meta: getShellLocale() reads the
     // persisted cookie at SSR (and document.cookie on the client), so the
     // <title>/description/OG match the visitor's language for crawlers and social
@@ -153,7 +153,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; loca
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-        { title: m.title },
+        // Aucune route n'a répondu (`_notFound` : la 404 globale) : l'onglet dit « Page
+        // introuvable », pas le titre de l'accueil.
+        {
+          title: matches.some((x) => x._notFound) ? headCatalogue().errors.notFoundTitle : m.title,
+        },
         { name: "description", content: m.description },
         { name: "author", content: "Na9ra Nal3ab" },
         { name: "copyright", content: `© ${new Date().getFullYear()} Na9ra Nal3ab` },

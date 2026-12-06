@@ -41,6 +41,7 @@ export const frPublic: TranslationKeys["public"] = {
     subject: "Matière",
     level: "Niveau",
     practice: "Entraînement",
+    mission: "Mission",
   },
   landing: {
     freeBadge: "100\u00A0% gratuit · sans inscription",

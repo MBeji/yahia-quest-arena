@@ -10,6 +10,16 @@ import { arParent } from "../parent/ar";
 import { arPlacement } from "../placement/ar";
 import { arProgress } from "../progress/ar";
 import { arStudy } from "../study/ar";
+import { en } from "../en";
+import { enBadges } from "../badges/en";
+import { enGuide } from "../guide/en";
+import { enInstall } from "../install/en";
+import { enInvite } from "../invite/en";
+import { enKeep } from "../keep/en";
+import { enParent } from "../parent/en";
+import { enPlacement } from "../placement/en";
+import { enProgress } from "../progress/en";
+import { enStudy } from "../study/en";
 import { fr } from "../fr";
 import { frBadges } from "../badges/fr";
 import { frGuide } from "../guide/fr";
@@ -74,6 +84,19 @@ const AR = catalogue({
   keep: arKeep as unknown as Tree,
   invite: arInvite as unknown as Tree,
   study: arStudy as unknown as Tree,
+});
+
+const EN = catalogue({
+  app: en as unknown as Tree,
+  parent: enParent as unknown as Tree,
+  badges: enBadges as unknown as Tree,
+  progress: enProgress as unknown as Tree,
+  guide: enGuide as unknown as Tree,
+  placement: enPlacement as unknown as Tree,
+  install: enInstall as unknown as Tree,
+  keep: enKeep as unknown as Tree,
+  invite: enInvite as unknown as Tree,
+  study: enStudy as unknown as Tree,
 });
 
 /** Les clés dont la valeur enfreint `banned`, avec la valeur — le message d'échec dit quoi corriger. */
@@ -174,5 +197,47 @@ describe("typographie — arabe", () => {
 
   it("la multiplication s'écrit « × », pas la lettre x", () => {
     expect(offenders(AR, /\bx\{|\}x\b|\dx\b/)).toEqual([]);
+  });
+});
+
+/**
+ * L'anglais (relecture de décembre 2026, 208 corrections appliquées — S5c). Une seule
+ * variante, la britannique (`politique-consolidation-en.md`) : « program », « math »,
+ * « -ize » mêlés à « programme » et « practise » se lisaient comme deux auteurs. Les MOTS
+ * du glossaire sont dans `lexicon.test.ts`.
+ */
+describe("typographie — anglais", () => {
+  // Les résumés juridiques suivent les pages légales, qui attendent l'arbitrage du
+  // propriétaire (langue-interface.md §5, n° 2) : on ne les retouche pas d'ici là.
+  const EN_UI = new Map([...EN].filter(([key]) => !key.startsWith("app.public.legal.")));
+
+  it("le catalogue est bien lu (sinon chaque règle passerait à vide)", () => {
+    expect(EN_UI.size).toBeGreaterThan(1900);
+    expect(EN_UI.get("app.common.loading")).toBe("Loading…");
+  });
+
+  it("le pourcentage est collé au nombre : « 80% », jamais « 80 % »", () => {
+    expect(offenders(EN_UI, / %/)).toEqual([]);
+  });
+
+  it("une seule apostrophe (la droite), des guillemets anglais “ ” — jamais « »", () => {
+    expect(offenders(EN_UI, /[’‘«»"]/)).toEqual([]);
+  });
+
+  it("les points de suspension sont le caractère « … »", () => {
+    expect(offenders(EN_UI, /\.\.\./)).toEqual([]);
+  });
+
+  it("la multiplication s'écrit « × », pas la lettre x", () => {
+    expect(offenders(EN_UI, /\bx\{|\}x\b|\dx\b/)).toEqual([]);
+  });
+
+  it("variante britannique : programme, maths, practise (verbe), -ise", () => {
+    expect(
+      offenders(
+        EN_UI,
+        /\b(?:programs?|math|colors?|centers?|favorites?|behaviors?)\b|\bpractic(?:es|ed|ing)\b|\b\w{3,}iz(?:e|es|ed|ing|ation)\b/i,
+      ),
+    ).toEqual([]);
   });
 });
