@@ -74,10 +74,11 @@ jobs:
       - name: Verdict
         id: verdict
         run: |
-          set -uo pipefail
-          node scripts/ci/check-push-cron.mjs --records requests.jsonl > verdict.json
-          code=$?
-          set -e
+          set -euo pipefail
+          # Le shell de GitHub est `bash -e` : sans `|| code=$?`, un verdict rouge (code 1) tuait
+          # l'étape avant qu'on le lise, et l'issue ne s'ouvrait jamais (constaté au premier run).
+          code=0
+          node scripts/ci/check-push-cron.mjs --records requests.jsonl > verdict.json || code=$?
           cat verdict.json
           message="$(jq -r .message verdict.json)"
           case "$code" in

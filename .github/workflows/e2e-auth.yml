@@ -35,9 +35,16 @@ on:
         value: ${{ jobs.e2e-auth.outputs.ran }}
   workflow_dispatch:
 
+# UNE SEULE BASE DE TEST, DONC UNE SEULE FILE (R1b, 2026-12-06). Le groupe était par branche :
+# deux sessions qui dispatchaient ce workflow sur deux branches tournaient en même temps sur le
+# même projet TEST et se marchaient dessus (constaté le 2026-12-06 01:39–01:57 UTC : 8 tests
+# d'état de compte rouges — XP, boutique, verrous —, verts rejoués seuls). Groupe commun à toutes
+# les branches et à tous les appelants (nightly, upgrade-guard), sans annulation : les runs se
+# suivent. Limite de GitHub : un seul run EN ATTENTE par groupe — un troisième arrivé remplace
+# celui qui attend (annulé, visible), il ne croise jamais celui qui tourne.
 concurrency:
-  group: e2e-auth-${{ github.ref }}
-  cancel-in-progress: true
+  group: e2e-auth-base-test
+  cancel-in-progress: false
 
 jobs:
   e2e-auth:
