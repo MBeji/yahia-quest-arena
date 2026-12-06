@@ -131,7 +131,9 @@ SELECT is_empty(
 -- ---------------------------------------------------------
 -- 3. Anonyme : palier SOURCE
 -- ---------------------------------------------------------
-SET LOCAL ROLE anon;
+-- Le RÔLE anon n'exécute plus check_answers (20261206170000) ; le palier source garde les
+-- autres RPC anonymes. Pour le limiteur, « anonyme » = aucune revendication JWT : on reste
+-- donc sous le rôle du test, sans jeton, et c'est bien ce palier qui est exercé.
 SET LOCAL "request.jwt.claims" = '';
 SET LOCAL "request.headers" = '{"cf-connecting-ip":"203.0.113.1","x-forwarded-for":"198.51.100.7"}';
 
@@ -212,7 +214,6 @@ SELECT lives_ok(
 -- ---------------------------------------------------------
 RESET ROLE;
 UPDATE public.rate_limit_events SET created_at = created_at - interval '61 seconds';
-SET LOCAL ROLE anon;
 SET LOCAL "request.jwt.claims" = '';
 SET LOCAL "request.headers" = '{"cf-connecting-ip":"203.0.113.1"}';
 SELECT is(pg_temp.check_once(), 1, '⭐ 61 s plus tard : la source 1 est de nouveau corrigée');
@@ -225,13 +226,14 @@ INSERT INTO public.rate_limit_events (scope_key)
 SELECT 'rpc:' || s.scope || ':anon'
   FROM (VALUES ('score_quiz'), ('report_by_code'), ('placement_start'), ('placement_finish')) AS s(scope),
        generate_series(1, 5);
-SET LOCAL ROLE anon;
 SET LOCAL "request.headers" = '{"cf-connecting-ip":"203.0.113.50"}';
 
+-- score_quiz : réservée au serveur depuis 20261206170000 — exercée sans jeton, hors rôle anon.
 SELECT throws_ok(
   $$SELECT * FROM public.score_quiz('f1080000-0000-4000-8000-0000000000e1', '[]'::jsonb)$$,
   'PT429', 'RATE_LIMITED', 'score_quiz est borné'
 );
+SET LOCAL ROLE anon;
 SELECT throws_ok(
   $$SELECT public.get_student_report_by_code('pas-un-code')$$,
   'PT429', 'RATE_LIMITED', 'get_student_report_by_code est borné (avant même de lire le code)'

@@ -3,8 +3,9 @@
 -- ---------------------------------------------------------
 -- An ANONYMOUS caller gets a correction for admin practice/boss exercises
 -- (incl. the revealed correct option), but NEVER for comprehension quizzes
--- (gate stays secret) nor for parent-authored content. Asserted under a REAL
--- `SET LOCAL ROLE anon` (the function is SECURITY DEFINER + granted to anon).
+-- (gate stays secret) nor for parent-authored content. Asserted the way the visitor
+-- is really served since 20261206170000: our server, service key + visitor IP (the
+-- anon ROLE itself no longer executes it — pgTAP 121).
 -- =========================================================
 
 BEGIN;
@@ -48,8 +49,11 @@ INSERT INTO public.questions (id, exercise_id, prompt, options, correct_option)
 VALUES ('cccccccc-0000-0000-0000-0000000000f4', 'cccccccc-0000-0000-0000-0000000000e3',
         'QP', '[{"id":"a"}]'::jsonb, 'a');
 
--- Become the anonymous visitor.
-SET LOCAL ROLE anon;
+-- Become the anonymous visitor — as our server serves them since 20261206170000: the
+-- service key, the visitor's IP posed (the anon ROLE no longer executes this RPC).
+SET LOCAL ROLE service_role;
+SET LOCAL "request.jwt.claims" = '{"role":"service_role"}';
+SET LOCAL "request.headers" = '{"x-nn-visitor-ip":"203.0.113.1"}';
 
 SELECT is(
   (SELECT count(*)::int FROM public.check_answers(

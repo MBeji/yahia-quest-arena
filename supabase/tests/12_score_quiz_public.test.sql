@@ -6,7 +6,8 @@
 -- mirroring the connected gate — but the answer key stays secret (no per-question
 -- correctness, no correct_option, no explanation). Only admin mode='quiz'
 -- exercises are scorable; practice/boss and parent content yield (0, 0). Asserted
--- under a REAL `SET LOCAL ROLE anon` (SECURITY DEFINER + granted to anon).
+-- the way the visitor is really served since 20261206170000: our server, service key
+-- + visitor IP (the anon ROLE itself no longer executes it — pgTAP 121).
 -- =========================================================
 
 BEGIN;
@@ -52,8 +53,11 @@ INSERT INTO public.questions (id, exercise_id, prompt, options, correct_option)
 VALUES ('dddddddd-0000-0000-0000-0000000000f5', 'dddddddd-0000-0000-0000-0000000000e3',
         'QPZ', '[{"id":"a"}]'::jsonb, 'a');
 
--- Become the anonymous visitor.
-SET LOCAL ROLE anon;
+-- Become the anonymous visitor — as our server serves them since 20261206170000: the
+-- service key, the visitor's IP posed (the anon ROLE no longer executes this RPC).
+SET LOCAL ROLE service_role;
+SET LOCAL "request.jwt.claims" = '{"role":"service_role"}';
+SET LOCAL "request.headers" = '{"x-nn-visitor-ip":"203.0.113.1"}';
 
 SELECT is(
   (SELECT correct FROM public.score_quiz(
