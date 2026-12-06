@@ -106,4 +106,28 @@ describe("lexique — anglais", () => {
   it("« alliance code », une seule graphie", () => {
     expect(offenders("en", /Alliance Code|Student code/)).toEqual([]);
   });
+
+  // Glossaire de l'interface (docs/stabilisation-2026-12/glossaire-interface.md) : les
+  // calques et les noms concurrents que la relecture de décembre 2026 a trouvés.
+  it.each([
+    ["« exercices corrigés » = exercises with answers", /corrected (?:exercises|missions)/i],
+    ["« bulletin » = report card", /school bulletin/i],
+    ["« correction » d'un examen = answers", /\bcorrection\b/i],
+    ["le suivi parental est le « parent report », jamais « tracking »", /tracking/i],
+    ["la régularité est « consistency »", /regularity|diligence/i],
+    ["on vérifie une réponse avec « Check », jamais « Validate »", /\bValidate\b/],
+    ["le classement est le « leaderboard »", /^Ranking$|national ranking|XP ranking/i],
+    ["le tuteur s'appelle El Ostedh", /\bthe (?:Prof|Teacher)\b/],
+    ["le Hall des Héros est « Heroes' Hall »", /Heroes Hall/],
+    ["le test de niveau est un « placement test »", /level test/i],
+    ["la classe n'est pas une « grade » (une note est une « mark »)", /(?<!\{)\bgrades?\b/],
+    ["tenu au test de niveau = « solid »", /\bheld\b/],
+    ["les devoirs de synthèse sont des « end-of-term exams »", /synthesis/i],
+    ["on se connecte avec « Sign in », jamais « Log in »", /\blog ?in\b/i],
+    ["le bac s'écrit « Baccalaureate », sans accent", /Baccalauréat/],
+    ["aucun mot français resté : parcours = track", /(?<!\{)\bparcours\b(?!\})|\bConcours\b/i],
+    ["phase gratuite : ni « premium » ni « subscription »", /premium|subscri/i],
+  ])("%s", (_rule, banned) => {
+    expect(offenders("en", banned)).toEqual([]);
+  });
 });

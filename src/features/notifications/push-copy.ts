@@ -74,7 +74,7 @@ export const PUSH_COPY: Record<PushTag, Record<Locale, Copy>> = {
     },
     ar: {
       title: "🔥 سلسلتك تنتظرك",
-      body: "توقّفت عند {n} أيّام. مهمّة واحدة اليوم وتنطلق من جديد.",
+      body: "توقّفت سلسلتك (الأيّام: {n}). مهمّة واحدة اليوم وتنطلق من جديد.",
       url: "/dashboard",
     },
   },
@@ -107,7 +107,7 @@ export const PUSH_COPY: Record<PushTag, Record<Locale, Copy>> = {
       url: "/dashboard",
     },
     ar: {
-      title: "✨ {n} يوما متتاليا",
+      title: "✨ أيّام متتالية: {n}",
       body: "هذه مواظبة حقيقيّة. واصل على هذا النحو.",
       url: "/dashboard",
     },
@@ -125,7 +125,7 @@ export const PUSH_COPY: Record<PushTag, Record<Locale, Copy>> = {
     },
     ar: {
       title: "🎓 أعدّ الأستاذ خطّتك",
-      body: "{n} مراجعات تنتظرك اليوم. نبدأ بأنفعها؟",
+      body: "مراجعات اليوم: {n}. نبدأ بأنفعها؟",
       url: "/dashboard",
     },
   },
@@ -191,7 +191,7 @@ export const PARENT_DIGEST_COPY: Record<Locale, Copy> = {
   },
   ar: {
     title: "📋 تقرير الأسبوع العائلي جاهز",
-    body: "نقاط القوّة والفصول التي تحتاج مراجعة ونصيحة الأسبوع: افتح متابعة ابنك.",
+    body: "نقاط القوّة والفصول التي تحتاج مراجعة ونصيحة الأسبوع: افتحوا متابعة ابنكم.",
     url: "/parent-report",
   },
 };

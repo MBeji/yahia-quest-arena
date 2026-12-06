@@ -10,7 +10,8 @@ import { getSubject, getSubjectParcours } from "@/features/quest";
 import { useAuth } from "@/features/auth";
 import { SubjectHub } from "@/features/quest/components/subject-hub";
 import { PageShell } from "@/components/ui/page-shell";
-import { pageTitle } from "@/lib/i18n/head";
+import { headLocale, pageTitle } from "@/lib/i18n/head";
+import { parcoursName } from "@/shared/lib/parcours-locale";
 import { isRtlText } from "@/shared/lib/utils";
 import {
   breadcrumbJsonLd,
@@ -63,9 +64,11 @@ async function seedMatiere(subjectId: string) {
   const chapterTitles = chapters.map((c) => c.title).join(" · ");
   // Le titre nomme le NIVEAU : 88 pages de matière sur 129 partageaient le leur
   // (« English » × 21, « الرياضيات » × 9) tant qu'il manquait.
-  const title = parcours ? `${subject.name_fr} — ${parcours.name_fr}` : subject.name_fr;
+  // L'onglet dans la langue de la requête ; le JSON-LD reste en français, la langue
+  // que reçoit un robot (sans cookie).
+  const named = (name: string) => (parcours ? `${subject.name_fr} — ${name}` : subject.name_fr);
   const head = publicPageHead({
-    title,
+    title: named(parcours ? parcoursName(parcours, headLocale()) : ""),
     description:
       subject.description || `Cours, résumés et exercices corrigés, gratuits : ${chapterTitles}`,
     path,
@@ -80,7 +83,7 @@ async function seedMatiere(subjectId: string) {
       ...(chapters.length > 0
         ? [
             itemListJsonLd(
-              title,
+              named(parcours?.name_fr ?? ""),
               chapters.map((c) => ({ name: c.title, path: `/chapitre/${c.id}` })),
             ),
           ]

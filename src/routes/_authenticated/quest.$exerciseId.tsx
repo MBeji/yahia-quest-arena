@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageTitle } from "@/lib/i18n/head";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useMemo, useState } from "react";
@@ -57,7 +58,7 @@ import { SubscriptionPaywall } from "@/features/subscription";
  * implementation, no drift.
  */
 export const Route = createFileRoute("/_authenticated/quest/$exerciseId")({
-  head: () => ({ meta: [{ title: "Quête · Na9ra Nal3ab" }] }),
+  head: () => ({ meta: [{ title: pageTitle((t) => t.public.titles.mission) }] }),
   // Recall mode (étude 17) travels as a search param. Optional (not defaulted)
   // so every existing link to `/quest/$exerciseId` stays valid without passing a
   // search — the component treats an absent value as classic. Hand-rolled (no zod)

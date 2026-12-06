@@ -23,6 +23,16 @@ const BRAND: Record<Locale, string> = {
   ar: "نقرا نلعب",
 };
 
+/** La langue de la requête (cookie), pour un `head()` qui compose son titre lui-même. */
+export function headLocale(): Locale {
+  return getShellLocale();
+}
+
+/** « · {marque} » dans la langue de la requête : la marque s'écrit « نقرا نلعب » en arabe. */
+export function brandSuffix(): string {
+  return ` · ${BRAND[getShellLocale()]}`;
+}
+
 /** Le catalogue de la langue de la requête (français si son chunk a manqué). */
 export function headCatalogue(): TranslationKeys {
   return loadedCatalogue(getShellLocale()) ?? fr;

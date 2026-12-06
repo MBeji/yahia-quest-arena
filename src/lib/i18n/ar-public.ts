@@ -41,6 +41,7 @@ export const arPublic: TranslationKeys["public"] = {
     subject: "المادّة",
     level: "المستوى الدراسي",
     practice: "تمرين",
+    mission: "مهمّة",
   },
   landing: {
     freeBadge: "مجّاني 100٪ · بدون تسجيل",
