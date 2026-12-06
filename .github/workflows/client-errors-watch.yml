@@ -283,8 +283,14 @@ jobs:
           # Le titre nomme le PIRE des deux faits. Un « refus d'auth en rafale »
           # posé sur une soirée d'exercices perdus ferait chercher au mauvais
           # endroit — et c'est ainsi qu'on apprend à ne plus lire une issue.
+          chroniques="$(jq -r '.chronique.appareils // [] | length' client-errors.json)"
+          horloge_juste="$(jq -r '.horloge.refusHorlogeJuste' client-errors.json)"
           if [ "$perdues" -ge 1 ]; then
             titre="📉 Soumissions perdues ($perdues sur ${WINDOW_HOURS} h, $total lignes)"
+          elif [ "$chroniques" -ge 1 ]; then
+            titre="🔁 Refus d'auth chronique ($chroniques appareil(s) refusé(s) sur plusieurs jours en 7)"
+          elif [ "$horloge_juste" -ge "$(jq -r '.seuils.refusHorlogeJusteParFenetre' client-errors.json)" ]; then
+            titre="🕐 Refus d'auth sur des appareils à l'heure ($horloge_juste sur ${WINDOW_HOURS} h)"
           else
             titre="🔐 Refus d'auth en rafale ($total sur ${WINDOW_HOURS} h)"
           fi
