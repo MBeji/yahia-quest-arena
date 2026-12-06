@@ -48,23 +48,19 @@ jobs:
       stage: smoke
 
   prod-push:
-    # Étude 40, lot 1 — le push est-il armé EN PRODUCTION ? Il a été éteint cinq mois sans
-    # qu'aucune suite le voie : ses variables vivent dans Vercel, pas dans le dépôt. Lit
-    # `/api/health` (champ `push`) ; aucun secret, aucune écriture.
-    name: Push armé en production
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Étude 40, lot 1, puis R1b (2026-12-06) : « push armé » ne suffit plus. La veille lisait
+    # `push: configured` et restait verte pendant que le cron d'envoi répondait 500 chaque soir
+    # depuis 19 jours. Le job exige désormais la PREUVE d'un envoi réel : la réponse 200 du cron
+    # `/api/cron/notify` (enregistrements de requêtes Vercel), via la garde partagée.
+    name: Push — envoi réel prouvé
+    uses: ./.github/workflows/push-cron-watch.yml
+    secrets: inherit
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-      - name: Lire /api/health
-        run: node scripts/ci/check-prod-push.mjs
+      actions: read
+      issues: write
+    with:
+      issue: false
 
   report:
     name: Nightly report
@@ -91,7 +87,7 @@ jobs:
               'E2E (authenticated)': process.env.E2E_AUTH_RESULT,
               'DB integration (pgTAP)': process.env.PGTAP_RESULT,
               'Performance (load)': process.env.PERF_RESULT,
-              'Push armé en production': process.env.PROD_PUSH_RESULT,
+              'Push — envoi réel prouvé': process.env.PROD_PUSH_RESULT,
             };
             const icon = (r) =>
               r === 'success' ? '✅' : r === 'skipped' ? '⏭️' : '❌';

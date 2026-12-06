@@ -1,0 +1,143 @@
+# Garde du push sur le SIGNAL RÉEL — un envoi est prouvé par la réponse du cron, pas par des
+# variables posées (chantier de stabilisation, R1b, 2026-12-06).
+#
+# POURQUOI — la veille nocturne lisait `push: configured` dans `/api/health` et passait au vert
+# pendant que `/api/cron/notify` répondait 500 chaque soir depuis 19 jours (R1-P1-04, #1400).
+# Cette garde lit la réponse du cron lui-même dans les enregistrements de requêtes de Vercel :
+# 200 = une passe a abouti ; autre chose, ou aucune passe dans le créneau = ROUGE. La logique
+# et ses raisons sont dans `scripts/ci/check-push-cron.mjs` (testée).
+#
+# QUAND — Vercel Hobby ne garde les journaux d'exécution qu'une heure, mais les enregistrements
+# de requêtes se lisent encore 12 h après (mesuré le 2026-12-06). Le cron part entre 18:00 et
+# 19:00 UTC : six créneaux de 19:13 à 05:13, pour qu'au moins un tombe dans la fenêtre malgré
+# le retard des crons GitHub sur ce dépôt. Un passage HORS fenêtre ne conclut pas « vert » : il
+# se rabat sur la dernière preuve d'envoi (artefact `push-proof`), rouge au-delà de 48 h.
+#
+# APPELÉE AUSSI par `nightly.yml` (job « Push : envoi réel prouvé »), sans toucher à l'issue :
+# le nightly a la sienne. Lecture seule chez Vercel (GET) ; aucune écriture en prod.
+name: Garde du push (le cron d'envoi a-t-il vraiment répondu 200 ?)
+
+on:
+  schedule:
+    - cron: "13 19,21,23,1,3,5 * * *"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      issue:
+        description: "Ouvrir / refermer l'issue push-en-panne"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+jobs:
+  watch:
+    name: le cron d'envoi a-t-il répondu 200 ?
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      LABEL: push-en-panne
+      # Appelée, `github.event_name` est celui de l'appelant : seule l'entrée dit si l'issue est à nous.
+      MANAGE_ISSUE: ${{ format('{0}', inputs.issue) == 'false' && 'false' || 'true' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      # Condition NÉCESSAIRE, pas suffisante : sans les variables, aucun envoi ne peut partir.
+      - name: Variables du push posées en production
+        run: node scripts/ci/check-prod-push.mjs
+
+      - name: Lire les passes du cron (enregistrements de requêtes Vercel, GET)
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
+            echo "::error title=Garde aveugle::VERCEL_TOKEN ou VERCEL_PROJECT_ID manquant : la réponse du cron ne se lit pas."
+            exit 1
+          fi
+          npx -y vercel@68.6.0 logs requests -q 'requestPath:"/api/cron/notify"' \
+            --project "$VERCEL_PROJECT_ID" --scope "$VERCEL_ORG_ID" --token "$VERCEL_TOKEN" \
+            --since 12h --json -n 50 > requests.jsonl
+
+      - name: Verdict
+        id: verdict
+        run: |
+          set -uo pipefail
+          node scripts/ci/check-push-cron.mjs --records requests.jsonl > verdict.json
+          code=$?
+          set -e
+          cat verdict.json
+          message="$(jq -r .message verdict.json)"
+          case "$code" in
+            0) state=ok ;;
+            1) state=ko ;;
+            3)
+              # Hors fenêtre : la dernière preuve d'envoi (artefact `push-proof`, non expiré).
+              last="$(gh api "repos/$GH_REPO/actions/artifacts?name=push-proof&per_page=20" \
+                --jq '[.artifacts[] | select(.expired | not)] | .[0].created_at // empty')"
+              if [ -n "$last" ] && [ $(( $(date -u +%s) - $(date -u -d "$last" +%s) )) -le $((48 * 3600)) ]; then
+                state=ok-ancien
+                message="$message ; dernière preuve d'envoi réel : $last (≤ 48 h)"
+              else
+                state=ko
+                message="$message ; AUCUNE preuve d'envoi réel depuis 48 h (dernière : ${last:-aucune})"
+              fi ;;
+            *) echo "::error::verdict illisible (code $code)"; exit 1 ;;
+          esac
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+          { echo "message<<FIN"; echo "$message"; echo "FIN"; } >> "$GITHUB_OUTPUT"
+          echo "### Push — $state" >> "$GITHUB_STEP_SUMMARY"
+          echo "$message" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Garder la preuve d'envoi (7 j)
+        if: steps.verdict.outputs.state == 'ok'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: push-proof
+          path: verdict.json
+          retention-days: 7
+
+      - name: Issue push-en-panne
+        if: env.MANAGE_ISSUE == 'true'
+        env:
+          STATE: ${{ steps.verdict.outputs.state }}
+          MESSAGE: ${{ steps.verdict.outputs.message }}
+        run: |
+          set -euo pipefail
+          existing="$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')"
+          run_url="$GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID"
+          if [ "$STATE" = ko ]; then
+            gh label create "$LABEL" --color b60205 --description "Le cron d'envoi des push ne répond pas 200" 2>/dev/null || true
+            body="@MBeji — $MESSAGE
+
+          Constaté par $run_url. Le cron \`/api/cron/notify\` (18:00 UTC) n'a pas prouvé d'envoi réel :
+          aucun rappel n'est parti. Lire l'erreur : journaux d'exécution Vercel du projet de prod dans
+          l'heure qui suit 18:00 UTC (rétention Hobby : 1 h), ou rejouer le test du module d'envoi."
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --body "$body" >/dev/null
+            else
+              gh issue create --title "📵 Push : le cron d'envoi ne répond pas 200" --label "$LABEL" --body "$body" >/dev/null
+            fi
+          elif [ "$STATE" = ok ] && [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "✅ $MESSAGE ($run_url) — fermeture automatique." >/dev/null
+          fi
+
+      - name: Rouge si aucun envoi réel n'est prouvé
+        if: steps.verdict.outputs.state == 'ko'
+        env:
+          MESSAGE: ${{ steps.verdict.outputs.message }}
+        run: |
+          echo "::error title=Push::$MESSAGE"
+          exit 1

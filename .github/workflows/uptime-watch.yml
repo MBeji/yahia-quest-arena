@@ -9,14 +9,16 @@
 # propriétaire (e-mail + push de l'appli GitHub), et un exercice sur une cible simulée la prouve.
 #
 # CE QU'ELLE SONDE (trois couches, chacune peut tomber seule) :
-#   1. `/api/health` → 200, `status: ok`, `checks.database: ok` (serveur + PostgREST) ;
+#   1. `/api/health` → 200, `status: ok`, `checks.database: ok` ET `checks.auth: ok` (serveur,
+#      PostgREST et GoTrue ; la route rend 503 dès que l'un tombe, #1402) ;
 #   2. `/` → 200 et le nom de la marque dans le HTML (le rendu SSR de l'accueil) ;
 #   3. `/matiere/arabic-2eme` → 200 et au moins un lien `/chapitre/` (une vraie page rendue
 #      depuis la base : catalogue lu, pas seulement un serveur vivant).
 # Une couche est « en panne » si elle échoue à deux tours consécutifs (un hoquet ne réveille
-# personne). Quatre tours à 60 s d'intervalle par run, un run toutes les 5 minutes : détection
-# en ~2 à 7 minutes tant que l'ordonnanceur de GitHub tient sa cadence (il peut retarder un
-# cron ; le retard réel se lit dans le run — voir docs/mode-run.md).
+# personne). Quatre tours à 60 s d'intervalle par run, un run « toutes les 5 minutes »
+# demandé — MAIS l'ordonnanceur de GitHub ne l'honore pas sur ce dépôt : 6 runs en 3 jours
+# mesurés (écart médian 8,6 h, maximum 14 h). C'est un filet lent, pas la détection en dix
+# minutes : celle-ci exige la sonde externe UptimeRobot (docs/mode-run.md § 2).
 #
 # CE QU'ELLE FAIT : en panne → ouvre (ou complète) UNE issue `prod-down` qui mentionne le
 # propriétaire, puis échoue (le rouge est aussi relevé par `guard-watch`). Rétablie → commente
@@ -76,7 +78,7 @@ jobs:
                 body=$(curl -sS -L --max-time 15 -A "$UA" -w '\n%{http_code}' "$base/api/health" 2>&1) || { echo "réseau : $(tail -1 <<<"$body")" > /tmp/cause-health; return 1; }
                 code=$(tail -1 <<<"$body"); body=$(sed '$d' <<<"$body")
                 [ "$code" = 200 ] || { echo "HTTP $code" > /tmp/cause-health; return 1; }
-                jq -e '.status == "ok" and .checks.database == "ok"' >/dev/null 2>&1 <<<"$body" || { echo "réponse : $(tr -s "[:space:]" " " <<<"$body" | head -c 160)" > /tmp/cause-health; return 1; } ;;
+                jq -e '.status == "ok" and .checks.database == "ok" and .checks.auth == "ok"' >/dev/null 2>&1 <<<"$body" || { echo "réponse : $(tr -s "[:space:]" " " <<<"$body" | head -c 160)" > /tmp/cause-health; return 1; } ;;
               home)
                 body=$(curl -sS -L --max-time 20 -A "$UA" -w '\n%{http_code}' "$base/" 2>&1) || { echo "réseau" > /tmp/cause-home; return 1; }
                 code=$(tail -1 <<<"$body")

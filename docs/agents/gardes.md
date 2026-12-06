@@ -393,3 +393,25 @@ L'invariant est mécanisé : `findPushPastRedGate` (`scripts/harness/check.mjs`)
 après un gate `verify`/`ci:verify` non bloquant sans porter `if: steps.<gate>.outcome ==
 'success'`. `outcome`, pas `conclusion` — celle d'une étape `continue-on-error` est toujours
 `success`. Un `if` shell à l'intérieur de l'étape ne compte pas : c'était la forme exacte du bug.
+
+## Des gardes qui disent vrai — chantier de stabilisation, R1b (2026-12-06)
+
+Cinq gardes passaient au vert sans rien prouver. Chacune lit désormais le **fait**, pas un
+indice :
+
+| Garde                              | Lisait                                          | Lit désormais                                                                                                                                                       |
+| ---------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| push (nightly + `push-cron-watch`) | `push: configured` dans `/api/health`           | la réponse du cron `/api/cron/notify` dans les enregistrements de requêtes Vercel (200 = envoi réel ; autre statut ou aucune passe = rouge). Lisibles 12 h, pas 1 h |
+| `uptime-watch`                     | `checks.database`                               | `checks.database` **et** `checks.auth`                                                                                                                              |
+| `client-errors-watch`              | trois seuils par fenêtre de 8 h ; vert sans clé | + refus à horloge juste (`clock_skew_s`, `token-attach` compris), refus chronique par appareil sur 7 jours, saturation du plafond d'écriture ; **rouge sans clé**   |
+| sauvegarde (privé)                 | un cron quotidien, perdu une nuit sur trois     | six créneaux, saut sous 20 h, rouge au-delà de 26 h (deux crons indépendants)                                                                                       |
+| `upgrade-guard` (réparation)       | le fichier de résultat de l'agent               | la PR ouverte depuis la branche du lot ; et `guard-watch` signale tout lot `no-automerge` ouvert depuis plus de 24 h                                                |
+
+Deux règles en sortent, qui valent pour toute garde neuve :
+
+1. **Une garde qui ne peut pas lire est rouge.** Clé absente, API illisible, journaux expirés :
+   ce n'est jamais un vert. Quand la mesure est impossible pour une raison connue (créneau hors
+   rétention), la garde se rabat sur la dernière **preuve** datée, et rougit quand elle vieillit.
+2. **Le planificateur de GitHub perd des créneaux sur ces dépôts** (une sonde `*/5` : 6 runs en
+   3 jours). Une garde programmée tient par la redondance — plusieurs créneaux, un saut quand le
+   travail est déjà fait, une seconde garde sur un autre cron — jamais par un créneau unique.

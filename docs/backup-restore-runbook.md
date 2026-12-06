@@ -26,19 +26,31 @@ client tools ≥ 17.
 
 ## RPO / RTO
 
-- **RPO ≈ 24 h** (daily 02:30 UTC dump). Acceptable for the free beta; first paid users → tier handoff.
+- **RPO ≈ 24 h** (about one dump a day, see below), **26 h guaranteed visible**: past 26 h without a
+  successful backup a guard turns red and opens an issue. Acceptable for the free beta; first paid
+  users → tier handoff.
 - **RTO ≈ 1 h** (new Supabase project + restore + env swap), assuming the runbook below.
 
 ## Routine operation
 
-- **Scheduled** (private repo `MBeji/yahia-quest-content`, `db-backup.yml`): every night 02:30
-  UTC it dumps **prod** → artifact `db-prod-<stamp>` (retention 14 days, visible to collaborators
-  only), **then restores it** into a throwaway Postgres 17 container and checks the invariants
-  (profiles/subjects/exercises/questions/auth.users non-empty + `start_exercise_session` present).
-  Every green night therefore proves a _restorable_ backup exists; a red one is raised by the
-  private repo's `guard-watch` (issue `garde-rouge`). Requires `PROD_SUPABASE_DB_URL` there.
+- **Scheduled** (private repo `MBeji/yahia-quest-content`, `db-backup.yml`): a slot **every 4 h**
+  (`17 */4 * * *` UTC). Each slot first checks the age of the last successful prod backup (the
+  newest unexpired `db-prod-*` artifact — it is only uploaded after the restore drill passed) and
+  **skips if it is under 20 h**; otherwise it dumps **prod** → artifact `db-prod-<stamp>`
+  (retention 14 days, visible to collaborators only), **then restores it** into a throwaway
+  Postgres 17 container and checks the invariants (profiles/subjects/exercises/questions/auth.users
+  non-empty + `start_exercise_session` present). Why six slots: GitHub's scheduler is not reliable
+  on these repos — the single 02:30 cron started between 03:24 and 19:36 and skipped the night of
+  2026-12-03 (39 h without a backup). A lost slot now costs 4 h, not a night, and storage stays at
+  about one dump a day.
+- **Freshness guard** (same workflow, every run, skips included; and the private `guard-watch`,
+  every 6 h — two independent crons): **red** if the last successful prod backup is older than
+  **26 h**, plus an issue `sauvegarde-perimee` mentioning the owner, closed automatically once a
+  fresh backup exists. Exercise: `gh workflow run db-backup.yml -R MBeji/yahia-quest-content -f
+target=aucune -f max_age_hours=0.01` → red + an `[EXERCICE]` issue to close by hand.
+  Requires `PROD_SUPABASE_DB_URL` there.
 - **Manual dump**: `gh workflow run db-backup.yml -R MBeji/yahia-quest-content -f target=prod`
-  (or `test`; `drill` defaults to true).
+  (or `test`; a prod dump is always restored, `drill` only applies to `test`).
 - **Pre-migration dump** (this repo, `db-migrate-prod.yml`, before every apply): artifact
   `prod-pre-migration-<stamp>` holding `…dump.gpg`, AES-256, passphrase = the value of
   `PROD_SUPABASE_DB_URL` (whoever can decrypt already holds the database). Decrypt:

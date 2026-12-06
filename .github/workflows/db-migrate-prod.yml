@@ -98,6 +98,23 @@ jobs:
       # migration is always the newest local one, so `local > remote` is the
       # pending signal. (A remote-only phantom is unaffected: the tracking-issue
       # path + the repair-revert dispatch mode own that case.)
+      # Pré-vol, CHAQUE run (lecture seule) : le plafond d'attente de verrou que
+      # `push-prod.mjs` ajoute à l'URL (`options=-c lock_timeout=10s`) arrive-t-il bien
+      # jusqu'à la base, à travers le pooler ? Sans lui, une migration qui attend un verrou
+      # met en file toutes les lectures derrière elle (panne du 2026-12-02 : 503). Prouvé en
+      # local pour la CLI (pgx) le 2026-12-06 ; ce pré-vol prouve le chemin réel de la prod
+      # toutes les heures, et arrête tout AVANT une migration s'il cesse d'être honoré.
+      - name: Pré-vol — plafond de verrou honoré (lock_timeout)
+        run: |
+          set -euo pipefail
+          LT_URL="$(node --input-type=module -e 'const m = await import("./scripts/db/push-prod.mjs"); process.stdout.write(m.withLockTimeout(process.env.PROD_SUPABASE_DB_URL))')"
+          got="$(psql "$LT_URL" -tAc "show lock_timeout" | tr -d '[:space:]')"
+          echo "lock_timeout vu par la session : $got"
+          if [ "$got" != "10s" ]; then
+            echo "::error title=lock_timeout non honoré::La session de migration voit lock_timeout=$got au lieu de 10s : une migration pourrait bloquer la prod derrière un verrou. Rien n'est appliqué."
+            exit 1
+          fi
+
       - name: Reconciliation check (schedule only)
         id: recon
         if: ${{ github.event_name == 'schedule' }}

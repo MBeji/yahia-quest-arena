@@ -3,10 +3,13 @@ import { describe, expect, it } from "vitest";
 
 import {
   DEFAULT_WINDOW_HOURS,
+  HORLOGE_JUSTE_S,
   MESSAGES_FRESH_TOKEN,
   SEUILS,
   assertProdClientErrorSource,
   buildClientErrorReport,
+  ecartHorloge,
+  empreinteAppareil,
   readWindowHours,
 } from "../export-client-errors.mjs";
 import { AUTH_REFUSALS } from "../../../src/shared/integrations/supabase/auth-refusals.ts";
@@ -118,6 +121,7 @@ describe("export-client-errors — la boîte noire agrégée (#938)", () => {
       jetonExpire: 1,
       retourDeVeille: 1,
       sansSession: 0,
+      refusHorlogeJuste: 0,
     });
   });
 
@@ -254,5 +258,110 @@ describe("soumissions perdues", () => {
     expect(doc.soumissionsPerdues).toBe(0);
     expect(doc.legendeStages).toEqual({});
     expect(doc.parStage["stage-d-avant"]).toBe(1);
+  });
+});
+
+describe("R1b — ce qu'une fenêtre de 8 h ne voyait pas", () => {
+  const sansReprise = AUTH_REFUSALS.MISCONFIGURED.message;
+  const aLHeure = (over = {}) =>
+    ligne({ err_message: sansReprise, payload: { clock_skew_s: 5 }, ...over });
+
+  it("crie sur TROIS refus `token-attach` à horloge juste, très loin sous la rafale", () => {
+    const rows = Array.from({ length: SEUILS.refusHorlogeJusteParFenetre }, () => aLHeure());
+    const doc = buildClientErrorReport(rows, meta);
+    expect(doc.horloge.refusHorlogeJuste).toBe(SEUILS.refusHorlogeJusteParFenetre);
+    expect(doc.alertes).toHaveLength(1);
+    expect(doc.alertes[0]).toMatch(/À L'HEURE/);
+    expect(buildClientErrorReport(rows.slice(1), meta).alertes).toEqual([]);
+  });
+
+  it("un appareil EN RETARD (le cas mesuré : 3 446 s) n'est pas un refus à horloge juste", () => {
+    const rows = Array.from({ length: 5 }, () => aLHeure({ payload: { clock_skew_s: "3446" } }));
+    expect(buildClientErrorReport(rows, meta).horloge.refusHorlogeJuste).toBe(0);
+    expect(ecartHorloge(rows[0])).toBe(3446);
+  });
+
+  it("une ligne d'avant #1402 (sans mesure) ne se range pas « à l'heure »", () => {
+    expect(ecartHorloge(ligne())).toBeNull();
+    expect(ecartHorloge(ligne({ payload: { clock_skew_s: null } }))).toBeNull();
+    expect(ecartHorloge(ligne({ payload: [] }))).toBeNull();
+    const rows = Array.from({ length: 5 }, () => ligne({ err_message: sansReprise }));
+    expect(buildClientErrorReport(rows, meta).horloge.refusHorlogeJuste).toBe(0);
+  });
+
+  it(`la borne est |écart| ≤ ${HORLOGE_JUSTE_S} s, dans les deux sens`, () => {
+    const rows = [
+      aLHeure({ payload: { clock_skew_s: HORLOGE_JUSTE_S } }),
+      aLHeure({ payload: { clock_skew_s: -HORLOGE_JUSTE_S } }),
+      aLHeure({ payload: { clock_skew_s: HORLOGE_JUSTE_S + 1 } }),
+    ];
+    expect(buildClientErrorReport(rows, meta).horloge.refusHorlogeJuste).toBe(2);
+  });
+
+  it("n'écrit JAMAIS l'user-agent en clair — l'issue vit dans un dépôt public", () => {
+    const ua = "Mozilla/5.0 (Linux; Android 14; SM-A146B)";
+    const doc = buildClientErrorReport([ligne({ user_agent: ua })], meta);
+    expect(JSON.stringify(doc)).not.toContain("Android");
+    expect(Object.keys(doc.parAppareil)).toEqual([empreinteAppareil({ user_agent: ua })]);
+    expect(empreinteAppareil({ user_agent: ua })).toMatch(/^[0-9a-f]{8}$/);
+    expect(empreinteAppareil({})).toBe("(inconnu)");
+  });
+
+  it("relève le refus CHRONIQUE d'un appareil sur trois jours distincts en sept", () => {
+    const ua = "appareil-chronique";
+    const semaine = ["2026-11-30", "2026-12-01", "2026-12-03"].map((d) =>
+      ligne({ created_at: `${d}T20:15:00.000Z`, user_agent: ua }),
+    );
+    const doc = buildClientErrorReport(
+      [],
+      { ...meta, generatedAt: "2026-12-05T23:00:00.000Z" },
+      semaine,
+    );
+    expect(doc.chronique.appareils).toEqual([
+      { appareil: empreinteAppareil({ user_agent: ua }), jours: 3 },
+    ]);
+    expect(doc.alertes).toHaveLength(1);
+    expect(doc.alertes[0]).toMatch(/CHRONIQUE/);
+    // Deux jours seulement, ou le même jour répété : pas chronique.
+    const deux = buildClientErrorReport([], meta, [...semaine.slice(0, 2), semaine[0], semaine[0]]);
+    expect(deux.alertes).toEqual([]);
+  });
+
+  it("une erreur de SOUMISSION répétée n'est pas un refus d'auth chronique", () => {
+    const semaine = ["2026-11-30", "2026-12-01", "2026-12-03"].map((d) =>
+      ligne({
+        created_at: `${d}T20:15:00.000Z`,
+        user_agent: "x",
+        stage: UNRECOVERED_SUBMISSION_STAGES[0],
+        err_message: "network",
+      }),
+    );
+    expect(buildClientErrorReport([], meta, semaine).chronique.appareils).toEqual([]);
+  });
+
+  it("alerte quand le plafond MINUTE a été touché — les comptes deviennent des planchers", () => {
+    const rows = Array.from({ length: SEUILS.plafondMinute }, () =>
+      ligne({ err_message: sansReprise, created_at: "2026-09-03T04:00:12.000Z" }),
+    );
+    const doc = buildClientErrorReport(rows, meta);
+    expect(doc.picMinute).toBe(SEUILS.plafondMinute);
+    expect(doc.alertes.some((a) => a.includes("Plafond d'écriture atteint"))).toBe(true);
+    expect(buildClientErrorReport(rows.slice(1), meta).picMinute).toBe(SEUILS.plafondMinute - 1);
+  });
+
+  it("alerte AVANT que le plafond JOUR ne coupe la garde, puis quand il l'a coupée", () => {
+    const gen = { ...meta, generatedAt: "2026-09-03T08:00:00.000Z" };
+    const n = (k) =>
+      Array.from({ length: k }, () => ({ created_at: "2026-09-03T07:00:00.000Z", stage: "x" }));
+    const seuil = SEUILS.plafondJour * SEUILS.alerteJourRatio;
+    expect(buildClientErrorReport([], gen, n(seuil - 1)).alertes).toEqual([]);
+    expect(buildClientErrorReport([], gen, n(seuil)).alertes[0]).toMatch(/bientôt/);
+    expect(buildClientErrorReport([], gen, n(SEUILS.plafondJour)).alertes[0]).toMatch(/ATTEINT/);
+    // Hors des 24 h : ne compte pas.
+    const vieux = Array.from({ length: SEUILS.plafondJour }, () => ({
+      created_at: "2026-09-01T07:00:00.000Z",
+      stage: "x",
+    }));
+    expect(buildClientErrorReport([], gen, vieux).chronique.lignes24h).toBe(0);
   });
 });

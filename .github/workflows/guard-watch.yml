@@ -54,6 +54,8 @@ permissions:
   contents: read
   issues: write
   actions: read
+  # Lister les lots de dépendances ouverts (job `lot-fige`).
+  pull-requests: read
 
 jobs:
   watch:
@@ -144,4 +146,52 @@ jobs:
             echo "Issue #$existing refermée."
           else
             echo "Rien à refermer : aucune garde en échec."
+          fi
+
+  # UN LOT DE DÉPENDANCES FIGÉ SE VOIT (R1b, 2026-12-06). Un lot `upgrade-guard` porte
+  # `no-automerge` : seul le job d'auto-merge du guard le merge, après E2E + pgTAP. Si ce job
+  # ne tourne pas (voie réparation sans `has_patch_minor`, suite sautée), le lot reste ouvert,
+  # vert, et personne ne le merge : #1396 est resté figé ainsi, et le 2026-12-05 un avis de
+  # sécurité a bloqué toute la chaîne faute de ce lot. Au-delà de 24 h, une issue le dit.
+  # Le job ne rougit pas : l'issue EST l'alerte (un rouge permanent ici noierait les autres).
+  lot-fige:
+    name: un lot de dépendances est-il figé depuis plus de 24 h ?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      LABEL: lot-fige
+    steps:
+      - name: Relever les lots no-automerge de plus de 24 h
+        run: |
+          set -euo pipefail
+          limite="$(date -u -d '-24 hours' +%Y-%m-%dT%H:%M:%SZ)"
+          gh pr list --state open --label dependencies --label no-automerge --limit 50 \
+            --json number,title,createdAt,url > lots.json
+          jq --arg l "$limite" '[.[] | select(.createdAt < $l)]' lots.json > figes.json
+          n="$(jq length figes.json)"
+          existing="$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ "$n" = "0" ]; then
+            echo "Aucun lot figé."
+            [ -z "$existing" ] || gh issue close "$existing" --comment "✅ Plus aucun lot \`no-automerge\` ouvert depuis plus de 24 h — fermeture automatique." >/dev/null
+            exit 0
+          fi
+          {
+            echo "Lot(s) de dépendances \`no-automerge\` ouverts depuis plus de 24 h — personne ne les mergera :"
+            echo ""
+            jq -r '.[] | "- #\(.number) — \(.title) (ouvert le \(.createdAt))"' figes.json
+            echo ""
+            echo "Seul le job d'auto-merge d'\`upgrade-guard.yml\` merge un lot, après E2E + pgTAP verts. S'il"
+            echo "n'a pas tourné, le lot attend pour rien, et les correctifs de sécurité qu'il porte avec lui."
+            echo "Geste : relire les checks de la PR ; verts → la merger (ou le prochain lot la remplace et"
+            echo "elle se ferme) ; rouges → la réparer ou la fermer. Voir \`docs/agents/gardes.md\`."
+          } > corps.md
+          echo "::warning title=Lot figé::$n lot(s) no-automerge ouverts depuis plus de 24 h"
+          gh label create "$LABEL" --color d93f0b --description "Un lot de dépendances attend sans que rien ne le merge" 2>/dev/null || true
+          titre="📦 Lot de dépendances figé ($n PR ouverte(s) depuis plus de 24 h)"
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --title "$titre" --body-file corps.md >/dev/null
+          else
+            gh issue create --title "$titre" --label "$LABEL" --body-file corps.md >/dev/null
           fi
