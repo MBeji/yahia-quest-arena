@@ -170,6 +170,16 @@ jobs:
               echo "target=" >> "$GITHUB_OUTPUT"
               exit 0
             fi
+            # Une COURSE, pas une panne : la PR a été ouverte (par la session, ou par un
+            # autre push de la même branche) entre la vérification ci-dessus et la création.
+            # Constaté le 2026-12-06 (run 47626086691, #1420) — la PR existait, la garde a crié.
+            if printf '%s' "$erreur" | grep -qi "already exists"; then
+              existing="$(printf '%s' "$erreur" | grep -oE '/pull/[0-9]+' | head -1 | cut -d/ -f3)"
+              echo "PR ${existing:+#$existing }déjà ouverte pour '$BRANCH' (ouverte entre-temps) — rien à créer."
+              echo "created=false" >> "$GITHUB_OUTPUT"
+              echo "target=$existing" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             # Le FAIT d'abord (la réponse de GitHub), l'hypothèse ensuite — une alarme
             # qui affirme une cause qu'elle n'a pas établie coûte plus qu'aucune alarme.
             printf '%s\n' "$erreur"
