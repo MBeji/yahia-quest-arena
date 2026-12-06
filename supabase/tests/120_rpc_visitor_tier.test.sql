@@ -1,6 +1,6 @@
 -- =========================================================
 -- Borne durable : le palier PAR VISITEUR — stabilisation 2026-12, S3
--- (migrations 20261206110000_rpc_rate_limit_visitor_tier.sql, 20261206130000 ;
+-- (migrations 20261206110000_rpc_rate_limit_visitor_tier.sql, 20261206130000, 20261206140000 ;
 --  docs/stabilisation-2026-12/securite-base.md)
 -- ---------------------------------------------------------
 --   ⭐ notre serveur (clé service + x-nn-visitor-ip) est compté PAR VISITEUR ;
