@@ -1,6 +1,6 @@
 -- =========================================================
 -- Borne durable : le palier PAR VISITEUR — stabilisation 2026-12, S3
--- (migration 20261206110000_rpc_rate_limit_visitor_tier.sql ;
+-- (migrations 20261206110000_rpc_rate_limit_visitor_tier.sql, 20261206130000 ;
 --  docs/stabilisation-2026-12/securite-base.md)
 -- ---------------------------------------------------------
 --   ⭐ notre serveur (clé service + x-nn-visitor-ip) est compté PAR VISITEUR ;
@@ -13,7 +13,7 @@
 
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(9);
+SELECT plan(10);
 
 INSERT INTO public.subjects (id, name_fr, attribute, color_token, icon, theme_id)
 VALUES ('f120-subj', 'Visiteur', 'Esprit', 'subject-math', 'Brain', 'ecole-tn');
@@ -39,6 +39,11 @@ $$;
 
 SELECT has_column('public', 'rpc_rate_limit_policies', 'anon_visitor_max',
   'le plafond par visiteur est une donnée réglable');
+SELECT ok(
+  has_function_privilege('service_role', 'public.check_answers(uuid,jsonb)', 'EXECUTE')
+  AND has_function_privilege('service_role', 'public.score_quiz(uuid,jsonb)', 'EXECUTE'),
+  '⭐ la clé service exécute les deux RPC, quels que soient les privilèges par défaut du projet'
+);
 
 -- Notre serveur, pour le visiteur 1.
 SET LOCAL ROLE service_role;
