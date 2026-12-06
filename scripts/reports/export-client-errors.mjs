@@ -68,6 +68,7 @@
  *   SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node scripts/reports/export-client-errors.mjs
  *   … --window-hours 24 --out /tmp/client-errors.json
  */
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -114,7 +115,63 @@ export const SEUILS = {
    * sans rien déclencher parce que rien n'écrivait ces lignes.
    */
   soumissionParFenetre: 3,
+  /**
+   * Des refus d'auth sur un appareil dont l'horloge est JUSTE (|`clock_skew_s`| ≤
+   * `HORLOGE_JUSTE_S`, mesure du serveur depuis #1402). Depuis #1402 une expiration se
+   * compte sur l'horloge de l'appareil : un appareil à l'heure ne devrait plus être
+   * refusé. Ce refus-là n'a plus d'excuse d'horloge — c'est le serveur ou le client qui
+   * se trompe. Seuil bas, `token-attach` COMPRIS (R1b, 2026-12-06 : il échappait au
+   * seuil bas et 58 refus en dix jours sont passés sous la rafale de 25).
+   */
+  refusHorlogeJusteParFenetre: 3,
+  /**
+   * Un même appareil refusé plusieurs JOURS distincts sur sept : le refus chronique
+   * qu'aucune fenêtre de 8 h ne voit (constaté : un appareil refusé six jours sur dix,
+   * jamais au-dessus d'un seuil par fenêtre).
+   */
+  joursRefusParAppareil: 3,
+  /**
+   * Plafond d'écriture de `client_errors` (trigger `client_errors_enforce_cap`) : au-delà,
+   * la ligne est IGNORÉE en silence. Une garde qui lit une table saturée sous-compte
+   * sans le savoir : la saturation est elle-même une alerte.
+   */
+  plafondMinute: 30,
+  plafondJour: 1000,
+  /** Part du plafond journalier à partir de laquelle on prévient (avant de perdre des lignes). */
+  alerteJourRatio: 0.9,
 };
+
+/** |écart d'horloge| en secondes sous lequel un appareil est « à l'heure ». */
+export const HORLOGE_JUSTE_S = 60;
+
+const MESSAGES_AUTH = Object.values(AUTH_REFUSALS).map((r) => r.message);
+
+/** Un refus d'AUTH : un stage d'auth, ou un message d'`auth-refusals.ts`, quel que soit le stage. */
+export function estRefusAuth(row) {
+  const stage = CLIENT_ERROR_STAGES[String(row.stage ?? "")];
+  if (stage?.concern === "auth") return true;
+  return MESSAGES_AUTH.some((m) => String(row.err_message ?? "").includes(m));
+}
+
+/** L'écart d'horloge mesuré par le serveur, ou `null` s'il manque (lignes d'avant #1402). */
+export function ecartHorloge(row) {
+  const p = row.payload;
+  if (!p || typeof p !== "object" || Array.isArray(p)) return null;
+  const v = p.clock_skew_s;
+  if (v === null || v === undefined || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Un identifiant d'appareil APPROCHÉ, jamais réversible : l'empreinte de l'user-agent.
+ * Le rapport finit dans une issue d'un dépôt PUBLIC — jamais l'user-agent en clair.
+ * Deux appareils du même modèle se confondent : le compte par appareil est un plancher.
+ */
+export function empreinteAppareil(row) {
+  if (!row.user_agent) return "(inconnu)";
+  return createHash("sha256").update(String(row.user_agent)).digest("hex").slice(0, 8);
+}
 
 /** Les messages que le serveur écrit pour un refus qu'un jeton neuf est censé guérir. */
 export const MESSAGES_FRESH_TOKEN = Object.values(AUTH_REFUSALS)
@@ -151,7 +208,7 @@ export function assertProdClientErrorSource(url) {
  * @param {Array<Record<string, unknown>>} rows
  * @param {{ windowHours: number, since: string, generatedAt: string }} meta
  */
-export function buildClientErrorReport(rows, meta) {
+export function buildClientErrorReport(rows, meta, semaine = null) {
   const parStage = compter(rows, (r) => String(r.stage ?? "(inconnu)"));
   const parMessage = compter(rows, (r) => String(r.err_message ?? "(vide)"));
 
@@ -212,6 +269,65 @@ export function buildClientErrorReport(rows, meta) {
     );
   }
 
+  // Refus d'auth à horloge juste : le serveur a mesuré l'écart, il est petit, et le refus
+  // est venu quand même.
+  const refusHorlogeJuste = rows.filter((r) => {
+    if (!estRefusAuth(r)) return false;
+    const e = ecartHorloge(r);
+    return e !== null && Math.abs(e) <= HORLOGE_JUSTE_S;
+  });
+  if (refusHorlogeJuste.length >= SEUILS.refusHorlogeJusteParFenetre) {
+    alertes.push(
+      `${refusHorlogeJuste.length} refus d'auth sur des appareils À L'HEURE (|écart| ≤ ${HORLOGE_JUSTE_S} s) ` +
+        `en ${meta.windowHours} h (seuil ${SEUILS.refusHorlogeJusteParFenetre}) — plus d'excuse d'horloge : ` +
+        "c'est le serveur ou le client qui se trompe.",
+    );
+  }
+
+  // Saturation du plafond d'écriture : un pic à 30 lignes dans une minute veut dire que des
+  // lignes suivantes ont pu être IGNORÉES ; le compte de la fenêtre est alors un plancher.
+  const parMinute = compter(rows, (r) => String(r.created_at ?? "").slice(0, 16));
+  const picMinute = Math.max(0, ...Object.values(parMinute));
+  if (picMinute >= SEUILS.plafondMinute) {
+    alertes.push(
+      `Plafond d'écriture atteint : ${picMinute} lignes dans une même minute (plafond ${SEUILS.plafondMinute}) — ` +
+        "des erreurs suivantes ont été ignorées par la base, les comptes de cette issue sont des PLANCHERS.",
+    );
+  }
+
+  let chronique = null;
+  if (semaine) {
+    const depuis = Date.parse(meta.generatedAt) - 24 * 3_600_000;
+    const jour = semaine.filter((r) => Date.parse(String(r.created_at)) >= depuis).length;
+    if (jour >= SEUILS.plafondJour * SEUILS.alerteJourRatio) {
+      alertes.push(
+        `${jour} lignes en 24 h pour un plafond de ${SEUILS.plafondJour} — ` +
+          (jour >= SEUILS.plafondJour
+            ? "plafond ATTEINT : la base ignore désormais les nouvelles erreurs, la garde ne voit plus rien."
+            : "la base ignorera bientôt les nouvelles erreurs, et la garde avec elle."),
+      );
+    }
+    /** @type {Map<string, Set<string>>} */
+    const jours = new Map();
+    for (const r of semaine) {
+      if (!estRefusAuth(r)) continue;
+      const k = empreinteAppareil(r);
+      if (!jours.has(k)) jours.set(k, new Set());
+      jours.get(k).add(String(r.created_at ?? "").slice(0, 10));
+    }
+    const appareils = [...jours.entries()]
+      .map(([appareil, set]) => ({ appareil, jours: set.size }))
+      .filter((a) => a.appareil !== "(inconnu)" && a.jours >= SEUILS.joursRefusParAppareil)
+      .sort((a, b) => b.jours - a.jours);
+    chronique = { lignes24h: jour, appareils };
+    for (const a of appareils) {
+      alertes.push(
+        `Refus CHRONIQUE : l'appareil \`${a.appareil}\` a été refusé ${a.jours} jours distincts sur 7 ` +
+          `(seuil ${SEUILS.joursRefusParAppareil}) — un élève qui ne peut pas rester connecté, sous tous les seuils par fenêtre.`,
+      );
+    }
+  }
+
   return {
     generatedAt: meta.generatedAt,
     window: { hours: meta.windowHours, since: meta.since },
@@ -226,7 +342,16 @@ export function buildClientErrorReport(rows, meta) {
         .filter((stage) => stage in CLIENT_ERROR_STAGES)
         .map((stage) => [stage, CLIENT_ERROR_STAGES[stage].what]),
     ),
-    horloge: { jetonValideRefuse, jetonExpire, retourDeVeille, sansSession },
+    horloge: {
+      jetonValideRefuse,
+      jetonExpire,
+      retourDeVeille,
+      sansSession,
+      refusHorlogeJuste: refusHorlogeJuste.length,
+    },
+    parAppareil: compter(rows.filter(estRefusAuth), empreinteAppareil),
+    picMinute,
+    chronique,
     seuils: SEUILS,
     alertes,
   };
@@ -297,7 +422,9 @@ async function main() {
       supabase
         .from("client_errors")
         // Fenêtre filtrée CÔTÉ SERVEUR — voir l'en-tête.
-        .select("id, created_at, stage, err_message, http_status, ttl_s, last_hidden_ms")
+        .select(
+          "id, created_at, stage, err_message, http_status, ttl_s, last_hidden_ms, user_agent, payload",
+        )
         .gte("created_at", since)
         .order("created_at", { ascending: false }),
     { label: "client_errors" },
@@ -309,11 +436,31 @@ async function main() {
     process.exit(1);
   }
 
-  const doc = buildClientErrorReport(res.data ?? [], {
-    windowHours,
-    since,
-    generatedAt: new Date().toISOString(),
-  });
+  // Sept jours, pour ce qu'aucune fenêtre de 8 h ne voit : le refus chronique d'un appareil
+  // et le remplissage du plafond journalier. Plafonné par la table elle-même (1 000/jour).
+  const semaineDepuis = new Date(Date.now() - 7 * 24 * 3_600_000).toISOString();
+  const sem = await withTransientRetry(
+    () =>
+      supabase
+        .from("client_errors")
+        .select("created_at, stage, err_message, user_agent")
+        .gte("created_at", semaineDepuis)
+        .order("created_at", { ascending: false })
+        .limit(10_000),
+    { label: "client_errors (7 j)" },
+  );
+  if (sem.error) {
+    console.error(
+      `[client-errors] Lecture 7 j impossible : ${sem.error.message}${transientHint(sem.error.message)}`,
+    );
+    process.exit(1);
+  }
+
+  const doc = buildClientErrorReport(
+    res.data ?? [],
+    { windowHours, since, generatedAt: new Date().toISOString() },
+    sem.data ?? [],
+  );
   const json = JSON.stringify(doc, null, 2);
 
   const outIdx = process.argv.indexOf("--out");

@@ -59,6 +59,27 @@ export function assertProdDbUrl(url) {
   return url;
 }
 
+/**
+ * Plafond d'attente de verrou pour chaque connexion de la CLI à la prod (chantier de
+ * stabilisation, R1b, 2026-12-06). La panne du 2026-12-02 : une écriture qui attend un verrou
+ * `ACCESS EXCLUSIVE` met en file TOUTES les lectures derrière elle, et l'API rend des 503.
+ * Avec ce plafond, une migration qui ne peut pas prendre son verrou en 10 s échoue proprement
+ * (sa transaction est annulée, la réconciliation horaire la rejoue) au lieu de bloquer la prod.
+ * Même valeur que l'application du contenu (privé#975).
+ */
+export const LOCK_TIMEOUT = "10s";
+
+/**
+ * Ajoute `options=-c lock_timeout=…` à l'URL : paramètre de démarrage Postgres, honoré par
+ * pgx (la CLI Supabase, `db push`) comme par libpq. Prouvé le 2026-12-06 sur un Postgres local
+ * avec la CLI de la prod (2.109.1) : verrou tenu par une autre session → `db push` échoue en
+ * ~10 s sur « canceling statement due to lock timeout » au lieu d'attendre. Pure, testée.
+ */
+export function withLockTimeout(url, timeout = LOCK_TIMEOUT) {
+  const option = `options=${encodeURIComponent(`-c lock_timeout=${timeout}`)}`;
+  return `${url}${url.includes("?") ? "&" : "?"}${option}`;
+}
+
 /** All distinct 14-digit migration versions present locally, ascending. */
 export function localMigrationVersions(migrationsDir) {
   const versions = readdirSync(migrationsDir)
@@ -71,7 +92,7 @@ export function localMigrationVersions(migrationsDir) {
 function main() {
   const modeArg = process.argv.indexOf("--mode");
   const mode = modeArg !== -1 ? process.argv[modeArg + 1] : "push";
-  const url = assertProdDbUrl(normalizeDbUrl(process.env.PROD_SUPABASE_DB_URL));
+  const url = withLockTimeout(assertProdDbUrl(normalizeDbUrl(process.env.PROD_SUPABASE_DB_URL)));
 
   // The user's global npm registry may be a mirror lacking the Supabase CLI
   // binary; force the public registry just for the CLI fetch (see e2e/README.md).

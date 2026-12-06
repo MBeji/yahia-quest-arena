@@ -428,6 +428,7 @@ jobs:
           DET_HAS: ${{ steps.pr.outputs.has_patch_minor }}
           DET_BRANCH: ${{ steps.commit.outputs.branch }}
           DET_PR: ${{ steps.pr.outputs.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           if [ "${DET_HAS:-false}" = "true" ]; then
@@ -438,11 +439,29 @@ jobs:
             exit 0
           fi
           f="$RUNNER_TEMP/upgrade-guard-result.json"
-          if [ -f "$f" ] && jq -e . "$f" >/dev/null 2>&1; then
-            echo "has_patch_minor=$(jq -r '.has_patch_minor // false' "$f")" >> "$GITHUB_OUTPUT"
+          if [ -f "$f" ] && jq -e '.has_patch_minor == true' "$f" >/dev/null 2>&1; then
+            echo "has_patch_minor=true" >> "$GITHUB_OUTPUT"
             echo "patch_minor_branch=$(jq -r '.patch_minor_branch // ""' "$f")" >> "$GITHUB_OUTPUT"
             echo "patch_minor_pr=$(jq -r '.patch_minor_pr // ""' "$f")" >> "$GITHUB_OUTPUT"
             echo "Agent result:"; jq '{has_patch_minor, patch_minor_branch, patch_minor_pr, summary}' "$f"
+            exit 0
+          fi
+          # VOIE RÉPARATION SANS FICHIER DE RÉSULTAT (R1b, 2026-12-06). L'agent a réparé et
+          # poussé le lot (le pre-push `verify` l'a donc vu vert) et ouvert sa PR
+          # `no-automerge`, mais n'a pas écrit `has_patch_minor` dans son fichier : E2E,
+          # pgTAP et l'auto-merge sautaient, et le lot restait figé sous `no-automerge` (#1396,
+          # puis un avis de sécurité bloqué faute de ce lot). Le fait se lit sur GitHub, pas
+          # dans la mémoire de l'agent : une PR ouverte DEPUIS la branche du lot.
+          pr=""
+          if [ -n "${DET_BRANCH:-}" ]; then
+            pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$DET_BRANCH" --state open \
+              --json number --jq '.[0].number // empty')"
+          fi
+          if [ -n "$pr" ]; then
+            echo "::notice title=Lot réparé::PR #$pr ouverte depuis $DET_BRANCH par la voie réparation — suites lentes et auto-merge enclenchés."
+            echo "has_patch_minor=true" >> "$GITHUB_OUTPUT"
+            echo "patch_minor_branch=$DET_BRANCH" >> "$GITHUB_OUTPUT"
+            echo "patch_minor_pr=$pr" >> "$GITHUB_OUTPUT"
           else
             echo "Nothing to validate or merge this run."
             echo "has_patch_minor=false" >> "$GITHUB_OUTPUT"

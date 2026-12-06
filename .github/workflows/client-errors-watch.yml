@@ -41,17 +41,27 @@ name: Garde de la boîte noire client (refus d'auth ET soumissions perdues)
 # ce pour quoi il a été écrit, et c'est la forme qui ne se périme pas quand on
 # ajoute un workflow.
 #
-# ⚠️ LE SECRET, ET LA LEÇON DE 2026-07-29
+# ⚠️ LE SECRET, ET LA LEÇON DE 2026-07-29 — PUIS CELLE DE 2026-12-06
 # ---------------------------------------------------------------------------
 # `client_errors` est en RLS SANS policy, privilèges `REVOKE`d : seule
-# `PROD_SUPABASE_SERVICE_ROLE_KEY` y lit. Tant que le secret est ABSENT, ce job
-# SAUTE PROPREMENT EN RESTANT VERT — un rouge permanent est précisément ce qui
-# apprend à ne plus lire une issue de suivi. Mais s'il est PRÉSENT et que la
-# lecture échoue, le job ÉCHOUE BRUYAMMENT : c'est la leçon de `PROD_SUPABASE_URL`
-# posé sans son `https://`, qui a passé un pré-vol ne testant que la non-vacuité
-# et tué 25 jours de triage en silence. D'où, aussi, l'URL résolue DEPUIS LE
-# DÉPÔT (`prod-targets.mjs`) plutôt que depuis un second secret : le besoin
-# supprimé plutôt que le secret reposé.
+# `PROD_SUPABASE_SERVICE_ROLE_KEY` y lit. S'il est PRÉSENT et que la lecture
+# échoue, le job ÉCHOUE BRUYAMMENT : c'est la leçon de `PROD_SUPABASE_URL` posé
+# sans son `https://`, qui a passé un pré-vol ne testant que la non-vacuité et tué
+# 25 jours de triage en silence. D'où, aussi, l'URL résolue DEPUIS LE DÉPÔT
+# (`prod-targets.mjs`) plutôt que depuis un second secret.
+# Jusqu'au 2026-12-06, un secret ABSENT faisait sortir le job VERT « pour ne pas
+# installer un rouge permanent ». C'était un vert qui ment : une garde qui ne lit
+# rien n'a rien vérifié (chantier de stabilisation, R1b). Un secret absent est
+# désormais ROUGE — relevé par `guard-watch`, et le geste est d'une ligne.
+#
+# CE QU'ELLE RELÈVE DEPUIS LE 2026-12-06 (R1b), EN PLUS DES TROIS SEUILS D'ORIGINE
+# ---------------------------------------------------------------------------
+# - les refus d'auth sur un appareil À L'HEURE (`payload.clock_skew_s`, #1402),
+#   `token-attach` compris : seuil bas, il n'y a plus d'excuse d'horloge ;
+# - le refus CHRONIQUE d'un même appareil (empreinte de l'user-agent) sur ≥ 3 jours
+#   distincts en 7 : aucune fenêtre de 8 h ne le voit ;
+# - la SATURATION du plafond d'écriture (30/min, 1 000/jour) : au-delà la base
+#   ignore les lignes, et la garde sous-compte sans le savoir.
 
 on:
   schedule:
@@ -96,16 +106,8 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${{ secrets.PROD_SUPABASE_SERVICE_ROLE_KEY }}" ]; then
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-            {
-              echo "### ⏭️ Garde de la boîte noire client — sautée"
-              echo ""
-              echo "\`PROD_SUPABASE_SERVICE_ROLE_KEY\` n'est pas configuré. \`client_errors\` est en"
-              echo "RLS sans policy : sans cette clé il n'y a rien à lire, et **échouer ici"
-              echo "installerait un rouge permanent** — ce qui apprend à ne plus lire une issue de"
-              echo "suivi. Le job sort donc vert, en le disant."
-            } >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            echo "::error title=Garde aveugle::PROD_SUPABASE_SERVICE_ROLE_KEY n'est pas configuré : client_errors (RLS sans policy) ne se lit qu'avec cette clé. Sans elle la garde ne voit rien — Settings > Secrets and variables > Actions."
+            exit 1
           fi
           echo "configured=true" >> "$GITHUB_OUTPUT"
 
@@ -191,6 +193,7 @@ jobs:
           echo "::notice title=Relevé boîte noire::${resume}"
           jq -r '.parStage | to_entries[] | "::notice title=Stage::\(.key) = \(.value)"' client-errors.json
           jq -r '.horloge | to_entries[] | "::notice title=Horloge::\(.key) = \(.value)"' client-errors.json
+          jq -r '"::notice title=Plafond::pic \(.picMinute)/min · \(.chronique.lignes24h // "?") lignes en 24 h"' client-errors.json
 
       # En ENQUÊTE, on s'arrête au relevé : les seuils sont calibrés pour la fenêtre
       # du cron. Les appliquer à trois semaines ouvrirait une issue qui ne mesure rien.
@@ -251,6 +254,11 @@ jobs:
             echo "| jeton que l'appareil se savait expiré (≤ 0 s) | $(jq -r '.horloge.jetonExpire' client-errors.json) |"
             echo "| retour de veille (> 60 s onglet caché) | $(jq -r '.horloge.retourDeVeille' client-errors.json) |"
             echo "| aucune session — la question d'horloge ne se pose pas | $(jq -r '.horloge.sansSession' client-errors.json) |"
+            echo "| refus d'auth sur un appareil à l'heure (\\|écart\\| ≤ 60 s) | $(jq -r '.horloge.refusHorlogeJuste' client-errors.json) |"
+            echo ""
+            echo "| appareil (empreinte de l'user-agent) | refus d'auth dans la fenêtre |"
+            echo "| --- | --- |"
+            jq -r '.parAppareil | to_entries[:10][] | "| `\(.key)` | \(.value) |"' client-errors.json
             echo ""
             echo "Une colonne « jeton valide refusé » non nulle **disqualifie l'expiration simple** et"
             echo "confirme le diagnostic d'horloge de #914. Une colonne « retour de veille » dominante"
