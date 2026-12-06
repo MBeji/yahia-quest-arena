@@ -138,3 +138,17 @@ jobs:
 
           echo "================ 6. Dernier déploiement READY (celui que sert la prod) ================"
           jq -r '[.deployments[] | select((.readyState // .state) == "READY" and .target == "production")][0] // {} | [ ((.created // 0)/1000 | todate), .uid, ((.meta.githubCommitSha // "?")[0:8]), (.creator.username // "?") ] | @tsv' deployments.json
+
+      - name: SONDE TEMPORAIRE (R1b) — rétention des journaux du cron push
+        run: |
+          set -uo pipefail
+          V="npx -y vercel@68.6.0 --token $VERCEL_TOKEN --scope $VERCEL_ORG_ID"
+          for src in "requests -q requestPath:/api/cron/notify" "function-invocations -q requestPath:/api/cron/notify" "runtime -q \"Push cron\""; do
+            for since in 1h 6h 12h 24h; do
+              echo "=== $src since $since"
+              eval "$V logs $src --project $VERCEL_PROJECT_ID --since $since --json -n 5" 2>&1 \
+                | jq -c 'del(.message?) | {type, timestamp, requestPath, httpStatus, statusCode, status, level, error, summary, count, durationMs} | with_entries(select(.value != null))' 2>/dev/null | head -8
+            done
+          done
+          echo "=== brut (1 ligne, champs seulement)"
+          $V logs requests -q requestPath:/api/cron/notify --project $VERCEL_PROJECT_ID --since 24h --json -n 1 2>&1 | head -3 | jq -c 'keys? // .' 2>/dev/null || true
