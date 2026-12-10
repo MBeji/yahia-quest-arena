@@ -94,9 +94,10 @@ Légende : **tenu** · **partiel** · **non tenu**.
 
 ### a) Attend une décision ou un geste du propriétaire
 
-1. **Supprimer les 17 dumps en clair encore publics** dans les artefacts du dépôt (ils expirent
-   au plus tard le 2026-12-15) — dossier de l'incident au dépôt privé.
-2. **Révoquer les sessions de production** ; **mots de passe** et **déclaration INPDP**.
+1. ~~Supprimer les 17 dumps en clair encore publics~~ — **supprimés le 2026-12-10 sur ordre du
+   propriétaire** (dossier de l'incident au dépôt privé).
+2. ~~Révoquer les sessions de production~~ — **faite le 2026-12-10** ; restent les **mots de
+   passe** et la **déclaration INPDP**.
 3. **UptimeRobot** — la ligne exacte est dans [`mode-run.md`](../mode-run.md) § 2.1 (« Connecte-toi
    à uptimerobot.com… clique « Test Notification » et dis-moi si l'e-mail arrive »). Tant que
    l'e-mail de test n'arrive pas, la détection en ≤ 10 min reste non tenue.
@@ -175,8 +176,8 @@ chantier a désormais une garde qui dit vrai.
 1. **Détection en ≤ 10 min non tenue** tant qu'UptimeRobot n'a pas envoyé son e-mail de test : en
    run, une panne de deux heures peut encore passer inaperçue. C'est la seule réserve qui touche
    l'exploitation au quotidien ; elle se lève par un geste du propriétaire (§ 2 a-3).
-2. **Gestes de sécurité du propriétaire** : les 17 dumps publics (avant le 2026-12-15), la
-   révocation des sessions, les mots de passe, la protection des mots de passe compromis.
+2. **Gestes de sécurité du propriétaire** : les mots de passe, la protection des mots de passe
+   compromis (dumps publics supprimés et sessions révoquées le 2026-12-10).
 3. **Couverture incomplète, assumée** : justesse du corpus sondée à moitié (reprise le
    2026-12-12), matrice des parcours partielle et non automatisée, chaînes en dur et écrans
    connectés non relus en capture.
