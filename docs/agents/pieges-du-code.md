@@ -687,6 +687,27 @@ diffère. Un test du pipeline vérifie que tout `ALTER TABLE` se trouve sous cet
 diagnostic, à refaire au prochain symptôme : `pg_locks` filtré sur `mode LIKE '%Exclusive%'`,
 puis `pg_stat_activity` pour retrouver le `pid` qui tient le verrou.
 
+## Un workflow APPELÉ ne demande jamais plus de droits que son appelant — sinon tout le run meurt au démarrage
+
+Du 2026-12-07 au 2026-12-09, « Nightly tests » a fini en `startup_failure` trois nuits de suite :
+**zéro job**, ni E2E, ni pgTAP, ni charge, ni preuve d'envoi push, et aucun journal à lire. #1431
+avait ajouté à `db-tests.yml` deux jobs (`hold`, `release`) qui demandent `contents: write` +
+`pull-requests: write`. `nightly.yml` appelait `db-tests.yml` sous `contents: read` +
+`issues: write`. **GitHub valide au démarrage les droits de chaque job du workflow appelé** contre
+ceux du job appelant (`permissions` du job, sinon du workflow) — **sans tenir compte des `if:`**
+qui auraient sauté ces jobs — et refuse le run entier. Second effet : `upgrade-guard.yml`, déclenché
+par `workflow_run` à la fin du nightly, n'a pas tourné non plus (un run `startup_failure` ne
+déclenche pas `workflow_run`). Troisième : la garde des gardes listait par `--status failure`, qui
+ne rend pas cette conclusion — elle est passée six fois au vert.
+
+**Règle.** Un workflow appelé par un appelant en lecture seule reste en lecture seule. Les jobs qui
+écrivent vivent dans un fichier que personne n'appelle — on n'élargit pas l'appelant pour les faire
+passer. Ici : la suite est dans `pgtap-suite.yml` (réutilisable, `contents: read`), appelée par
+`db-tests.yml`, `nightly.yml` et `upgrade-guard.yml` ; seul `db-tests.yml` porte le verrou.
+**Mécanisé** : `harness:check` (`scripts/ci/check-called-permissions.mjs`) refuse un
+`uses: ./.github/workflows/x.yml` dont l'appelé demande, au niveau workflow ou d'un de ses jobs,
+plus que l'appelant n'accorde ; `guard-watch` compte `startup_failure` comme un rouge (R1d).
+
 ## Règles laissées par les chantiers d'août-septembre 2026
 
 Sorties de `STATUS.md` le 2026-09-22 (son § 6 les portait) ; le détail et les mesures sont dans

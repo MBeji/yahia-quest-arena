@@ -190,6 +190,18 @@ aussi dès qu'une fenêtre entière est verte. Ce qui mérite un geste, c'est un
 franchit la journée : là, la file de signalements n'est plus triée, et c'est ça le coût réel —
 pas le rouge.
 
+## Un run mort au démarrage est un rouge — `--status failure` ne le rend pas (R1d)
+
+Une conclusion n'est pas l'autre : `gh run list --status failure` ne rend ni `timed_out` ni
+`startup_failure`. Ce dernier est le pire des rouges — GitHub a refusé le run avant tout job (YAML
+invalide, workflow appelé qui demande plus de droits que son appelant, appelé introuvable), et rien
+n'est évalué tant que le fichier ne change pas. Du 2026-12-07 au 2026-12-09 le nightly est mort
+ainsi, et `guard-watch` est passé six fois au vert. Depuis R1d, `scripts/ci/guard-watch.mjs`
+porte la liste (`RED_CONCLUSIONS` : `failure`, `timed_out`, `startup_failure`) et les deux
+workflows `guard-watch.yml` (moteur et privé) font un `gh run list --status` par conclusion. Un
+`startup_failure` n'est jamais écarté comme « zéro job » : zéro job est sa définition. Rejouée
+sur les 96 h précédant le 2026-12-10, la garde nomme les trois nuits (47791633123, 48052603812, 48301888126) ; l'ancienne ne voyait que les deux rouges de la garde du push.
+
 ## Écrire une garde neuve — les deux pièges du 2026-09-22
 
 `pat-expiry-watch.yml` est partie en production et ses **deux premiers passages sont
