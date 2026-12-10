@@ -25,8 +25,20 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-/** Les deux conclusions qui valent « rouge ». Un `cancelled` ne l'est pas : quelqu'un a voulu. */
-export const RED_CONCLUSIONS = new Set(["failure", "timed_out"]);
+/**
+ * Les conclusions qui valent « rouge ». Un `cancelled` ne l'est pas : quelqu'un a voulu.
+ *
+ * • `timed_out` : un job tué par son `timeout-minutes` n'a pas fini son contrôle — rouge.
+ * • `startup_failure` (R1d, 2026-12-10) : GitHub a refusé le run avant tout job (YAML
+ *   invalide, droits d'un workflow appelé, appelé introuvable). Le nightly est mort ainsi
+ *   du 2026-12-07 au 2026-12-09, et cette garde est passée six fois au vert : elle listait
+ *   les runs par `--status failure`, qui ne rend PAS cette conclusion. C'est le rouge le plus
+ *   grave — rien n'a été évalué, ni ce soir ni les suivants, tant que le fichier ne change pas.
+ */
+export const RED_CONCLUSIONS = new Set(["failure", "timed_out", "startup_failure"]);
+
+/** Les statuts que le workflow DOIT lister (`gh run list --status …`), un appel chacun. */
+export const LISTED_STATUSES = [...RED_CONCLUSIONS];
 
 /**
  * Les runs qui comptent comme un rouge que PERSONNE ne regarde.
@@ -40,8 +52,9 @@ export const RED_CONCLUSIONS = new Set(["failure", "timed_out"]);
  *   répondent 403 — donc une PR rouge n'y bloque rien d'ostensible : elle dort, et c'est
  *   exactement le silence que cette garde existe pour rompre.
  *
- * • `dropIds` — les runs dont l'appelant a CONSTATÉ qu'ils n'ont aucun job. Un run à zéro job
- *   n'a rien évalué, il ne peut donc pas avoir échoué. C'était la signature des `pull_request`
+ * • `dropIds` — les runs `failure` dont l'appelant a CONSTATÉ qu'ils n'ont aucun job. Un tel
+ *   run n'a rien évalué, il ne peut donc pas avoir échoué (un `startup_failure` n'est jamais
+ *   écarté : zéro job est sa définition, et c'est un vrai rouge). C'était la signature des `pull_request`
  *   mort-nés du corpus, et les compter a produit une alarme entièrement fausse (privé#293,
  *   « 37 run(s) rouge(s) »). Depuis é32 lot 1 la cause est supprimée à la racine et un
  *   invariant de `harness:check --corpus` empêche la rechute ; ce filtre reste comme filet,
@@ -54,6 +67,8 @@ export function selectRelevant(runs, { includePullRequest = false, dropIds = [] 
     if (!run || typeof run !== "object") return false;
     if (!RED_CONCLUSIONS.has(run.conclusion)) return false;
     if (!includePullRequest && run.event === "pull_request") return false;
+    // Un `startup_failure` a TOUJOURS zéro job : c'est sa définition, pas un mort-né à écarter.
+    if (run.conclusion === "startup_failure") return true;
     return !dropped.has(String(run.databaseId ?? run.id ?? ""));
   });
 }

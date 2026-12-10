@@ -36,7 +36,7 @@ jobs:
 
   pgtap:
     name: DB integration (pgTAP)
-    uses: ./.github/workflows/db-tests.yml
+    uses: ./.github/workflows/pgtap-suite.yml
 
   perf:
     name: Performance (load — smoke)

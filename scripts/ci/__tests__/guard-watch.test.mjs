@@ -1,7 +1,11 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import {
+  LISTED_STATUSES,
   RED_CONCLUSIONS,
   formatIssueBody,
   groupByWorkflow,
@@ -27,16 +31,40 @@ const run = (over = {}) => ({
 });
 
 describe("selectRelevant", () => {
-  it("retient `failure` et `timed_out`, et rien d'autre", () => {
-    expect([...RED_CONCLUSIONS].sort()).toEqual(["failure", "timed_out"]);
+  it("retient `failure`, `timed_out` et `startup_failure`, et rien d'autre", () => {
+    expect([...RED_CONCLUSIONS].sort()).toEqual(["failure", "startup_failure", "timed_out"]);
     const runs = [
       run({ conclusion: "failure" }),
       run({ conclusion: "timed_out" }),
+      run({ conclusion: "startup_failure" }),
       run({ conclusion: "success" }),
       // Un `cancelled` n'est pas un rouge : quelqu'un a voulu l'annuler.
       run({ conclusion: "cancelled" }),
     ];
-    expect(selectRelevant(runs)).toHaveLength(2);
+    expect(selectRelevant(runs)).toHaveLength(3);
+  });
+
+  it("nomme les trois nuits mortes du nightly (2026-12-07 → 09, R1d), jamais écartées comme zéro job", () => {
+    // Runs réels : `startup_failure`, zéro job, sur `4f55f2f`. L'ancienne garde ne les listait pas.
+    const morts = [47791633123, 48052603812, 48301888126].map((databaseId) =>
+      run({ databaseId, workflowName: "Nightly tests", conclusion: "startup_failure" }),
+    );
+    const retenus = selectRelevant(morts, { dropIds: morts.map((r) => String(r.databaseId)) });
+    expect(retenus).toHaveLength(3);
+    expect(groupByWorkflow(retenus)).toEqual([
+      expect.objectContaining({ name: "Nightly tests", count: 3 }),
+    ]);
+  });
+
+  it("le workflow liste chaque conclusion rouge, depuis le module", () => {
+    expect(LISTED_STATUSES).toEqual([...RED_CONCLUSIONS]);
+    const wf = readFileSync(
+      resolve(process.cwd(), ".github/workflows/guard-watch.yml"),
+      "utf8",
+    ).replace(/^\s*#.*$/gm, "");
+    expect(wf).toContain("m.LISTED_STATUSES");
+    expect(wf).toContain('--status "$st"');
+    expect(wf).not.toMatch(/--status failure\b/);
   });
 
   it("écarte les échecs de `pull_request` au moteur — ils ont déjà un propriétaire", () => {

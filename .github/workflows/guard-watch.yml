@@ -103,9 +103,19 @@ jobs:
           # garde aveugle à ses propres pannes. Pas de boucle possible — un run en cours n'a pas
           # encore de conclusion, il ne peut jamais se voir lui-même.
           fields=databaseId,workflowName,conclusion,createdAt,event,url
-          gh run list --created ">=$since" --status failure   --limit 200 --json "$fields" > rouges.json
-          gh run list --created ">=$since" --status timed_out --limit 200 --json "$fields" > lents.json
-          jq -s 'add' rouges.json lents.json > runs.json
+          # Un appel par conclusion rouge : `--status failure` ne rend NI `timed_out` NI
+          # `startup_failure`. Faute de ce dernier, la garde est passée six fois au vert pendant
+          # que le nightly mourait au démarrage (2026-12-07 → 09, R1d). La liste vient du module
+          # (`LISTED_STATUSES`) : ajouter une conclusion rouge là-bas l'ajoute ici.
+          # Affectation seule : sous `set -e`, un `node` qui échoue arrête l'étape (dans la liste
+          # d'un `for`, il rendrait une boucle vide — donc « 0 rouge », le silence à proscrire).
+          statuts="$(node -e 'import("./scripts/ci/guard-watch.mjs").then(m => console.log(m.LISTED_STATUSES.join(" ")))')"
+          [ -n "$statuts" ] || { echo "::error::Liste des conclusions rouges vide."; exit 1; }
+          : > runs.ndjson
+          for st in $statuts; do
+            gh run list --created ">=$since" --status "$st" --limit 200 --json "$fields" >> runs.ndjson
+          done
+          jq -s 'add' runs.ndjson > runs.json
 
           # QUI compte comme un rouge, et COMMENT il se raconte : `scripts/ci/guard-watch.mjs`,
           # partagé avec le dépôt de corpus (étude 32, L3b) et couvert par 18 tests. Ce dépôt

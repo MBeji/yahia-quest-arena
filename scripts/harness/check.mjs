@@ -15,6 +15,7 @@
  *                                                                 findApplyWithoutNpm10, findPushPastRedGate,
  *                                                                 findPlainDumpUpload
  *   8. `.github/**` YAML parses strictly ......................... check-workflow-yaml.mjs
+ *   8b. A called workflow never asks more rights than its caller . check-called-permissions.mjs
  *   9. Every control script is run by a workflow or declared ..... checkControlCoverage (+ harness/controls.json)
  *  10. Every `<!--count:…-->` marker equals its fact ............. checkDeclaredCounts
  *  11. Scripts `.ts` are really typechecked ...................... checkScriptsTypecheck
@@ -30,6 +31,10 @@ import { pathToFileURL } from "node:url";
 import { parse as parseYaml } from "yaml";
 
 import { checkYamlFiles, collectGithubYaml } from "../ci/check-workflow-yaml.mjs";
+import {
+  findCalledPermissionExcess,
+  formatCalledPermissionExcess,
+} from "../ci/check-called-permissions.mjs";
 import { buildViews } from "./sync.mjs";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -1245,6 +1250,20 @@ function main() {
   // key wins) call such a file valid, so this needs a parser with `uniqueKeys`,
   // not a convention. See check-workflow-yaml.mjs for the incident it replays.
   if (engineMode) problems.push(...checkYamlFiles(collectGithubYaml(ROOT)));
+  // 7b. Un workflow appelé (`uses: ./.github/workflows/x.yml`) ne demande jamais plus de droits
+  // que son appelant n'en accorde : GitHub refuse sinon le run ENTIER au démarrage, `if:` ou
+  // pas. Le nightly est mort ainsi trois nuits (2026-12-07 → 09, R1d).
+  if (engineMode) {
+    const wfs = new Map(
+      walk(join(ROOT, ".github", "workflows"), /\.ya?ml$/).map((p) => [
+        p.split(/[\\/]/).at(-1),
+        readIfExists(p) ?? "",
+      ]),
+    );
+    for (const hit of findCalledPermissionExcess(wfs)) {
+      problems.push(formatCalledPermissionExcess(hit));
+    }
+  }
   // 10. Les compteurs déclarés — STATUS.md et AGENTS.md sont lus depuis CE dépôt dans les
   // deux modes (la Content CI privée checkout le moteur) ; seul le fait `corpus-skills`
   // n'existe qu'avec `--corpus`, et il n'est jugé que là.
@@ -1319,7 +1338,8 @@ function main() {
         "no stray model ids, Actions pinned to SHAs, chaque `gh` sait sur quel dépôt il travaille, " +
         "aucun dump en clair dans un artefact, " +
         "le lockfile ne s'écrit que sous npm 10, aucun push après un gate rouge, " +
-        ".github YAML parses strictly, chaque contrôle exécuté ou déclaré, " +
+        ".github YAML parses strictly, aucun workflow appelé au-delà des droits de son appelant, " +
+        "chaque contrôle exécuté ou déclaré, " +
         "generated views in sync.",
     );
     return;

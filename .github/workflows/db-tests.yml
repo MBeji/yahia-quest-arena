@@ -1,17 +1,8 @@
 name: DB integration tests
 
-# Runs the pgTAP suite (supabase/tests/*.sql) against a REAL Postgres with ALL
-# migrations applied, via the Supabase CLI local stack. This is the executable
-# safety net for the SECURITY DEFINER SQL (grants, RLS, scoring/anti-cheat) that
-# the Vitest unit suite cannot cover because it mocks Supabase.
+# Entry point of the pgTAP suite on pull requests and on demand. The suite itself
+# lives in `pgtap-suite.yml` (reusable, read-only) — see the end of this header.
 #
-# Harness choice: we use the Supabase CLI (`supabase db start` + `supabase test
-# db`) rather than a bare `postgres:` service container. The CLI applies every
-# migration in `supabase/migrations/` in order against the real Supabase image,
-# so `auth.uid()`, `auth.jwt()` and the `anon` / `authenticated` / `service_role`
-# roles match production exactly — which is precisely what these tests assert
-# against. A bare postgres service would need hand-rolled shims for all of that.
-
 # Slow pgTAP suite (Docker + ~120 migrations, ~5-8 min). Not per-commit: it runs
 # in the nightly build (see nightly.yml), on demand from the Actions tab, and —
 # since 2026-07-20 — on any PR touching `supabase/migrations/**` or
@@ -41,19 +32,25 @@ name: DB integration tests
 # below disarms it at the start of every run, and `release` arms it only when the
 # suite is green on that head (drafts, `no-automerge` and `MERGE_FREEZE` respected).
 # A red suite leaves the PR disarmed: its owner fixes it (DoD §8).
+#
+# WHY THE SUITE IS A SEPARATE FILE (R1d, 2026-12-10). `nightly.yml` and
+# `upgrade-guard.yml` used to call THIS file. Its `hold`/`release` jobs ask for
+# write rights; GitHub checks a called workflow's rights at startup, `if:` or not,
+# and refused the read-only nightly as a whole (`startup_failure`, zero jobs,
+# 2026-12-07 → 09). The callers now call `pgtap-suite.yml`; only this file, which
+# no one calls, carries the lock. The check is named `pgTAP / pgTAP suite` here.
 on:
   pull_request:
     paths: ["supabase/migrations/**", "supabase/tests/**"]
-  workflow_call:
+  workflow_dispatch:
     inputs:
       ref:
-        description: Git ref (branch/SHA) to test. Empty = the triggering ref (default).
+        description: Git ref (branch/SHA) to test. Empty = the dispatched ref.
         type: string
         required: false
         default: ""
-  workflow_dispatch:
 
-# Read-only: the job only needs the checkout.
+# Read-only by default; only the two lock jobs below ask for more.
 permissions:
   contents: read
 
@@ -64,92 +61,12 @@ concurrency:
 
 jobs:
   pgtap:
-    name: pgTAP suite
-    runs-on: ubuntu-latest
-    # Booting the Supabase stack (pulling images) + applying ~60 migrations is
-    # the slow part; 20 min is comfortable headroom over the typical ~5-8 min.
-    timeout-minutes: 20
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          # Empty (the default) checks out the triggering ref, so existing callers
-          # (nightly.yml) are unaffected; the upgrade guard passes its branch here.
-          ref: ${{ inputs.ref }}
-
-      - name: Install the Supabase CLI
-        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
-        with:
-          # Pinned: an unpinned "latest" bump (supabase/postgres 17.6.1.132 → .134,
-          # 2026-06-07) silently dropped the default table privileges on the local
-          # stack and broke this suite for 5 nights. The schema now carries explicit
-          # grants (20260612221000_baseline_table_grants), but keep the toolchain
-          # deterministic anyway. Bump deliberately, with a green run.
-          #
-          # Action v3 (2026-07-07) installs the CLI from **npm** instead of GitHub
-          # Releases and drops the `github-token` input — none of the three
-          # workflows pinning this action ever passed it, so the migration is the
-          # SHA + this version string (2.109.1 is published on npm).
-          version: 2.109.1
-
-      - name: Start the local stack (applies all migrations)
-        # `supabase db start` boots just Postgres + applies every migration in
-        # supabase/migrations/ in order. We avoid the full `supabase start`
-        # (Studio/Kong/etc.) since the tests only need the database.
-        run: supabase db start
-
-      - name: Run pgTAP integration tests
-        # `supabase test db` discovers supabase/tests/*.sql, runs them through
-        # pg_prove, and exits non-zero on ANY failing assertion -> fails the job.
-        id: pgtap
-        # `pipefail` : sans lui, c'est le code de sortie de `tee` qui compte, et
-        # une suite rouge passerait pour verte.
-        run: |
-          set -o pipefail
-          supabase test db 2>&1 | tee /tmp/tap.txt
-
-      # POURQUOI CETTE ÉTAPE EXISTE — 2026-09-22.
-      #
-      # Les journaux d'un runner sont ILLISIBLES depuis une session cloud : GitHub
-      # redirige vers un stockage Azure que le proxy de sortie refuse (403 au
-      # CONNECT, par `gh api` comme par `curl` sur l'URL signée), et les
-      # annotations ne rendent que « Process completed with exit code 1 ». Une
-      # suite de 1 500 assertions qui échoue ne disait donc RIEN d'exploitable :
-      # il a fallu deviner, et c'est la partie la plus chère de la journée.
-      #
-      # Les annotations, elles, SE LISENT par l'API
-      # (`/repos/{o}/{r}/check-runs/{id}/annotations`). Cette étape y recopie donc
-      # les lignes qui nomment la panne — `not ok`, et le diagnostic pgTAP qui
-      # suit. Rien d'autre : un `::error::` par ligne utile, jamais les 1 500.
-      #
-      # Aucune permission de plus (`::error::` est une commande de workflow, pas
-      # un appel d'API), et aucun `gh` — donc pas de `GH_REPO` à déclarer.
-      - name: Rendre l'échec lisible sans accès aux journaux
-        if: failure() && steps.pgtap.conclusion == 'failure'
-        run: |
-          set -uo pipefail
-          if [ ! -s /tmp/tap.txt ]; then
-            echo "::error::La suite a échoué sans produire de sortie TAP — panne d'environnement, pas d'assertion."
-            exit 0
-          fi
-          # `not ok` et les lignes de diagnostic que pgTAP écrit juste après
-          # (« # Failed test », « # got », « # expected », « # Looks like… »).
-          grep -nE '^(not ok|# +(Failed test|got|expected|have|want)|# Looks like|.*\.sql \.+ Dubious)' \
-            /tmp/tap.txt | head -60 > /tmp/utiles.txt || true
-          if [ ! -s /tmp/utiles.txt ]; then
-            echo "::error::Sortie TAP présente mais aucune ligne « not ok » — voir la fin du fichier."
-            tail -20 /tmp/tap.txt > /tmp/utiles.txt || true
-          fi
-          while IFS= read -r ligne; do
-            # Échappement des commandes de workflow : % puis les fins de ligne.
-            esc="${ligne//%/%25}"
-            echo "::error::${esc}"
-          done < /tmp/utiles.txt
-
-      - name: Tear down
-        if: always()
-        run: supabase stop --no-backup
+    name: pgTAP
+    uses: ./.github/workflows/pgtap-suite.yml
+    permissions:
+      contents: read
+    with:
+      ref: ${{ inputs.ref || '' }}
 
   # ── Le verrou d'auto-merge (R1c, 2026-12-06) — voir l'en-tête ─────────────────
   hold:
