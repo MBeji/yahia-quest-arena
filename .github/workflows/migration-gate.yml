@@ -12,7 +12,7 @@ name: Migration gate
 #     migration, so a back-dated file silently jams `db-migrate-prod` (exactly
 #     what #97 → #227 → #229 cost: prod ~2 weeks behind code).
 #
-# The apply itself is still gated by the `pgTAP suite` check (proves the
+# The apply itself is still gated by the `pgTAP / pgTAP suite` check (proves the
 # migrations apply cleanly on a fresh DB) and by db-migrate-prod.yml's own
 # prod-ref guard + pre-apply backup. Both job/check names (`Migration presence`,
 # `Migration order`) are required status checks in

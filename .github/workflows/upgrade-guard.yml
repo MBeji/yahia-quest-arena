@@ -511,7 +511,7 @@ jobs:
     name: DB integration (pgTAP) — upgrade branch
     needs: apply
     if: needs.apply.outputs.has_patch_minor == 'true'
-    uses: ./.github/workflows/db-tests.yml
+    uses: ./.github/workflows/pgtap-suite.yml
     with:
       ref: ${{ needs.apply.outputs.patch_minor_branch }}
 

@@ -1,0 +1,127 @@
+name: pgTAP suite (réutilisable)
+
+# Runs the pgTAP suite (supabase/tests/*.sql) against a REAL Postgres with ALL
+# migrations applied, via the Supabase CLI local stack. This is the executable
+# safety net for the SECURITY DEFINER SQL (grants, RLS, scoring/anti-cheat) that
+# the Vitest unit suite cannot cover because it mocks Supabase.
+#
+# Harness choice: we use the Supabase CLI (`supabase db start` + `supabase test
+# db`) rather than a bare `postgres:` service container. The CLI applies every
+# migration in `supabase/migrations/` in order against the real Supabase image,
+# so `auth.uid()`, `auth.jwt()` and the `anon` / `authenticated` / `service_role`
+# roles match production exactly — which is precisely what these tests assert
+# against. A bare postgres service would need hand-rolled shims for all of that.
+#
+# POURQUOI CE FICHIER EST SÉPARÉ DE `db-tests.yml` (R1d, 2026-12-10). La suite est appelée
+# par trois workflows : `db-tests.yml` (PR + dispatch), `nightly.yml` et `upgrade-guard.yml`.
+# GitHub valide AU DÉMARRAGE les droits de chaque job d'un workflow appelé contre ceux de
+# l'appelant, sans tenir compte des `if:`. Quand #1431 a ajouté à `db-tests.yml` les jobs du
+# verrou d'auto-merge (`contents` + `pull-requests: write`), le nightly — qui l'appelait en
+# lecture seule — a fini en `startup_failure` trois nuits de suite (2026-12-07 → 09), zéro
+# job. La suite vit donc ici, en LECTURE SEULE et sans rien d'autre ; le verrou reste dans
+# `db-tests.yml`, le seul à le porter. `harness:check` (check-called-permissions.mjs) refuse
+# désormais qu'un appelé demande plus que son appelant.
+#
+# Pas de `concurrency` ici : chaque appelant porte la sienne (un groupe au niveau de
+# l'appelé, évalué dans le contexte de l'appelant, ferait s'annuler le nightly et un lot).
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref (branch/SHA) to test. Empty = the triggering ref (default).
+        type: string
+        required: false
+        default: ""
+
+# Read-only: the job only needs the checkout. NE JAMAIS élargir — voir l'en-tête.
+permissions:
+  contents: read
+
+jobs:
+  pgtap:
+    name: pgTAP suite
+    runs-on: ubuntu-latest
+    # Booting the Supabase stack (pulling images) + applying ~60 migrations is
+    # the slow part; 20 min is comfortable headroom over the typical ~5-8 min.
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Empty (the default) checks out the triggering ref, so existing callers
+          # (nightly.yml) are unaffected; the upgrade guard passes its branch here.
+          ref: ${{ inputs.ref }}
+
+      - name: Install the Supabase CLI
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          # Pinned: an unpinned "latest" bump (supabase/postgres 17.6.1.132 → .134,
+          # 2026-06-07) silently dropped the default table privileges on the local
+          # stack and broke this suite for 5 nights. The schema now carries explicit
+          # grants (20260612221000_baseline_table_grants), but keep the toolchain
+          # deterministic anyway. Bump deliberately, with a green run.
+          #
+          # Action v3 (2026-07-07) installs the CLI from **npm** instead of GitHub
+          # Releases and drops the `github-token` input — none of the three
+          # workflows pinning this action ever passed it, so the migration is the
+          # SHA + this version string (2.109.1 is published on npm).
+          version: 2.109.1
+
+      - name: Start the local stack (applies all migrations)
+        # `supabase db start` boots just Postgres + applies every migration in
+        # supabase/migrations/ in order. We avoid the full `supabase start`
+        # (Studio/Kong/etc.) since the tests only need the database.
+        run: supabase db start
+
+      - name: Run pgTAP integration tests
+        # `supabase test db` discovers supabase/tests/*.sql, runs them through
+        # pg_prove, and exits non-zero on ANY failing assertion -> fails the job.
+        id: pgtap
+        # `pipefail` : sans lui, c'est le code de sortie de `tee` qui compte, et
+        # une suite rouge passerait pour verte.
+        run: |
+          set -o pipefail
+          supabase test db 2>&1 | tee /tmp/tap.txt
+
+      # POURQUOI CETTE ÉTAPE EXISTE — 2026-09-22.
+      #
+      # Les journaux d'un runner sont ILLISIBLES depuis une session cloud : GitHub
+      # redirige vers un stockage Azure que le proxy de sortie refuse (403 au
+      # CONNECT, par `gh api` comme par `curl` sur l'URL signée), et les
+      # annotations ne rendent que « Process completed with exit code 1 ». Une
+      # suite de 1 500 assertions qui échoue ne disait donc RIEN d'exploitable :
+      # il a fallu deviner, et c'est la partie la plus chère de la journée.
+      #
+      # Les annotations, elles, SE LISENT par l'API
+      # (`/repos/{o}/{r}/check-runs/{id}/annotations`). Cette étape y recopie donc
+      # les lignes qui nomment la panne — `not ok`, et le diagnostic pgTAP qui
+      # suit. Rien d'autre : un `::error::` par ligne utile, jamais les 1 500.
+      #
+      # Aucune permission de plus (`::error::` est une commande de workflow, pas
+      # un appel d'API), et aucun `gh` — donc pas de `GH_REPO` à déclarer.
+      - name: Rendre l'échec lisible sans accès aux journaux
+        if: failure() && steps.pgtap.conclusion == 'failure'
+        run: |
+          set -uo pipefail
+          if [ ! -s /tmp/tap.txt ]; then
+            echo "::error::La suite a échoué sans produire de sortie TAP — panne d'environnement, pas d'assertion."
+            exit 0
+          fi
+          # `not ok` et les lignes de diagnostic que pgTAP écrit juste après
+          # (« # Failed test », « # got », « # expected », « # Looks like… »).
+          grep -nE '^(not ok|# +(Failed test|got|expected|have|want)|# Looks like|.*\.sql \.+ Dubious)' \
+            /tmp/tap.txt | head -60 > /tmp/utiles.txt || true
+          if [ ! -s /tmp/utiles.txt ]; then
+            echo "::error::Sortie TAP présente mais aucune ligne « not ok » — voir la fin du fichier."
+            tail -20 /tmp/tap.txt > /tmp/utiles.txt || true
+          fi
+          while IFS= read -r ligne; do
+            # Échappement des commandes de workflow : % puis les fins de ligne.
+            esc="${ligne//%/%25}"
+            echo "::error::${esc}"
+          done < /tmp/utiles.txt
+
+      - name: Tear down
+        if: always()
+        run: supabase stop --no-backup

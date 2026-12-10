@@ -164,8 +164,10 @@ end-of-dev → production walkthrough lives in [passation.md](./passation.md).)
 
 > **pgTAP and Playwright E2E are not PR gates.** Both are slow suites: they run in the
 > nightly build (`nightly.yml`), on demand, and inside the upgrade guard's own gate.
-> The `pgTAP suite` check still proves every migration applies cleanly on a fresh DB
-> before it can reach prod (nightly + upgrade-guard), just not per-PR.
+> The pgTAP suite still proves every migration applies cleanly on a fresh DB before it can
+> reach prod (nightly + upgrade-guard), just not per-PR. It lives in the reusable, read-only
+> `pgtap-suite.yml` (job `pgTAP suite`); its check reads `pgTAP / pgTAP suite` on a PR
+> (`db-tests.yml`), `DB integration (pgTAP) / pgTAP suite` in the nightly.
 >
 > **Exception since 2026-12-06 (R1c): pgTAP blocks the auto-merge of a PR that touches
 > `supabase/migrations/**` or `supabase/tests/**`.** It is still not a required check of the
@@ -173,6 +175,10 @@ end-of-dev → production walkthrough lives in [passation.md](./passation.md).)
 > PR; `db-tests.yml` disarms it at the start of each run (`hold`) and arms it only when the suite
 > is green on that head (`release`). Why: on 2026-12-06 auto-merge shipped three PRs with the
 > suite red (#1416, #1422, #1424). Cost: 5-8 min more before a migration PR merges.
+> Those two jobs ask for `contents`/`pull-requests: write`, so **no workflow calls
+> `db-tests.yml`** (R1d): a called workflow's rights are checked at startup against its caller,
+> `if:` or not, and the read-only nightly died as a whole three nights running (2026-12-07 →
+> 09). Callers use `pgtap-suite.yml`; `harness:check` refuses a callee that asks for more.
 
 > **Authenticated E2E** (`e2e-auth.yml`) is **not** a PR gate: it runs on `main`/manually and
 > **skips green** until the four `TEST_SUPABASE_*` / `E2E_USER_PASSWORD` repo secrets are set
@@ -234,7 +240,7 @@ settings (include administrators) · ✅ Block force pushes · ✅ Restrict dele
 Prod migrations **auto-apply** on merge — nobody runs SQL by hand (AGENTS.md §7).
 
 1. Open the PR. The `Migration presence` check lists any `supabase/migrations/*.sql`
-   it adds (informational, always green); the `pgTAP suite` check proves they apply
+   it adds (informational, always green); the `pgTAP / pgTAP suite` check proves they apply
    cleanly on a fresh DB.
 2. Merge → `db-migrate-prod.yml` takes a pre-apply `pg_dump` backup of prod, then
    `supabase db push` applies the new migration(s) to production (prod-ref guard,
@@ -388,5 +394,5 @@ that detects without notifying is invisible on its own dashboard; this one is pr
 exercise against a simulated target (`workflow_dispatch` → `base_url`, label `exercice-sonde`).
 What remains is client-side: a browser crash leaves every server probe green (the 2026-07-01
 outage); `client-errors-watch.yml` covers part of it. See `docs/mode-run.md` and the rollback
-runbook, § « Détection ». The DB-integration test job is already live — it is the `pgTAP suite`
+runbook, § « Détection ». The DB-integration test job is already live — it is the `pgTAP / pgTAP suite`
 check above._

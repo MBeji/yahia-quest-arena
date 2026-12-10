@@ -31,4 +31,21 @@ describe("pgTAP bloque l'auto-merge des PR qui touchent la base (R1c)", () => {
     expect(db).toContain('.name == "no-automerge"');
     expect(db).toContain("MERGE_FREEZE");
   });
+
+  it("la suite appelée par le nightly et le guard est en lecture seule, sans le verrou (R1d)", () => {
+    // Commentaires retirés : seul ce que GitHub exécute compte.
+    const suite = wf("pgtap-suite.yml").replace(/^\s*#.*$/gm, "");
+    expect(suite).toMatch(/^on:\n  workflow_call:/m);
+    expect(suite).not.toMatch(/pull_request|workflow_dispatch|schedule/);
+    expect(suite).not.toMatch(/: write/);
+    expect(suite).toContain("name: pgTAP suite");
+    for (const name of ["nightly.yml", "upgrade-guard.yml", "db-tests.yml"]) {
+      expect(wf(name), name).toContain("uses: ./.github/workflows/pgtap-suite.yml");
+    }
+    // Plus personne n'appelle db-tests.yml : il est seul à porter des droits d'écriture.
+    expect(wf("db-tests.yml")).not.toContain("workflow_call");
+    for (const name of ["nightly.yml", "upgrade-guard.yml"]) {
+      expect(wf(name), name).not.toContain("workflows/db-tests.yml");
+    }
+  });
 });
