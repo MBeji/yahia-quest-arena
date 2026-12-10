@@ -11,6 +11,10 @@
 --
 -- `supabase test db` runs each file inside its own transaction; we wrap in an
 -- explicit BEGIN/ROLLBACK so nothing persists and the file is self-contained.
+--
+-- Where it runs: `.github/workflows/pgtap-suite.yml` (read-only), called by `db-tests.yml`
+-- (PRs touching supabase/migrations|tests — auto-merge held until green), `nightly.yml` and
+-- `upgrade-guard.yml`.
 -- =========================================================
 
 BEGIN;
