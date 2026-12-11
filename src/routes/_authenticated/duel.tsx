@@ -21,6 +21,7 @@ import { DUEL_REWARDS } from "@/shared/constants/gamification";
 import { useT } from "@/lib/i18n";
 import { toast } from "sonner";
 import { pageTitle } from "@/lib/i18n/head";
+import { translatedError } from "@/shared/lib/error-message";
 import { plus } from "@/shared/lib/bidi";
 
 export const Route = createFileRoute("/_authenticated/duel")({
@@ -84,7 +85,7 @@ function DuelHubPage() {
     onError: (err) => {
       stopPolling();
       setSearching(false);
-      toast.error(err instanceof Error ? err.message : t.duel.errorSearch);
+      toast.error(translatedError(err, { ...t.errors, errorFallback: t.duel.errorSearch }));
     },
   });
 
@@ -98,7 +99,8 @@ function DuelHubPage() {
       historyQuery.refetch();
       toast.success(t.duel.forfeitDone);
     },
-    onError: (err) => toast.error(err instanceof Error ? err.message : t.duel.errorSearch),
+    onError: (err) =>
+      toast.error(translatedError(err, { ...t.errors, errorFallback: t.duel.errorSearch })),
   });
 
   // Poll match_duel while searching (a NULL result = still waiting; a duel id

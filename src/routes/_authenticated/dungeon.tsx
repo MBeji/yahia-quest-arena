@@ -50,6 +50,8 @@ import { DifficultyStars } from "@/components/game/difficulty-stars";
 import { questionSlide, useEntrance } from "@/shared/lib/motion";
 import { useSound, encouragementFor, type Encouragement } from "@/lib/sound";
 import { pageTitle } from "@/lib/i18n/head";
+import { translatedError } from "@/shared/lib/error-message";
+import { DUNGEON_LOCKED_CODE } from "@/shared/lib/client-error-codes";
 import { plus } from "@/shared/lib/bidi";
 
 export const Route = createFileRoute("/_authenticated/dungeon")({
@@ -133,7 +135,8 @@ function DungeonPage() {
       // La puce XP/série de l'en-tête suit le gain (data-02).
       qc.invalidateQueries({ queryKey: ["me-stats"] });
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : t.dungeon.errorSavingRun),
+    onError: (e) =>
+      toast.error(translatedError(e, { ...t.errors, errorFallback: t.dungeon.errorSavingRun })),
   });
 
   // Partir par un onglet, le logo ou Retour pendant une descente la finalise quand même : les
@@ -216,7 +219,11 @@ function DungeonPage() {
       }
     } catch (error) {
       setState("lobby");
-      toast.error(error instanceof Error ? error.message : t.dungeon.failedStartRun);
+      toast.error(
+        error instanceof Error && error.message === DUNGEON_LOCKED_CODE
+          ? t.dungeon.locked
+          : translatedError(error, { ...t.errors, errorFallback: t.dungeon.failedStartRun }),
+      );
     }
   }
 
@@ -284,7 +291,9 @@ function DungeonPage() {
       setShowFeedback(false);
       setSelected(null);
       setAnswerWasCorrect(null);
-      toast.error(error instanceof Error ? error.message : t.dungeon.failedValidateAnswer);
+      toast.error(
+        translatedError(error, { ...t.errors, errorFallback: t.dungeon.failedValidateAnswer }),
+      );
     }
   }
 
