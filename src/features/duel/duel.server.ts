@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middleware";
 import { isRateLimited } from "@/shared/lib/rate-limit";
-import { failWithClientError } from "@/shared/lib/safe-error";
+import { failRateLimited, failWithClientError } from "@/shared/lib/safe-error";
 import { MAX_CHOICE_LENGTH } from "@/shared/lib/answer-formats";
 
 /**
@@ -136,7 +136,7 @@ export const matchDuel = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
     if (await isRateLimited(supabase, `duel_match_${userId}`, 20, 60_000)) {
-      throw new Error("Trop de tentatives d'appariement. Patiente un instant.");
+      failRateLimited("duel.matchDuel");
     }
     const { data, error } = await supabase.rpc("match_duel");
     if (error) {
@@ -275,7 +275,7 @@ export const submitDuelAnswer = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     if (await isRateLimited(supabase, `duel_answer_${userId}`, 60, 60_000)) {
-      throw new Error("Trop de réponses envoyées. Ralentis un peu.");
+      failRateLimited("duel.submitDuelAnswer");
     }
     const { data: payload, error } = await supabase.rpc("submit_duel_answer", {
       p_duel: data.duelId,

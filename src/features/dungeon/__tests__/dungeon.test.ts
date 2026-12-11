@@ -109,9 +109,8 @@ describe("dungeon — startDungeonRun", () => {
     mockIsRateLimited.mockResolvedValue(true);
 
     const { startDungeonRun } = await import("@/features/dungeon");
-    await expect((startDungeonRun as unknown as AnyFn)()).rejects.toThrow(
-      /Trop de départs de donjon/i,
-    );
+    // Code stable, traduit à l'écran (S5d) — plus de phrase française.
+    await expect((startDungeonRun as unknown as AnyFn)()).rejects.toThrow("RATE_LIMITED");
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
@@ -239,7 +238,7 @@ describe("dungeon — getDungeonQuestions (parser branches)", () => {
     const { getDungeonQuestions } = await import("@/features/dungeon");
     await expect(
       (getDungeonQuestions as unknown as AnyFn)({ data: { runId: RUN_ID, batchSize: 5 } }),
-    ).rejects.toThrow(/Trop de requêtes/i);
+    ).rejects.toThrow("RATE_LIMITED");
   });
 });
 
@@ -414,7 +413,7 @@ describe("dungeon — submitDungeonAnswer (parser branches)", () => {
       (submitDungeonAnswer as unknown as AnyFn)({
         data: { runId: RUN_ID, questionId: QUESTION_ID, choice: "a" },
       }),
-    ).rejects.toThrow(/Trop de réponses/i);
+    ).rejects.toThrow("RATE_LIMITED");
   });
 });
 
@@ -491,7 +490,7 @@ describe("dungeon — submitDungeonRun (finalize parser)", () => {
     const { submitDungeonRun } = await import("@/features/dungeon");
     await expect(
       (submitDungeonRun as unknown as AnyFn)({ data: { runId: RUN_ID, durationSeconds: 0 } }),
-    ).rejects.toThrow(/Trop d'envois/i);
+    ).rejects.toThrow("RATE_LIMITED");
   });
 });
 
@@ -566,9 +565,8 @@ describe("dungeon — startDungeonRun gate", () => {
     );
 
     const { startDungeonRun } = await import("@/features/dungeon");
-    await expect((startDungeonRun as unknown as AnyFn)()).rejects.toThrow(
-      /Accès au Dungeon refusé/i,
-    );
+    // Code stable : l'écran le traduit en `t.dungeon.locked` (S5d).
+    await expect((startDungeonRun as unknown as AnyFn)()).rejects.toThrow("DUNGEON_LOCKED");
   });
 });
 
@@ -616,7 +614,7 @@ describe("dungeon — submitDungeonAnswer (lectures préparatoires ensemble, 202
       (submitDungeonAnswer as unknown as AnyFn)({
         data: { runId: RUN_ID, questionId: QUESTION_ID, choice: "abc" },
       }),
-    ).rejects.toThrow(/Trop de réponses/i);
+    ).rejects.toThrow("RATE_LIMITED");
     expect(mockRpc).not.toHaveBeenCalled();
   });
 });

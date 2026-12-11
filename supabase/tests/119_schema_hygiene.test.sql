@@ -58,7 +58,9 @@ SELECT set_eq(
     -- Donjon : l'état d'une partie est tenu par les RPC du donjon (anti-triche).
     'dungeon_runs', 'dungeon_run_questions',
     -- Contenu : journal des livraisons, éligibilité au Rappel (calculée).
-    'content_releases', 'question_recall_eligibility'
+    'content_releases', 'question_recall_eligibility',
+    -- Exploitation : battements des crons, écrits par le serveur, lus par les gardes.
+    'cron_heartbeats'
   ],
   '⭐ CLIQUET : les tables RLS sans politique sont exactement les tables du serveur seul'
 );

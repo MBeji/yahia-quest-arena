@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middleware";
 import { isRateLimited } from "@/shared/lib/rate-limit";
-import { failWithClientError } from "@/shared/lib/safe-error";
+import { failRateLimited, failWithClientError } from "@/shared/lib/safe-error";
+import { DUNGEON_LOCKED_CODE } from "@/shared/lib/client-error-codes";
 import { isValidAnswerFormat, MAX_CHOICE_LENGTH } from "@/shared/lib/answer-formats";
 
 /** Dungeon constants */
@@ -139,15 +140,15 @@ export const startDungeonRun = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `dungeon_start_${userId}`, 5, 30_000)) {
-      throw new Error("Trop de départs de donjon. Ralentis un peu.");
+      failRateLimited("dungeon.startDungeonRun");
     }
 
     const { data, error } = await supabase.rpc("start_dungeon_run");
     if (error) {
       if (typeof error.message === "string" && error.message.includes("DUNGEON_LOCKED")) {
-        throw new Error(
-          "Accès au Dungeon refusé : prérequis non atteints ou limite quotidienne atteinte.",
-        );
+        // Code stable, traduit à l'écran (`t.dungeon.locked`) : la phrase française
+        // s'affichait telle quelle en arabe et en anglais (stabilisation S5d).
+        throw new Error(DUNGEON_LOCKED_CODE);
       }
       failWithClientError(
         "dungeon.startDungeonRun: start_dungeon_run RPC failed",
@@ -231,7 +232,7 @@ export const getDungeonQuestions = createServerFn({ method: "GET" })
 
     // Rate limit: max 10 requests per 10 seconds per user
     if (await isRateLimited(supabase, `dungeon_q_${userId}`, 10, 10_000)) {
-      throw new Error("Trop de requêtes. Ralentis un peu.");
+      failRateLimited("dungeon.getDungeonQuestions");
     }
 
     const { data: payload, error } = await supabase.rpc("get_dungeon_questions", {
@@ -280,7 +281,7 @@ export const submitDungeonAnswer = createServerFn({ method: "POST" })
       supabase.from("questions").select("question_type").eq("id", data.questionId).maybeSingle(),
     ]);
     if (limited) {
-      throw new Error("Trop de réponses envoyées. Ralentis un peu.");
+      failRateLimited("dungeon.submitDungeonAnswer");
     }
     if (questionRow && !isValidAnswerFormat(questionRow.question_type, data.choice)) {
       failWithClientError(
@@ -324,7 +325,7 @@ export const submitDungeonRun = createServerFn({ method: "POST" })
 
     // Rate limit: max 3 run submissions per 30 seconds
     if (await isRateLimited(supabase, `dungeon_run_${userId}`, 3, 30_000)) {
-      throw new Error("Trop d'envois. Patiente un peu.");
+      failRateLimited("dungeon.submitDungeonRun");
     }
 
     const { data: payload, error } = await supabase.rpc("finalize_dungeon_run", {
