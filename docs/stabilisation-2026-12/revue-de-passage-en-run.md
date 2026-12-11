@@ -10,6 +10,9 @@
 > `FableEtudes/stabilisation-2026-12/corpus-justesse.md` et `corpus-lisibilite.md`. Les états
 > sont **recopiés des rapports sans les arrondir vers le haut** ; un constat de production daté
 > du 2026-12-06 (orchestratrice, vers 18:40 UTC) les complète là où il tranche.
+>
+> **Mise à jour du 2026-12-11 : § 5.** Les tableaux du § 1 restent ceux du 2026-12-06 ; le § 5 dit
+> ce qui a changé depuis, critère par critère, à la mise en pause du chantier.
 
 ## 1. Critères de sortie, axe par axe
 
@@ -184,3 +187,32 @@ chantier a désormais une garde qui dit vrai.
 
 Les réserves 1 et 2 relèvent du propriétaire et ne demandent pas de code ; la réserve 3 est du
 travail de run, planifié en (b), pas un défaut ouvert.
+
+## 5. Mise à jour du 2026-12-11 — ce qui a changé depuis l'écriture
+
+Deux vagues ont suivi la revue (2026-12-10 : R1d, C2d ; 2026-12-11 : R1e, C2e, S4c), puis le
+chantier a été **mis en pause le 2026-12-11** sur instruction du propriétaire. `main` à #1444 ;
+aucune PR ouverte dans les deux dépôts. Seuls les critères qui ont bougé sont repris.
+
+| Critère (§)                                           | Le 2026-12-06         | Le 2026-12-11                | Preuve                                                                                                                                                                                                                                    |
+| ----------------------------------------------------- | --------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Matrice des parcours automatisée et verte (1.3)       | non tenu              | **tenu**                     | #1438 : un élève neuf traverse chaque parcours, jouée chaque nuit ; run 48742878985 vert (33 tests)                                                                                                                                       |
+| 100 % des parcours de la matrice (1.3)                | non tenu              | **partiel**                  | 32 parcours disponibles : 15 traversés de bout en bout, 17 vus au niveau de leur page seulement (aucun contenu en base TEST) ; [`parcours-affichage.md`](./parcours-affichage.md) § 8                                                     |
+| Écrans relus en capture dans les trois langues (1.4)  | non tenu              | **tenu**                     | 15 écrans visiteurs, puis 16 écrans connectés × 3 langues × 2 formats (96 captures) ; quatre défauts corrigés (#1439, #1441, #1442) ; restent des données monolingues ([`langue-interface.md`](./langue-interface.md) § 6.6)              |
+| Gardes vertes et vérifiées (1.6)                      | partiel               | **partiel**                  | les tests nocturnes ne démarraient plus depuis trois nuits et `guard-watch` ne le voyait pas : réparé (#1432) ; garde « migration non appliquée » livrée (#1435) ; cadence du planificateur inchangée                                     |
+| Sauvegarde restaurée, RPO et RTO écrits (1.6)         | tenu                  | **tenu, après une rechute**  | 36 h sans sauvegarde du 2026-12-09 au 2026-12-11, sans un run rouge ; réparé par privé#1022 (seuil 12 h, relais dès 10 h, intervalle maximal rejoué : 21,7 h). Reste à constater : le premier créneau planifié et le premier relais réels |
+| Push : un envoi réel prouvé (1.6)                     | tenu                  | **à re-prouver**             | dernière preuve gardée : 2026-12-09 04:07 UTC ; #1445 ouverte le 2026-12-11 — créneau hors rétention, non mesurable. Une cadence de garde, pas une panne prouvée                                                                          |
+| Zéro PR ou issue sans décision écrite (1.6)           | partiel               | **partiel**                  | recommandations écrites pour #1387, #660, #1002, #937 ([`exploitation-run.md`](./exploitation-run.md), Reprise 7), en attente du propriétaire ; branches mortes relevées (30 au moteur, 68 au privé, dont 37 sûres)                       |
+| Justesse : chaque matière a un taux mesuré (1.7)      | non tenu (48 lots)    | **partiel** (83 lots sur 98) | 8 259 questions re-résolues à l'aveugle ; restent 15 lots, 1 676 questions                                                                                                                                                                |
+| Justesse : zéro clé fausse connue en production (1.7) | tenu (1 sur ≈ 4 600)  | **tenu** (4 sur 8 259)       | les quatre corrigées et publiées                                                                                                                                                                                                          |
+| Justesse : P1 des chapitres sondés corrigés (1.7)     | partiel (115 sur 125) | **partiel** (258 sur 277)    | 4 transmis à l'axe lisibilité, 15 en attente d'un arbitrage du propriétaire                                                                                                                                                               |
+
+**Le § 2 b ne « reprend » plus à une date** : le chantier est en pause. L'ordre de reprise, la
+liste unique de ce qui attend le propriétaire et le bilan par axe sont tenus dans
+[`base-de-connaissances.md`](../base-de-connaissances.md) (§ 8, § 7, § 4). Trois branches mortes
+(§ 2 a-7) sont devenues un relevé complet, au même endroit.
+
+**L'avis du § 4 est inchangé** : déclarable en mode run, avec réserves. La réserve 3 (couverture)
+s'est réduite : parcours automatisés, écrans connectés relus, sondage de justesse aux cinq
+sixièmes. Les réserves 1 et 2 attendent toujours le propriétaire. Un point s'ajoute au travail de
+run : faire mesurer la garde du push quel que soit le planificateur (#1445).
