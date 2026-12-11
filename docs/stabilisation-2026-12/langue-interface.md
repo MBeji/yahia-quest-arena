@@ -231,12 +231,13 @@ porte le titre de l'accueil (§6.4.5) ; /extras affiche « البكالوريا 
   serveur — §6.4.
 - ~~Captures des écrans connectés en arabe~~ — faites (S4c, §6.6) ; restes listés là.
 
-**Ce qui reste, toutes langues** (après S5c, mis à jour par S4c) : ~~les captures des écrans
-connectés~~ (faites, §6.6 — restent la boutique et les filtres du rapport parent, monolingues
-en base) ; les messages serveur affichés bruts (§6.4.1, avec l'axe S1) ; les
-pages légales si le propriétaire les veut traduites (arbitrage 2) ; les unités du rapport
-parent (§6.4.3) ; les noms de niveaux semés en base (§6.4.10) ; la règle de lint contre les
-chaînes en dur (§6.4.8).
+**Ce qui reste, toutes langues** (après S5c, mis à jour par S4c puis S5d) : ~~les captures des
+écrans connectés~~ (faites, §6.6) ; ~~la boutique et les filtres du rapport parent~~ (S5d,
+§6.7) ; les messages serveur affichés bruts hors boutique, donjon et duel (§6.4.1, §6.7, avec
+l'axe S1) ; les pages légales si le propriétaire les veut traduites (arbitrage 2) ; les unités
+du rapport parent (§6.4.3) ; ~~les noms de niveaux semés en base~~ (S5d, §6.7) ; les noms de
+matière monolingues (`subjects.name_fr`, §6.7) ; la règle de lint contre les chaînes en dur
+(§6.4.8).
 
 ### 6.3 Anglais et hors catalogue — livré (session S5c, 2026-12-06)
 
@@ -326,6 +327,9 @@ barre de navigation coupe « Placement test » à 360 px (défilement, S4).
    les ≈ 137 messages par un code stable traduit côté client, ou au minimum faire appeler
    `userFacingError` par les composants qui rendent `error.message` (liste en §2 de
    `surfaces.md`). Coordonner avec l'axe S1, qui touche les mêmes chemins.
+   **En partie fait (S5d, §6.7)** : boutique, donjon, duel (`translatedError`, codes
+   `RATE_LIMITED` et `DUNGEON_LOCKED`). Restent les écrans d'examen, de quête et le reste de
+   la liste — détail en §6.7.
 2. ~~`src/features/quest/no-xp-reason.ts`~~ — fait (S5b, `progress.noXp.*`).
 3. Rapport parent : ~~`report-content.tsx:126`, `:139`, `:411`~~ (S5c). Restent les unités
    « min », « h », « s » (`report-content.tsx` `formatTime`, `insights/kpis.ts`
@@ -347,11 +351,48 @@ barre de navigation coupe « Placement test » à 360 px (défilement, S4).
    traduites. La faire naître verte.
 9. Garde du vocabulaire payant sur tous les catalogues (liste blanche :
    `subscription.purchase`, `ai.consentProvider`, `ai.sectionDesc`).
-10. **Noms de niveaux semés en base** (`parcours.name_en` : « 1st year of basic education »,
-    « 6th-grade national exam prep » ; `name_fr` : « 8ème année ») et « البكالوريا الدولية IB »
-    (§6.1) : données de référence, à corriger par une migration additive selon le glossaire.
+10. ~~**Noms de niveaux semés en base**~~ — fait (S5d, #1450, §6.7).
 11. `error-page.ts`, `offline.html` : faits ; `manifest.webmanifest` (description FR seule,
     P3) non touché.
+
+### 6.7 Données et messages serveur — livré (session S5d, 2026-12-11)
+
+Quatre PR, chaque migration appliquée en production par `db-migrate-prod.yml` et constatée
+dans son journal (« Applying migration … », puis colonnes locale = distante), jamais à la main.
+
+| PR    | Quoi                                                                                                                                                                                                                                                                                                                                    | Migration (appliquée)                                              | Preuve                                                                                                     |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| #1447 | Boutique, données : `shop_items.name_en/name_ar/description_en/description_ar`, 19 articles traduits ; français corrigé (accents, « × », insécables, « mission »)                                                                                                                                                                       | `20261211100000_shop_items_translations` (run 48798210669)         | pgTAP 123 : aucun article actif sans traduction, pas de « x2 », pas de lettre latine en arabe hors « XP »  |
+| #1450 | Noms de niveaux semés selon le glossaire : parcours FR/EN/AR (« 1re année de base », « Year 1 », « Year 6 exam prep », « Secondary Year 2 — Sciences », « الباكالوريا الدولية IB », « الإعداد لمناظرة السنة السادسة »), classes (`grades.name_fr`), thème IB en français ; « Préparation Bac » (`flagshipLabel` retire « Préparation ») | `20261211160000_seeded_level_names_glossary` (run 48801718049)     | pgTAP 124 (plus de « 1ère/8ème », ni « grade » / « basic education », ni « البكالوريا ») ; pgTAP 39 aligné |
+| #1453 | Boutique, client : `/boutique` choisit la langue (`localizeShopItem`, repli FR) pour la grille, l'inventaire et les toasts ; erreurs de la boutique traduites (`translatedError`), rafale d'achats → code `RATE_LIMITED`                                                                                                                | —                                                                  | `shop-item-locale.test.ts` : l'article en FR, EN, AR ; `error-message.test.ts`, `shop.test.ts`             |
+| #1454 | Filtres du rapport parent : `_student_activity_scopes` rend `labels: {fr, en, ar}` pris du parcours de la piste ; le sélecteur choisit la langue, repli sur `label`                                                                                                                                                                     | `20261211170000_parent_report_scope_labels_i18n` (run 48804497517) | pgTAP 125 ; `scope-label.test.ts` : « 1re année de base » / « Year 1 » / « السنة الأولى أساسي »            |
+| #1455 | Messages serveur du donjon et du duel : refus de cadence → `RATE_LIMITED`, refus d'entrée → `DUNGEON_LOCKED` (`t.dungeon.locked`), toasts par `translatedError`                                                                                                                                                                         | —                                                                  | `dungeon.test.ts`, `duel-server.test.ts`                                                                   |
+
+**`translatedError`** (`error-message.ts`) : pour un appel dont la server fn ne rend qu'un
+libellé générique français (`failWithClientError(…, "Impossible de …")`), le message n'apporte
+rien que le libellé traduit de l'écran n'ait déjà. On garde session morte, réseau, cadence ; le
+reste devient le libellé de l'écran. À ne PAS employer quand le serveur rend une phrase
+porteuse d'information (examen, porte de quête) : il faut alors un code stable et une clé.
+
+**Ce qui reste** (et pourquoi) :
+
+- **Examen** (`exam.server.ts`, `EXAM_ERRORS`) : sept phrases françaises porteuses de sens
+  (« Cette copie est déjà rendue. »…) et trois refus de cadence. Il faut des codes et sept clés
+  dans les trois langues ; `i18n-fr` (63,4 / 64) et `i18n-ar` (75,7 / 76) n'ont pas la place
+  — à faire avec un catalogue `exam` à part ou au prochain relèvement de budget.
+- **Porte de quête** (`quest.server.ts`, `quest.$exerciseId.tsx`) : le client reconnaît les
+  refus par leur texte français (« Parcours premium », « quiz de compréhension ») ; à passer en
+  codes avec l'axe S1 (§6.4.6 pour « premium »).
+- **Refus de cadence de la base** : `failWithClientError` lève `RATE_LIMITED_FR` (phrase
+  française) au lieu du code `RATE_LIMITED` que `userFacingError` traduit — un changement d'une
+  ligne, mais il touche tous les écrans : à faire avec l'axe S1 (`safe-error.ts`).
+- **Données encore monolingues** : `subjects.name_fr` seul (noms de matière dans le rapport
+  parent, la vitrine des sceaux de la boutique, l'activité) — il faudrait `name_en/name_ar` sur
+  `subjects`, avec le contenu (dépôt privé). `programme_.lycee.$annee.tsx` code en dur
+  « 2ème année secondaire » (français ancien, FR seul).
+- **Règle de lint** `local/no-hardcoded-jsx-text` (§6.4.8) : non écrite — budget de la session.
+- Les captures connectées (`e2e-auth.yml`, entrée `captures`) n'ont pas été relancées : la
+  preuve des trois langues est portée par les tests ci-dessus. À relancer au prochain passage.
 
 ### 6.5 Signalements à d'autres axes
 
@@ -388,8 +429,8 @@ bornée à 5 s).
 | Attributs de matière bruts : « VITALITE », « Mémoire », « Stratégie », « Polyvalence », « Exploration », « Richesse », « قيم » (en FR/EN)                                                                                                                          | tableau de bord, boutique (radar), niveau | ar, en (fr pour « قيم ») | **corrigé** (#1439) — garde `attributes.test.ts`                                                                                                                       |
 | Classe de héros rendue par son CODE (« candidat ») au lieu de « مترشّح » / « Candidat Civil »                                                                                                                                                                      | classement                                | toutes                   | **corrigé** (#1441) — `heroClassLabel`, garde `hero-class.test.ts`                                                                                                     |
 | « ←Next quest » / « ←Quête suivante » : la flèche pointe vers l'arrière quand la matière est en arabe et l'interface en FR/EN (l'écran hérite `dir="rtl"`, C-8)                                                                                                    | résultat                                  | fr, en                   | **corrigé** (PR de la trace S4c) — garde `quest-result-actions.test.tsx`                                                                                               |
-| Articles de la boutique en français dans les trois langues (« Potion XP x2 », « Bouclier de Réessai », « Protege une serie quotidienne » sans accents) : `shop_items.name/description` n'ont qu'une langue                                                         | boutique                                  | ar, en (+ accents fr)    | **reste** — demande des colonnes traduites (migration additive + données), hors correctif sûr                                                                          |
-| Filtres du rapport parent en français (« 1ère année de base », « Culture générale », « Améliore ton français ») : libellés calculés en SQL depuis `name_fr`                                                                                                        | rapport parent                            | ar, en                   | **reste** — la RPC du rapport quotidien doit rendre les trois noms (migration de fonction)                                                                             |
+| Articles de la boutique en français dans les trois langues (« Potion XP x2 », « Bouclier de Réessai », « Protege une serie quotidienne » sans accents) : `shop_items.name/description` n'ont qu'une langue                                                         | boutique                                  | ar, en (+ accents fr)    | **corrigé** (S5d : #1447 données, #1453 client) — pgTAP 123, `shop-item-locale.test.ts`                                                                                |
+| Filtres du rapport parent en français (« 1ère année de base », « Culture générale », « Améliore ton français ») : libellés calculés en SQL depuis `name_fr`                                                                                                        | rapport parent                            | ar, en                   | **corrigé** (S5d, #1454) — pgTAP 125, `scope-label.test.ts`                                                                                                            |
 | Unités « min » dans le rapport parent arabe (« 6 min »)                                                                                                                                                                                                            | rapport parent                            | ar                       | **reste** — déjà listé §6.4.3                                                                                                                                          |
 | Libellés de quête dans la langue du CONTENU sous une interface d'une autre langue : porte de quiz entière en arabe en interface FR/EN, encart « لم تبلغ 80٪ المطلوبة » sur un résultat anglais, consigne « تظهر نتيجتك في نهاية الاختبار » sous « Réussis ≥ 80 % » | porte, mission, résultat                  | fr, en (matière arabe)   | **question** — choix de conception (`quest-labels.ts`, « libellés de quête dans la langue du contenu ») ; l'écran mêle deux langues. À trancher : interface ou contenu |
 | « 200 نقاط الخبرة » (accord du nombre)                                                                                                                                                                                                                             | carte du parcours                         | ar                       | arbitrage n° 1 (pluriels) — au propriétaire                                                                                                                            |
