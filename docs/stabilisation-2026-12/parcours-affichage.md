@@ -121,9 +121,10 @@ ref=<branche>` (résultats et captures dans l'artefact du rapport Playwright).
 
 ## 6. Routines de run proposées
 
-- Nightly : la matrice des parcours (`authed-matrix`, § 8) — fait (S4c). Reste à écrire : les
-  écrans visiteurs × 3 langues × 3 formats en `public-anon` (axe + débordement + console).
-- À la demande : les captures des écrans connectés (`authed-captures`, § 8).
+- Nightly : la matrice des parcours (`authed-matrix`, § 8) — fait (S4c) ; deux élèves
+  successifs (`deux-eleves-meme-appareil`, tier authentifié) — fait (S4d).
+- À la demande : les captures des écrans connectés (§ 8) et des écrans du visiteur (§ 9) ×
+  3 langues × 360 px/bureau (`authed-captures`, entrée `captures`).
 - CI de PR : les gardes unitaires ajoutées (`authenticated-shell`, `forge-refused`,
   `quest-result-localized`) tournent dans `verify` ; aucun tier e2e ne garde une PR.
 
