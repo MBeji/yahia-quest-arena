@@ -56,7 +56,11 @@ export function playableKey(questions: QuestionRow[]): AnswerKeyEntry[] | null {
   const key: AnswerKeyEntry[] = [];
   for (const q of sorted) {
     if (q.question_type !== "mcq") return null;
-    const correct = (q.options ?? []).find((o) => o.id === q.correct_option);
+    // Une option-figure (SVG) se rend sans texte (« A », « B »…) : le robot, qui répond
+    // par le texte, ne saurait la reconnaître (constaté sur muscle-cerveau, S4c).
+    const options = q.options ?? [];
+    if (options.some((o) => !o.text?.trim() || /<svg/i.test(o.text))) return null;
+    const correct = options.find((o) => o.id === q.correct_option);
     const text = correct?.text?.trim() ?? "";
     if (!text) return null;
     key.push({ prompt: q.prompt, correctText: text });

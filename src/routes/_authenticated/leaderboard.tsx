@@ -19,6 +19,7 @@ import { GRADE_TAB_DEFAULT_MIN_RANKED } from "@/shared/constants/gamification";
 import { isRtlText } from "@/shared/lib/utils";
 import { entrance } from "@/shared/lib/motion";
 import { useT } from "@/lib/i18n";
+import { heroClassLabel } from "@/lib/i18n/hero-class";
 import { pageTitle } from "@/lib/i18n/head";
 
 export const Route = createFileRoute("/_authenticated/leaderboard")({
@@ -250,7 +251,7 @@ function LeaderboardPage() {
                       {myRank.displayName}
                     </div>
                     <div className="truncate text-xs uppercase tracking-widest text-champagne">
-                      {myRank.heroClass}
+                      {heroClassLabel(t, myRank.heroClass)}
                     </div>
                   </div>
                 </div>
@@ -357,7 +358,7 @@ function LeaderboardPage() {
                     )}
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    {player.heroClass} · {t.leaderboard.lvl} {player.level}
+                    {heroClassLabel(t, player.heroClass)} · {t.leaderboard.lvl} {player.level}
                   </div>
                 </div>
 
