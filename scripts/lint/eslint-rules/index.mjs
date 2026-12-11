@@ -10,6 +10,7 @@ import { requireServerFnAuth } from "./require-server-fn-auth.mjs";
 import { singleBrowserSupabaseClient } from "./single-browser-supabase-client.mjs";
 import { noCrossFeatureImport } from "./no-cross-feature-import.mjs";
 import { noSupabaseShadowView } from "./no-supabase-shadow-view.mjs";
+import { noHardcodedJsxText } from "./no-hardcoded-jsx-text.mjs";
 
 /** @type {import('eslint').ESLint.Plugin} */
 const plugin = {
@@ -19,6 +20,7 @@ const plugin = {
     "single-browser-supabase-client": singleBrowserSupabaseClient,
     "no-cross-feature-import": noCrossFeatureImport,
     "no-supabase-shadow-view": noSupabaseShadowView,
+    "no-hardcoded-jsx-text": noHardcodedJsxText,
   },
 };
 

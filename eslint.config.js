@@ -110,5 +110,22 @@ export default tseslint.config(
       "local/no-supabase-shadow-view": "error",
     },
   },
+  {
+    // Un texte lu par l'élève vient d'un catalogue, pour exister en FR, EN et AR — née
+    // verte le 2026-12-11 (stabilisation S5e, `langue-interface.md` §6.4 point 8). Les
+    // exemptions ne doivent que décroître : pages légales (arbitrage n° 2 du propriétaire
+    // sur leur traduction), écrans d'administration (français assumé), bloc de retour.
+    files: ["src/**/*.tsx"],
+    ignores: [
+      "src/**/__tests__/**",
+      "src/routes/_public/confidentialite.tsx",
+      "src/routes/_public/conditions.tsx",
+      "src/routes/_authenticated/admin.*.tsx",
+      "src/**/*-admin.tsx",
+      "src/features/dashboard/components/return-block.tsx",
+    ],
+    plugins: { local },
+    rules: { "local/no-hardcoded-jsx-text": "error" },
+  },
   eslintPluginPrettier,
 );
