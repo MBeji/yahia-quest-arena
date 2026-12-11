@@ -67,3 +67,20 @@ export function userFacingError(error: unknown, labels: ErrorLabels): string {
   if (isNetworkFailure(error)) return labels.offline;
   return error instanceof Error ? error.message : labels.errorFallback;
 }
+
+/**
+ * Comme `userFacingError`, mais SANS jamais montrer le message du serveur : pour un
+ * appel dont la server fn ne rend qu'un libellé générique en français
+ * (`failWithClientError(…, "Impossible de finaliser l'achat.")`), le message ne porte
+ * aucune information que le libellé traduit de l'écran n'a pas déjà — et il s'affichait
+ * en français dans une interface arabe ou anglaise (stabilisation S5d). Session morte,
+ * réseau absent et refus de cadence restent nommés comme ailleurs.
+ */
+export function translatedError(error: unknown, labels: ErrorLabels): string {
+  const message = userFacingError(error, labels);
+  return message === labels.sessionExpired ||
+    message === labels.rateLimited ||
+    message === labels.offline
+    ? message
+    : labels.errorFallback;
+}
