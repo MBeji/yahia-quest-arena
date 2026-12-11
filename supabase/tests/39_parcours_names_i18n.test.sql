@@ -29,7 +29,7 @@ SELECT is(
 -- Spot-check one row end to end (id → the three names).
 SELECT results_eq(
   $$ SELECT name_en, name_ar FROM public.parcours WHERE id = 'concours-9eme' $$,
-  $$ VALUES ('9th-grade national exam prep'::text, 'الإعداد لمناظرة التاسعة أساسي'::text) $$,
+  $$ VALUES ('Year 9 exam prep'::text, 'الإعداد لمناظرة السنة التاسعة'::text) $$,
   'concours-9eme carries its localized names'
 );
 
