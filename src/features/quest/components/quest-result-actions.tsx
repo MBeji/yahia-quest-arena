@@ -44,6 +44,8 @@ export function QuestResultActions({
           dir={uiRtl ? "rtl" : "ltr"}
         >
           {t.quest.nextQuest}{" "}
+          {/* rtl-ok: la flèche est CHOISIE par la langue de l'interface — un miroir CSS suivrait
+              le dir hérité de la matière, c'est précisément le défaut corrigé ici. */}
           <span aria-hidden="true" data-testid="next-quest-arrow">
             {uiRtl ? "←" : "→"}
           </span>
