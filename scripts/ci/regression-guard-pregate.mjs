@@ -20,7 +20,7 @@
  *   - any error here reports skip=false (run the agent), never a silent skip.
  */
 import { execFileSync } from "node:child_process";
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 /**
@@ -64,8 +64,9 @@ export function decideSkip(commits) {
  * its changed file list. `runGit(args) => stdout` is injected so the logic is unit-testable
  * without a real repository.
  */
-export function collectWindow(runGit, hours) {
-  const shas = runGit(["log", "--no-merges", `--since=${hours} hours ago`, "--format=%H"])
+export function collectWindow(runGit, hours, since) {
+  const sinceArg = since ? `--since=${since}` : `--since=${hours} hours ago`;
+  const shas = runGit(["log", "--no-merges", sinceArg, "--format=%H"])
     .split("\n")
     .map((s) => s.trim())
     .filter(Boolean);
@@ -76,6 +77,99 @@ export function collectWindow(runGit, hours) {
       .map((s) => s.trim())
       .filter(Boolean),
   }));
+}
+
+/**
+ * R1f (stabilisation 2026-12-11) — LE TRI APRÈS LE GATE. Le 2026-12-11, l'agent a épuisé ses
+ * 40 tours sur une fenêtre de 12 commits (8 pertinents) sans rendre de verdict : il re-dérivait
+ * seul, commit par commit, ce que le dépôt sait déjà dire. Deux faits se calculent sans IA :
+ *   1. le gate est-il vert sur `main` ? (le workflow joue `npm run verify` AVANT l'agent) ;
+ *   2. quels commits ont changé du code possédé SANS toucher un seul test ? (la Definition of
+ *      Done veut que les tests voyagent avec le code : un commit qui en porte a déjà fait le
+ *      travail de couverture que l'agent ajouterait).
+ * Gate vert et aucun commit « sans test » → rien à réconcilier : l'agent n'est pas réveillé
+ * (vert, déterministe). Sinon l'agent reçoit un brief BORNÉ : le résultat du gate et la seule
+ * liste des commits à instruire — il ne relance pas le gate pour le découvrir.
+ */
+
+/** Un fichier de test, quelle que soit la suite (Vitest, pgTAP, Playwright). */
+export function isTestPath(file) {
+  return (
+    /(^|\/)__tests__\//.test(file) ||
+    /\.(test|spec)\.[cm]?[jt]sx?$/.test(file) ||
+    file.startsWith("supabase/tests/") ||
+    file.startsWith("e2e/")
+  );
+}
+
+/** Du code dont un comportement peut changer : ce que la couverture doit suivre. */
+export function isOwnedCodePath(file) {
+  if (isTestPath(file)) return false;
+  return (
+    /^src\/.+\.[cm]?[jt]sx?$/.test(file) ||
+    /^scripts\/.+\.[cm]?[jt]s$/.test(file) ||
+    /^supabase\/migrations\/.+\.sql$/.test(file)
+  );
+}
+
+/**
+ * Les commits qui ont changé du code possédé sans toucher aucun test. Les fichiers générés
+ * (`routeTree.gen.ts`, `types.ts` de Supabase) ne comptent pas comme du code à couvrir.
+ * @param {{ sha: string, files: string[] }[]} commits
+ */
+export function uncoveredCommits(commits) {
+  const generated = (f) =>
+    f === "src/routeTree.gen.ts" || f === "src/shared/integrations/supabase/types.ts";
+  return commits
+    .map((c) => ({ sha: c.sha, code: c.files.filter((f) => isOwnedCodePath(f) && !generated(f)) }))
+    .filter((c, i) => c.code.length > 0 && !commits[i].files.some(isTestPath));
+}
+
+/**
+ * @param {boolean} gateGreen  `npm run verify` vert sur la tête balayée
+ * @param {{ sha: string, files: string[] }[]} commits
+ * @returns {{ skip: boolean, reason: string, detail: string, uncovered: { sha: string, code: string[] }[] }}
+ */
+export function decideAfterGate(gateGreen, commits) {
+  const uncovered = uncoveredCommits(commits);
+  if (gateGreen && uncovered.length === 0) {
+    return {
+      skip: true,
+      reason: "gate-green-covered",
+      detail: `gate vert, et aucun des ${commits.length} commit(s) ne change du code sans test`,
+      uncovered,
+    };
+  }
+  return {
+    skip: false,
+    reason: gateGreen ? "uncovered-commits" : "gate-red",
+    detail: `${gateGreen ? "gate vert" : "gate ROUGE"} ; ${uncovered.length} commit(s) changent du code sans test`,
+    uncovered,
+  };
+}
+
+/** Le brief remis à l'agent : ce que le dépôt sait déjà, pour qu'il ne le re-dérive pas. */
+export function renderBrief(decision, gateTail, subjects) {
+  const lines = [
+    "# Brief déterministe du balayage (calculé avant toi — ne le recalcule pas)",
+    "",
+    `- Gate \`npm run verify\` sur cette tête : ${decision.reason === "gate-red" ? "**ROUGE**" : "vert"}.`,
+    `- Commits de la fenêtre qui changent du code SANS toucher un test : ${decision.uncovered.length}.`,
+    "",
+  ];
+  if (decision.reason === "gate-red") {
+    lines.push("## Fin de la sortie du gate", "", "```", gateTail.trim(), "```", "");
+  }
+  if (decision.uncovered.length > 0) {
+    lines.push("## Commits à instruire (et eux seuls)", "");
+    for (const c of decision.uncovered) {
+      lines.push(`- \`${c.sha.slice(0, 10)}\` ${subjects[c.sha] ?? ""}`);
+      for (const f of c.code.slice(0, 15)) lines.push(`  - ${f}`);
+      if (c.code.length > 15) lines.push(`  - … et ${c.code.length - 15} autre(s)`);
+    }
+    lines.push("");
+  }
+  return lines.join("\n");
 }
 
 function emitOutput(key, value) {
@@ -90,7 +184,7 @@ function emitSummary(markdown) {
 
 export function run(runGit = (args) => execFileSync("git", args, { encoding: "utf8" })) {
   const hours = Number(process.env.WINDOW_HOURS || 26);
-  const commits = collectWindow(runGit, hours);
+  const commits = collectWindow(runGit, hours, process.env.WINDOW_SINCE || undefined);
   const decision = decideSkip(commits);
 
   console.log(
@@ -106,10 +200,46 @@ export function run(runGit = (args) => execFileSync("git", args, { encoding: "ut
   return decision;
 }
 
+/**
+ * `--after-gate` : lit GATE_EXIT (code de `npm run verify`) et GATE_LOG (sa sortie), décide,
+ * écrit le brief dans BRIEF_FILE. Toute erreur ici réveille l'agent (jamais un vert muet).
+ */
+export function runAfterGate(runGit = (args) => execFileSync("git", args, { encoding: "utf8" })) {
+  const hours = Number(process.env.WINDOW_HOURS || 26);
+  const commits = collectWindow(runGit, hours, process.env.WINDOW_SINCE || undefined);
+  const gateGreen = process.env.GATE_EXIT === "0";
+  const decision = decideAfterGate(gateGreen, commits);
+  const subjects = Object.fromEntries(
+    decision.uncovered.map((c) => [c.sha, runGit(["log", "-1", "--format=%s", c.sha]).trim()]),
+  );
+  let tail = "";
+  try {
+    tail = readFileSync(String(process.env.GATE_LOG), "utf8").split("\n").slice(-60).join("\n");
+  } catch {
+    tail = "(sortie du gate illisible)";
+  }
+  writeFileSync(
+    String(process.env.BRIEF_FILE || "regression-brief.md"),
+    renderBrief(decision, tail, subjects),
+  );
+  console.log(
+    `[regression-after-gate] commits=${commits.length} → skip=${decision.skip} (${decision.reason}: ${decision.detail})`,
+  );
+  emitOutput("skip", String(decision.skip));
+  emitOutput("reason", decision.reason);
+  emitSummary(
+    decision.skip
+      ? `✅ **Regression guard — rien à réconcilier.** ${decision.detail} (fenêtre ${process.env.WINDOW_SINCE ? `depuis ${process.env.WINDOW_SINCE}` : `${hours} h`}).`
+      : `🔍 **Regression guard — balayage borné.** ${decision.detail}.`,
+  );
+  return decision;
+}
+
 // CLI only — the pure helpers above stay importable from tests.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    run();
+    if (process.argv.includes("--after-gate")) runAfterGate();
+    else run();
   } catch (err) {
     // A pre-gate error must NEVER silently skip the sweep. Fail toward running the agent
     // (skip=false) and exit 0 so the workflow proceeds exactly as it does today.
