@@ -20,14 +20,13 @@ import { resolveCorrectionVideo } from "./correction-video";
 import { fetchSessionReveals } from "./quest.check.server";
 import { mergeRevealedAnswers } from "./quest-reveals";
 import {
-  RECALL_LOCKED_MESSAGE,
-  RECALL_NOT_ELIGIBLE_MESSAGE,
   fetchRecallQuestions,
   fetchRecallAvailability,
   buildAttemptReview,
   toPerQuestion,
 } from "./quest.recall";
 import type { AttemptReviewItem } from "./quest.recall";
+import type { StartGateCode } from "./start-gate-codes";
 import { isUnrestrictedViewer, openEveryGate } from "./quest.access";
 import { resolveSubjectParcours, type SubjectParcours } from "./quest.parcours.server";
 import {
@@ -36,27 +35,11 @@ import {
   filterOpenQuestions,
 } from "./quest.open-questions";
 
-/** Error message thrown when an exercise is locked behind its chapter quiz. */
-export const QUIZ_LOCKED_MESSAGE =
-  "Réussis d'abord le quiz de compréhension du chapitre pour débloquer cet exercice.";
-
-/**
- * Thrown when a premium parcours' mission is started without an entitlement and
- * outside the free preview. The "Parcours premium" prefix is matched by the quest
- * UI to show the paywall; keep it stable.
- */
-export const PARCOURS_LOCKED_MESSAGE =
-  "Parcours premium : débloque ce parcours pour accéder à cette mission.";
-/** Thrown when the resolved parcours is not yet available (coming soon). */
-export const PARCOURS_COMING_SOON_MESSAGE =
-  "Parcours premium : ce parcours sera bientôt disponible.";
-
 /**
  * Recall mode (étude 17). The gate-signal → localized message mapping and the
  * data helpers live in the co-located `quest.recall.ts` module; re-exported here
  * so callers importing from `./quest.server` keep working.
  */
-export { RECALL_LOCKED_MESSAGE, RECALL_NOT_ELIGIBLE_MESSAGE } from "./quest.recall";
 
 /**
  * Le geste « m'entraîner » (A12) vit dans son propre module : `quest.server.ts`
@@ -583,25 +566,27 @@ export const getExercise = createServerFn({ method: "GET" })
 // the school comprehension-quiz gate, then inserts the session as the owner —
 // direct client INSERTs on exercise_sessions are revoked, so a session can no
 // longer be forged to bypass either gate. This wrapper just invokes the RPC and
-// maps its raised gate signals to the localized client messages.
+// maps its raised gate signals to stable codes the client translates.
 /**
- * Le jeton de porte que lève `start_exercise_session`, traduit en message client.
- * L'ordre compte : `PARCOURS_COMING_SOON` avant `PARCOURS_LOCKED`. `null` : ce n'est
- * pas un refus de porte, mais une vraie erreur.
+ * Le jeton de porte que lève `start_exercise_session`, rendu au client en CODE stable
+ * (`start-gate-codes.ts`) : le client choisit l'écran et ses textes dans la langue de
+ * l'élève (stabilisation S5e). L'ordre compte : `PARCOURS_COMING_SOON` avant
+ * `PARCOURS_LOCKED`. `null` : ce n'est pas un refus de porte, mais une vraie erreur.
  */
 function startSessionRefusal(
   raised: string,
-): { signal: string; message: string; dormant: boolean } | null {
-  const gates: Array<[string, string, boolean]> = [
-    ["PARCOURS_COMING_SOON", PARCOURS_COMING_SOON_MESSAGE, true],
-    ["PARCOURS_LOCKED", PARCOURS_LOCKED_MESSAGE, true],
-    ["QUIZ_LOCKED", QUIZ_LOCKED_MESSAGE, false],
-    ["RECALL_LOCKED", RECALL_LOCKED_MESSAGE, false],
-    ["RECALL_NOT_ELIGIBLE", RECALL_NOT_ELIGIBLE_MESSAGE, false],
-    ["INVALID_VARIANT", RECALL_NOT_ELIGIBLE_MESSAGE, false],
+): { signal: string; code: StartGateCode; dormant: boolean } | null {
+  const gates: Array<[string, StartGateCode, boolean]> = [
+    ["PARCOURS_COMING_SOON", "PARCOURS_COMING_SOON", true],
+    ["PARCOURS_LOCKED", "PARCOURS_LOCKED", true],
+    ["QUIZ_LOCKED", "QUIZ_LOCKED", false],
+    ["RECALL_LOCKED", "RECALL_LOCKED", false],
+    ["RECALL_NOT_ELIGIBLE", "RECALL_NOT_ELIGIBLE", false],
+    // Erreur de programmation (l'entrée est un enum fermé) : même écran que l'inéligible.
+    ["INVALID_VARIANT", "RECALL_NOT_ELIGIBLE", false],
   ];
   const hit = gates.find(([signal]) => raised.includes(signal));
-  return hit ? { signal: hit[0], message: hit[1], dormant: hit[2] } : null;
+  return hit ? { signal: hit[0], code: hit[1], dormant: hit[2] } : null;
 }
 
 export const startExerciseSession = createServerFn({ method: "POST" })
@@ -637,7 +622,7 @@ export const startExerciseSession = createServerFn({ method: "POST" })
         const meta = { signal: refusal.signal, exerciseId: data.exerciseId, variant: data.variant };
         if (refusal.dormant) logger.warn("quest.startExerciseSession: refused", meta);
         else logger.info("quest.startExerciseSession: refused", meta);
-        throw new Error(refusal.message);
+        throw new Error(refusal.code);
       }
       failWithClientError(
         "quest.startExerciseSession",

@@ -77,7 +77,8 @@ export type StartOutcome =
   // serveur la REPREND après un rechargement (migration 20260929120000).
   | { ok: true; sessionId: string; revealed?: PlayerAnswer[] }
   | { ok: false; kind: "quiz" }
-  | { ok: false; kind: "premium"; message: string }
+  // Porte de parcours (dormante en phase gratuite) : fermé, ou annoncé « bientôt ».
+  | { ok: false; kind: "premium"; comingSoon: boolean }
   // Recall gates (étude 17): the classic run isn't mastered yet ("locked") or
   // the mission can't be played in recall at all ("not-eligible").
   | { ok: false; kind: "recall"; reason: "locked" | "not-eligible" };

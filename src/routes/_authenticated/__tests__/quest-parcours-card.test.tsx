@@ -45,8 +45,8 @@ vi.mock("sonner", () => ({
 
 const getExerciseParcours = vi.fn();
 vi.mock("@/features/quest", () => ({
-  RECALL_LOCKED_MESSAGE: "recall-locked",
-  RECALL_NOT_ELIGIBLE_MESSAGE: "recall-not-eligible",
+  startGateCode: () => null,
+  startGateOutcome: vi.fn(),
   checkQuestion: vi.fn(),
   getExerciseParcours: (...a: unknown[]) => getExerciseParcours(...a),
   reportSessionDeparture: vi.fn(),
