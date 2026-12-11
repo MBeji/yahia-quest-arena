@@ -1,6 +1,6 @@
 -- =========================================================
 -- Battements des crons — stabilisation 2026-12, R1f
--- (migration 20261211200000_cron_heartbeats.sql)
+-- (migration 20261211180000_cron_heartbeats.sql)
 -- ---------------------------------------------------------
 --   ⭐ aucun rôle client ne lit la table ni n'appelle l'écriture ;
 --   ⭐ un premier passage crée la ligne ; un succès pose last_ok_at ;
