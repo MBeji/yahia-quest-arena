@@ -113,8 +113,10 @@ function startServer(worker) {
         delete headers["content-encoding"];
         return send(req, res, response.status, headers, Buffer.from(await response.arrayBuffer()));
       } catch (error) {
+        // Le détail sur la console de la mesure, jamais dans la réponse (pas de trace servie).
+        console.error("serve-dist : la fonction SSR a levé", error);
         res.writeHead(500);
-        res.end(String(error));
+        res.end("serve-dist : erreur du rendu serveur");
       }
     });
     server.listen(PORT, () => resolveStarted(server));
