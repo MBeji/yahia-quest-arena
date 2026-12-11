@@ -19,6 +19,7 @@ const SPLIT_DIRS = [
   "placement",
   "install",
   "keep",
+  "exam",
   "invite",
   "study",
 ];

@@ -10,6 +10,8 @@ import { LoadingState } from "@/components/ui/loading-state";
 import { PageShell } from "@/components/ui/page-shell";
 import { useI18n, useT } from "@/lib/i18n";
 import { pageTitle } from "@/lib/i18n/head";
+import { useExamErrorsT } from "@/lib/i18n/exam";
+import { toast } from "sonner";
 // Imports profonds route→feature (même convention que `dungeon` et
 // `quest.$exerciseId`) : passer par le barrel de `quest` tirerait
 // `quest.server.ts` — et toute la boucle de récompense — dans le graphe de
@@ -20,6 +22,7 @@ import { GuardedQuestionZone } from "@/components/game/exercise-guard";
 import { ExamQuestionCard } from "@/features/exam/components/exam-question-card";
 import { ExamResults } from "@/features/exam/components/exam-results";
 import {
+  examErrorLabel,
   finishMockExam,
   getMockExamPercentile,
   getMockExamReview,
@@ -75,6 +78,7 @@ function ExamPage() {
 
 function ExamRunner({ examId, kind }: { examId: string; kind: "ranked" | "practice" }) {
   const t = useT();
+  const examErrors = useExamErrorsT();
   const { locale } = useI18n();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -166,6 +170,9 @@ function ExamRunner({ examId, kind }: { examId: string; kind: "ranked" | "practi
       await flush().catch(() => undefined);
       return finish({ data: { sessionId } });
     },
+    // Un rendu refusé (copie déjà rendue, temps écoulé) se DIT, dans la langue de l'élève :
+    // avant S5e, l'échec restait muet et le bouton se réarmait sans explication.
+    onError: (error) => toast.error(examErrorLabel(error, examErrors, t.errors)),
     onSuccess: async (res) => {
       setResult(res);
       // Le corrigé et le rang n'existent qu'après le rendu (R-3/R-6). Un échec
@@ -207,7 +214,14 @@ function ExamRunner({ examId, kind }: { examId: string; kind: "ranked" | "practi
         <EmptyState
           icon={ShieldAlert}
           tone="error"
-          title={startQuery.error instanceof Error ? startQuery.error.message : t.exam.notFound}
+          title={
+            startQuery.isError
+              ? examErrorLabel(startQuery.error, examErrors, {
+                  ...t.errors,
+                  errorFallback: t.exam.notFound,
+                })
+              : t.exam.notFound
+          }
           action={
             <BackLink to="/examens" className="mb-0">
               {t.exam.back}

@@ -20,6 +20,8 @@ export {
   type ExamReview,
   type ExamStartPayload,
 } from "./exam.server";
+export { examErrorLabel } from "./exam-error-label";
+export { EXAM_ERROR_CODES, examErrorCode, type ExamErrorCode } from "./exam-error-codes";
 export {
   MIXED_EXAM_GROUP_KEY,
   groupExamsBySubject,
