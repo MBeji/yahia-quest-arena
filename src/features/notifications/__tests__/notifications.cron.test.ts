@@ -617,7 +617,8 @@ describe("le digest enrichi du dimanche (étude 08 lot 2)", () => {
     const res = await handle(cronRequest("Bearer secret"), SUNDAY);
 
     expect(res.status).toBe(500);
-    expect(mockRpc).not.toHaveBeenCalled();
+    // Le seul appel est le battement du cron (R1f) : aucune lecture de données d'élève.
+    expect(mockRpc.mock.calls.map((c) => (c as unknown[])[0])).toEqual(["record_cron_heartbeat"]);
     expect(mockFrom).not.toHaveBeenCalled();
     expect(mockSend).not.toHaveBeenCalled();
   });
@@ -632,5 +633,66 @@ describe("le digest enrichi du dimanche (étude 08 lot 2)", () => {
     expect(
       mockRpc.mock.calls.some((c) => (c as unknown[])[0] === "get_parent_digest_summary"),
     ).toBe(false);
+  });
+});
+
+/**
+ * R1f (stabilisation 2026-12) — chaque passe authentifiée laisse une preuve
+ * durable, lue par `push-cron-watch.yml` à toute heure : la garde ne dépend plus
+ * des 12 h de rétention des journaux de Vercel ni de l'heure où GitHub la lance.
+ */
+describe("handlePushCron — battement durable (cron_heartbeats)", () => {
+  function heartbeatCalls() {
+    return mockRpc.mock.calls
+      .map((c) => c as unknown[])
+      .filter((c) => c[0] === "record_cron_heartbeat")
+      .map((c) => c[1] as { p_job: string; p_status: number; p_summary: Record<string, unknown> });
+  }
+
+  it("⭐ une passe réussie enregistre 200 et ses compteurs, sans identifiant d'élève", async () => {
+    withSubscriptions([SUB(1)]);
+    mockSend.mockResolvedValue({});
+    audience([{ user_id: "u-secret-1" }]);
+    const handle = await loadHandler();
+    const res = await handle(cronRequest("Bearer secret"), WEDNESDAY);
+
+    expect(res.status).toBe(200);
+    const beats = heartbeatCalls();
+    expect(beats).toHaveLength(1);
+    expect(beats[0]).toMatchObject({ p_job: "push-notify", p_status: 200 });
+    expect(beats[0].p_summary).toMatchObject({ audience: 1, sent: 1 });
+    expect(JSON.stringify(beats[0].p_summary)).not.toContain("u-secret-1");
+  });
+
+  it("⭐ une passe en échec enregistre 500 — la garde le lit même 20 h plus tard", async () => {
+    mockRpc.mockImplementation((async (fn: string) =>
+      fn === "push_daily_audiences"
+        ? { data: null, error: { message: "boom" } }
+        : { data: null, error: null }) as unknown as typeof mockRpc);
+    const handle = await loadHandler();
+    const res = await handle(cronRequest("Bearer secret"), WEDNESDAY);
+
+    expect(res.status).toBe(500);
+    expect(heartbeatCalls()).toEqual([
+      { p_job: "push-notify", p_status: 500, p_summary: { error: "audiences" } },
+    ]);
+  });
+
+  it("une requête sans le secret ne laisse AUCUN battement (n'importe qui peut l'appeler)", async () => {
+    const handle = await loadHandler();
+    expect((await handle(cronRequest("Bearer nope"))).status).toBe(401);
+    expect(heartbeatCalls()).toEqual([]);
+  });
+
+  it("un battement impossible à écrire ne change pas la réponse du cron", async () => {
+    withSubscriptions([]);
+    mockRpc.mockImplementation((async (fn: string) => {
+      if (fn === "record_cron_heartbeat") throw new Error("base injoignable");
+      return { data: [], error: null };
+    }) as unknown as typeof mockRpc);
+    const handle = await loadHandler();
+    const res = await handle(cronRequest("Bearer secret"), WEDNESDAY);
+
+    expect(res.status).toBe(200);
   });
 });

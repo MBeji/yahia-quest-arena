@@ -7,8 +7,11 @@ import {
   CRON_HOUR_UTC,
   CRON_PATH,
   RETENTION_H,
+  HEARTBEAT_JOB,
   cronVerdict,
+  heartbeatVerdict,
   lastClosedSlot,
+  parseHeartbeat,
   parseRequestRecords,
 } from "../check-push-cron.mjs";
 
@@ -92,5 +95,82 @@ describe("garde du push sur le signal réel — R1b", () => {
 
   it("une ligne illisible lève — l'entrée cassée n'est pas un « aucune passe »", () => {
     expect(() => parseRequestRecords("{pas du json")).toThrow();
+  });
+});
+
+/**
+ * R1f — la preuve durable : la garde rend un verdict MESURÉ quelle que soit l'heure où le
+ * planificateur de GitHub la lance (#1445 : rouge sans mesure les 10 et 11 décembre).
+ */
+describe("garde du push sur la preuve durable (cron_heartbeats) — R1f", () => {
+  const hb = (last_run_at, last_status = 200, last_ok_at = last_run_at) => ({
+    last_run_at,
+    last_status,
+    last_ok_at,
+    last_summary: { audience: 4, sent: 4 },
+  });
+
+  it("le nom du cron est celui qu'écrit le serveur", () => {
+    const src = readFileSync(
+      resolve(process.cwd(), "src/features/notifications/notifications.cron.server.ts"),
+      "utf8",
+    );
+    expect(src).toContain(`PUSH_CRON_JOB = "${HEARTBEAT_JOB}"`);
+  });
+
+  it("⭐ lancée à 09:44 (hors des 12 h de journaux), elle MESURE : passe de 18:21 en 200 → vert", () => {
+    const v = heartbeatVerdict(hb("2026-12-10T18:21:07Z"), new Date("2026-12-11T09:44:00Z"));
+    expect(v.state).toBe("ok");
+    expect(v.slot).toBe("2026-12-10T18:00:00.000Z");
+    expect(v.message).toContain("200");
+  });
+
+  it("⭐ même heure, passe en 500 → rouge, avec la date du dernier succès", () => {
+    const v = heartbeatVerdict(
+      hb("2026-12-10T18:21:07Z", 500, "2026-12-08T18:12:00Z"),
+      new Date("2026-12-11T09:44:00Z"),
+    );
+    expect(v.state).toBe("ko");
+    expect(v.message).toContain("500");
+    expect(v.message).toContain("2026-12-08T18:12:00Z");
+  });
+
+  it("⭐ dernier passage antérieur au créneau → rouge : le cron n'est pas parti", () => {
+    const v = heartbeatVerdict(hb("2026-12-09T18:05:00Z"), new Date("2026-12-11T08:17:00Z"));
+    expect(v.state).toBe("ko");
+    expect(v.message).toContain("AUCUNE passe");
+  });
+
+  it("entre 18:00 et 19:00, la passe du jour déjà faite compte (créneau de la veille encore attendu)", () => {
+    const now = new Date("2026-12-11T18:40:00Z");
+    expect(heartbeatVerdict(hb("2026-12-11T18:12:00Z"), now).state).toBe("ok");
+    expect(heartbeatVerdict(hb("2026-12-10T18:30:00Z"), now).state).toBe("ok");
+    expect(heartbeatVerdict(hb("2026-12-11T18:12:00Z", 500, null), now).state).toBe("ko");
+  });
+
+  it("une passe en 2xx autre que 200 reste un succès ; une passe en 401 n'en est pas une", () => {
+    const now = new Date("2026-12-11T20:00:00Z");
+    expect(heartbeatVerdict(hb("2026-12-11T18:10:00Z", 204), now).state).toBe("ok");
+    expect(heartbeatVerdict(hb("2026-12-11T18:10:00Z", 401, null), now).state).toBe("ko");
+  });
+
+  it("lit la sortie de psql : un objet, ou rien (pas encore de ligne → repli sur les journaux)", () => {
+    expect(parseHeartbeat("")).toBeNull();
+    expect(parseHeartbeat("  \n")).toBeNull();
+    const row = parseHeartbeat(
+      JSON.stringify({
+        job: "push-notify",
+        last_run_at: "2026-12-11T18:21:07.123+00:00",
+        last_status: 200,
+        last_ok_at: "2026-12-11T18:21:07.123+00:00",
+        last_summary: { sent: 2 },
+      }),
+    );
+    expect(row).toMatchObject({ last_status: 200, last_summary: { sent: 2 } });
+  });
+
+  it("une ligne sans date lisible est une entrée illisible, pas un vert", () => {
+    expect(() => parseHeartbeat(JSON.stringify({ last_status: 200 }))).toThrow();
+    expect(() => parseHeartbeat("pas du json")).toThrow();
   });
 });

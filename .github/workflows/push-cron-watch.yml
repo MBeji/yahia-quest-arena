@@ -13,6 +13,13 @@
 # le retard des crons GitHub sur ce dépôt. Un passage HORS fenêtre ne conclut pas « vert » : il
 # se rabat sur la dernière preuve d'envoi (artefact `push-proof`), rouge au-delà de 48 h.
 #
+# DEPUIS R1f (2026-12-11) — LA PREUVE DURABLE D'ABORD. Le planificateur de GitHub ne livre qu'un
+# à trois de ces créneaux par jour, à des heures quelconques : les 10 et 11 décembre aucun n'est
+# tombé dans les 12 h, et la garde a rougi sans rien mesurer (#1445). Le cron écrit désormais à
+# chaque passe une ligne `cron_heartbeats` (job `push-notify`) ; lue ici en transaction READ ONLY
+# (`PROD_SUPABASE_DB_URL`, secret existant), elle donne un verdict mesuré à N'IMPORTE QUELLE
+# heure. Les journaux de requêtes ne sont plus lus qu'en repli, tant qu'aucune ligne n'existe.
+#
 # APPELÉE AUSSI par `nightly.yml` (job « Push : envoi réel prouvé »), sans toucher à l'issue :
 # le nightly a la sienne. Lecture seule chez Vercel (GET) ; aucune écriture en prod.
 name: Garde du push (le cron d'envoi a-t-il vraiment répondu 200 ?)
@@ -56,13 +63,39 @@ jobs:
       - name: Variables du push posées en production
         run: node scripts/ci/check-prod-push.mjs
 
-      - name: Lire les passes du cron (enregistrements de requêtes Vercel, GET)
+      # R1f : la preuve laissée par le cron lui-même, lisible à toute heure. Illisible (secret
+      # absent, table pas encore appliquée) → avertissement et repli sur les journaux, jamais vert.
+      - name: Lire la preuve durable du cron (cron_heartbeats, transaction READ ONLY)
+        env:
+          PROD_SUPABASE_DB_URL: ${{ secrets.PROD_SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          : > heartbeat.json
+          if [ -z "${PROD_SUPABASE_DB_URL:-}" ]; then
+            echo "::warning title=Preuve durable illisible::PROD_SUPABASE_DB_URL absent : repli sur les journaux de requêtes."
+            exit 0
+          fi
+          if ! psql "${PROD_SUPABASE_DB_URL}" -qtA -v ON_ERROR_STOP=1 \
+              -c "begin transaction read only" \
+              -c "select row_to_json(h) from public.cron_heartbeats h where h.job = 'push-notify'" \
+              -c "commit" > heartbeat.json 2> psql.err; then
+            echo "::warning title=Preuve durable illisible::$(head -c 300 psql.err | tr '\n' ' ') — repli sur les journaux de requêtes."
+            : > heartbeat.json
+          fi
+          if [ -s heartbeat.json ]; then cat heartbeat.json; else echo "Aucune ligne push-notify : repli sur les journaux."; fi
+
+      - name: Lire les passes du cron (enregistrements de requêtes Vercel, GET) — repli
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           set -euo pipefail
+          : > requests.jsonl
+          if [ -s heartbeat.json ]; then
+            echo "Preuve durable présente : les journaux de requêtes ne sont pas lus."
+            exit 0
+          fi
           if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
             echo "::error title=Garde aveugle::VERCEL_TOKEN ou VERCEL_PROJECT_ID manquant : la réponse du cron ne se lit pas."
             exit 1
@@ -78,7 +111,7 @@ jobs:
           # Le shell de GitHub est `bash -e` : sans `|| code=$?`, un verdict rouge (code 1) tuait
           # l'étape avant qu'on le lise, et l'issue ne s'ouvrait jamais (constaté au premier run).
           code=0
-          node scripts/ci/check-push-cron.mjs --records requests.jsonl > verdict.json || code=$?
+          node scripts/ci/check-push-cron.mjs --heartbeat heartbeat.json --records requests.jsonl > verdict.json || code=$?
           cat verdict.json
           message="$(jq -r .message verdict.json)"
           case "$code" in
