@@ -32,6 +32,13 @@ export const arPublic: TranslationKeys["public"] = {
     agilite: "الرشاقة",
     observation: "الملاحظة",
     logique: "المنطق",
+    vitalite: "الحيوية",
+    polyvalence: "تعدّد المهارات",
+    exploration: "الاستكشاف",
+    richesse: "الثراء",
+    strategie: "الاستراتيجية",
+    memoire: "الذاكرة",
+    قيم: "القيم",
   },
   titles: {
     programme: "البرنامج المدرسي التونسي",

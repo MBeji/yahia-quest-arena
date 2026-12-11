@@ -22,6 +22,28 @@ describe("attributeLabel", () => {
     expect(attributeLabel(ar, "LOGIQUE")).toBe("المنطق");
   });
 
+  // Relecture des écrans connectés (S4c, 2026-12-11) : « VITALITE », « Mémoire »,
+  // « Stratégie »… restaient en français dans l'interface arabe et anglaise — ce sont les
+  // attributs que porte le catalogue en plus des six d'origine.
+  it("traduit chaque attribut que le catalogue porte", () => {
+    for (const raw of [
+      "Vitalite",
+      "Polyvalence",
+      "Exploration",
+      "Richesse",
+      "Stratégie",
+      "Mémoire",
+      "قيم",
+    ]) {
+      expect(attributeLabel(ar, raw), raw).toMatch(/^[\u0600-\u06FF ]+$/);
+      expect(attributeLabel(en, raw), raw).not.toMatch(/[\u0600-\u06FF]|é/);
+    }
+    expect(attributeLabel(ar, "Vitalite")).toBe("الحيوية");
+    expect(attributeLabel(en, "Mémoire")).toBe("Memory");
+    expect(attributeLabel(fr, "Vitalite")).toBe("Vitalité");
+    expect(attributeLabel(fr, "قيم")).toBe("Valeurs");
+  });
+
   it("laisse tel quel un attribut que le catalogue ne connaît pas", () => {
     expect(attributeLabel(ar, "Sciences")).toBe("Sciences");
     expect(attributeLabel(ar, "label")).toBe("label");

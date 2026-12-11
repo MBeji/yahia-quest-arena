@@ -117,7 +117,8 @@ const StudyPlanCard = lazy(() =>
     default: m.StudyPlanCard,
   })),
 );
-import { useT } from "@/lib/i18n";
+import { useI18n, useT } from "@/lib/i18n";
+import { parcoursName } from "@/shared/lib/parcours-locale";
 import { xpToNextLevel, xpWithinLevel } from "@/shared/lib/level";
 // (subject-locale filtering moved out with the « Autres thèmes » grid — lot 6.)
 import { HeroAvatar } from "@/features/dashboard/components/hero-avatar";
@@ -130,6 +131,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function Dashboard() {
   const t = useT();
+  const { locale } = useI18n();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const fetchDashboard = useServerFn(getDashboard);
@@ -407,7 +409,9 @@ function Dashboard() {
         {data.promotionSuggestion && (
           <BackToSchoolBanner
             suggestion={data.promotionSuggestion}
-            currentClassName={data.currentParcoursName ?? ""}
+            currentClassName={
+              data.currentParcoursName ? parcoursName(data.currentParcoursName, locale) : ""
+            }
           />
         )}
 
@@ -661,7 +665,10 @@ function Dashboard() {
               <div className="min-w-0 flex-1">
                 <div className="font-display text-base font-bold">{t.dashboard.changeClass}</div>
                 <p className="text-sm text-muted-foreground">
-                  {t.dashboard.changeClassHint.replace("{name}", data.currentParcoursName)}
+                  {t.dashboard.changeClassHint.replace(
+                    "{name}",
+                    parcoursName(data.currentParcoursName, locale),
+                  )}
                 </p>
               </div>
               <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:text-[color:var(--gold)] rtl:-scale-x-100" />
@@ -682,7 +689,10 @@ function Dashboard() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-display text-base font-bold">
-                  {t.dashboard.reviseGateway.replace("{name}", data.reviseGateway.name)}
+                  {t.dashboard.reviseGateway.replace(
+                    "{name}",
+                    parcoursName(data.reviseGateway.name, locale),
+                  )}
                 </div>
                 <p className="text-sm text-muted-foreground">{t.dashboard.reviseGatewayHint}</p>
               </div>

@@ -32,6 +32,7 @@ import {
 import type { Database } from "@/shared/integrations/supabase/types";
 import { resolvePromotionTarget, shouldOfferPromotion } from "@/shared/lib/back-to-school";
 import { lyceeYearOf } from "./program-families";
+import { localizedNames, type LocalizedParcoursName } from "@/shared/lib/parcours-locale";
 
 type Supabase = SupabaseClient<Database>;
 
@@ -235,7 +236,9 @@ export const getDashboard = createServerFn({ method: "GET" })
         .order("completed_at", { ascending: false })
         .limit(DASHBOARD_RECENT_LIMIT),
       supabase.rpc("get_user_subject_stats"),
-      supabase.from("parcours").select("id,name_fr,theme_id,grade_id,is_premium,status"),
+      supabase
+        .from("parcours")
+        .select("id,name_fr,name_en,name_ar,theme_id,grade_id,is_premium,status"),
       // « Révision du jour » (étude 04, lot A1.1). Elle a remplacé la requête directe sur
       // `spaced_repetition_schedule` qui tenait la priorité 1 depuis le lot 6 de l'étude 22 :
       // même rôle, meilleure réponse — le plan arbitre par les misconceptions actives (D-3) et
@@ -357,10 +360,13 @@ export const getDashboard = createServerFn({ method: "GET" })
        */
       drilldownYear: string | null;
     } | null = null;
-    let reviseGateway: { parcoursId: string; name: string } | null = null;
+    // Les noms voyagent dans les TROIS langues : c'est le client qui choisit (`parcoursName`).
+    // Rendre `name_fr` seul écrivait « أنت في 8ème année de base » dans l'interface arabe
+    // (relecture des écrans connectés, S4c, 2026-12-11).
+    let reviseGateway: { parcoursId: string; name: LocalizedParcoursName } | null = null;
     // Nom de la classe courante — la copie de la bannière l'interpelle (« tu prépares toujours
     // la 7ᵉ ? »), et un id ne se lit pas.
-    let currentParcoursName: string | null = null;
+    let currentParcoursName: LocalizedParcoursName | null = null;
 
     // Étage B — les lectures qui dépendent de l'étage A, en une seconde salve : les `grades`
     // (seulement si l'élève a une classe), les blocages de la compétence la plus faible
@@ -389,7 +395,8 @@ export const getDashboard = createServerFn({ method: "GET" })
     if (profile?.current_grade_id) {
       const grades = gradesRes?.data ?? [];
       const parcours = parcoursList;
-      currentParcoursName = parcours.find((p) => p.id === parcoursId)?.name_fr ?? null;
+      const currentParcours = parcours.find((p) => p.id === parcoursId);
+      currentParcoursName = currentParcours ? localizedNames(currentParcours) : null;
 
       // R-4 : proposée, jamais imposée. La condition combine la fenêtre (1ᵉʳ sept → 31 oct) et
       // « le choix de classe précède cette rentrée » — sans quoi on proposerait de changer de
@@ -435,7 +442,10 @@ export const getDashboard = createServerFn({ method: "GET" })
           ? parcours.find((p) => p.grade_id === previous.id && p.status === "available")
           : undefined;
         if (previousParcours) {
-          reviseGateway = { parcoursId: previousParcours.id, name: previousParcours.name_fr };
+          reviseGateway = {
+            parcoursId: previousParcours.id,
+            name: localizedNames(previousParcours),
+          };
         }
       }
     }
