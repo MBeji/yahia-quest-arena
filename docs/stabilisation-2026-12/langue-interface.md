@@ -6,6 +6,8 @@
 > gardé (#1401) ; l'arabe l'est aussi (session S5b, 2026-12-06 — [§6.1](#61-arabe--livré-session-s5b-2026-12-06)) ;
 > l'anglais aussi, avec les titres d'onglet et les chaînes en dur visibles hors catalogue
 > (session S5c, 2026-12-06 — [§6.3](#63-anglais-et-hors-catalogue--livré-session-s5c-2026-12-06)).**
+> Les **écrans connectés** sont capturés et relus dans les trois langues, mobile et bureau
+> (session S4c, 2026-12-11 — [§6.6](#66-écrans)) : quatre défauts corrigés, trois restes listés.
 > Ce qui reste (messages serveur, pages légales, écrans connectés) est dans la [Reprise](#6-reprise--ce-quune-session-neuve-fait-sans-relire).
 
 ## 1. Méthode
@@ -227,10 +229,11 @@ porte le titre de l'accueil (§6.4.5) ; /extras affiche « البكالوريا 
 - Arbitrages 1 (pluriel) et 3 (La Forge) : au propriétaire.
 - Hors catalogue : `push-copy.ts` (accords, parent au pluriel), titres d'onglet, messages
   serveur — §6.4.
-- Captures des écrans connectés en arabe — §6.6.
+- ~~Captures des écrans connectés en arabe~~ — faites (S4c, §6.6) ; restes listés là.
 
-**Ce qui reste, toutes langues** (après S5c) : les captures des écrans connectés dans les
-trois langues (§6.6) ; les messages serveur affichés bruts (§6.4.1, avec l'axe S1) ; les
+**Ce qui reste, toutes langues** (après S5c, mis à jour par S4c) : ~~les captures des écrans
+connectés~~ (faites, §6.6 — restent la boutique et les filtres du rapport parent, monolingues
+en base) ; les messages serveur affichés bruts (§6.4.1, avec l'axe S1) ; les
 pages légales si le propriétaire les veut traduites (arbitrage 2) ; les unités du rapport
 parent (§6.4.3) ; les noms de niveaux semés en base (§6.4.10) ; la règle de lint contre les
 chaînes en dur (§6.4.8).
@@ -361,14 +364,41 @@ barre de navigation coupe « Placement test » à 360 px (défilement, S4).
 
 ### 6.6 Écrans
 
-Faits : accueil, programme, niveau, matière, chapitre, exercice public, extras, suivi,
+Faits (visiteur) : accueil, programme, niveau, matière, chapitre, exercice public, extras, suivi,
 connexion, inscription, test de niveau, confidentialité, conditions, 404, redirection du
 tableau de bord — en FR, AR, EN à 360 px ; refaits en arabe après S5b et en anglais après
-S5c (§6.1, §6.3). À faire : tableau de bord, parcours, quête, donjon,
-duel, classement, boutique, paramètres, rapport parent, examens — les secrets du projet de TEST
-n'existent que dans GitHub Actions : écrire une spec de capture et lancer `e2e-auth.yml` sur
-la branche, puis relire les captures de l'artefact. Refaire les quinze publics après les PR
-arabe et anglaise.
+S5c (§6.1, §6.3).
+
+**Faits (connecté) — session S4c, 2026-12-11.** Spec
+[`e2e/captures/connected-screens.spec.ts`](../../e2e/captures/connected-screens.spec.ts) (projet
+`authed-captures`, à la demande : `e2e-auth.yml` entrée `captures`, artefact
+`captures-ecrans-connectes` de 3 jours — jamais dans le dépôt, il est public). Seize écrans ×
+`fr`/`ar`/`en` × 360 px/1280 px : tableau de bord, carte du parcours, matière, cours du chapitre,
+porte de quiz, mission en cours, résultat, boutique, paramètres (profil + notifications), bilan,
+classement, arène, donjon, duel, examens, rapport parent. Contrôles automatiques sur chaque écran :
+`<html dir>`, débordement horizontal, clé i18n brute, gabarit `{n}` non rempli, vocabulaire
+payant (FR/EN/AR), erreurs de page/console/HTTP. Relecture humaine : captures du run 48736591189
+(parcours `ecole-1ere-base`), plus une passe locale AR/EN/FR sur TEST en 8ᵉ.
+
+| Constat                                                                                                                                                                                                                                                            | Écran                                     | Langues                  | État                                                                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nom de la classe en français dans une phrase arabe ou anglaise : « أنت في 8ème année de base », « مراجعة 7ème année de base » (le serveur ne rendait que `name_fr`)                                                                                                | tableau de bord                           | ar, en                   | **corrigé** (#1439) — garde `dashboard-depth.test.ts`                                                                                                                  |
+| Attributs de matière bruts : « VITALITE », « Mémoire », « Stratégie », « Polyvalence », « Exploration », « Richesse », « قيم » (en FR/EN)                                                                                                                          | tableau de bord, boutique (radar), niveau | ar, en (fr pour « قيم ») | **corrigé** (#1439) — garde `attributes.test.ts`                                                                                                                       |
+| Classe de héros rendue par son CODE (« candidat ») au lieu de « مترشّح » / « Candidat Civil »                                                                                                                                                                      | classement                                | toutes                   | **corrigé** (#1441) — `heroClassLabel`, garde `hero-class.test.ts`                                                                                                     |
+| « ←Next quest » / « ←Quête suivante » : la flèche pointe vers l'arrière quand la matière est en arabe et l'interface en FR/EN (l'écran hérite `dir="rtl"`, C-8)                                                                                                    | résultat                                  | fr, en                   | **corrigé** (PR de la trace S4c) — garde `quest-result-actions.test.tsx`                                                                                               |
+| Articles de la boutique en français dans les trois langues (« Potion XP x2 », « Bouclier de Réessai », « Protege une serie quotidienne » sans accents) : `shop_items.name/description` n'ont qu'une langue                                                         | boutique                                  | ar, en (+ accents fr)    | **reste** — demande des colonnes traduites (migration additive + données), hors correctif sûr                                                                          |
+| Filtres du rapport parent en français (« 1ère année de base », « Culture générale », « Améliore ton français ») : libellés calculés en SQL depuis `name_fr`                                                                                                        | rapport parent                            | ar, en                   | **reste** — la RPC du rapport quotidien doit rendre les trois noms (migration de fonction)                                                                             |
+| Unités « min » dans le rapport parent arabe (« 6 min »)                                                                                                                                                                                                            | rapport parent                            | ar                       | **reste** — déjà listé §6.4.3                                                                                                                                          |
+| Libellés de quête dans la langue du CONTENU sous une interface d'une autre langue : porte de quiz entière en arabe en interface FR/EN, encart « لم تبلغ 80٪ المطلوبة » sur un résultat anglais, consigne « تظهر نتيجتك في نهاية الاختبار » sous « Réussis ≥ 80 % » | porte, mission, résultat                  | fr, en (matière arabe)   | **question** — choix de conception (`quest-labels.ts`, « libellés de quête dans la langue du contenu ») ; l'écran mêle deux langues. À trancher : interface ou contenu |
+| « 200 نقاط الخبرة » (accord du nombre)                                                                                                                                                                                                                             | carte du parcours                         | ar                       | arbitrage n° 1 (pluriels) — au propriétaire                                                                                                                            |
+
+Aucune clé brute, aucun gabarit non rempli, aucun débordement, aucun `dir` faux, aucune erreur
+de console sur les 96 captures ; le seul « Premium » vu est le nom d'affichage du compte de test
+semé « Premium Student » (classement) — donnée de banc, ignorée par la spec.
+
+**À refaire** après chaque PR de langue : `gh api -X POST …/e2e-auth.yml/dispatches -f
+ref=<branche> -F 'inputs[captures]=true'`, puis relire l'artefact (une planche par écran, le texte
+rendu d'abord : c'est plus sûr que l'œil à 360 px).
 
 ## 7. Routines de run — quelle garde tient la langue
 
