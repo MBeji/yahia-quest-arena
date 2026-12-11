@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { supabaseAdmin } from "@/shared/integrations/supabase/client.server";
 import { parseRpcRows } from "@/shared/integrations/supabase/rpc-rows";
+import type { Json } from "@/shared/integrations/supabase/types";
 import { logger } from "@/shared/lib/logger";
 // Le TRANSPORT push vit dans `shared/` depuis l'étude 29 lot 3 : les alertes de
 // budget du mode IA en ont besoin aussi, et une feature n'en importe pas une
@@ -267,25 +268,39 @@ async function dispatchParentDigest(
   };
 }
 
-/**
- * Scheduled push dispatcher. Vercel Cron hits GET /api/cron/notify daily, which
- * src/server.ts routes here. Envoie AU PLUS UN push par élève (é31 R-4), plus le
- * bilan famille le dimanche (heure de Tunis).
- *
- * Auth: the request must carry `Authorization: Bearer <CRON_SECRET>` (Vercel
- * injects this automatically when the CRON_SECRET env var is set). Runs in the
- * SSR worker, reads with the service-role client (bypasses RLS), and prunes dead
- * endpoints (404/410) as it sends. `now` is injectable for tests.
- */
-export async function handlePushCron(request: Request, now: Date = new Date()): Promise<Response> {
-  const secret = process.env.CRON_SECRET;
-  if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
-    return new Response("Unauthorized", { status: 401 });
-  }
+/** Nom du cron dans `cron_heartbeats` — lu par `push-cron-watch.yml` (même chaîne). */
+export const PUSH_CRON_JOB = "push-notify";
 
+type CronOutcome = { status: number; body: { [key: string]: Json | undefined } };
+
+/**
+ * R1f (stabilisation 2026-12) — la PREUVE DURABLE du passage. La garde du push ne
+ * lisait la réponse du cron que dans les journaux de requêtes de Vercel (12 h) ;
+ * le planificateur de GitHub, qui la lance, a des trous de 24 h : elle rougissait
+ * sans avoir rien mesuré (#1445). Chaque passe authentifiée laisse donc sa ligne
+ * (statut + compteurs, jamais un identifiant d'élève), lisible à toute heure.
+ *
+ * Ne jette jamais : une base injoignable ne doit pas changer la réponse du cron.
+ * Elle laisse en revanche la ligne d'hier, et la garde rougit — c'est voulu.
+ */
+async function recordHeartbeat(outcome: CronOutcome): Promise<void> {
+  try {
+    const { error } = await supabaseAdmin.rpc("record_cron_heartbeat", {
+      p_job: PUSH_CRON_JOB,
+      p_status: outcome.status,
+      p_summary: outcome.body,
+    });
+    if (error) logger.warn("Push cron: heartbeat not recorded", { error });
+  } catch (err) {
+    logger.warn("Push cron: heartbeat not recorded", { error: err });
+  }
+}
+
+/** La passe elle-même, une fois le secret vérifié. */
+async function runPushCron(now: Date): Promise<CronOutcome> {
   if (!(await configureVapid())) {
     logger.error("Push cron: VAPID env not configured");
-    return jsonResponse({ error: "VAPID not configured" }, 500);
+    return { status: 500, body: { error: "VAPID not configured" } };
   }
 
   let students: SendStats;
@@ -295,7 +310,7 @@ export async function handlePushCron(request: Request, now: Date = new Date()): 
     students = result.stats;
     byTag = result.byTag;
   } catch (err) {
-    return jsonResponse({ error: err instanceof Error ? err.message : "audiences" }, 500);
+    return { status: 500, body: { error: err instanceof Error ? err.message : "audiences" } };
   }
 
   let parentDigest: SendStats | null = null;
@@ -306,7 +321,10 @@ export async function handlePushCron(request: Request, now: Date = new Date()): 
       parentDigest = digest.stats;
       parentDigestKinds = digest.breakdown;
     } catch (err) {
-      return jsonResponse({ error: err instanceof Error ? err.message : "parent_digest" }, 500);
+      return {
+        status: 500,
+        body: { error: err instanceof Error ? err.message : "parent_digest" },
+      };
     }
   }
 
@@ -316,10 +334,42 @@ export async function handlePushCron(request: Request, now: Date = new Date()): 
   // l'ont demandé, combien l'ont reçu, combien sont retombés sur le générique.
   logger.info("Push cron complete", { students, byTag, parentDigest, parentDigestKinds });
   // La clé n'existe que le dimanche : la réponse des six autres jours ne bouge pas.
-  return jsonResponse({
-    ...students,
-    byTag,
-    parentDigest,
-    ...(parentDigestKinds ? { parentDigestKinds } : {}),
-  });
+  return {
+    status: 200,
+    body: {
+      ...students,
+      byTag,
+      parentDigest,
+      ...(parentDigestKinds ? { parentDigestKinds } : {}),
+    },
+  };
+}
+
+/**
+ * Scheduled push dispatcher. Vercel Cron hits GET /api/cron/notify daily, which
+ * src/server.ts routes here. Envoie AU PLUS UN push par élève (é31 R-4), plus le
+ * bilan famille le dimanche (heure de Tunis).
+ *
+ * Auth: the request must carry `Authorization: Bearer <CRON_SECRET>` (Vercel
+ * injects this automatically when the CRON_SECRET env var is set). Runs in the
+ * SSR worker, reads with the service-role client (bypasses RLS), and prunes dead
+ * endpoints (404/410) as it sends. Every authenticated pass — success or failure —
+ * leaves its heartbeat (`cron_heartbeats`, R1f). `now` is injectable for tests.
+ */
+export async function handlePushCron(request: Request, now: Date = new Date()): Promise<Response> {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+
+  let outcome: CronOutcome;
+  try {
+    outcome = await runPushCron(now);
+  } catch (err) {
+    // Une exception non prévue : `src/server.ts` répond 500 ; la garde doit le savoir.
+    await recordHeartbeat({ status: 500, body: { error: "exception" } });
+    throw err;
+  }
+  await recordHeartbeat(outcome);
+  return jsonResponse(outcome.body, outcome.status);
 }
