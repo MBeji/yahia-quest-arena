@@ -267,6 +267,14 @@ const dailyReportSchema = z.object({
         key: text,
         kind: z.enum(["grade", "theme"]).catch("grade"),
         label: text,
+        /**
+         * Le libellé dans les trois langues, pris du parcours (migration
+         * 20261211170000). Absent d'un serveur plus ancien : `label` (français) sert.
+         */
+        labels: z
+          .object({ fr: text, en: nullableText.optional(), ar: nullableText.optional() })
+          .nullable()
+          .catch(null),
         /** Sa classe — mise en tête par l'écran. */
         isCurrent: z.boolean().catch(false),
       }),
