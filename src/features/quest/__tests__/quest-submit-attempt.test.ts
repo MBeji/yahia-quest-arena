@@ -467,7 +467,7 @@ describe("gamification.quest — submitAttempt", () => {
         exerciseId: EXERCISE_ID,
         answers: [{ questionId: Q1_ID, choice: "4" }],
       }),
-    ).rejects.toThrow("Too many submissions");
+    ).rejects.toThrow("RATE_LIMITED");
   });
 
   it("degrades to an empty review (no throw) when get_attempt_review fails", async () => {
