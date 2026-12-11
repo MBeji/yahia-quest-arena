@@ -73,7 +73,7 @@ describe("bugReport — reportBug", () => {
     const { reportBug } = await import("@/features/bug-report");
     await expect(
       (reportBug as unknown as AnyFn)({ data: { message: "something is broken here" } }),
-    ).rejects.toThrow(/signalements/i);
+    ).rejects.toThrow(/^RATE_LIMITED$/);
     expect(mockInsert).not.toHaveBeenCalled();
   });
 

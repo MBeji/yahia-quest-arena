@@ -160,7 +160,7 @@ describe("submitAttempt — les lectures préparatoires partent ensemble", () =>
 
     await expect(
       submit({ ...SUBMISSION, answers: [{ questionId: Q1, choice: "abc" }] }),
-    ).rejects.toThrow("Too many submissions. Please slow down.");
+    ).rejects.toThrow("RATE_LIMITED");
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
@@ -194,7 +194,7 @@ describe("submitAttempt — les lectures préparatoires partent ensemble", () =>
     mockIsRateLimited.mockResolvedValue(true);
     mockFrom.mockImplementation(revealsReadFailing);
 
-    await expect(submit(SUBMISSION)).rejects.toThrow("Too many submissions. Please slow down.");
+    await expect(submit(SUBMISSION)).rejects.toThrow("RATE_LIMITED");
     expect(mockRpc).not.toHaveBeenCalled();
   });
 });

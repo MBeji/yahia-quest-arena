@@ -5,7 +5,7 @@ import { optionalSupabaseAuth } from "@/shared/integrations/supabase/optional-au
 import { isRateLimited } from "@/shared/lib/rate-limit";
 import { GOAL_TARGET_MAX } from "@/shared/constants/gamification";
 import { logger } from "@/shared/lib/logger";
-import { errorMessage, failWithClientError } from "@/shared/lib/safe-error";
+import { errorMessage, failWithClientError, failRateLimited } from "@/shared/lib/safe-error";
 import type { StudyReport } from "@/shared/lib/study-report";
 import { parseStudyReport } from "@/shared/lib/study-report.schema";
 // Alliance-code failures travel as STABLE codes and are translated client-side
@@ -423,7 +423,7 @@ export const setStudentWeeklyGoal = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `weekly_goal_${userId}`, 30, 60_000)) {
-      throw new Error("Too many goal updates. Please slow down.");
+      failRateLimited("parent-report.setStudentWeeklyGoal");
     }
 
     const { data: result, error } = await supabase.rpc("set_parent_weekly_goal", {
@@ -479,7 +479,7 @@ export const setStudentDailyGoal = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `daily_goal_${userId}`, 30, 60_000)) {
-      throw new Error("Too many goal updates. Please slow down.");
+      failRateLimited("parent-report.setStudentDailyGoal");
     }
 
     const { data: result, error } = await supabase.rpc("set_parent_daily_goal", {
@@ -521,7 +521,7 @@ export const linkStudentByCode = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `parent_link_${userId}`, 20, 60_000)) {
-      throw new Error("Too many link attempts. Please slow down.");
+      failRateLimited("parent-report.linkStudentByCode");
     }
 
     // Role check, alliance-code decode, student validation and the link write

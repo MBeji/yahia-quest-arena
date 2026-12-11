@@ -123,7 +123,7 @@ describe("setClassChapters", () => {
     const { setClassChapters } = await load();
     await expect(
       setClassChapters({ data: { subjectId: "math", chapterIds: [CHAPTER] } }),
-    ).rejects.toThrow("Trop de modifications");
+    ).rejects.toThrow("RATE_LIMITED");
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
@@ -180,7 +180,7 @@ describe("setStudyPreferences", () => {
     isRateLimited.mockResolvedValueOnce(true);
     const { setStudyPreferences } = await load();
     await expect(setStudyPreferences({ data: { dailyMinutes: 60 } })).rejects.toThrow(
-      "Trop de modifications",
+      "RATE_LIMITED",
     );
     mockRpc.mockResolvedValue({
       data: null,

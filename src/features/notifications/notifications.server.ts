@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middleware";
 import { isRateLimited } from "@/shared/lib/rate-limit";
-import { failWithClientError } from "@/shared/lib/safe-error";
+import { failWithClientError, failRateLimited } from "@/shared/lib/safe-error";
 
 /**
  * Persist (upsert) the current user's Web Push subscription, right after the
@@ -94,7 +94,7 @@ export const setParentDigestPref = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `digest_pref_${userId}`, 30, 60_000)) {
-      throw new Error("Too many preference updates. Please slow down.");
+      failRateLimited("notifications.setParentDigestPref");
     }
 
     const { error } = await supabase.rpc("set_parent_digest_pref", { p_enabled: data.enabled });

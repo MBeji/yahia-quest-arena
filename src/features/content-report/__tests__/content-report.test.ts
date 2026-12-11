@@ -108,7 +108,7 @@ describe("contentReport — reportContentError", () => {
     const { reportContentError } = await import("@/features/content-report");
     await expect(
       (reportContentError as unknown as AnyFn)({ data: { message: "something is off here" } }),
-    ).rejects.toThrow(/signalements/i);
+    ).rejects.toThrow(/^RATE_LIMITED$/);
     expect(mockInsert).not.toHaveBeenCalled();
   });
 
