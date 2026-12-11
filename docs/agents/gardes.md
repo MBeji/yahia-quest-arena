@@ -416,7 +416,7 @@ indice :
 | push (nightly + `push-cron-watch`) | `push: configured` dans `/api/health`           | la réponse du cron `/api/cron/notify` dans les enregistrements de requêtes Vercel (200 = envoi réel ; autre statut ou aucune passe = rouge). Lisibles 12 h, pas 1 h |
 | `uptime-watch`                     | `checks.database`                               | `checks.database` **et** `checks.auth`                                                                                                                              |
 | `client-errors-watch`              | trois seuils par fenêtre de 8 h ; vert sans clé | + refus à horloge juste (`clock_skew_s`, `token-attach` compris), refus chronique par appareil sur 7 jours, saturation du plafond d'écriture ; **rouge sans clé**   |
-| sauvegarde (privé)                 | un cron quotidien, perdu une nuit sur trois     | six créneaux, saut sous 20 h, rouge au-delà de 26 h (deux crons indépendants)                                                                                       |
+| sauvegarde (privé)                 | un cron quotidien, perdu une nuit sur trois     | six créneaux, saut sous 12 h (20 h jusqu'à R1e), relais ≥ 10 h depuis trois déclencheurs, rouge au-delà de 26 h                                                     |
 | `upgrade-guard` (réparation)       | le fichier de résultat de l'agent               | la PR ouverte depuis la branche du lot ; et `guard-watch` signale tout lot `no-automerge` ouvert depuis plus de 24 h                                                |
 
 Deux règles en sortent, qui valent pour toute garde neuve :
@@ -427,3 +427,26 @@ Deux règles en sortent, qui valent pour toute garde neuve :
 2. **Le planificateur de GitHub perd des créneaux sur ces dépôts** (une sonde `*/5` : 6 runs en
    3 jours). Une garde programmée tient par la redondance — plusieurs créneaux, un saut quand le
    travail est déjà fait, une seconde garde sur un autre cron — jamais par un créneau unique.
+
+## Agir avant de juger, et comparer des ensembles — R1e (2026-12-11)
+
+**Le planificateur livre par workflow, pas par cron.** Mesuré sur 30 jours dans les deux dépôts :
+un workflow reçoit 1 à 3 créneaux par jour, que son cron dise `*/5`, horaire ou `*/4`, avec un trou
+maximal de 26 à 32 h ; et le 2026-12-02, aucun cron du dépôt privé n'a été livré pendant 25,8 h.
+Multiplier les créneaux d'**un** workflow n'achète donc rien ; ce qui tient, c'est le même geste
+porté par **plusieurs** workflows, dont au moins un déclenché hors planificateur (une poussée, un
+`workflow_run`). La sauvegarde (privé) l'applique : `backup-relay.sh` dispatche `db-backup` dès que
+la dernière a ≥ 10 h, depuis `guard-watch`, `content-drift` et `auto-pr` ; la garde de 26 h reste
+le juge. Une cadence se prouve par **rejeu sur les créneaux réellement livrés**
+(`backup-cadence-replay.py` au privé), jamais par le cron écrit.
+
+**`migration-lag-watch` — la garde que la réconciliation rendait invisible.** La réconciliation de
+`db-migrate-prod` ne compare que `max(local) > max(appliquée)` : une migration anti-datée, ou
+fusionnée derrière une plus jeune, y passe pour « prod à jour » et, mergée par automerge (aucun
+`push`), n'est jamais appliquée ni signalée. La garde compare les **ensembles** de versions (lecture
+seule, transaction `READ ONLY`, secret existant) et ouvre `migration-non-appliquee` pour toute
+version de `main` absente de la prod depuis plus de 2 h ; date de merge illisible = ancienne. Elle
+tourne sur son cron et après chaque run de `db-migrate-prod`. Exercice : `max_age_hours` ≠ 2 ou
+`simuler_absence=latest` (la version la plus récente est retirée de la liste LUE) → issue
+`[EXERCICE]`, run vert, jamais refermée par la garde. Elle ne remplace pas la réconciliation : elle
+la juge.
