@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useT } from "@/lib/i18n";
+import { useI18n, useT } from "@/lib/i18n";
 
 const SECONDARY =
   "inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-background/50 px-5 py-2.5 text-sm font-semibold hover:bg-background/80";
@@ -17,6 +17,12 @@ export function QuestResultActions({
   onReplay: () => void;
 }) {
   const t = useT();
+  // Sous une matière en arabe, l'écran de résultat est posé de droite à gauche même quand
+  // l'interface est en français ou en anglais (C-8). La flèche suivait ce `dir` hérité
+  // (`rtl:-scale-x-100`) et pointait vers l'ARRIÈRE sous « Next quest » : relevé sur les
+  // captures des écrans connectés (S4c, 2026-12-11). Elle suit la langue de l'INTERFACE.
+  const { locale } = useI18n();
+  const uiRtl = locale === "ar";
   return (
     <div className="mt-8 flex flex-wrap justify-center gap-3">
       <Link to="/dashboard" className={SECONDARY}>
@@ -31,10 +37,15 @@ export function QuestResultActions({
         {t.quest.replayQuest}
       </button>
       {nextExerciseId && (
-        <Link to="/quest/$exerciseId" params={{ exerciseId: nextExerciseId }} className={PRIMARY}>
+        <Link
+          to="/quest/$exerciseId"
+          params={{ exerciseId: nextExerciseId }}
+          className={PRIMARY}
+          dir={uiRtl ? "rtl" : "ltr"}
+        >
           {t.quest.nextQuest}{" "}
-          <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
-            →
+          <span aria-hidden="true" data-testid="next-quest-arrow">
+            {uiRtl ? "←" : "→"}
           </span>
         </Link>
       )}

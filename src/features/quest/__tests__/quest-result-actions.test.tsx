@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from "@testing-library/react";
-import { describe, it, expect, vi } from "vitest";
+import { beforeAll, describe, it, expect, vi } from "vitest";
 import React from "react";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -7,14 +7,18 @@ vi.mock("@tanstack/react-router", () => ({
     children,
     to,
     className,
+    dir,
   }: {
     children: React.ReactNode;
     to: string;
     className?: string;
-  }) => React.createElement("a", { href: to, className }, children),
+    dir?: string;
+  }) => React.createElement("a", { href: to, className, dir }, children),
 }));
 
 import { QuestResultActions } from "../components/quest-result-actions";
+import { I18nProvider } from "@/lib/i18n";
+import { loadCatalogue } from "@/lib/i18n/catalogues";
 
 describe("QuestResultActions", () => {
   it("calls onReplay when the replay button is clicked", () => {
@@ -52,5 +56,31 @@ describe("QuestResultActions", () => {
       expect(action.className).toContain("min-h-11");
       expect(action.className).toContain("inline-flex");
     }
+  });
+
+  // S4c (2026-12-11) : sous une matière arabe l'écran est en `dir="rtl"` ; en interface
+  // anglaise, « ←Next quest » pointait vers l'arrière. La flèche suit la langue de l'interface.
+  beforeAll(async () => {
+    await Promise.all([loadCatalogue("en"), loadCatalogue("ar")]);
+  });
+
+  it.each([
+    ["en", "ltr", "→"],
+    ["fr", "ltr", "→"],
+    ["ar", "rtl", "←"],
+  ] as const)("en %s, « quête suivante » pointe vers l'avant (%s, %s)", (locale, dir, arrow) => {
+    // La langue persistée, comme pour un élève réel : le fournisseur s'y réconcilie au montage.
+    localStorage.setItem("xp-scholars-locale", locale);
+    const { container } = render(
+      <div dir="rtl">
+        <I18nProvider initialLocale={locale}>
+          <QuestResultActions subjectId="s1" nextExerciseId="ex2" onReplay={() => {}} />
+        </I18nProvider>
+      </div>,
+    );
+    const next = container.querySelector('a[href="/quest/$exerciseId"]');
+    expect(next?.getAttribute("dir")).toBe(dir);
+    expect(screen.getByTestId("next-quest-arrow").textContent).toBe(arrow);
+    expect(screen.getByTestId("next-quest-arrow").className).not.toContain("rtl:");
   });
 });
