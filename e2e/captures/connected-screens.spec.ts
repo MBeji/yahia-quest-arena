@@ -96,7 +96,9 @@ async function inspect(page: Page, screen: string, locale: string): Promise<stri
   if (found.overflow > 2) problems.push(`${screen}: défilement horizontal de ${found.overflow}px`);
   for (const k of found.keys) problems.push(`${screen}: clé i18n brute « ${k} »`);
   for (const t of found.templates) problems.push(`${screen}: gabarit non rempli « ${t} »`);
-  const paid = found.text.match(PAID_VOCABULARY);
+  // Les noms d'affichage des comptes de TEST semés (« Premium Student », seed-test-users.mjs)
+  // apparaissent au classement : donnée de banc, pas un texte de l'interface.
+  const paid = found.text.replace(/Premium Student/g, "").match(PAID_VOCABULARY);
   if (paid) problems.push(`${screen}: vocabulaire payant « ${paid[0]} »`);
   return problems;
 }
