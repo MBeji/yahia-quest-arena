@@ -54,6 +54,18 @@ describe("CelebrationStep (onboarding v2)", () => {
     fireEvent.click(screen.getByText("Voir mon tableau de bord"));
     expect(onGo).toHaveBeenCalledWith("/dashboard");
   });
+
+  // S4d (2026-12-11) — publié mais sans matière : « C'est parti, ton tableau de bord
+  // t'attend » promettait une salle vide.
+  it("a published class with no subject gets the « ta classe arrive » welcome, not « C'est parti »", () => {
+    const onGo = vi.fn();
+    const empty = { ...available, id: "arabe", name_fr: "Améliore ton arabe", subjects_count: 0 };
+    render(<CelebrationStep parcours={empty as never} landing="/dashboard" onGo={onGo} />);
+    expect(screen.getByText("Ta classe arrive bientôt")).toBeInTheDocument();
+    expect(screen.queryByText("C'est parti !")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText("Explorer les extras"));
+    expect(onGo).toHaveBeenCalledWith("/extras");
+  });
 });
 
 /**

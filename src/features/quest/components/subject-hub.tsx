@@ -424,9 +424,13 @@ export function SubjectHub({
                     : mission?.counted === true;
                   const best = mission?.bestClassic ?? null;
                   const lockedRow = !unlocked && !isQuiz;
+                  // Deux lignes, pas une ellipse : à 360 px, « 👑 تحدّي النخبة ⭐⭐⭐⭐: مسا… »
+                  // ne disait plus ce que la mission travaille — et c'est ce titre que le
+                  // visiteur lit pour juger le chapitre (S4d, 2026-12-11). Même règle que le
+                  // titre du chapitre au-dessus.
                   const title = (
                     <span
-                      className="min-w-0 flex-1 truncate"
+                      className="line-clamp-2 min-w-0 flex-1"
                       lang={contentLang}
                       dir={isRtlText(ex.title) ? "rtl" : "ltr"}
                     >

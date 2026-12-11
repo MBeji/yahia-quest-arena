@@ -21,6 +21,7 @@ import {
   buildLyceeYears,
   buildPrograms,
   flagshipLabel,
+  isParcoursOpen,
   type LyceeYearGroup,
   type ProgramParcours,
 } from "../program-families";
@@ -78,7 +79,9 @@ function ParcoursCard({
   subtext?: string;
 }) {
   const t = useT();
-  const soon = parcours.status === "coming_soon";
+  // « Bientôt » aussi pour un parcours publié mais encore vide (S4d) : la carte ne mène
+  // pas à une page qui n'a rien à servir.
+  const soon = !isParcoursOpen(parcours);
   // `min-w-0` : sans lui la carte, élément de grille, ne descend jamais sous la largeur de
   // son libellé — « 1st year of basic education » poussait la page de 22 px à 390 px.
   const cls = `flex min-w-0 items-center gap-3 rounded-2xl border p-4 text-start transition ${
@@ -307,7 +310,7 @@ export function LyceeYearSections({
     "3eme": t.lycee.year3,
     bac: t.lycee.yearBac,
   };
-  const available = sections.filter((p) => p.status === "available").length;
+  const available = sections.filter(isParcoursOpen).length;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
@@ -333,7 +336,7 @@ export function LyceeYearSections({
       ) : (
         <div className="grid gap-3">
           {sections.map((p) => {
-            const soon = p.status === "coming_soon";
+            const soon = !isParcoursOpen(p);
             const concours = p.kind === "concours";
             const label = concours
               ? flagshipLabel(parcoursName(p, locale))
@@ -369,12 +372,16 @@ export function LyceeYearSections({
                     </span>
                   </span>
                 </div>
-                <ParcoursInterestButton
-                  count={interest.counts[p.id] ?? 0}
-                  interested={interest.mine.has(p.id)}
-                  isPending={interest.togglingId === p.id}
-                  onToggle={() => interest.onToggle(p.id)}
-                />
+                {/* Le vote n'est reçu que pour un parcours `coming_soon` (RPC
+                    `toggle_parcours_interest`) : pas de bouton pour un parcours publié vide. */}
+                {p.status === "coming_soon" && (
+                  <ParcoursInterestButton
+                    count={interest.counts[p.id] ?? 0}
+                    interested={interest.mine.has(p.id)}
+                    isPending={interest.togglingId === p.id}
+                    onToggle={() => interest.onToggle(p.id)}
+                  />
+                )}
               </div>
             );
           })}

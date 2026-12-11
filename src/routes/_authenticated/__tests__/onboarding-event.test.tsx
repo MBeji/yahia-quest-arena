@@ -44,7 +44,12 @@ vi.mock("@/components/guide/guide-rule", () => ({ GuideRule: () => null }));
 vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 const getParcours = vi.fn();
-vi.mock("@/features/dashboard", () => ({
+vi.mock("@/features/dashboard", async () => ({
+  isParcoursOpen: (
+    await vi.importActual<typeof import("@/features/dashboard/program-families")>(
+      "@/features/dashboard/program-families",
+    )
+  ).isParcoursOpen,
   getParcours: (...a: unknown[]) => getParcours(...a),
   useParcoursInterest: () => ({
     counts: {},
@@ -124,5 +129,33 @@ describe("OnboardingPage — onboarding_completed (é38 lot 0)", () => {
 
     await waitFor(() => expect(setCurrentParcours).toHaveBeenCalled());
     expect(trackProductEvent).not.toHaveBeenCalled();
+  });
+});
+
+// S4d (2026-12-11) — « Améliore ton arabe » est publié (`available`) sans aucune matière en
+// production : l'assistant le proposait comme les autres thèmes, et l'élève atterrissait sur un
+// tableau de bord vide. Un thème libre ne se propose qu'ouvert.
+describe("OnboardingPage — un thème publié sans matière n'est pas proposé (S4d)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    getParcours.mockResolvedValue({
+      parcours: [
+        { ...libre, subjects_count: 7 },
+        {
+          ...libre,
+          id: "arabe",
+          name_fr: "Améliore ton arabe",
+          theme_id: "arabe",
+          subjects_count: 0,
+        },
+      ],
+    });
+  });
+
+  it("le thème vide n'apparaît pas ; le thème garni, si", async () => {
+    renderPage();
+    fireEvent.click(await screen.findByRole("button", { name: /J'explore librement/ }));
+    expect(await screen.findByRole("button", { name: /Anglais/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Améliore ton arabe/ })).not.toBeInTheDocument();
   });
 });

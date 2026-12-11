@@ -2,7 +2,8 @@
 
 > État : **audit partiel, premier lot de corrections livré ; erreurs de prod `quest` traitées
 > (S4b, 2026-12-06, § 3 bis) ; matrice des parcours automatisée et jouée chaque nuit (S4c,
-> 2026-12-11, § 8)**. Rapport tenu à jour par les sessions S4 puis S4b du chantier
+> 2026-12-11, § 8) ; écrans du visiteur relus × 3 langues, parcours sans matière et deux
+> élèves successifs joués (S4d, 2026-12-11, § 9)**. Rapport tenu à jour par les sessions S4 puis S4b du chantier
 > « Stabilisation & passage en mode run » (commande du 2026-12-02). Reprise : § 7.
 
 ## 1. Méthode
@@ -120,9 +121,10 @@ ref=<branche>` (résultats et captures dans l'artefact du rapport Playwright).
 
 ## 6. Routines de run proposées
 
-- Nightly : la matrice des parcours (`authed-matrix`, § 8) — fait (S4c). Reste à écrire : les
-  écrans visiteurs × 3 langues × 3 formats en `public-anon` (axe + débordement + console).
-- À la demande : les captures des écrans connectés (`authed-captures`, § 8).
+- Nightly : la matrice des parcours (`authed-matrix`, § 8) — fait (S4c) ; deux élèves
+  successifs (`deux-eleves-meme-appareil`, tier authentifié) — fait (S4d).
+- À la demande : les captures des écrans connectés (§ 8) et des écrans du visiteur (§ 9) ×
+  3 langues × 360 px/bureau (`authed-captures`, entrée `captures`).
 - CI de PR : les gardes unitaires ajoutées (`authenticated-shell`, `forge-refused`,
   `quest-result-localized`) tournent dans `verify` ; aucun tier e2e ne garde une PR.
 
@@ -140,13 +142,10 @@ Dans cet ordre. Chaque correction voyage avec sa garde (test co-localisé ou e2e
    `≥ ≤ < > → ←`, parenthèses et pourcentages codés en dur dans une phrase arabe (S5 a corrigé
    « ≥ 80٪ » du lecteur d'exercice) ; isoler les suites LTR (`src/shared/lib/bidi.ts`) ou passer
    par `rtl:` / icônes miroir. Vérifier en capture AR 360.
-3. **Barre de navigation publique en arabe à 360 px** : l'onglet « اختبار المستوى » est coupé
-   (constat de l'orchestratrice). Reproduire avec la sonde (`LOCALES=ar VPS=m SHOTS=1`), corriger
-   sans débordement, garde e2e `public` (360 px, `ar`).
-4. **Deux élèves successifs sur le même appareil** : aucun écran ne doit montrer à l'un une donnée
-   de l'autre. Les mémoires d'appareil (`na9ra.placement.v1`, `xp-scholars-suivi-code`,
-   brouillons de quête) sont corrigées par S1 : ne pas y toucher, mais jouer le cas et signaler
-   tout autre reste.
+3. ~~**Barre de navigation publique en arabe à 360 px**~~ : **fait (S4d, § 9)** — coupé dans les
+   trois langues, pas seulement en arabe.
+4. ~~**Deux élèves successifs sur le même appareil**~~ : **joué (S4d, § 9)**, aucune fuite ; garde
+   e2e `deux-eleves-meme-appareil.spec.ts`.
 5. **S4-08 → S5** : `noXpReason()` en français codé en dur — câbler le composant quand les clés
    existent si S5 ne prend pas tout le fichier.
 6. ~~**Spec e2e de matrice**~~ (faite, S4c, § 8), puis les parcours non joués du § 2 : quête notée
@@ -223,3 +222,79 @@ projet `authed-captures`, entrée `captures` du dispatch — détail dans `langu
    gagne du contenu qui n'existe pas en TEST, il reste en « page seulement » : le dire.
 3. Restes : ~~traductions de la boutique et des filtres du rapport parent~~ (S5d, #1447, #1453, #1454),
    libellés de quête dans la langue du contenu (question au propriétaire), écrans visiteurs × 3 langues en `public-anon`, parcours non joués du § 2.
+
+## 9. Écrans du visiteur, parcours sans matière, deux élèves — S4d (2026-12-11)
+
+**Méthode.** Serveur local branché sur le projet de **TEST** (clé publiable seule), aucune
+lecture ni compte en production. Deux passes : la sonde (`sonde-matrice.mjs`, 14 écrans ×
+`fr`/`ar`/`en` × 360 px et 1 280 px = 84 écrans : console, HTTP, axe, débordement), puis une
+spec de captures versionnée, relue planche par planche (FR | EN | AR à 360 px, puis bureau AR).
+
+**Captures — ce qui tourne.** [`e2e/captures/visitor-screens.spec.ts`](../../e2e/captures/visitor-screens.spec.ts),
+même contrat que les écrans connectés (projet `authed-captures`, `e2e-auth.yml` entrée
+`captures`, artefact `captures-ecrans-connectes` sous `visiteur/`, jamais dans le dépôt) :
+accueil, programme, niveau garni, niveau **publié sans matière**, matière, test de niveau,
+connexion, inscription, mot de passe oublié, conditions, confidentialité, extras, suivi parent,
+404 — identifiants lus en anonyme dans le catalogue de TEST. Les contrôles automatiques sont
+partagés avec S4c dans [`e2e/helpers/screen-inspect.ts`](../../e2e/helpers/screen-inspect.ts),
+qui gagne un contrôle optionnel, activé ici : **texte coupé** (un élément `overflow: hidden|clip` ou en ellipse dont le
+texte dépasse — c'est lui qui a trouvé S4d-02). Une tolérance nommée : le vocabulaire payant des
+pages légales (« ni abonnement, ni paiement, ni option payante » ; « nous recommandons une offre
+payante » chez le fournisseur d'IA de la famille) — texte juridique, arbitrage n° 2 du propriétaire.
+
+| Id     | Grav.  | Écran                                                | Langues    | Constat (preuve)                                                                                                                                                                                                                                                     | Correction (garde)                                                                                                                                                                                                                                                                                                                          | État                                 |
+| ------ | ------ | ---------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| S4d-01 | P2     | barre publique, sous `xl` (tous les écrans visiteur) | fr, en, ar | À 360 px, le lien coupé par le bord de la rangée qui défile était « Test de niveau » — « Test de n… », « Placement te… », « اختبار المستو » —, la porte d'entrée partageable. Pas un débordement de page : une coupe voulue, tombée sur le mauvais lien.             | `public-header.tsx` : le test de niveau passe avant « Extras » dans la rangée du téléphone ; la coupe tombe sur « Extras ». Garde `e2e/public/public-nav-phone.spec.ts` (3 langues, texte du lien hors du fondu, rouge sans le correctif).                                                                                                  | corrigé                              |
+| S4d-02 | P2     | matière (liste des missions), visiteur et connecté   | toutes     | À 360 px, chaque titre de mission finissait en ellipse : « 👑 تحدّي النخبة ⭐⭐⭐⭐: مسا… » — le visiteur ne savait plus ce que le chapitre travaille.                                                                                                               | `subject-hub.tsx` : `line-clamp-2` au lieu de `truncate` (la règle du titre de chapitre). Garde `subject-hub.test.tsx` (rouge sans le correctif) + contrôle « texte coupé » des captures.                                                                                                                                                   | corrigé                              |
+| S4d-03 | **P1** | inscription (assistant d'accueil, « J'explore »)     | toutes     | `arabe` (publié, **zéro matière**) était proposé comme les autres thèmes ; l'élève qui le prenait lisait « C'est parti ! Ton tableau de bord t'attend » et la règle d'or des chapitres. Rejoué sur TEST avec un compte d'audit.                                      | Règle unique `isParcoursOpen` (`program-families.ts`) : `available` ET au moins une matière. Un thème libre ne se propose qu'ouvert ; la célébration d'un parcours non ouvert est « Ta classe arrive » (Q-6). Gardes `onboarding-event.test.tsx`, `onboarding-celebration.test.tsx`, `program-families.test.ts` (rouges sans le correctif). | corrigé                              |
+| S4d-04 | **P1** | tableau de bord d'un élève déjà inscrit dans `arabe` | toutes     | « Voies à conquérir » sur une grille vide, sans un mot, et « Continuer » répondait « Termine d'abord une quête de matière » — une quête qui n'existe pas. Même écran, préexistant, pour l'élève qui a pris une classe `coming_soon` (« Choisir cette classe », Q-6). | Encart « Contenu bientôt disponible → extras » écrit et vu sur TEST, puis **retiré** : le chunk `dashboard-` est à 37 743 o pour un budget de 37 888 (CI : ≈ 90 o de marge) ; l'encart coûte 143 o chargé à la demande, 262 o en ligne. Le budget ne se relève pas pour passer.                                                             | **reste** — décision du propriétaire |
+| S4d-05 | P2     | niveau publié sans matière (`/niveau/arabe`)         | toutes     | « Choisis une matière pour lire le cours… » juste au-dessus de « Contenu bientôt disponible ». (L'inscription, elle, n'y était déjà pas offerte.)                                                                                                                    | `parcours-subjects.tsx` : la consigne ne s'affiche qu'avec des matières. Garde `parcours-subjects.test.tsx`.                                                                                                                                                                                                                                | corrigé                              |
+| S4d-06 | P2     | programme, extras, page d'une année de lycée         | toutes     | Une classe ou un extra publié sans matière restait un lien vers une page vide ; sur la page d'une année de lycée, une section publiée vide aurait offert un vote que le serveur refuse (`toggle_parcours_interest` : `coming_soon` seulement).                       | Même règle : carte « Bientôt disponible », non cliquable, sans vote si le parcours n'est pas `coming_soon` ; le compte « N sections disponibles » ne compte que les ouvertes. Garde `parcours-catalogue.test.tsx` (3 cas, rouges sans le correctif).                                                                                        | corrigé                              |
+
+**Vu, propre** (captures relues, aucun contrôle en défaut) : accueil, programme, niveau garni,
+matière, test de niveau, connexion, inscription, mot de passe oublié, extras, suivi parent, 404 —
+`<html dir>` juste, flèches miroir correctes en arabe (« ← مناظرة السنة 6 », retour « البرنامج → »),
+aucune clé brute, aucun gabarit non rempli, aucun débordement, aucune erreur de console hors les 404
+attendus, aucun contraste grave (axe). Pages légales en français dans les trois langues :
+arbitrage n° 2 du propriétaire, inchangé.
+
+**Le parcours `arabe`, surface par surface (après correctifs).** Accueil : n'en parle pas (la
+section langues ne cite que français et anglais). Programme : absent (thème libre). Extras : exclu
+à dessein (`ExtrasCatalogue`, inchangé). Page `/niveau/arabe` : « Contenu bientôt disponible »,
+sans consigne ni inscription. Inscription : non proposé. Changement de parcours : il passe par
+`/niveau` (« Choisir ce parcours » exige une matière) — impossible. Tableau de bord d'un élève
+déjà inscrit : grille vide (S4d-04, reste). Le statut en base n'est pas touché.
+
+**Deux élèves successifs sur le même appareil.** Joué sur TEST avec deux comptes d'audit aux
+marques distinctes : (1) en rechargeant chaque écran ; (2) **sans rechargement** — déconnexion
+depuis le paramétrage, connexion du second depuis l'accueil dans le même onglet, puis Parcours,
+Programme, Arène, Hall, l'écran relu toutes les 100 ms. **Aucune donnée du premier** : la
+déconnexion voulue vide le cache de requêtes (`resetQueries`) et oublie brouillons et tests de
+niveau (S1, `account-memory.ts`) ; il ne reste en mémoire que `na9ra.visit` (dates de visite, rien
+de personnel). Garde : [`e2e/authed/deux-eleves-meme-appareil.spec.ts`](../../e2e/authed/deux-eleves-meme-appareil.spec.ts)
+(deux élèves jetables ; entre les deux connexions le serveur renomme le premier, si bien que son
+ancien nom ne peut revenir que d'un cache).
+
+**Reste.**
+
+- **Question au propriétaire — le parcours `arabe`** : il est publié (`available`) sans aucune
+  matière, en production comme au corpus privé. L'affichage ne le propose plus nulle part et dit
+  « bientôt » à qui y est déjà inscrit. **Le repasser en « bientôt » (`coming_soon`) en base ?** Ce
+  serait la vérité au statut ; c'est ta décision (une migration de données).
+- **Question au propriétaire — S4d-04, le tableau de bord vide** : l'encart qui dit « contenu
+  bientôt disponible » à un élève déjà inscrit dans `arabe` (ou dans une classe `coming_soon`) ne
+  tient pas dans le budget du chunk `dashboard-` (marge ≈ 90 o en CI, coût 143 o). Relever ce budget
+  à 38 Ko, ou repasser `arabe` en « bientôt » et accepter l'écran actuel des classes `coming_soon` ?
+  Le correctif est prêt à reprendre (rapport ci-dessus) ; aucune nouvelle inscription ne peut plus
+  mener à cet écran.
+- **Texte coupé sur les écrans connectés** (le contrôle neuf, essayé sur les captures S4c, run 48811519392) : description de la carte Duels au tableau de bord à 360 px (« Défie un adversaire
+  de ton parco… », fr/en) ; titre du chapitre voisin dans le cours (« الخطوط المفتوحة والمغلقة »,
+  toutes langues) ; noms d'articles de la boutique (« Masque du Pharaon », « جرعة الخبرة الكبرى ×3 »).
+  Non corrigés ici (écrans connectés, boutique chez S5d, chunk `dashboard-` à son budget) ; le
+  contrôle n'est donc activé que pour les écrans du visiteur (`inspectScreen(…, { clipped: true })`)
+  — l'activer sur les écrans connectés quand ces trois-là seront tranchés.
+- `education-islamique` et les sections de lycée sont vides en **TEST** (pleines en prod) : en
+  TEST la règle les affiche « bientôt ».
+- Bulle IA flottante qui couvre un coin de l'encart à 360 px (déjà noté par S4c, par conception).
+- La spec de captures du visiteur tourne au dispatch `captures` ; la garde des deux élèves dans le
+  tier authentifié (nightly) ; la garde de la barre dans le tier public.
