@@ -8,3 +8,6 @@
 
 /** Refus du limiteur de débit : trop d'appels sur la fenêtre (étude 38, R-15). */
 export const RATE_LIMITED_CODE = "RATE_LIMITED";
+
+/** Le donjon refuse l'entrée (prérequis ou limite quotidienne) — `t.dungeon.locked`. */
+export const DUNGEON_LOCKED_CODE = "DUNGEON_LOCKED";
