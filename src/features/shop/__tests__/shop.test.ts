@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { RATE_LIMITED_CODE } from "@/shared/lib/client-error-codes";
 
 // ---- Mocks ----
 // Shop mutations now go through SECURITY DEFINER RPCs (purchase_shop_item /
@@ -79,6 +80,17 @@ describe("shop — purchaseShopItem", () => {
     expect(res.remainingCoins).toBe(70);
     expect(res.purchasedItemName).toBe("HP Potion");
     expect(mockRpc).toHaveBeenCalledWith("purchase_shop_item", { p_item_code: "potion_hp" });
+  });
+
+  it("refuses a purchase burst with the stable RATE_LIMITED code, translated client-side", async () => {
+    const { isRateLimited } = await import("@/shared/lib/rate-limit");
+    vi.mocked(isRateLimited).mockResolvedValueOnce(true);
+
+    const { purchaseShopItem } = await import("@/features/shop");
+    await expect(
+      (purchaseShopItem as unknown as (d: unknown) => Promise<unknown>)({ itemCode: "potion_hp" }),
+    ).rejects.toThrow(RATE_LIMITED_CODE);
+    expect(mockRpc).not.toHaveBeenCalled();
   });
 
   it("surfaces the RPC error on insufficient coins", async () => {
