@@ -206,7 +206,7 @@ describe("END-TO-END: premium-parcours gating of an élite challenge", () => {
       rpcByName({ start_exercise_session: { error: { message: "PARCOURS_LOCKED" } } }),
     );
     await expect((startExerciseSession as unknown as Fn)({ exerciseId: EX })).rejects.toThrow(
-      /Parcours premium/,
+      /^PARCOURS_LOCKED$/,
     );
 
     // Entitled + quiz passed → the RPC returns the created session.

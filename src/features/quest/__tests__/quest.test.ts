@@ -254,19 +254,19 @@ describe("gamification.quest — startExerciseSession", () => {
     });
   });
 
-  it("surfaces the premium paywall message on a PARCOURS_LOCKED gate", async () => {
+  it("surfaces the PARCOURS_LOCKED code, never a French sentence", async () => {
     mockRpc.mockReturnValue({ data: null, error: { message: "PARCOURS_LOCKED" } });
-    await expect(start()).rejects.toThrow(/Parcours premium/);
+    await expect(start()).rejects.toThrow(/^PARCOURS_LOCKED$/);
   });
 
-  it("surfaces the coming-soon message on a PARCOURS_COMING_SOON gate", async () => {
+  it("surfaces the coming-soon code on a PARCOURS_COMING_SOON gate", async () => {
     mockRpc.mockReturnValue({ data: null, error: { message: "PARCOURS_COMING_SOON" } });
-    await expect(start()).rejects.toThrow(/bientôt disponible/);
+    await expect(start()).rejects.toThrow(/^PARCOURS_COMING_SOON$/);
   });
 
-  it("surfaces the quiz-gate message on a QUIZ_LOCKED gate", async () => {
+  it("surfaces the QUIZ_LOCKED code", async () => {
     mockRpc.mockReturnValue({ data: null, error: { message: "QUIZ_LOCKED" } });
-    await expect(start()).rejects.toThrow(/quiz de compréhension/);
+    await expect(start()).rejects.toThrow(/^QUIZ_LOCKED$/);
   });
 
   it("fails closed with a generic message on any other RPC error (no session)", async () => {
@@ -288,7 +288,7 @@ describe("gamification.quest — startExerciseSession", () => {
   // `failWithClientError(…, null, …)` journalisait comme des pannes, sans leur jeton.
   it("a closed gate is logged as a refusal with its signal — never an `error` saying `null`", async () => {
     mockRpc.mockReturnValue({ data: null, error: { message: "QUIZ_LOCKED" } });
-    await expect(start()).rejects.toThrow(/quiz de compréhension/);
+    await expect(start()).rejects.toThrow(/^QUIZ_LOCKED$/);
     const { logger } = await import("@/shared/lib/logger");
     expect(logger.error).not.toHaveBeenCalled();
     expect(logger.info).toHaveBeenCalledWith("quest.startExerciseSession: refused", {
@@ -300,7 +300,7 @@ describe("gamification.quest — startExerciseSession", () => {
 
   it("a dormant parcours gate that fires again stays visible, as a warning", async () => {
     mockRpc.mockReturnValue({ data: null, error: { message: "PARCOURS_LOCKED" } });
-    await expect(start()).rejects.toThrow(/Parcours premium/);
+    await expect(start()).rejects.toThrow(/^PARCOURS_LOCKED$/);
     const { logger } = await import("@/shared/lib/logger");
     expect(logger.error).not.toHaveBeenCalled();
     expect(logger.warn).toHaveBeenCalledWith(

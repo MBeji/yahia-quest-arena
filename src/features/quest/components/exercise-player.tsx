@@ -157,7 +157,7 @@ export type ExercisePlayerStrategy = {
   reportDeparture?: (args: { sessionId: string; awaySeconds: number }) => Promise<number | null>;
   /** Premium paywall (connected only). */
   renderPremiumLock?: (ctx: {
-    message: string;
+    comingSoon: boolean;
     subjectId: string | null;
     contentLang: QuestContentLang;
   }) => ReactNode;
