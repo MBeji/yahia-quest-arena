@@ -376,23 +376,67 @@ porteuse d'information (examen, porte de quête) : il faut alors un code stable 
 
 **Ce qui reste** (et pourquoi) :
 
-- **Examen** (`exam.server.ts`, `EXAM_ERRORS`) : sept phrases françaises porteuses de sens
+- ~~**Examen**~~ — fait (S5e, #1465, §6.8). (`exam.server.ts`, `EXAM_ERRORS`) : sept phrases françaises porteuses de sens
   (« Cette copie est déjà rendue. »…) et trois refus de cadence. Il faut des codes et sept clés
   dans les trois langues ; `i18n-fr` (63,4 / 64) et `i18n-ar` (75,7 / 76) n'ont pas la place
   — à faire avec un catalogue `exam` à part ou au prochain relèvement de budget.
-- **Porte de quête** (`quest.server.ts`, `quest.$exerciseId.tsx`) : le client reconnaît les
+- ~~**Porte de quête**~~ — fait (S5e, #1463, §6.8). (`quest.server.ts`, `quest.$exerciseId.tsx`) : le client reconnaît les
   refus par leur texte français (« Parcours premium », « quiz de compréhension ») ; à passer en
   codes avec l'axe S1 (§6.4.6 pour « premium »).
-- **Refus de cadence de la base** : `failWithClientError` lève `RATE_LIMITED_FR` (phrase
+- ~~**Refus de cadence de la base**~~ — fait (S5e, #1461, #1464, §6.8) : `failWithClientError` lève `RATE_LIMITED_FR` (phrase
   française) au lieu du code `RATE_LIMITED` que `userFacingError` traduit — un changement d'une
   ligne, mais il touche tous les écrans : à faire avec l'axe S1 (`safe-error.ts`).
 - **Données encore monolingues** : `subjects.name_fr` seul (noms de matière dans le rapport
   parent, la vitrine des sceaux de la boutique, l'activité) — il faudrait `name_en/name_ar` sur
   `subjects`, avec le contenu (dépôt privé). `programme_.lycee.$annee.tsx` code en dur
-  « 2ème année secondaire » (français ancien, FR seul).
-- **Règle de lint** `local/no-hardcoded-jsx-text` (§6.4.8) : non écrite — budget de la session.
+  « 2ème année secondaire » (français ancien, FR seul) — ~~fait~~ (S5e, #1467). Noms de matière :
+  qualifiés en §6.8, question au propriétaire.
+- ~~**Règle de lint** `local/no-hardcoded-jsx-text` (§6.4.8)~~ — née verte (S5e, #1469, §6.8).
 - Les captures connectées (`e2e-auth.yml`, entrée `captures`) n'ont pas été relancées : la
   preuve des trois langues est portée par les tests ci-dessus. À relancer au prochain passage.
+
+### 6.8 Messages par code et libellés — livré (session S5e, 2026-12-11)
+
+Six PR, aucune migration, toutes fusionnées. Le principe tient en une ligne : **le serveur rend un code stable,
+l'écran le traduit** ; aucun client ne reconnaît plus un refus à son texte français.
+
+| PR    | Quoi                                                                                                                                                                                                                                                                                                                                                             | Preuve (trois langues)                                                                                                                                                              |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #1461 | Refus de cadence de la base : `failWithClientError` lève le code `RATE_LIMITED` (plus `RATE_LIMITED_FR`), comme le test de niveau et la correction de quête. Les écrans qui affichaient `e.message` brut (démarrage de mission, signalements, accès bêta, rattrapage de série, lien parent, vues d'administration) passent par `userFacingError` avec leur repli | `bug-report-launcher.test.tsx` : « Trop d'essais — patiente une minute. » / « Too many tries — wait a minute. » / « محاولات كثيرة — انتظر دقيقة. » ; un autre refus garde sa phrase |
+| #1464 | Les treize refus de cadence écrits à la main (signalements, série, contestation, bilan, objectifs et lien parent, digest, indices, soumission) passent par `failRateLimited`                                                                                                                                                                                     | tests serveur alignés ; chaque consommateur affiche un libellé fixe ou passe par `userFacingError`                                                                                  |
+| #1463 | Porte de quête : `startExerciseSession` rend `PARCOURS_LOCKED`, `PARCOURS_COMING_SOON`, `QUIZ_LOCKED`, `RECALL_LOCKED`, `RECALL_NOT_ELIGIBLE` (`start-gate-codes.ts`, sans import) ; la route choisit l'écran. Le mur de parcours dormant prend ses textes de `quest-labels`, sans « premium ». `auth-refusals.ts` non touché                                    | `start-gate-codes.test.tsx` : « Ce parcours n'est pas encore ouvert pour toi. » / « This track isn't open to you yet. » / « هذا المسار غير مفتوح لك بعد. »                          |
+| #1465 | Examen : `MOCK_EXAM_*` rendus en code, cadence par `failRateLimited` ; sept phrases dans un catalogue `@/lib/i18n/exam` **chargé avec la route** `/examen/$examId` (modèle `keep/`) — aucune clé ajoutée à `i18n-fr`/`i18n-ar`, aucun budget relevé ; catalogue dans les gardes de typographie et de lexique. Un rendu refusé se dit désormais (il restait muet) | `exam-error-label.test.ts` : « Cette copie est déjà rendue. » / « This paper has already been handed in. » / « سُلِّمت هذه الورقة من قبل. »                                         |
+| #1467 | Titre de `/programme/lycee/$annee` dans la langue de la requête (`t.lycee.*` + cycle, sans répéter « ثانوي ») ; description française (robot sans cookie) à la typographie du glossaire. Le chunk `index` (où vivent les `head()`) frôle son plafond : +32 octets au final, 242,95 Ko pour 243 — tout ajout à un `head()` doit se payer ailleurs                 | `catalogue-ssr.test.tsx` : « 2e année — Lycée », « 2nd year — High school », « السنة الثانية ثانوي »                                                                                |
+| #1469 | Règle `local/no-hardcoded-jsx-text`, **née verte** : texte JSX et `aria-label`/`title`/`placeholder`/`alt` littéraux ; marque, « XP », URL d'exemple admises ; exemptions nommées dans `eslint.config.js` (pages légales — arbitrage n° 2, administration, `return-block.tsx`), à ne faire que décroître                                                         | `no-hardcoded-jsx-text.test.mjs` (RuleTester, 16 cas, FR et AR en dur refusés) ; `eslint src` vert                                                                                  |
+
+**Doutes de traduction notés (non inventés)** : « mode classé » rendu « مع الترتيب » (« لقد
+اجتزت هذا الامتحان مع الترتيب ») faute d'entrée au glossaire ; « copie » d'examen rendue
+« ورقة » / « paper », comme `exam.resume` (« ورقتي », « my paper »). À confirmer par un
+lecteur natif au prochain passage.
+
+**Ce qui reste** (et pourquoi) :
+
+- **Noms de matières — question au propriétaire.** Qualification : `subjects` n'a qu'une
+  colonne de nom, `name_fr`, dont la valeur est écrite dans la LANGUE D'ENSEIGNEMENT de la
+  matière (`src/shared/content/schema.ts` : « the value is native, not French » —
+  « الرياضيات », « English », « Français »). Aucune RPC ne choisit donc la mauvaise langue
+  parmi plusieurs : il n'y en a qu'une. Le rapport parent, les sceaux, l'activité, le
+  classement, le hub montrent « الرياضيات » sous une interface française ou anglaise, et
+  « Français » sous une interface arabe. **Question** : sous une interface d'une autre
+  langue, le nom d'une matière s'affiche-t-il dans sa langue d'enseignement (état actuel,
+  cohérent avec les libellés de quête dans la langue du contenu, §6.6) ou dans la langue de
+  l'interface ? La seconde réponse demande `name_en`/`name_ar` (ou `name_ui_*`) sur
+  `subjects`, remplis par le contenu (dépôt privé), puis une migration additive et la
+  lecture côté écrans — non tranché ici.
+- `RECALL_NOT_ELIGIBLE_MESSAGE` reste le repli français de `getExercise` en mode Rappel
+  (`quest.recall.ts`) quand `get_recall_questions` échoue ; à passer en code avec l'écran
+  de chargement de la mission.
+- `auth.tsx` : repli « élève » en dur dans `toastLinked` (chaîne JS, hors règle de lint).
+- La frontière d'erreur racine et la ligne de diagnostic du tableau de bord montrent
+  l'identité brute de l'erreur, à dessein (canal de diagnostic) : un code `RATE_LIMITED`
+  peut y paraître tel quel.
+- Les descriptions `head()` françaises des pages publiques (§6.4.5) restent, par la règle
+  du robot sans cookie.
 
 ### 6.5 Signalements à d'autres axes
 
