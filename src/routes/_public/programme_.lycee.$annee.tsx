@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
-import { headCatalogue, pageTitle } from "@/lib/i18n/head";
+import { headCatalogue } from "@/lib/i18n/head";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CloudOff } from "lucide-react";
@@ -43,8 +43,8 @@ export const Route = createFileRoute("/_public/programme_/lycee/$annee")({
   // Un titre et une description PAR ANNÉE : les trois pages portaient le même
   // « Lycée · Na9ra Nal3ab », sans description propre.
   head: ({ params }) => {
-    if (!Object.hasOwn(YEAR_KEY, params.annee))
-      return { meta: [{ title: pageTitle((t) => t.public.cycles.lycee) }] };
+    // Année inconnue : la page est une 404, dont la racine écrit le titre (« Page introuvable »).
+    if (!Object.hasOwn(YEAR_KEY, params.annee)) return {};
     // Le titre suit la langue de la requête (stabilisation S5e) : « 2ème année secondaire »
     // en dur sortait en français ancien dans les trois langues. L'année arabe nomme déjà le
     // cycle (« السنة الثانية ثانوي ») : on ne le répète pas. La description reste française

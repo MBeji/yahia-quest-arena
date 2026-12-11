@@ -298,10 +298,12 @@ describe("/programme/lycee/$annee — un titre par année", () => {
     }
   });
 
-  it("année inconnue (page 404) : titre générique, rien d'inventé", () => {
-    expect(lyceeHead("xyz")).toEqual({ meta: [{ title: "Lycée · Na9ra Nal3ab" }] });
+  // La 404 porte le titre de la racine (« Page introuvable », `__root.tsx`) : la route
+  // n'invente rien pour une année qui n'existe pas.
+  it("année inconnue (page 404) : rien d'inventé", () => {
+    expect(lyceeHead("xyz")).toEqual({});
     // Une clé du prototype n'est pas une année.
-    expect(lyceeHead("constructor")).toEqual({ meta: [{ title: "Lycée · Na9ra Nal3ab" }] });
+    expect(lyceeHead("constructor")).toEqual({});
   });
 });
 
