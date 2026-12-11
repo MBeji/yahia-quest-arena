@@ -45,7 +45,6 @@ import { recoverStreak } from "@/features/progression/progression.server";
 import { useExitOnRefusedSession } from "@/features/auth";
 import { EnablePushCard } from "@/features/notifications";
 import { SubjectPathCard } from "@/features/dashboard/components/subject-path-card";
-import { EmptyParcoursNotice } from "@/features/dashboard/components/empty-parcours-notice";
 import { MotivationalQuote } from "@/features/dashboard/components/motivational-quote";
 import { DashboardGoalsSkeleton } from "@/features/dashboard/components/dashboard-goals-skeleton";
 import { DashboardFocus } from "@/features/dashboard/components/dashboard-focus";
@@ -62,6 +61,9 @@ import { GoldProgress } from "@/components/game/gold-progress";
 import { trackProductEvent } from "@/shared/lib/product-events";
 import { WaitingForNetwork, isWaitingForNetwork } from "@/components/ui/query-wait-state";
 
+// S4d — l'encart d'un parcours sans matière ne concerne que l'élève inscrit dans un parcours vide :
+// à la demande, pour ne pas peser sur le chunk de tous les autres (budget `dashboard-`).
+const EmptyParcoursNotice = lazy(() => import("@/features/dashboard/components/parcours-vide"));
 const GoldAmbientCanvas = lazy(() => import("@/components/visual/gold-ambient-canvas"));
 // « Carte de compétences » (étude 07 lot 4) : lazy comme les sections lourdes du dashboard —
 // son code (groupement + interaction « S'entraîner ») et le glue de la server fn sortent ainsi
@@ -387,27 +389,26 @@ function Dashboard() {
               </Link>
             }
           />
-          {subjects.length === 0 ? (
-            // Un parcours sans matière (S4d) : pas de « Voies à conquérir » sur une grille vide.
-            <EmptyParcoursNotice />
-          ) : (
-            <>
-              <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-                {t.dashboard.pathsTitle}
-              </h3>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {subjects.map((s, i) => (
-                  <motion.div key={s.id} {...entrance(prefersReduced, "rise", i * 0.05)}>
-                    <SubjectPathCard
-                      subject={s}
-                      stat={stats[s.id]}
-                      stars={progress[s.id]}
-                      premiumLocked={lockedSet.has(s.id)}
-                    />
-                  </motion.div>
-                ))}
-              </div>
-            </>
+          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            {t.dashboard.pathsTitle}
+          </h3>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {subjects.map((s, i) => (
+              <motion.div key={s.id} {...entrance(prefersReduced, "rise", i * 0.05)}>
+                <SubjectPathCard
+                  subject={s}
+                  stat={stats[s.id]}
+                  stars={progress[s.id]}
+                  premiumLocked={lockedSet.has(s.id)}
+                />
+              </motion.div>
+            ))}
+          </div>
+          {/* Un parcours sans matière (S4d) : la grille est vide, l'encart dit pourquoi. */}
+          {!subjects.length && (
+            <Suspense>
+              <EmptyParcoursNotice />
+            </Suspense>
           )}
         </section>
 

@@ -11,7 +11,7 @@ import { useT } from "@/lib/i18n";
  * (la classe se prépare) et ouvre les deux sorties réelles : les extras, ou une autre classe
  * depuis le programme. Libellés existants, trois langues : aucune clé nouvelle.
  */
-export function EmptyParcoursNotice() {
+export default function EmptyParcoursNotice() {
   const t = useT();
   const link =
     "inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold transition";

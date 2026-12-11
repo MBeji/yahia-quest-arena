@@ -14,7 +14,7 @@ vi.mock("@tanstack/react-router", () => ({
   }) => React.createElement("a", { href: to, className }, children),
 }));
 
-import { EmptyParcoursNotice } from "../components/empty-parcours-notice";
+import EmptyParcoursNotice from "../components/parcours-vide";
 
 // S4d (2026-12-11) — un élève inscrit dans un parcours publié sans matière (`arabe`) voyait
 // « Voies à conquérir » sur une grille vide. L'encart dit que la classe se prépare et ouvre
