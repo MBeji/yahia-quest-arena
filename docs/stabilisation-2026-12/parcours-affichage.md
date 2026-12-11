@@ -1,7 +1,8 @@
 # Stabilisation 2026-12 — Axe S4 : parcours de bout en bout, affichage & accessibilité
 
 > État : **audit partiel, premier lot de corrections livré ; erreurs de prod `quest` traitées
-> (S4b, 2026-12-06, § 3 bis)**. Rapport tenu à jour par les sessions S4 puis S4b du chantier
+> (S4b, 2026-12-06, § 3 bis) ; matrice des parcours automatisée et jouée chaque nuit (S4c,
+> 2026-12-11, § 8)**. Rapport tenu à jour par les sessions S4 puis S4b du chantier
 > « Stabilisation & passage en mode run » (commande du 2026-12-02). Reprise : § 7.
 
 ## 1. Méthode
@@ -69,13 +70,13 @@ Hors périmètre / à d'autres axes : mémoires d'appareil après changement de 
 
 ## 4. Critères de sortie
 
-| Critère                                                                     | État                                                                            |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| 100 % des parcours de la matrice, 3 langues × 3 formats                     | **non tenu** — matrice partielle (§ 2)                                          |
-| Zéro erreur console / 4xx-5xx inattendue / lien mort sur les écrans visités | tenu sur les écrans visités après correctifs, sauf S4-06 (dev seulement)        |
-| axe-core zéro _serious/critical_                                            | tenu sur les écrans visités après correctifs                                    |
-| Zéro débordement à 360 px, LTR et RTL                                       | tenu sur les écrans visités (0 débordement relevé)                              |
-| Matrice automatisée et verte                                                | **non tenu** — harnais de sonde en dehors de la suite ; spec e2e à écrire (§ 7) |
+| Critère                                                                     | État                                                                          |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| 100 % des parcours de la matrice, 3 langues × 3 formats                     | **partiel** — 32/32 parcours disponibles joués, dont 15 de bout en bout (§ 8) |
+| Zéro erreur console / 4xx-5xx inattendue / lien mort sur les écrans visités | tenu sur les écrans visités après correctifs, sauf S4-06 (dev seulement)      |
+| axe-core zéro _serious/critical_                                            | tenu sur les écrans visités après correctifs                                  |
+| Zéro débordement à 360 px, LTR et RTL                                       | tenu sur les écrans visités (0 débordement relevé)                            |
+| Matrice automatisée et verte                                                | **tenu** — `e2e/matrix/`, nightly + dispatch (§ 8)                            |
 
 ## 5. Harnais
 
@@ -119,8 +120,9 @@ ref=<branche>` (résultats et captures dans l'artefact du rapport Playwright).
 
 ## 6. Routines de run proposées
 
-- Nightly : la spec de matrice (à écrire) en `public-anon` (écrans visiteurs × 3 langues ×
-  3 formats, axe + débordement + console) et en `authed` (écrans élève).
+- Nightly : la matrice des parcours (`authed-matrix`, § 8) — fait (S4c). Reste à écrire : les
+  écrans visiteurs × 3 langues × 3 formats en `public-anon` (axe + débordement + console).
+- À la demande : les captures des écrans connectés (`authed-captures`, § 8).
 - CI de PR : les gardes unitaires ajoutées (`authenticated-shell`, `forge-refused`,
   `quest-result-localized`) tournent dans `verify` ; aucun tier e2e ne garde une PR.
 
@@ -147,7 +149,77 @@ Dans cet ordre. Chaque correction voyage avec sa garde (test co-localisé ou e2e
    tout autre reste.
 5. **S4-08 → S5** : `noXpReason()` en français codé en dur — câbler le composant quand les clés
    existent si S5 ne prend pas tout le fichier.
-6. **Spec e2e de matrice** (§ 5, point 5), puis les parcours non joués du § 2 : quête notée
+6. ~~**Spec e2e de matrice**~~ (faite, S4c, § 8), puis les parcours non joués du § 2 : quête notée
    complète (étoiles, sceaux), types numeric/ordering/matching/multi en AR mobile, garde
    d'exercice, parent (lien, `/suivi`, suivi quotidien, objectifs), test de niveau complet →
    bilan → partage, signalements, notifications, admin en fumée, thème sombre.
+
+## 8. Matrice des parcours connectés — S4c (2026-12-11)
+
+**Ce qui tourne.** [`e2e/matrix/parcours-matrix.spec.ts`](../../e2e/matrix/parcours-matrix.spec.ts),
+projet Playwright `authed-matrix`. Au chargement, la spec lit le catalogue du projet **TEST**
+(`loadParcoursMatrix`, `e2e/helpers/parcours-matrix.ts`) : chaque parcours `status = 'available'`
+devient un test — aucune liste écrite à la main. Pour chacun, un élève **neuf** (compte jetable
+`matrix.<parcours>@e2e.xpscholars.test`, recréé sans parcours à chaque run, service-role, TEST
+seulement) :
+
+1. se connecte et atterrit sur l'accueil (`/onboarding`, élève sans parcours) ;
+2. s'inscrit depuis `/niveau/<parcours>` (« Choisir ce parcours », `data-testid="niveau-choose"`) —
+   la base doit porter `current_parcours_id` ;
+3. ouvre, **depuis son tableau de bord**, la première matière jouable, puis le cours du chapitre ;
+4. lance la mission la plus courte du chapitre ; si la porte scolaire répond « quiz d'abord », il
+   réussit le quiz de compréhension puis revient à la mission ;
+5. la joue juste (≥ 4,5 s par question, plancher anti-farm) et voit son **résultat** (100 %), la
+   **grille des gains** (`data-testid="quest-rewards"`) et son XP monter en base.
+
+Tout le long, `watchPageHealth` (`e2e/helpers/page-health.ts`) refuse toute erreur de page, de
+console, réponse HTTP ≥ 400 ou requête en échec. Deux tolérances nommées : S4-06 (hydratation du
+cours, dev seulement) et les messages du pilote GL de Chromium headless. Bornée : un chapitre et une
+mission par parcours ; ≈ 11 min à deux workers.
+
+**Où, et pourquoi pas sur les PR.** Même job que la suite authentifiée (`e2e-auth.yml`, entrée
+`parcours_matrix`, vraie au **nightly**, fausse par défaut au dispatch et pour `upgrade-guard`) :
+même file unique sur la base de TEST, même reset de départ, et un rapport à part
+(`playwright-report-matrix`, en échec). Pas sur les PR : aucun tier e2e n'y tourne, et la matrice
+ne dépend pas du diff — elle coûterait onze minutes de navigateur par PR pour un signal que la nuit
+donne aussi bien. Elle tourne même si la suite au-dessus rougit (`!cancelled()`).
+
+**Ce qu'elle couvre réellement — 32 parcours disponibles en TEST, autant qu'en prod :**
+
+- **15 joués de bout en bout** : `anglais`, `concours-6eme`, `concours-9eme`, `concours-bac-math`,
+  `culture-generale`, `ecole-1ere-base`, `ecole-1ere-sec`, `ecole-2eme-base`, `ecole-3eme-base`,
+  `ecole-4eme-base`, `ecole-5eme-base`, `ecole-7eme-base`, `ecole-8eme-base`, `francais`,
+  `muscle-cerveau`.
+- **17 sans aucun contenu en TEST**, couverts au niveau de leur page seulement (la page se lit,
+  l'encart « bientôt » s'affiche, aucune inscription n'est offerte puisqu'il n'y a pas de matière) :
+  `arabe`, `education-islamique`, `concours-bac-eco-gestion`, `concours-bac-info`,
+  `concours-bac-lettres`, `concours-bac-sciences-exp`, `concours-bac-techniques`,
+  `ecole-2eme-sec-eco-services`, `ecole-2eme-sec-info`, `ecole-2eme-sec-lettres`,
+  `ecole-2eme-sec-sciences`, `ecole-3eme-sec-eco-gestion`, `ecole-3eme-sec-info`,
+  `ecole-3eme-sec-lettres`, `ecole-3eme-sec-math`, `ecole-3eme-sec-sciences-exp`,
+  `ecole-3eme-sec-techniques`. Aucun corpus n'a été chargé en TEST pour les combler (consigne).
+  Leur contenu en **prod** n'a pas été vérifié : la lecture SQL de la prod a été refusée par le
+  garde-fou de la session ; si ces parcours ont du contenu en prod, leur parcours élève n'est
+  prouvé nulle part.
+
+**Preuve.** Premier run (48736591189) : 32 verts, 1 rouge — `muscle-cerveau`, dont la mission
+choisie n'offrait que des options-figures SVG (le robot répond par le texte) : limite du banc, pas
+défaut produit ; le plan écarte désormais ces missions (`playableKey`). Run de preuve :
+**run 48742878985 (dispatch sur `claude/stab-parcours-connecte`), étape « Run parcours matrix (S4c) » verte — 33 tests : le test de couverture, 15 parcours de bout en bout, 17 pages de niveau**.
+
+**Défauts trouvés.** Aucun défaut de parcours (inscription, matière, cours, mission, résultat) sur
+les 15 parcours garnis : aucune erreur de console ni réponse ≥ 400 inattendue. Les défauts relevés
+l'ont été sur les **écrans connectés rendus** — langue, voir `langue-interface.md` § 6.6 (quatre
+corrigés). Observation d'affichage, pas un défaut : la bulle IA verrouillée (`ai-launcher.tsx`, flottante par conception) recouvre un coin de contenu à 360 px.
+
+**Captures** (même livraison) : [`e2e/captures/connected-screens.spec.ts`](../../e2e/captures/connected-screens.spec.ts),
+projet `authed-captures`, entrée `captures` du dispatch — détail dans `langue-interface.md` § 6.6.
+
+### Reprise S4c
+
+1. Lire chaque nuit le verdict de l'étape « Run parcours matrix (S4c) » du nightly, pas seulement
+   celui du job (`gh run view <id> --json jobs`). Un rouge : télécharger `playwright-report-matrix`.
+2. Quand le catalogue de TEST gagne un parcours, la matrice le prend seule. Si un parcours en prod
+   gagne du contenu qui n'existe pas en TEST, il reste en « page seulement » : le dire.
+3. Restes : traductions de la boutique et des filtres du rapport parent (données monolingues),
+   libellés de quête dans la langue du contenu (question au propriétaire), écrans visiteurs × 3 langues en `public-anon`, parcours non joués du § 2.
