@@ -46,6 +46,9 @@ const PAID_VOCABULARY =
   /premium|abonnement|abonné|payant|subscription|subscribe|\bpaid\b|اشتراك|مدفوع|بريميوم/i;
 
 const OUT_DIR = "e2e-captures";
+// Un écran qui interroge en continu (classement, tableau de bord) n'atteint jamais `networkidle` :
+// 5 s au plus, sans quoi seize écrans à 30 s chacun débordaient le budget du test (2 « flaky »
+// au run 48742878985).
 
 async function setLocale(context: BrowserContext, locale: string, baseURL: string): Promise<void> {
   await context.addCookies([{ name: "xp-scholars-locale", value: locale, url: baseURL }]);
@@ -136,7 +139,7 @@ for (const locale of LOCALES) {
       const shoot = async (screen: string, path: string | null): Promise<void> => {
         if (path) {
           await page.goto(path);
-          await page.waitForLoadState("networkidle").catch(() => undefined);
+          await page.waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => undefined);
         }
         await page.waitForTimeout(1200);
         n += 1;
@@ -185,7 +188,7 @@ for (const locale of LOCALES) {
       const parentPage = await parentContext.newPage();
       const parentHealth = watchPageHealth(parentPage);
       await parentPage.goto("/parent-report");
-      await parentPage.waitForLoadState("networkidle").catch(() => undefined);
+      await parentPage.waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => undefined);
       await parentPage.waitForTimeout(1200);
       await parentPage.screenshot({ path: `${dir}/99-rapport-parent.png`, fullPage: true });
       problems.push(...(await inspect(parentPage, "rapport-parent", locale)));
