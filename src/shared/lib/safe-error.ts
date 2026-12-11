@@ -25,10 +25,6 @@ export function errorMessage(error: unknown): string {
   }
 }
 
-/** Log the underlying error, then throw a safe client-facing Error. */
-/** Le message d'un refus de cadence — le même partout, pour que l'élève le reconnaisse. */
-export const RATE_LIMITED_FR = "Trop de requêtes. Réessaie dans un instant.";
-
 /**
  * L'erreur vient-elle de la borne durable des RPC (`enforce_rpc_rate_limit`,
  * audit S-1) ? Elle lève `SQLSTATE PT429`, message `RATE_LIMITED`, que PostgREST
@@ -51,14 +47,16 @@ export function failRateLimited(context: string): never {
   throw new Error(RATE_LIMITED_CODE);
 }
 
+/**
+ * Journalise l'erreur, puis lève une erreur sûre pour le client. Un refus de cadence
+ * part en code `RATE_LIMITED`, jamais en phrase : chaque écran le traduit
+ * (`userFacingError`) dans la langue de l'élève (stabilisation S5e).
+ */
 export function failWithClientError(context: string, error: unknown, clientMessage: string): never {
   // Un refus de cadence n'est ni une panne ni une erreur générique : l'appelant
   // doit lire « trop de requêtes », et le journal ne doit pas le compter comme
   // une erreur serveur.
-  if (isRateLimitedError(error)) {
-    logger.warn(`${context}: rate limited`);
-    throw new Error(RATE_LIMITED_FR);
-  }
+  if (isRateLimitedError(error)) failRateLimited(context);
   logger.error(context, { error: errorMessage(error) });
   throw new Error(clientMessage);
 }

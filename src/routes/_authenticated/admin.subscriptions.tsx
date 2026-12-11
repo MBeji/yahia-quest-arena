@@ -19,6 +19,7 @@ import {
 } from "@/shared/constants/subscription";
 import { useT } from "@/lib/i18n";
 import { LoadingState } from "@/components/ui/loading-state";
+import { userFacingError } from "@/shared/lib/error-message";
 
 export const Route = createFileRoute("/_authenticated/admin/subscriptions")({
   head: () => ({ meta: [{ title: "Abonnements · Na9ra Nal3ab" }] }),
@@ -58,7 +59,8 @@ function AdminSubscriptionsPage() {
       toast.success(t.subscription.granted);
       qc.invalidateQueries({ queryKey: ["admin-parcours-entitlements"] });
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : t.subscription.updateError),
+    onError: (e) =>
+      toast.error(userFacingError(e, { ...t.errors, errorFallback: t.subscription.updateError })),
   });
 
   const revokeMutation = useMutation({
@@ -67,7 +69,8 @@ function AdminSubscriptionsPage() {
       toast.success(t.subscription.revoked);
       qc.invalidateQueries({ queryKey: ["admin-parcours-entitlements"] });
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : t.subscription.updateError),
+    onError: (e) =>
+      toast.error(userFacingError(e, { ...t.errors, errorFallback: t.subscription.updateError })),
   });
 
   if (role !== null && !isAdmin) {

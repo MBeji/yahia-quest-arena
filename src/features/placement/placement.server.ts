@@ -7,7 +7,8 @@ import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middlew
 import { MAX_CHOICE_LENGTH } from "@/shared/lib/answer-formats";
 import { logger } from "@/shared/lib/logger";
 import { isRateLimited, isRateLimitedLocal } from "@/shared/lib/rate-limit";
-import { failWithClientError, RATE_LIMITED_FR } from "@/shared/lib/safe-error";
+import { failWithClientError } from "@/shared/lib/safe-error";
+import { RATE_LIMITED_CODE } from "@/shared/lib/client-error-codes";
 import { PLACEMENT_BANDS } from "@/shared/constants/placement";
 
 /**
@@ -61,7 +62,7 @@ function failWithPlacementError(
   failWithClientError(context, error, fallback);
 }
 
-const TOO_MANY = RATE_LIMITED_FR;
+const TOO_MANY = RATE_LIMITED_CODE;
 
 function clientIpKey(): string {
   try {
