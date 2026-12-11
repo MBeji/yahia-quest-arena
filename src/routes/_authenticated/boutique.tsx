@@ -10,11 +10,12 @@ import { PageShell } from "@/components/ui/page-shell";
 import { BackLink } from "@/components/ui/back-link";
 import { LoadingState } from "@/components/ui/loading-state";
 import { LoadError } from "@/components/ui/load-error";
-import { useT } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n";
 import { attributeLabel } from "@/lib/i18n/attributes";
 import { useSound } from "@/lib/sound";
 import { trackProductEvent } from "@/shared/lib/product-events";
 import { pageTitle } from "@/lib/i18n/head";
+import { localizeShopItem } from "@/shared/lib/shop-item-locale";
 
 // Radar + inventory and the badges/shop grids are lazy — heavy (recharts / many
 // cards). They used to live at the very bottom of the dashboard; étude 15 lot 6
@@ -36,7 +37,7 @@ export const Route = createFileRoute("/_authenticated/boutique")({
 });
 
 function BoutiquePage() {
-  const t = useT();
+  const { t, locale } = useI18n();
   const { play } = useSound();
   const queryClient = useQueryClient();
   const fetchDashboard = useServerFn(getDashboard);
@@ -55,6 +56,15 @@ function BoutiquePage() {
     queryKey: ["dashboard", "secondary"],
     queryFn: () => fetchSecondary(),
   });
+  // Les articles dans la langue de l'élève (repli : français). Les RPC d'achat,
+  // d'équipement et d'activation renvoient le nom français : le toast reprend le nom
+  // localisé par le code de l'article.
+  const shopItems = (secondary?.shopItems ?? []).map((item) => localizeShopItem(item, locale));
+  const inventory = (secondary?.inventory ?? []).map((item) => localizeShopItem(item, locale));
+  const itemName = (code: string, fallback: string): string =>
+    shopItems.find((item) => item.code === code)?.name ??
+    inventory.find((item) => item.code === code)?.name ??
+    fallback;
 
   const purchaseMutation = useMutation({
     mutationFn: (payload: { itemCode: string }) => purchaseItem({ data: payload }),
@@ -63,7 +73,12 @@ function BoutiquePage() {
       // é31 lot 1 — le seul PUITS de pièces mesurable côté produit (é09 suit le
       // ratio en base ; ici on voit ce que l'élève choisit, et quand).
       trackProductEvent("shop_purchase", { item_code: vars.itemCode });
-      toast.success(t.dashboard.purchaseSuccess.replace("{name}", res.purchasedItemName));
+      toast.success(
+        t.dashboard.purchaseSuccess.replace(
+          "{name}",
+          itemName(vars.itemCode, res.purchasedItemName),
+        ),
+      );
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
     },
     onError: (error) =>
@@ -75,7 +90,9 @@ function BoutiquePage() {
     mutationFn: (payload: { itemCode: string }) => equipItem({ data: payload }),
     onSuccess: (res) => {
       play("unlock");
-      toast.success(t.dashboard.equipSuccess.replace("{name}", res.itemName));
+      toast.success(
+        t.dashboard.equipSuccess.replace("{name}", itemName(res.itemCode, res.itemName)),
+      );
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
     },
     onError: (error) =>
@@ -86,7 +103,7 @@ function BoutiquePage() {
     onSuccess: (res) => {
       const template =
         res.slot === "passive" ? t.dashboard.itemArmedPassive : t.dashboard.itemArmedQuest;
-      toast.success(template.replace("{name}", res.itemName));
+      toast.success(template.replace("{name}", itemName(res.itemCode, res.itemName)));
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
     },
     onError: (error) =>
@@ -115,8 +132,6 @@ function BoutiquePage() {
     value: Math.round(stats[s.id]?.avg ?? 0),
   }));
   const badgeCollection = secondary?.badgeCollection ?? [];
-  const inventory = secondary?.inventory ?? [];
-  const shopItems = secondary?.shopItems ?? [];
 
   return (
     <PageShell width="wide" className="py-8">
