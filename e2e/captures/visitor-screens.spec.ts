@@ -107,7 +107,7 @@ for (const locale of LOCALES) {
           fullPage: true,
         });
         problems.push(
-          ...(await inspectScreen(page, screen, locale)).filter(
+          ...(await inspectScreen(page, screen, locale, { clipped: true })).filter(
             // Les pages légales DISENT la gratuité (« ni abonnement, ni paiement, ni option
             // payante ») et conseillent une offre payante chez le fournisseur d'IA de la
             // famille : texte juridique, arbitré par le propriétaire — pas une promesse.

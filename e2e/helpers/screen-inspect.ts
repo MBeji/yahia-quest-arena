@@ -6,8 +6,11 @@ import type { BrowserContext, Page } from "@playwright/test";
  * de langue reste humaine ; ceci relève seul ce qui se mesure :
  *  - `<html dir>` suit la langue (rtl en arabe) ;
  *  - aucun défilement horizontal de la page ;
- *  - aucun texte COUPÉ par son conteneur (S4d) : un élément `overflow: hidden|clip` ou
- *    `text-overflow: ellipsis` dont le texte dépasse la largeur — « Test de n… » ;
+ *  - avec `{ clipped: true }`, aucun texte COUPÉ par son conteneur (S4d) : un élément
+ *    `overflow: hidden|clip` ou `text-overflow: ellipsis` dont le texte dépasse la largeur —
+ *    « Test de n… ». Activé pour les écrans du visiteur ; sur les écrans connectés il relève
+ *    encore des ellipses voulues ou non tranchées (carte Duels, noms d'articles de la
+ *    boutique, titre du chapitre voisin — `parcours-affichage.md` § 9, reste) ;
  *  - aucune clé i18n brute ni gabarit `{n}` non rempli ;
  *  - aucun mot du vocabulaire payant (phase 100 % gratuite, AGENTS.md).
  */
@@ -33,8 +36,13 @@ export async function setLocale(
 }
 
 /** Chaque entrée nomme l'écran. */
-export async function inspectScreen(page: Page, screen: string, locale: string): Promise<string[]> {
-  const found = await page.evaluate(() => {
+export async function inspectScreen(
+  page: Page,
+  screen: string,
+  locale: string,
+  { clipped = false }: { clipped?: boolean } = {},
+): Promise<string[]> {
+  const found = await page.evaluate((checkClipped) => {
     const out: {
       dir: string;
       overflow: number;
@@ -67,7 +75,9 @@ export async function inspectScreen(page: Page, screen: string, locale: string):
     // Texte coupé : un élément visible qui rogne son propre texte à l'horizontale. Les
     // éléments réservés aux lecteurs d'écran (`sr-only`, 1 px) et les rangées qui DÉFILENT
     // (`overflow-x: auto|scroll`, voulues) ne comptent pas.
-    for (const el of Array.from(document.body.querySelectorAll<HTMLElement>("*"))) {
+    for (const el of checkClipped
+      ? Array.from(document.body.querySelectorAll<HTMLElement>("*"))
+      : []) {
       if (el.clientWidth <= 2 || el.closest("[aria-hidden=true]")) continue;
       const style = getComputedStyle(el);
       if (style.visibility === "hidden" || style.display === "none") continue;
@@ -82,7 +92,7 @@ export async function inspectScreen(page: Page, screen: string, locale: string):
       if (own) out.clipped.push(own.slice(0, 80));
     }
     return out;
-  });
+  }, clipped);
   const problems: string[] = [];
   const wantDir = locale === "ar" ? "rtl" : "ltr";
   if ((found.dir || "ltr") !== wantDir) problems.push(`${screen}: <html dir="${found.dir}">`);

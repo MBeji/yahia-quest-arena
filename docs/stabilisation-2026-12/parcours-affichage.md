@@ -237,7 +237,7 @@ accueil, programme, niveau garni, niveau **publié sans matière**, matière, te
 connexion, inscription, mot de passe oublié, conditions, confidentialité, extras, suivi parent,
 404 — identifiants lus en anonyme dans le catalogue de TEST. Les contrôles automatiques sont
 partagés avec S4c dans [`e2e/helpers/screen-inspect.ts`](../../e2e/helpers/screen-inspect.ts),
-qui gagne un contrôle : **texte coupé** (un élément `overflow: hidden|clip` ou en ellipse dont le
+qui gagne un contrôle optionnel, activé ici : **texte coupé** (un élément `overflow: hidden|clip` ou en ellipse dont le
 texte dépasse — c'est lui qui a trouvé S4d-02). Une tolérance nommée : le vocabulaire payant des
 pages légales (« ni abonnement, ni paiement, ni option payante » ; « nous recommandons une offre
 payante » chez le fournisseur d'IA de la famille) — texte juridique, arbitrage n° 2 du propriétaire.
@@ -287,6 +287,12 @@ ancien nom ne peut revenir que d'un cache).
   à 38 Ko, ou repasser `arabe` en « bientôt » et accepter l'écran actuel des classes `coming_soon` ?
   Le correctif est prêt à reprendre (rapport ci-dessus) ; aucune nouvelle inscription ne peut plus
   mener à cet écran.
+- **Texte coupé sur les écrans connectés** (le contrôle neuf, essayé sur les captures S4c, run 48811519392) : description de la carte Duels au tableau de bord à 360 px (« Défie un adversaire
+  de ton parco… », fr/en) ; titre du chapitre voisin dans le cours (« الخطوط المفتوحة والمغلقة »,
+  toutes langues) ; noms d'articles de la boutique (« Masque du Pharaon », « جرعة الخبرة الكبرى ×3 »).
+  Non corrigés ici (écrans connectés, boutique chez S5d, chunk `dashboard-` à son budget) ; le
+  contrôle n'est donc activé que pour les écrans du visiteur (`inspectScreen(…, { clipped: true })`)
+  — l'activer sur les écrans connectés quand ces trois-là seront tranchés.
 - `education-islamique` et les sections de lycée sont vides en **TEST** (pleines en prod) : en
   TEST la règle les affiche « bientôt ».
 - Bulle IA flottante qui couvre un coin de l'encart à 360 px (déjà noté par S4c, par conception).

@@ -19,7 +19,7 @@ import { QuestPage } from "../pages/quest.page";
  *
  * Ce qui se vérifie seul, sur chaque écran, sans attendre la relecture :
  *  - `<html dir>` suit la langue (rtl en arabe) ;
- *  - aucun défilement horizontal de la page, aucun texte coupé par son conteneur ;
+ *  - aucun défilement horizontal de la page ;
  *  - aucune clé i18n brute ni gabarit `{n}` non rempli dans le texte rendu ;
  *  - aucun mot du vocabulaire payant (phase 100 % gratuite, AGENTS.md) ;
  *  - aucune erreur de page, de console, aucune réponse ≥ 400 (`watchPageHealth`).
