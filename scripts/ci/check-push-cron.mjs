@@ -20,7 +20,17 @@
  *   - créneau trop ancien pour la rétention (plus de 12 h) → NON MESURABLE (le workflow se
  *     rabat alors sur la dernière preuve d'envoi : plus de 48 h → rouge).
  *
- *   node scripts/ci/check-push-cron.mjs --records requests.jsonl [--now ISO]
+ * LA PREUVE DURABLE (R1f, 2026-12-11). Le planificateur de GitHub ne livre qu'un à trois créneaux
+ * par jour, à des heures quelconques : les 10 et 11 décembre, aucun n'est tombé dans les 12 h de
+ * rétention, et la garde a rougi sans rien avoir mesuré (#1445). Depuis, le cron écrit à chaque
+ * passe authentifiée une ligne `cron_heartbeats` (job `push-notify` : dernier passage, son statut,
+ * ses compteurs, dernier succès). Quand cette ligne existe, ELLE décide, à n'importe quelle heure :
+ *   - dernier passage antérieur au créneau attendu → ROUGE (le cron n'est pas parti) ;
+ *   - dernier passage dans ou après le créneau, statut 2xx → VERT ; autre statut → ROUGE.
+ * Les journaux de requêtes ne servent plus que tant qu'aucune ligne n'existe (avant le premier
+ * passage du code qui l'écrit).
+ *
+ *   node scripts/ci/check-push-cron.mjs [--heartbeat heartbeat.json] --records requests.jsonl [--now ISO]
  * Sortie : JSON du verdict sur stdout ; code 0 vert, 1 rouge, 3 non mesurable, 2 entrée illisible.
  */
 import { readFileSync } from "node:fs";
@@ -113,24 +123,86 @@ export function cronVerdict(passes, now) {
   };
 }
 
+/** Nom du cron dans `cron_heartbeats` (`PUSH_CRON_JOB` de `notifications.cron.server.ts`). */
+export const HEARTBEAT_JOB = "push-notify";
+
+/**
+ * Lit la ligne `cron_heartbeats` sortie par `psql` (un objet JSON, ou rien du tout).
+ * @param {string} text
+ * @returns {{ last_run_at: string, last_status: number, last_ok_at: string | null, last_summary: unknown } | null}
+ */
+export function parseHeartbeat(text) {
+  const t = text.trim();
+  if (!t) return null;
+  const row = JSON.parse(t);
+  if (!row || typeof row !== "object" || Number.isNaN(Date.parse(String(row.last_run_at)))) {
+    throw new Error("battement sans last_run_at lisible");
+  }
+  return {
+    last_run_at: String(row.last_run_at),
+    last_status: Number(row.last_status),
+    last_ok_at: row.last_ok_at == null ? null : String(row.last_ok_at),
+    last_summary: row.last_summary ?? {},
+  };
+}
+
+/**
+ * Le verdict sur la preuve durable : mesurable à toute heure, sans rétention.
+ * @param {NonNullable<ReturnType<typeof parseHeartbeat>>} hb
+ * @param {Date} now
+ * @returns {{ state: "ok" | "ko", slot: string, source: "heartbeat", heartbeat: typeof hb, message: string }}
+ */
+export function heartbeatVerdict(hb, now) {
+  const slot = lastClosedSlot(now);
+  const slotIso = slot.toISOString();
+  const base = { slot: slotIso, source: /** @type {const} */ ("heartbeat"), heartbeat: hb };
+  const lastOk = hb.last_ok_at
+    ? ` ; dernier envoi réussi : ${hb.last_ok_at}`
+    : " ; aucun envoi réussi enregistré";
+  if (Date.parse(hb.last_run_at) < slot.getTime()) {
+    return {
+      ...base,
+      state: "ko",
+      message: `AUCUNE passe de ${CRON_PATH} depuis le créneau ${slotIso} : dernier passage enregistré ${hb.last_run_at}${lastOk}`,
+    };
+  }
+  if (hb.last_status < 200 || hb.last_status > 299) {
+    return {
+      ...base,
+      state: "ko",
+      message: `le cron d'envoi a répondu ${hb.last_status} à ${hb.last_run_at} (${JSON.stringify(hb.last_summary)}) : AUCUN push n'est parti de cette passe${lastOk}`,
+    };
+  }
+  return {
+    ...base,
+    state: "ok",
+    message: `envoi réel prouvé : ${CRON_PATH} a répondu ${hb.last_status} à ${hb.last_run_at} (${JSON.stringify(hb.last_summary)})`,
+  };
+}
+
 function main() {
   const arg = (name) => {
     const i = process.argv.indexOf(name);
     return i !== -1 ? process.argv[i + 1] : undefined;
   };
   const file = arg("--records");
+  const hbFile = arg("--heartbeat");
   const now = arg("--now") ? new Date(String(arg("--now"))) : new Date();
   let passes;
+  let heartbeat = null;
   try {
-    if (!file) throw new Error("--records <fichier> manquant");
-    passes = parseRequestRecords(readFileSync(file, "utf8"));
+    if (hbFile) heartbeat = parseHeartbeat(readFileSync(hbFile, "utf8"));
+    if (!heartbeat) {
+      if (!file) throw new Error("ni battement ni --records <fichier>");
+      passes = parseRequestRecords(readFileSync(file, "utf8"));
+    }
   } catch (error) {
     console.error(
       `[push-cron] entrée illisible : ${error instanceof Error ? error.message : error}`,
     );
     process.exit(2);
   }
-  const verdict = cronVerdict(passes, now);
+  const verdict = heartbeat ? heartbeatVerdict(heartbeat, now) : cronVerdict(passes ?? [], now);
   process.stdout.write(`${JSON.stringify(verdict)}\n`);
   process.exit(verdict.state === "ok" ? 0 : verdict.state === "ko" ? 1 : 3);
 }
