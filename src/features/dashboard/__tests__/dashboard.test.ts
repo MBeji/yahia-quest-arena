@@ -366,8 +366,12 @@ describe("gamification.dashboard — getDashboardSecondary", () => {
         id: "i1",
         code: "skin_a",
         name: "Skin A",
+        name_en: "Skin A (en)",
+        name_ar: "مظهر أ",
         item_type: "skin",
         description: null,
+        description_en: null,
+        description_ar: "وصف",
         price_coins: 100,
         is_active: true,
         effect_payload: { avatarSlug: "samurai" },
@@ -396,6 +400,13 @@ describe("gamification.dashboard — getDashboardSecondary", () => {
     expect(shop[0].isOwned).toBe(true);
     expect(shop[0].isEquipped).toBe(true);
     expect(shop[0].avatarSlug).toBe("samurai");
+    // S5d — les traductions traversent jusqu'au client, qui choisit la langue.
+    expect((shop[0] as unknown as { translations: unknown }).translations).toEqual({
+      nameEn: "Skin A (en)",
+      nameAr: "مظهر أ",
+      descriptionEn: null,
+      descriptionAr: "وصف",
+    });
   });
 
   it("marks owned multiplier potions as armable and surfaces the armed one (#consumables)", async () => {
