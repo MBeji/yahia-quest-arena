@@ -15,3 +15,9 @@ export function parcoursName(p: LocalizedParcoursName, locale: string): string {
   const localized = locale === "ar" ? p.name_ar : locale === "en" ? p.name_en : p.name_fr;
   return localized && localized.trim() !== "" ? localized : p.name_fr;
 }
+
+/** Les trois colonnes de nom d'une ligne `parcours`, sans le reste — ce qu'un serveur renvoie
+ *  pour que le CLIENT choisise la langue (`parcoursName`). */
+export function localizedNames(p: LocalizedParcoursName): LocalizedParcoursName {
+  return { name_fr: p.name_fr, name_en: p.name_en ?? null, name_ar: p.name_ar ?? null };
+}

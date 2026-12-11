@@ -32,6 +32,13 @@ export const frPublic: TranslationKeys["public"] = {
     agilite: "Agilité",
     observation: "Observation",
     logique: "Logique",
+    vitalite: "Vitalité",
+    polyvalence: "Polyvalence",
+    exploration: "Exploration",
+    richesse: "Richesse",
+    strategie: "Stratégie",
+    memoire: "Mémoire",
+    قيم: "Valeurs",
   },
   titles: {
     programme: "Programme scolaire tunisien",

@@ -1143,6 +1143,14 @@ export type TranslationKeys = {
       agilite: string;
       observation: string;
       logique: string;
+      vitalite: string;
+      polyvalence: string;
+      exploration: string;
+      richesse: string;
+      strategie: string;
+      memoire: string;
+      /** Un attribut que le contenu écrit déjà en arabe (éducation islamique). */
+      قيم: string;
     };
     /** Titres d'onglet des pages publiques (`pageTitle`, `src/lib/i18n/head.ts`) — le français est celui que lisent les robots. */
     titles: {

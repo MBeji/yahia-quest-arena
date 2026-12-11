@@ -151,6 +151,7 @@ describe("getDashboard — profondeur du chemin critique", () => {
         {
           id: "p0",
           name_fr: "6e",
+          name_ar: "السنة السادسة أساسي",
           theme_id: "t-school",
           grade_id: "g6",
           is_premium: false,
@@ -159,6 +160,8 @@ describe("getDashboard — profondeur du chemin critique", () => {
         {
           id: "p5",
           name_fr: "5e",
+          name_en: "5th year",
+          name_ar: "السنة الخامسة أساسي",
           theme_id: "t-school",
           grade_id: "g5",
           is_premium: false,
@@ -258,7 +261,16 @@ describe("getDashboard — profondeur du chemin critique", () => {
       competencySlug: "pgcd",
     });
     expect(res.competencyBlockedSlug).toBe("math.frac.add");
-    expect(res.reviseGateway).toEqual({ parcoursId: "p5", name: "5e" });
+    // Les trois noms voyagent : l'interface arabe ne doit plus lire « مراجعة 5e » (S4c).
+    expect(res.reviseGateway).toEqual({
+      parcoursId: "p5",
+      name: { name_fr: "5e", name_en: "5th year", name_ar: "السنة الخامسة أساسي" },
+    });
+    expect(res.currentParcoursName).toEqual({
+      name_fr: "6e",
+      name_en: null,
+      name_ar: "السنة السادسة أساسي",
+    });
     expect(res.learningState).toEqual(learningState);
   });
 
