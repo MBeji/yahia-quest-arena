@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import type { BrowserContext, Page } from "@playwright/test";
 import { test, expect } from "../fixtures";
 import { createAdminDb } from "../helpers/db";
 import { E2E_PASSWORD } from "../helpers/env";
 import { watchPageHealth } from "../helpers/page-health";
 import { ensureFreshStudent, loadParcoursMatrix } from "../helpers/parcours-matrix";
+import { inspectScreen as inspect, setLocale } from "../helpers/screen-inspect";
 import { STORAGE_STATE } from "../helpers/users";
 import { AuthPage } from "../pages/auth.page";
 import { QuestPage } from "../pages/quest.page";
@@ -19,7 +19,7 @@ import { QuestPage } from "../pages/quest.page";
  *
  * Ce qui se vérifie seul, sur chaque écran, sans attendre la relecture :
  *  - `<html dir>` suit la langue (rtl en arabe) ;
- *  - aucun défilement horizontal de la page ;
+ *  - aucun défilement horizontal de la page, aucun texte coupé par son conteneur ;
  *  - aucune clé i18n brute ni gabarit `{n}` non rempli dans le texte rendu ;
  *  - aucun mot du vocabulaire payant (phase 100 % gratuite, AGENTS.md) ;
  *  - aucune erreur de page, de console, aucune réponse ≥ 400 (`watchPageHealth`).
@@ -41,70 +41,10 @@ const MATRIX = await loadParcoursMatrix(createAdminDb().client);
 const TARGET =
   MATRIX.find((p) => p.plan && p.kind === "scolaire" && p.plan.quiz) ?? MATRIX.find((p) => p.plan);
 
-/** Mots qu'aucun écran ne doit porter pendant la phase gratuite (FR, EN, AR). */
-const PAID_VOCABULARY =
-  /premium|abonnement|abonné|payant|subscription|subscribe|\bpaid\b|اشتراك|مدفوع|بريميوم/i;
-
 const OUT_DIR = "e2e-captures";
 // Un écran qui interroge en continu (classement, tableau de bord) n'atteint jamais `networkidle` :
 // 5 s au plus, sans quoi seize écrans à 30 s chacun débordaient le budget du test (2 « flaky »
 // au run 48742878985).
-
-async function setLocale(context: BrowserContext, locale: string, baseURL: string): Promise<void> {
-  await context.addCookies([{ name: "xp-scholars-locale", value: locale, url: baseURL }]);
-  await context.addInitScript((value) => {
-    try {
-      window.localStorage.setItem("xp-scholars-locale", value);
-    } catch {
-      /* stockage indisponible : le cookie suffit */
-    }
-  }, locale);
-}
-
-/** Ce que l'écran rendu montre de suspect — chaque entrée nomme l'écran. */
-async function inspect(page: Page, screen: string, locale: string): Promise<string[]> {
-  const found = await page.evaluate(() => {
-    const out: {
-      dir: string;
-      overflow: number;
-      keys: string[];
-      templates: string[];
-      text: string;
-    } = {
-      dir: document.documentElement.getAttribute("dir") ?? "",
-      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      keys: [],
-      templates: [],
-      text: document.body.innerText,
-    };
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      const s = (n.textContent ?? "").trim();
-      if (!s) continue;
-      // Une clé brute : `quest.xpLabel`, `public.niveau.choose` — pas un domaine.
-      if (
-        /^[a-z][A-Za-z0-9]*(\.[A-Za-z0-9_]+)+$/.test(s) &&
-        (/[A-Z]/.test(s) || s.split(".").length > 2) &&
-        !/\.(tn|com|org|net|fr)$/i.test(s)
-      ) {
-        out.keys.push(s);
-      }
-      if (/\{[a-zA-Z_]+\}/.test(s)) out.templates.push(s.slice(0, 120));
-    }
-    return out;
-  });
-  const problems: string[] = [];
-  const wantDir = locale === "ar" ? "rtl" : "ltr";
-  if ((found.dir || "ltr") !== wantDir) problems.push(`${screen}: <html dir="${found.dir}">`);
-  if (found.overflow > 2) problems.push(`${screen}: défilement horizontal de ${found.overflow}px`);
-  for (const k of found.keys) problems.push(`${screen}: clé i18n brute « ${k} »`);
-  for (const t of found.templates) problems.push(`${screen}: gabarit non rempli « ${t} »`);
-  // Les noms d'affichage des comptes de TEST semés (« Premium Student », seed-test-users.mjs)
-  // apparaissent au classement : donnée de banc, pas un texte de l'interface.
-  const paid = found.text.replace(/Premium Student/g, "").match(PAID_VOCABULARY);
-  if (paid) problems.push(`${screen}: vocabulaire payant « ${paid[0]} »`);
-  return problems;
-}
 
 for (const locale of LOCALES) {
   for (const vp of VIEWPORTS) {
