@@ -77,6 +77,7 @@ export function ParcoursSubjects({
           <>
             <button
               type="button"
+              data-testid="niveau-choose"
               onClick={onChoose}
               disabled={isChoosing}
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90 disabled:opacity-60 [@media(pointer:coarse)]:min-h-11"
@@ -92,7 +93,10 @@ export function ParcoursSubjects({
       </header>
 
       {subjects.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center">
+        <div
+          data-testid="niveau-empty"
+          className="rounded-2xl border border-dashed border-border bg-card p-8 text-center"
+        >
           <p className="font-display text-lg font-bold">{t.public.niveau.comingSoonTitle}</p>
           <p className="mt-1 text-sm text-muted-foreground">{t.public.niveau.comingSoonDesc}</p>
         </div>

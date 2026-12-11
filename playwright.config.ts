@@ -134,6 +134,11 @@ const webServerEnv = Object.fromEntries(
 const PUBLIC_SPECS = /public\/[^/]*\.spec\.ts$/;
 const PUBLIC_ANON_SPECS = /public-anon\/.*\.spec\.ts/;
 const AUTHED_SPECS = /authed\/.*\.spec\.ts/;
+// S4c — hors du tier authed ordinaire, lancés seulement quand on les demande
+// (`e2e-auth.yml`, entrées `parcours_matrix` / `captures`) : la matrice des parcours
+// (un élève neuf traverse chaque parcours) et les captures des écrans connectés × 3 langues.
+const MATRIX_SPECS = /matrix\/.*\.spec\.ts/;
+const CAPTURE_SPECS = /captures\/.*\.spec\.ts/;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -184,6 +189,17 @@ export default defineConfig({
     {
       name: "authed-chromium",
       testMatch: AUTHED_SPECS,
+      dependencies: ["setup"],
+      use: { ...devices["Desktop Chrome"] },
+    },
+    // Préfixe `authed-` : même garde-fou que le tier authentifié (base de TEST exigée,
+    // prod refusée — `isBackendProject`, scripts/shared/prod-targets.mjs).
+    // Chaque test crée et connecte son propre élève jetable : pas de dépendance `setup`.
+    { name: "authed-matrix", testMatch: MATRIX_SPECS, use: { ...devices["Desktop Chrome"] } },
+    // Le rapport parent réutilise la session du parent semé : dépend de `setup`.
+    {
+      name: "authed-captures",
+      testMatch: CAPTURE_SPECS,
       dependencies: ["setup"],
       use: { ...devices["Desktop Chrome"] },
     },

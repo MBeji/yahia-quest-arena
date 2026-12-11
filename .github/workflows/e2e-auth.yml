@@ -25,6 +25,14 @@ on:
         type: string
         required: false
         default: ""
+      parcours_matrix:
+        description: >-
+          Also run the parcours matrix (S4c, e2e/matrix/): a fresh student walks every
+          available parcours of the TEST catalogue. The nightly asks for it; the upgrade
+          guard does not (≈ 10 min more on the single TEST base).
+        type: boolean
+        required: false
+        default: false
     outputs:
       ran:
         description: >-
@@ -34,6 +42,15 @@ on:
           graceful skip still reports the job result as success.
         value: ${{ jobs.e2e-auth.outputs.ran }}
   workflow_dispatch:
+    inputs:
+      parcours_matrix:
+        description: "Matrice des parcours (e2e/matrix/) — un élève traverse chaque parcours"
+        type: boolean
+        default: false
+      captures:
+        description: "Captures des écrans connectés × fr/ar/en × 360 px/bureau (artefact 3 jours)"
+        type: boolean
+        default: false
 
 # UNE SEULE BASE DE TEST, DONC UNE SEULE FILE (R1b, 2026-12-06). Le groupe était par branche :
 # deux sessions qui dispatchaient ce workflow sur deux branches tournaient en même temps sur le
@@ -49,7 +66,9 @@ concurrency:
 jobs:
   e2e-auth:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # 25 min for the suite itself; the S4c matrix (≈ 10 min) and captures (≈ 8 min) are
+    # opt-in steps of the same job, so they stay in the single TEST-base queue.
+    timeout-minutes: 55
     outputs:
       ran: ${{ steps.guard.outputs.configured }}
     steps:
@@ -185,6 +204,53 @@ jobs:
         # `setup` (login) runs automatically as authed-chromium's dependency;
         # public-anon-chromium has no dependency and no storageState (stays anon).
         run: npx playwright test --project=public-anon-chromium --project=authed-chromium
+
+      # S4c — la matrice des parcours. Même job, donc même file sur la base de TEST, et le
+      # reset de début de job vaut pour elle. Tourne même si la suite au-dessus a rougi :
+      # c'est un signal indépendant (`!cancelled()`), qui garde son propre rapport.
+      - name: Run parcours matrix (S4c)
+        if: ${{ !cancelled() && steps.guard.outputs.configured == 'true' && inputs.parcours_matrix }}
+        env:
+          CI: "true"
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report-matrix
+          VITE_SUPABASE_URL: ${{ env.TEST_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+          SUPABASE_URL: ${{ env.TEST_SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.TEST_SUPABASE_SERVICE_ROLE_KEY }}
+          E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
+        run: npx playwright test --project=authed-matrix
+
+      # S4c — les captures des écrans connectés, à la demande seulement (outil de relecture).
+      - name: Run connected-screen captures (S4c)
+        if: ${{ !cancelled() && steps.guard.outputs.configured == 'true' && inputs.captures }}
+        env:
+          CI: "true"
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report-captures
+          VITE_SUPABASE_URL: ${{ env.TEST_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+          SUPABASE_URL: ${{ env.TEST_SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.TEST_SUPABASE_SERVICE_ROLE_KEY }}
+          E2E_USER_PASSWORD: ${{ secrets.E2E_USER_PASSWORD }}
+        run: npx playwright test --project=authed-captures
+
+      # Les captures ne montrent que des comptes de TEST jetables ; 3 jours, comme le rapport.
+      - name: Upload connected-screen captures
+        if: ${{ !cancelled() && steps.guard.outputs.configured == 'true' && inputs.captures }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: captures-ecrans-connectes
+          path: e2e-captures/
+          retention-days: 3
+
+      - name: Upload parcours-matrix report
+        if: ${{ steps.guard.outputs.configured == 'true' && inputs.parcours_matrix && failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-matrix
+          path: playwright-report-matrix/
+          retention-days: 3
 
       # Ce dépôt est PUBLIC : un rapport de comptes de test (traces avec jetons du projet TEST)
       # ne se publie qu'en échec, 3 jours (constat R1-P2, chantier de stabilisation 2026-12-02).

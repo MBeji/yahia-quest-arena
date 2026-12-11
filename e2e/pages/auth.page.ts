@@ -85,8 +85,12 @@ export class AuthPage {
    * does a native form submit that never calls Supabase, so we re-navigate + fill
    * + submit until the POST /auth/v1/token actually fires, then wait for the
    * dashboard redirect. Used by auth.setup.ts (per role) and any login spec.
+   *
+   * `landing` : où l'app dépose ce compte. Un élève SANS parcours n'atterrit pas sur le
+   * tableau de bord mais sur l'accueil (`/onboarding`) — la matrice des parcours (S4c)
+   * passe `/\/onboarding/`.
    */
-  async login(email: string, password: string): Promise<void> {
+  async login(email: string, password: string, landing: RegExp = /\/dashboard/): Promise<void> {
     await expect(async () => {
       await this.goto("login");
       await this.page.waitForTimeout(2000); // let React hydrate before interacting
@@ -101,6 +105,6 @@ export class AuthPage {
       ]);
     }).toPass({ timeout: 90_000 });
 
-    await this.page.waitForURL(/\/dashboard/, { timeout: 20_000 });
+    await this.page.waitForURL(landing, { timeout: 20_000 });
   }
 }
