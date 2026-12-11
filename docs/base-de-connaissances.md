@@ -24,7 +24,7 @@
 | **Production**         | `https://www.na9ranal3ab.tn` — application sur Vercel, base et authentification sur Supabase, CI et gardes sur GitHub Actions. Offres gratuites partout : leurs limites sont dans [`mode-run.md`](./mode-run.md) § 5                                                                     |
 | **Deux bases**         | la **prod** et une base **TEST** réservée aux tests de bout en bout. Leurs identifiants : [`scripts/shared/prod-targets.mjs`](../scripts/shared/prod-targets.mjs) et [`docs/agents/README.md`](./agents/README.md). Ne jamais les confondre                                              |
 | **Qui fait quoi**      | Le propriétaire donne le besoin, les priorités et les arbitrages. Une session exécute de bout en bout, jusqu'à la production constatée ([`zero-intervention.md`](./agents/zero-intervention.md))                                                                                         |
-| **Phase (2026-12-11)** | **Stabilisation** depuis le 2026-12-02 : aucune fonctionnalité neuve. Chantier **en pause** depuis le 2026-12-11. Le mode run n'est **pas encore déclaré** : la décision revient au propriétaire (§ 7, F)                                                                                |
+| **Phase (2026-12-11)** | **Stabilisation** depuis le 2026-12-02 : aucune fonctionnalité neuve. Chantier mis en pause le 2026-12-11, **repris le même jour** (vague 5 en cours). Le mode run n'est **pas encore déclaré** : la décision revient au propriétaire (§ 7, F)                                           |
 
 **Deux chaînes de livraison, à ne pas confondre.**
 
@@ -300,7 +300,7 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
    la revue.
 4. **Date d'expiration du domaine `.tn`**, à relever et inscrire (`mode-run.md` § 6).
 5. **Date d'expiration du jeton d'automatisation des audits** (#1002) : à lire sur le compte.
-   Recommandation : fermer la moitié « PAT » de l'issue, garder l'autre jusqu'à cette lecture.
+   Recommandation : fermer la moitié « PAT » de l'issue, garder l'autre jusqu'à cette lecture. **Constat R1f (2026-12-11)** : le jeton OAuth de la garde de régression (`CLAUDE_CODE_OAUTH_TOKEN`) est **révoqué** depuis l'après-midi du 2026-12-11 (run 48808852162 : « OAuth token revoked ») — le régénérer (`claude setup-token`) et reposer le secret ; seul le propriétaire le peut.
 6. **Search Console, « Introuvable (404) »** (courriel du 2026-12-10) : fournir cinq à dix
    adresses d'exemple. Hypothèse à vérifier, pas une conclusion : des adresses de matière
    inconnues répondent 404 depuis #1406, ce qui est le comportement voulu.
@@ -359,16 +359,14 @@ Les points 12 à 15 sont détaillés dans [`langue-interface.md`](./stabilisatio
 
 ## 8. Ce qui reste aux sessions, dans l'ordre
 
-À la reprise du chantier (en pause depuis le 2026-12-11), et sans rien ouvrir de neuf :
+Chantier repris le 2026-12-11 (vague 5), sans rien ouvrir de neuf :
 
 1. **Constater les effets de la dernière vague** : le premier `db-backup` planifié après
    privé#1022, le premier relais qui lance réellement une sauvegarde, et l'absence de réouverture
    de `sauvegarde-perimee` jusqu'au 2026-12-14 (`exploitation-run.md`, Reprise 12).
-2. **La garde du push (#1445).** Elle ne peut lire un créneau que dans les 12 h qui suivent
-   18:00 UTC ; les 10 et 11 décembre, le planificateur ne lui a livré aucun run dans cette
-   fenêtre. Son rouge dit donc « non mesurable, aucune preuve depuis 48 h », pas « l'envoi est
-   cassé » — et rien ne prouve non plus qu'il marche. Même classe que la sauvegarde : la relayer
-   depuis un déclencheur indépendant du planificateur, ou faire laisser au cron une preuve durable.
+2. ~~**La garde du push (#1445).**~~ Reprise par R1f (2026-12-11) : le cron laisse une preuve
+   durable (`cron_heartbeats`) et la garde la lit à toute heure (`exploitation-run.md`, « Livré
+   par R1f »). Reste à constater : la fermeture de #1445 par la garde après la passe de 18:00 UTC.
 3. **Finir le sondage de justesse** : 15 lots, 1 676 questions (`corpus-justesse.md` § 0). Le
    critère « chaque matière a un taux mesuré » se ferme là.
 4. **Vague 2 de justesse** : les audits complets, dans l'ordre du rapport privé (§ 6) — les pistes
