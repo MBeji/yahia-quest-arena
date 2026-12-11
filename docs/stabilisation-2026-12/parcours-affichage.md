@@ -221,5 +221,5 @@ projet `authed-captures`, entrée `captures` du dispatch — détail dans `langu
    celui du job (`gh run view <id> --json jobs`). Un rouge : télécharger `playwright-report-matrix`.
 2. Quand le catalogue de TEST gagne un parcours, la matrice le prend seule. Si un parcours en prod
    gagne du contenu qui n'existe pas en TEST, il reste en « page seulement » : le dire.
-3. Restes : traductions de la boutique et des filtres du rapport parent (données monolingues),
+3. Restes : ~~traductions de la boutique et des filtres du rapport parent~~ (S5d, #1447, #1453, #1454),
    libellés de quête dans la langue du contenu (question au propriétaire), écrans visiteurs × 3 langues en `public-anon`, parcours non joués du § 2.
