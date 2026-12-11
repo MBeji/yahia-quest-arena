@@ -378,7 +378,9 @@ porte de quiz, mission en cours, résultat, boutique, paramètres (profil + noti
 classement, arène, donjon, duel, examens, rapport parent. Contrôles automatiques sur chaque écran :
 `<html dir>`, débordement horizontal, clé i18n brute, gabarit `{n}` non rempli, vocabulaire
 payant (FR/EN/AR), erreurs de page/console/HTTP. Relecture humaine : captures du run 48736591189
-(parcours `ecole-1ere-base`), plus une passe locale AR/EN/FR sur TEST en 8ᵉ.
+(parcours `ecole-1ere-base`), plus une passe locale AR/EN/FR sur TEST en 8ᵉ. Second run, après les
+correctifs : 48742878985, captures vertes (deux essais repris : attente `networkidle` désormais
+bornée à 5 s).
 
 | Constat                                                                                                                                                                                                                                                            | Écran                                     | Langues                  | État                                                                                                                                                                   |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
