@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { onlineManager } from "@tanstack/react-query";
 import { RATE_LIMITED_CODE } from "@/shared/lib/client-error-codes";
-import { isNetworkFailure, userFacingError } from "@/shared/lib/error-message";
+import { isNetworkFailure, translatedError, userFacingError } from "@/shared/lib/error-message";
 
 const labels = {
   sessionExpired: "Ta session a expiré.",
@@ -78,5 +78,22 @@ describe("userFacingError", () => {
       "x is not a function",
     );
     expect(isNetworkFailure(new Error("Failed to fetch"))).toBe(false);
+  });
+});
+
+describe("translatedError — jamais le message brut du serveur", () => {
+  it("remplace le libellé générique français du serveur par celui de l'écran", () => {
+    expect(translatedError(new Error("Impossible de finaliser l'achat."), labels)).toBe(
+      labels.errorFallback,
+    );
+  });
+
+  it("garde les trois échecs dont l'élève peut quelque chose", () => {
+    expect(translatedError(new Error("Unauthorized: Invalid token"), labels)).toBe(
+      labels.sessionExpired,
+    );
+    expect(translatedError(new Error(RATE_LIMITED_CODE), labels)).toBe(labels.rateLimited);
+    onlineManager.setOnline(false);
+    expect(translatedError(new Error("x"), labels)).toBe(labels.offline);
   });
 });

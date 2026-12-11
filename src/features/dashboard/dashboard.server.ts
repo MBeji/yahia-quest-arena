@@ -9,6 +9,7 @@ import {
   PASS_THRESHOLD_PCT,
 } from "@/shared/constants/gamification";
 import type { BadgeRow, DashboardShopItem, InventoryRow } from "@/shared/types/gamification";
+import { shopItemTranslations } from "@/shared/lib/shop-item-locale";
 import { buildBadgeCollection } from "@/features/dashboard/badges";
 import type { DailyPlanItem } from "@/shared/types/daily-plan";
 import type { CompetencyBlocker, CompetencyMasteryRow } from "@/shared/types/competency";
@@ -515,13 +516,15 @@ export const getDashboardSecondary = createServerFn({ method: "GET" })
       supabase
         .from("inventory_items")
         .select(
-          "quantity, is_equipped, is_active, acquired_at, item:shop_items(id,code,name,item_type,description,price_coins,effect_payload)",
+          "quantity, is_equipped, is_active, acquired_at, item:shop_items(id,code,name,name_en,name_ar,item_type,description,description_en,description_ar,price_coins,effect_payload)",
         )
         .eq("student_user_id", userId)
         .order("acquired_at", { ascending: false }),
       supabase
         .from("shop_items")
-        .select("id,code,name,item_type,description,price_coins,is_active,effect_payload")
+        .select(
+          "id,code,name,name_en,name_ar,item_type,description,description_en,description_ar,price_coins,is_active,effect_payload",
+        )
         .eq("is_active", true)
         .order("price_coins", { ascending: true }),
     ]);
@@ -629,6 +632,7 @@ export const getDashboardSecondary = createServerFn({ method: "GET" })
           name: row.item.name,
           itemType: row.item.item_type,
           description: row.item.description,
+          translations: shopItemTranslations(row.item),
           priceCoins: row.item.price_coins,
           quantity: row.quantity,
           isEquipped: row.is_equipped,
@@ -656,6 +660,7 @@ export const getDashboardSecondary = createServerFn({ method: "GET" })
         name: item.name,
         itemType: item.item_type,
         description: item.description,
+        translations: shopItemTranslations(item),
         priceCoins: item.price_coins,
         isOwned: Boolean(owned),
         isEquipped: owned?.isEquipped ?? false,

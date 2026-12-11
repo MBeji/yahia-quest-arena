@@ -1,5 +1,7 @@
 // Shared types for gamification server functions.
 
+import type { ShopItemTranslations } from "@/shared/lib/shop-item-locale";
+
 export type UnlockedBadge = {
   code: string;
   name: string;
@@ -12,6 +14,8 @@ export type DashboardShopItem = {
   name: string;
   itemType: string;
   description: string | null;
+  /** Nom et description EN/AR ; `name`/`description` sont le français et le repli. */
+  translations: ShopItemTranslations;
   priceCoins: number;
   isOwned: boolean;
   isEquipped: boolean;
@@ -74,8 +78,12 @@ export type InventoryRow = {
     id: string;
     code: string;
     name: string;
+    name_en: string | null;
+    name_ar: string | null;
     item_type: string;
     description: string | null;
+    description_en: string | null;
+    description_ar: string | null;
     price_coins: number;
     /** Supabase `Json`; narrow to a record before reading multiplier keys. */
     effect_payload: unknown;
