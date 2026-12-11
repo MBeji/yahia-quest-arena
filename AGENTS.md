@@ -133,6 +133,8 @@ Project knowledge found in a session goes into this repo (`AGENTS.md`, `STATUS.m
 
 ## Where to read next
 
+[`docs/base-de-connaissances.md`](./docs/base-de-connaissances.md) (the map: where every piece of
+knowledge lives, dated reference state, what awaits the owner) ·
 [`ARCHITECTURE.md`](./ARCHITECTURE.md) (stack, structure, data model, deploy) ·
 [`docs/agents/`](./docs/agents/README.md) (operational playbooks — start with
 `zero-intervention.md`) · [`docs/journal-decisions.md`](./docs/journal-decisions.md)
