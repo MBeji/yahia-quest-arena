@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { reportBug } from "../bug-report.server";
+import { userFacingError } from "@/shared/lib/error-message";
 
 /**
  * "Signaler un bug", mounted globally during the beta phase: a small dialog with a
@@ -53,7 +54,8 @@ export function BugReportLauncher({
       setOpen(false);
       setMessage("");
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : t.bugReport.error),
+    onError: (e) =>
+      toast.error(userFacingError(e, { ...t.errors, errorFallback: t.bugReport.error })),
   });
 
   const canSend = message.trim().length >= 5 && !mutation.isPending;

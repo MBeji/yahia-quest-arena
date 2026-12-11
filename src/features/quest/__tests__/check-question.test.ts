@@ -187,7 +187,7 @@ describe("quest.checkQuestion (retour immédiat, levier 01)", () => {
     mockIsRateLimited.mockResolvedValue(true);
     await expect(
       call({ exerciseId: EX, sessionId: SESSION, questionId: Q1, choice: "a" }),
-    ).rejects.toThrow(/Trop de/);
+    ).rejects.toThrow(/^RATE_LIMITED$/);
     expect(mockRpc).not.toHaveBeenCalled();
   });
 

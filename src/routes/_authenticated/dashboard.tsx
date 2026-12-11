@@ -123,6 +123,7 @@ import { xpToNextLevel, xpWithinLevel } from "@/shared/lib/level";
 // (subject-locale filtering moved out with the « Autres thèmes » grid — lot 6.)
 import { HeroAvatar } from "@/features/dashboard/components/hero-avatar";
 import { HeroStatChips } from "@/features/dashboard/components/hero-stat-chips";
+import { userFacingError } from "@/shared/lib/error-message";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: pageTitle((t) => t.layout.heroesHall) }] }),
@@ -182,7 +183,9 @@ function Dashboard() {
       queryClient.invalidateQueries({ queryKey: ["me-stats"] });
     },
     onError: (error) =>
-      toast.error(error instanceof Error ? error.message : t.dashboard.recoveryFailed),
+      toast.error(
+        userFacingError(error, { ...t.errors, errorFallback: t.dashboard.recoveryFailed }),
+      ),
   });
 
   // Le refus d'authentification qui atteint CET écran termine la session : c'est

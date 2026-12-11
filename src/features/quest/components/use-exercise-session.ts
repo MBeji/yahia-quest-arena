@@ -7,6 +7,7 @@ import type {
   PlayerAnswer,
   StartOutcome,
 } from "@/features/quest/components/exercise-player";
+import { userFacingError } from "@/shared/lib/error-message";
 
 // =============================================================================
 // Le CYCLE DE VIE d'une session de mission, extrait du lecteur : démarrage,
@@ -94,7 +95,8 @@ export function useExerciseSession({
         setStartGate(outcome);
       }
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : t.errors.sessionStartFailed),
+    onError: (e) =>
+      toast.error(userFacingError(e, { ...t.errors, errorFallback: t.errors.sessionStartFailed })),
   });
   const { mutate, reset: resetMutation } = mutation;
 

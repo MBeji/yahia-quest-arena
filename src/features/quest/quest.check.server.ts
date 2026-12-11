@@ -5,6 +5,7 @@ import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middlew
 import type { Database } from "@/shared/integrations/supabase/types";
 import { isRateLimited } from "@/shared/lib/rate-limit";
 import { failWithClientError } from "@/shared/lib/safe-error";
+import { RATE_LIMITED_CODE } from "@/shared/lib/client-error-codes";
 import { logger } from "@/shared/lib/logger";
 import { MAX_CHOICE_LENGTH } from "@/shared/lib/answer-formats";
 import { assertAnswerFormats } from "@/features/quest/answer-format-guard";
@@ -48,7 +49,7 @@ export const checkQuestion = createServerFn({ method: "POST" })
     // Une question corrigée = un appel. Le plafond couvre plusieurs missions
     // enchaînées sans laisser la surface ouverte à un balayage du corpus.
     if (await isRateLimited(supabase, `check_question_${userId}`, 60, 60_000)) {
-      throw new Error("Trop de requêtes. Réessaie dans un instant.");
+      throw new Error(RATE_LIMITED_CODE);
     }
 
     const answers = [{ questionId: data.questionId, choice: data.choice }];
