@@ -1,0 +1,155 @@
+name: migration-lag-watch
+
+# Garde « migration fusionnée sur `main` mais non appliquée en production depuis plus de 2 h »
+# (chantier de stabilisation, R1e, 2026-12-11). La décision vit dans
+# `scripts/ci/migration-lag.mjs` (testée) ; ce workflow lit, décide, ouvre ou referme l'issue.
+#
+# POURQUOI, ALORS QUE `db-migrate-prod.yml` RÉCONCILIE CHAQUE HEURE. Sa réconciliation ne compare
+# que `max(version locale) > max(version appliquée)`. Une migration fusionnée qui n'est pas la
+# plus récente (anti-datée, ou fusionnée derrière une plus jeune — le cas #97) lui est
+# invisible : elle écrit « prod à jour ». Si ce merge vient d'automerge (push par
+# `GITHUB_TOKEN`), aucun run `push` n'a eu lieu non plus : rien ne l'aurait jamais signalée. Et
+# son cron « horaire » est livré ~2,7 fois par jour (82 runs en 30 jours, trou maximal 26,5 h).
+# Ici on compare des ENSEMBLES : toute version de `supabase/migrations/` absente de
+# `supabase_migrations.schema_migrations` depuis plus de 2 h est un retard.
+#
+# CADENCE. Le planificateur de GitHub ne tient pas « toutes les 2 h » ; la garde est donc aussi
+# rejouée à la fin de CHAQUE run de `db-migrate-prod` (`workflow_run`) : deux sources de créneaux.
+#
+# LECTURE SEULE. Une seule requête, dans une transaction `READ ONLY`, avec le secret déjà utilisé
+# par `db-migrate-prod` ; aucun nouvel identifiant. La garde n'applique rien : elle dit.
+#
+# EXERCICE. `workflow_dispatch` avec `max_age_hours` ≠ 2 ou `simuler_absence` (`latest` = la
+# version locale la plus récente est retirée de la liste LUE, la base n'est pas touchée) : l'issue
+# est titrée [EXERCICE], le run reste vert, et la garde ne referme jamais une issue d'exercice.
+
+on:
+  schedule:
+    - cron: "41 */2 * * *"
+  workflow_run:
+    workflows: [db-migrate-prod]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      max_age_hours:
+        description: "Âge maximal toléré (h). Autre valeur que 2 = exercice : issue [EXERCICE]"
+        type: string
+        default: "2"
+      simuler_absence:
+        description: "Exercice : version à faire passer pour absente de la base (latest = la plus récente ; vide = aucune)"
+        type: string
+        default: ""
+
+concurrency:
+  group: migration-lag-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  # Ouvrir, commenter et refermer l'issue `migration-non-appliquee`.
+  issues: write
+
+jobs:
+  watch:
+    name: une migration de main attend-elle la prod depuis plus de 2 h ?
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      PROD_SUPABASE_DB_URL: ${{ secrets.PROD_SUPABASE_DB_URL }}
+      MAX_AGE_HOURS: ${{ github.event.inputs.max_age_hours || '2' }}
+      SIMULER: ${{ github.event.inputs.simuler_absence || '' }}
+      LABEL: migration-non-appliquee
+    steps:
+      # Une garde qui ne peut pas lire est ROUGE (gardes.md, R1b) : pas de vert sans le secret.
+      - name: Prérequis — secret de lecture de la prod
+        run: |
+          if [ -z "${PROD_SUPABASE_DB_URL}" ]; then
+            echo "::error::Secret PROD_SUPABASE_DB_URL absent : la garde ne peut pas lire la prod."
+            exit 1
+          fi
+
+      - name: Checkout (main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Lire les versions appliquées (transaction READ ONLY)
+        run: |
+          set -euo pipefail
+          psql "${PROD_SUPABASE_DB_URL}" -qtA -v ON_ERROR_STOP=1 \
+            -c "begin transaction read only" \
+            -c "select version from supabase_migrations.schema_migrations order by 1" \
+            -c "commit" > remote.txt
+          echo "Versions appliquées lues : $(grep -cE '^[0-9]{14}$' remote.txt)"
+          [ "$(grep -cE '^[0-9]{14}$' remote.txt)" -gt 0 ] || { echo "::error::Aucune version lue en base : lecture suspecte."; exit 1; }
+
+      - name: Dater sur main les migrations en attente
+        run: |
+          set -euo pipefail
+          node scripts/ci/migration-lag.mjs --remote remote.txt --simulate-missing "${SIMULER}" --pending-out pending.txt >/dev/null
+          echo "En attente : $(grep -c . pending.txt || true)"
+          # Date du PREMIER commit de `main` qui a ajouté le fichier (= son merge, squash). Une date
+          # illisible reste absente du JSON : la décision la compte alors comme ancienne.
+          echo '{}' > merged.json
+          while read -r f; do
+            [ -n "$f" ] || continue
+            d="$(gh api "repos/${GH_REPO}/commits?path=supabase/migrations/${f}&sha=main&per_page=100" \
+              --jq '.[-1].commit.committer.date // empty' 2>/dev/null || true)"
+            echo "  $f → ${d:-date illisible}"
+            [ -z "$d" ] || jq --arg f "$f" --arg d "$d" '. + {($f): $d}' merged.json > m.tmp && mv m.tmp merged.json
+          done < pending.txt
+
+      - name: Décider
+        id: d
+        run: |
+          set -euo pipefail
+          n="$(node scripts/ci/migration-lag.mjs --remote remote.txt --simulate-missing "${SIMULER}" \
+            --merged merged.json --max-age-hours "${MAX_AGE_HOURS}" --out issue.md \
+            --run-url "${GITHUB_SERVER_URL}/${GH_REPO}/actions/runs/${GITHUB_RUN_ID}")"
+          exercice=false
+          if [ "${MAX_AGE_HOURS}" != "2" ] || [ -n "${SIMULER}" ]; then exercice=true; fi
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          echo "exercice=$exercice" >> "$GITHUB_OUTPUT"
+          echo "### Migrations non appliquées depuis plus de ${MAX_AGE_HOURS} h : $n (exercice : $exercice)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ouvrir ou mettre à jour l'issue
+        if: steps.d.outputs.count != '0'
+        env:
+          EXERCICE: ${{ steps.d.outputs.exercice }}
+        run: |
+          set -euo pipefail
+          # Créer le label AVANT de lire par ce label (gardes.md, piège du 2026-09-22).
+          gh label create "$LABEL" --color b60205 --description "Migration de main non appliquée en prod" 2>/dev/null || true
+          titre="$(head -1 issue.md)"; tail -n +2 issue.md > corps.md
+          existing="$(gh issue list --label "$LABEL" --state open --json number,title \
+            --jq "[.[] | select((.title | startswith(\"[EXERCICE]\")) == ${EXERCICE})][0].number // empty")"
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --title "$titre" >/dev/null
+            gh issue comment "$existing" --body-file corps.md >/dev/null
+            echo "Issue #$existing mise à jour."
+          else
+            gh issue create --title "$titre" --label "$LABEL" --body-file corps.md
+          fi
+          if [ "$EXERCICE" = "true" ]; then
+            echo "Exercice : issue ouverte, run laissé vert."
+          else
+            echo "::error title=Migration non appliquée::${titre}"
+            exit 1
+          fi
+
+      - name: Refermer l'issue quand plus rien n'attend
+        if: steps.d.outputs.count == '0' && steps.d.outputs.exercice == 'false'
+        run: |
+          set -euo pipefail
+          for n in $(gh issue list --label "$LABEL" --state open --json number,title \
+            --jq '.[] | select(.title | startswith("[EXERCICE]") | not) | .number'); do
+            gh issue close "$n" --comment "✅ Toutes les migrations de \`main\` sont appliquées en production — fermeture automatique." >/dev/null
+            echo "Issue #$n refermée."
+          done
