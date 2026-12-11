@@ -30,6 +30,10 @@ jobs:
   e2e-auth:
     name: E2E (authenticated)
     uses: ./.github/workflows/e2e-auth.yml
+    # S4c : la nuit joue aussi la matrice des parcours (un élève traverse chaque parcours
+    # disponible du catalogue de TEST) — hors du chemin des PR, voir e2e/matrix/.
+    with:
+      parcours_matrix: true
     # Forward TEST_SUPABASE_* / E2E_USER_PASSWORD so the suite can run (it skips
     # gracefully when they're unset).
     secrets: inherit

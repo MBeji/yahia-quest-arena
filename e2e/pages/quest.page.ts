@@ -45,6 +45,10 @@ export class QuestPage {
     return this.page.getByTestId("quest-score");
   }
   /** Per-question review cards on the results screen (data-correct true/false). */
+  /** La grille des gains (XP · pièces · niveau · série) de l'écran de résultat. */
+  get rewards(): Locator {
+    return this.page.getByTestId("quest-rewards");
+  }
   get reviewItems(): Locator {
     return this.page.getByTestId("review-item");
   }

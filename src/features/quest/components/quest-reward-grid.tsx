@@ -23,7 +23,7 @@ export function QuestRewardGrid({ xpEarned, coinsEarned, level, streak }: QuestR
   const t = useT();
 
   return (
-    <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div data-testid="quest-rewards" className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
       <StatTile
         icon={Zap}
         tone="neon"

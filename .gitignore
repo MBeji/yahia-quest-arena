@@ -19,6 +19,8 @@ dist-ssr
 # Playwright (e2e)
 /test-results/
 /playwright-report/
+# Captures des écrans connectés (S4c) : comptes de test, jamais dans le dépôt PUBLIC.
+/e2e-captures/
 /blob-report/
 /playwright/.cache/
 
