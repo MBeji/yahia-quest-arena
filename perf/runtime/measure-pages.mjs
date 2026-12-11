@@ -14,6 +14,7 @@
  * Usage :
  *   node perf/runtime/measure-pages.mjs --base https://www.na9ranal3ab.tn \
  *     --page accueil=/ --page cours=/chapitre/<id> [--runs 3] [--locale ar] [--json out.json]
+ *     [--shifts]   (chaque décalage de mise en page et l'élément qui a bougé)
  *
  * Lecture seule : des GET, avec un User-Agent de navigateur, espacés (`--pause`, 2 s par
  * défaut). Sur la prod, peu de pages et peu de passes — c'est un site réel.
@@ -119,9 +120,29 @@ export async function loadOnce(
     // CLS : somme des décalages hors geste récent (définition web-vitals, sans fenêtrage —
     // un majorant sur une page courte). TBT : part au-delà de 50 ms de chaque tâche longue.
     window.__cls = 0;
+    window.__shifts = [];
     window.__longTasks = [];
+    // `--shifts` : QUI bouge. Chaque décalage, son instant et ses sources (élément, avant →
+    // après) — la cause d'un CLS se lit là, pas dans la somme (S2-10, 2026-12-11).
+    // Un rectangle est rogné à l'écran : 0×0 avant = l'élément était HORS de l'écran.
+    const rect = (r) =>
+      `${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)}`;
     new PerformanceObserver((list) => {
-      for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value;
+      for (const e of list.getEntries()) {
+        if (e.hadRecentInput) continue;
+        window.__cls += e.value;
+        const sources = [];
+        for (const src of e.sources ?? []) {
+          const node = src.node;
+          const what = !node
+            ? "?"
+            : node.nodeType === 1
+              ? node.outerHTML.slice(0, 120)
+              : `#${node.nodeName} ${String(node.textContent).trim().slice(0, 40)}`;
+          sources.push(`${what} : ${rect(src.previousRect)} -> ${rect(src.currentRect)}`);
+        }
+        window.__shifts.push({ time: Math.round(e.startTime), value: e.value, sources });
+      }
     }).observe({ type: "layout-shift", buffered: true });
     new PerformanceObserver((list) => {
       for (const e of list.getEntries())
@@ -155,6 +176,7 @@ export async function loadOnce(
       fcp: fcp ? fcp.startTime : null,
       lcp: window.__lcp,
       cls: window.__cls,
+      shifts: window.__shifts,
       // TBT au sens Lighthouse : tâches longues après le FCP, jusqu'à la fin de la fenêtre
       // d'observation (chargement + `settleMs`) — l'hydratation y est comprise.
       tbt: window.__longTasks
@@ -178,6 +200,7 @@ export async function loadOnce(
     lcp: timing.lcp?.time ?? null,
     lcpElement: timing.lcp ? `${timing.lcp.tag} « ${timing.lcp.text} »` : null,
     cls: timing.cls,
+    shifts: timing.shifts,
     tbt: timing.tbt,
     domContentLoaded: timing.domContentLoaded,
     load: timing.load,
@@ -303,6 +326,18 @@ async function main() {
           `  ${kb(r.encoded).padStart(7)} / ${kb(r.decoded).padStart(7)} Ko  ${r.kind.padEnd(5)} ${r.url}`,
         );
       }
+    }
+  }
+  if (args.includes("--shifts")) {
+    for (const { name, runs: pageRuns } of rows) {
+      console.log(`\n${name} — décalages de mise en page, par chargement`);
+      pageRuns.forEach((r, i) => {
+        console.log(`  chargement ${i + 1} : CLS ${r.cls.toFixed(3)}`);
+        for (const shift of r.shifts) {
+          console.log(`    ${String(shift.time).padStart(6)} ms  ${shift.value.toFixed(4)}`);
+          for (const source of shift.sources) console.log(`        ${source}`);
+        }
+      });
     }
   }
   const jsonPath = take("--json")[0];
