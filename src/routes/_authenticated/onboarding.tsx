@@ -31,6 +31,7 @@ import {
   useParcoursInterest,
   ParcoursInterestButton,
   buildLyceeYears,
+  isParcoursOpen,
 } from "@/features/dashboard";
 import type { LyceeYearGroup, ParcoursInterestState } from "@/features/dashboard";
 import { claimWelcomePack, setCurrentParcours, type WelcomePack } from "@/features/auth";
@@ -80,6 +81,8 @@ type Parcours = {
   grade_order: number | null;
   grade_slug: string | null;
   grade_selectable: boolean;
+  /** Matières du parcours (`getParcours`) : un parcours publié sans matière n'est pas ouvert. */
+  subjects_count?: number | null;
 };
 
 /** Order school cycles primaire → collège → secondaire for display. */
@@ -188,7 +191,8 @@ function ParcoursCard({
   const { locale } = useI18n();
   const Icon = ICONS[parcours.icon] ?? Sword;
   const color = colorVar(parcours.color);
-  const isComingSoon = parcours.status === "coming_soon";
+  // Publié mais sans matière (`arabe`, S4d) : même carte qu'une classe en construction.
+  const isComingSoon = !isParcoursOpen(parcours);
   const label = parcoursName(parcours, locale);
 
   // Une LIGNE par classe, pas une affiche : treize cartes de 110 px faisaient 2 200 px à
@@ -223,7 +227,8 @@ function ParcoursCard({
     return (
       <div className="relative rounded-2xl border border-[color:var(--gold)]/30 bg-surface-2 p-3.5 text-start">
         {header}
-        {interest && (
+        {/* Le vote n'est reçu que pour un parcours `coming_soon` (RPC `toggle_parcours_interest`). */}
+        {interest && parcours.status === "coming_soon" && (
           <ParcoursInterestButton
             count={interest.counts[parcours.id] ?? 0}
             interested={interest.mine.has(parcours.id)}
@@ -327,7 +332,9 @@ function ParcoursStep({
   const school = parcours
     .filter((p) => (p.kind === "concours" || p.kind === "scolaire") && p.grade_selectable !== false)
     .sort((a, b) => (a.grade_order ?? 0) - (b.grade_order ?? 0));
-  const libre = parcours.filter((p) => p.kind === "libre" && p.status === "available");
+  // Un thème libre ne se propose qu'ouvert : ni « bientôt », ni publié sans matière (S4d —
+  // « Améliore ton arabe » menait à un tableau de bord vide).
+  const libre = parcours.filter((p) => p.kind === "libre" && isParcoursOpen(p));
   const visible = isSchool ? school : libre;
 
   const schoolByCycle = CYCLE_ORDER.map((cycle) => ({
@@ -487,7 +494,8 @@ export function CelebrationStep({
   // é39 : le libellé de l'invitation au test vit dans son propre catalogue (budget `i18n-`).
   const { locale } = useI18n();
   const stepSlide = useStepSlide();
-  const isComingSoon = parcours?.status === "coming_soon";
+  // « Ta classe arrive », pas « C'est parti » : aussi pour un parcours publié encore vide.
+  const isComingSoon = parcours != null && !isParcoursOpen(parcours);
   const label = parcours ? parcoursName(parcours, locale) : "";
 
   return (

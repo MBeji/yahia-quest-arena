@@ -4,6 +4,7 @@ import {
   buildLyceeYears,
   buildPrograms,
   flagshipLabel,
+  isParcoursOpen,
   lyceeYearOf,
   type ProgramParcours,
 } from "../program-families";
@@ -199,5 +200,22 @@ describe("buildLyceeYears", () => {
       P({ id: "concours-9eme", theme_id: "ecole-tn", grade_slug: "9eme-base" }),
     ]);
     expect(years.map((g) => g.year)).toEqual(["bac"]);
+  });
+});
+
+// S4d (2026-12-11) — `arabe` est `available` sans aucune matière en production.
+describe("isParcoursOpen", () => {
+  it("un parcours publié mais sans matière n'est pas ouvert", () => {
+    expect(isParcoursOpen({ status: "available", subjects_count: 0 })).toBe(false);
+  });
+  it("un parcours publié et garni est ouvert", () => {
+    expect(isParcoursOpen({ status: "available", subjects_count: 3 })).toBe(true);
+  });
+  it("un parcours « bientôt » n'est jamais ouvert, même garni", () => {
+    expect(isParcoursOpen({ status: "coming_soon", subjects_count: 4 })).toBe(false);
+  });
+  it("sans compte de matières, le statut fait foi (on ne devine pas)", () => {
+    expect(isParcoursOpen({ status: "available" })).toBe(true);
+    expect(isParcoursOpen({ status: "available", subjects_count: null })).toBe(true);
   });
 });

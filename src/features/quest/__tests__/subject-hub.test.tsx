@@ -65,6 +65,25 @@ describe("SubjectHub", () => {
     expect(gauge).toHaveClass("basis-full", "sm:basis-auto", "sm:order-none");
   });
 
+  // S4d (2026-12-11) — à 360 px, le titre d'une mission (verrouillée ou non) finissait en
+  // ellipse : « 👑 تحدّي النخبة ⭐⭐⭐⭐: مسا… ». Il passe sur deux lignes au plus.
+  it("le titre d'une mission se replie sur deux lignes au lieu d'être coupé", () => {
+    const { container } = render(
+      <SubjectHub
+        subject={subject}
+        chapters={chapters}
+        exercises={exercises}
+        isAuthenticated={false}
+      />,
+    );
+    expandAll(container);
+    for (const name of ["Additionner", "Un demi"]) {
+      const title = screen.getByText(name);
+      expect(title).not.toHaveClass("truncate");
+      expect(title).toHaveClass("line-clamp-2");
+    }
+  });
+
   // Une matière en arabe est posée de droite à gauche ; ses libellés d'interface, eux,
   // peuvent être en français. Sans `bidi-plaintext`, « Pourquoi ? » s'affichait
   // « ? Pourquoi » et « 1. Cours », « Cours .1 ».

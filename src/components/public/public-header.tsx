@@ -231,11 +231,15 @@ export function PublicHeader() {
                 {t.public.header.programme}
               </Link>
             )}
+            {/* Le test de niveau AVANT les extras : à 360 px, le troisième lien est celui que le
+                bord coupe, et c'était lui — « Test de n… », « Placement te… », « اختبار المستو »
+                (S4d, 2026-12-11). La porte d'entrée partageable se lit entière ; la coupe tombe
+                sur « Extras », dont le nom court se devine. Garde : `public-nav-phone.spec.ts`. */}
+            <Link to="/test-de-niveau" className={PHONE_NAV_LINK} data-testid="phone-nav-placement">
+              {t.public.header.placement}
+            </Link>
             <Link to="/extras" className={PHONE_NAV_LINK}>
               {t.public.header.extras}
-            </Link>
-            <Link to="/test-de-niveau" className={PHONE_NAV_LINK}>
-              {t.public.header.placement}
             </Link>
             {showParentTracking && (
               <Link to="/suivi" className={PHONE_NAV_LINK}>

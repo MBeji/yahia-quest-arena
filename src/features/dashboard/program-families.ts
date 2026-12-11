@@ -28,6 +28,19 @@ export type ProgramParcours = {
   subjects_count?: number | null;
 };
 
+/**
+ * Un parcours OUVERT à l'élève : `available` ET au moins une matière (S4d, 2026-12-11).
+ *
+ * Le statut en base dit « publié », pas « garni » : le parcours `arabe` est `available` sans
+ * aucune matière en production. Chaque surface qui le proposait comme les autres (inscription,
+ * catalogue, célébration) promettait une salle vide. Toute surface qui affiche un parcours
+ * passe par ici ; le statut en base, lui, reste la décision du propriétaire.
+ * `subjects_count` inconnu (null/absent) : on ne devine pas, le statut fait foi.
+ */
+export function isParcoursOpen(p: { status: string; subjects_count?: number | null }): boolean {
+  return p.status === "available" && (p.subjects_count == null || p.subjects_count > 0);
+}
+
 export type FamilyConfig = {
   id: string;
   themeIds: string[];
@@ -155,7 +168,7 @@ export function buildLyceeYears<T extends ProgramParcours>(classes: T[]): LyceeY
       year,
       direct: null,
       sections: members,
-      available: members.filter((p) => p.status === "available").length,
+      available: members.filter(isParcoursOpen).length,
     };
   }).filter((g): g is LyceeYearGroup<T> => g !== null);
 }

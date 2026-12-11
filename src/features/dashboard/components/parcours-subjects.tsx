@@ -72,7 +72,11 @@ export function ParcoursSubjects({
         >
           {title}
         </h1>
-        <p className="mt-2 text-muted-foreground">{t.public.niveau.chooseSubject}</p>
+        {/* « Choisis une matière » au-dessus de « Contenu bientôt disponible » : une promesse
+            que la page démentait aussitôt (S4d, parcours `arabe`). */}
+        {subjects.length > 0 && (
+          <p className="mt-2 text-muted-foreground">{t.public.niveau.chooseSubject}</p>
+        )}
         {canChoose && (
           <>
             <button

@@ -58,6 +58,7 @@ export { useParcoursInterest, type ParcoursInterestState } from "./use-parcours-
 export {
   buildPrograms,
   buildLyceeYears,
+  isParcoursOpen,
   lyceeYearOf,
   PROGRAM_FAMILIES,
   CYCLE_ORDER,
