@@ -61,9 +61,6 @@ import { GoldProgress } from "@/components/game/gold-progress";
 import { trackProductEvent } from "@/shared/lib/product-events";
 import { WaitingForNetwork, isWaitingForNetwork } from "@/components/ui/query-wait-state";
 
-// S4d — l'encart d'un parcours sans matière ne concerne que l'élève inscrit dans un parcours vide :
-// à la demande, pour ne pas peser sur le chunk de tous les autres (budget `dashboard-`).
-const EmptyParcoursNotice = lazy(() => import("@/features/dashboard/components/parcours-vide"));
 const GoldAmbientCanvas = lazy(() => import("@/components/visual/gold-ambient-canvas"));
 // « Carte de compétences » (étude 07 lot 4) : lazy comme les sections lourdes du dashboard —
 // son code (groupement + interaction « S'entraîner ») et le glue de la server fn sortent ainsi
@@ -126,6 +123,7 @@ import { xpToNextLevel, xpWithinLevel } from "@/shared/lib/level";
 // (subject-locale filtering moved out with the « Autres thèmes » grid — lot 6.)
 import { HeroAvatar } from "@/features/dashboard/components/hero-avatar";
 import { HeroStatChips } from "@/features/dashboard/components/hero-stat-chips";
+import { userFacingError } from "@/shared/lib/error-message";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: pageTitle((t) => t.layout.heroesHall) }] }),
@@ -185,7 +183,9 @@ function Dashboard() {
       queryClient.invalidateQueries({ queryKey: ["me-stats"] });
     },
     onError: (error) =>
-      toast.error(error instanceof Error ? error.message : t.dashboard.recoveryFailed),
+      toast.error(
+        userFacingError(error, { ...t.errors, errorFallback: t.dashboard.recoveryFailed }),
+      ),
   });
 
   // Le refus d'authentification qui atteint CET écran termine la session : c'est
@@ -404,12 +404,6 @@ function Dashboard() {
               </motion.div>
             ))}
           </div>
-          {/* Un parcours sans matière (S4d) : la grille est vide, l'encart dit pourquoi. */}
-          {!subjects.length && (
-            <Suspense>
-              <EmptyParcoursNotice />
-            </Suspense>
-          )}
         </section>
 
         {/* Bannière de rentrée (étude 22, R-4) — proposée, jamais imposée : elle n'apparaît que
