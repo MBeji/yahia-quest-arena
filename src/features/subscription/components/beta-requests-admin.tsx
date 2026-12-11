@@ -7,6 +7,7 @@ import { useT } from "@/lib/i18n";
 import { isRtlText } from "@/shared/lib/utils";
 import type { BetaRequestStatus } from "@/shared/constants/subscription";
 import { listBetaRequests, reviewBetaRequest } from "../beta-access.server";
+import { userFacingError } from "@/shared/lib/error-message";
 
 function StatusBadge({ status }: { status: BetaRequestStatus }) {
   const t = useT();
@@ -58,7 +59,8 @@ export function BetaRequestsAdmin() {
       qc.invalidateQueries({ queryKey: ["beta-requests-admin"] });
       qc.invalidateQueries({ queryKey: ["beta-pending-count"] });
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : t.betaAccess.reviewError),
+    onError: (e) =>
+      toast.error(userFacingError(e, { ...t.errors, errorFallback: t.betaAccess.reviewError })),
     onSettled: () => setPendingId(null),
   });
 

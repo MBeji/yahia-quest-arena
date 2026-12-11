@@ -7,6 +7,7 @@ import { useT } from "@/lib/i18n";
 import { isRtlText } from "@/shared/lib/utils";
 import type { BugReportStatus } from "../bug-report.server";
 import { listBugReports, resolveBugReport } from "../bug-report.server";
+import { userFacingError } from "@/shared/lib/error-message";
 
 function StatusBadge({ status }: { status: BugReportStatus }) {
   const t = useT();
@@ -52,7 +53,8 @@ export function BugReportsAdmin() {
       qc.invalidateQueries({ queryKey: ["bug-reports-admin"] });
       qc.invalidateQueries({ queryKey: ["open-bugs-count"] });
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : t.bugReport.updateError),
+    onError: (e) =>
+      toast.error(userFacingError(e, { ...t.errors, errorFallback: t.bugReport.updateError })),
     onSettled: () => setPendingId(null),
   });
 

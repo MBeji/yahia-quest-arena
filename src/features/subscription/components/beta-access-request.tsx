@@ -6,6 +6,7 @@ import { Sparkles, Clock, Check, X, Loader2 } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import type { BetaRequestStatus } from "@/shared/constants/subscription";
 import { getMyBetaRequest, requestBetaAccess } from "../beta-access.server";
+import { userFacingError } from "@/shared/lib/error-message";
 
 const INPUT =
   "mt-1 w-full rounded-lg border border-[color:var(--neon-gold)]/30 bg-background/50 px-3 py-2 text-sm outline-none focus:border-[color:var(--neon-gold)]/70";
@@ -80,7 +81,8 @@ export function BetaAccessRequest() {
       setOpen(false);
       qc.invalidateQueries({ queryKey: ["beta-request"] });
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : t.betaAccess.error),
+    onError: (e) =>
+      toast.error(userFacingError(e, { ...t.errors, errorFallback: t.betaAccess.error })),
   });
 
   if (mine.isLoading) {
