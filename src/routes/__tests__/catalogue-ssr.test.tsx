@@ -300,6 +300,8 @@ describe("/programme/lycee/$annee — un titre par année", () => {
 
   it("année inconnue (page 404) : titre générique, rien d'inventé", () => {
     expect(lyceeHead("xyz")).toEqual({ meta: [{ title: "Lycée · Na9ra Nal3ab" }] });
+    // Une clé du prototype n'est pas une année.
+    expect(lyceeHead("constructor")).toEqual({ meta: [{ title: "Lycée · Na9ra Nal3ab" }] });
   });
 });
 

@@ -1,6 +1,5 @@
 import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { headCatalogue, pageTitle } from "@/lib/i18n/head";
-import type { TranslationKeys } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CloudOff } from "lucide-react";
@@ -27,25 +26,9 @@ import { CatalogueNotFound } from "./-catalogue-not-found";
  * The `programme_` file-name segment opts OUT of nesting under `/programme`
  * (that route is a leaf, not a layout).
  */
-const YEARS = ["2eme", "3eme", "bac"] as const;
-type Year = (typeof YEARS)[number];
-
-/**
- * Le nom de chaque année dans la description (française, celle que reçoit un robot sans
- * cookie — même règle que les autres pages publiques), à la typographie du glossaire.
- */
-const YEAR_DESCRIPTION: Record<Year, string> = {
-  "2eme": "2e année secondaire",
-  "3eme": "3e année secondaire",
-  bac: "Baccalauréat (4e année secondaire)",
-};
-
-/** Le nom de l'année dans la langue de la requête — le même que le titre de la page. */
-const YEAR_TITLE: Record<Year, (t: TranslationKeys) => string> = {
-  "2eme": (t) => t.lycee.year2,
-  "3eme": (t) => t.lycee.year3,
-  bac: (t) => t.lycee.yearBac,
-};
+/** La clé du nom de chaque année dans le catalogue (`t.lycee`) — le titre de sa page. */
+const YEAR_KEY = { "2eme": "year2", "3eme": "year3", bac: "yearBac" } as const;
+type Year = keyof typeof YEAR_KEY;
 
 export const Route = createFileRoute("/_public/programme_/lycee/$annee")({
   // Une année qui n'existe pas (`/programme/lycee/xyz`) : HTTP 404, tranché sans
@@ -54,25 +37,28 @@ export const Route = createFileRoute("/_public/programme_/lycee/$annee")({
   // que le catalogue mène aux 15 niveaux du lycée. Derrière `import.meta.env.SSR`,
   // le préchargement sort du bundle client.
   loader: ({ params }) => {
-    if (!YEARS.includes(params.annee as Year)) throw notFound();
+    if (!Object.hasOwn(YEAR_KEY, params.annee)) throw notFound();
     return import.meta.env.SSR ? seedLycee() : null;
   },
   // Un titre et une description PAR ANNÉE : les trois pages portaient le même
   // « Lycée · Na9ra Nal3ab », sans description propre.
   head: ({ params }) => {
-    if (!YEARS.includes(params.annee as Year)) {
+    if (!Object.hasOwn(YEAR_KEY, params.annee))
       return { meta: [{ title: pageTitle((t) => t.public.cycles.lycee) }] };
-    }
-    const year = params.annee as Year;
     // Le titre suit la langue de la requête (stabilisation S5e) : « 2ème année secondaire »
-    // en dur sortait en français ancien dans les trois langues.
-    // L'année arabe nomme déjà le cycle (« السنة الثانية ثانوي ») : on ne le répète pas.
+    // en dur sortait en français ancien dans les trois langues. L'année arabe nomme déjà le
+    // cycle (« السنة الثانية ثانوي ») : on ne le répète pas. La description reste française
+    // (celle d'un robot sans cookie, règle des autres pages publiques), au glossaire.
     const t = headCatalogue();
-    const label = YEAR_TITLE[year](t);
+    const label = t.lycee[YEAR_KEY[params.annee as Year]];
     const cycle = t.public.cycles.lycee;
+    const year =
+      params.annee === "bac"
+        ? "Baccalauréat (4e année secondaire)"
+        : `${params.annee[0]}e année secondaire`;
     return publicPageHead({
       title: label.includes(cycle) ? label : `${label} — ${cycle}`,
-      description: `${YEAR_DESCRIPTION[year]} du lycée tunisien, section par section\u00A0: cours, résumés et exercices corrigés, gratuits et sans inscription.`,
+      description: `${year} du lycée tunisien, section par section\u00A0: cours, résumés et exercices corrigés, gratuits et sans inscription.`,
       path: `/programme/lycee/${params.annee}`,
     });
   },
