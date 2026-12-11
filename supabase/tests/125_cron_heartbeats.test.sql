@@ -6,7 +6,7 @@
 --   ⭐ un premier passage crée la ligne ; un succès pose last_ok_at ;
 --   ⭐ un échec met à jour le dernier passage SANS effacer le dernier succès ;
 --   ⭐ un nom de cron hors format est refusé.
--- Marqueur des fixtures : job = 'f124-…'.
+-- Marqueur des fixtures : job = 'f125-…'.
 -- =========================================================
 
 BEGIN;
@@ -27,37 +27,37 @@ SELECT ok(
   '⭐ seul service_role enregistre un battement'
 );
 
-SELECT public.record_cron_heartbeat('f124-push', 200, '{"sent": 3}'::jsonb);
+SELECT public.record_cron_heartbeat('f125-push', 200, '{"sent": 3}'::jsonb);
 SELECT is(
-  (SELECT last_status FROM public.cron_heartbeats WHERE job = 'f124-push'), 200,
+  (SELECT last_status FROM public.cron_heartbeats WHERE job = 'f125-push'), 200,
   'un premier passage crée la ligne'
 );
 SELECT ok(
-  (SELECT last_ok_at IS NOT NULL AND last_ok_at = last_run_at FROM public.cron_heartbeats WHERE job = 'f124-push'),
+  (SELECT last_ok_at IS NOT NULL AND last_ok_at = last_run_at FROM public.cron_heartbeats WHERE job = 'f125-push'),
   'un succès pose last_ok_at'
 );
 
 -- Le succès vieillit d'un jour, puis un échec arrive.
 UPDATE public.cron_heartbeats
    SET last_run_at = now() - interval '1 day', last_ok_at = now() - interval '1 day'
- WHERE job = 'f124-push';
-SELECT public.record_cron_heartbeat('f124-push', 500, '{"error": "audiences"}'::jsonb);
+ WHERE job = 'f125-push';
+SELECT public.record_cron_heartbeat('f125-push', 500, '{"error": "audiences"}'::jsonb);
 SELECT is(
-  (SELECT last_status FROM public.cron_heartbeats WHERE job = 'f124-push'), 500,
+  (SELECT last_status FROM public.cron_heartbeats WHERE job = 'f125-push'), 500,
   'un échec met à jour le dernier statut'
 );
 SELECT ok(
   (SELECT last_run_at > last_ok_at AND last_ok_at <= now() - interval '23 hours'
-     FROM public.cron_heartbeats WHERE job = 'f124-push'),
+     FROM public.cron_heartbeats WHERE job = 'f125-push'),
   '⭐ un échec n''efface pas la date du dernier succès'
 );
 SELECT is(
-  (SELECT last_summary->>'error' FROM public.cron_heartbeats WHERE job = 'f124-push'), 'audiences',
+  (SELECT last_summary->>'error' FROM public.cron_heartbeats WHERE job = 'f125-push'), 'audiences',
   'le résumé du dernier passage est gardé'
 );
 
 SELECT throws_ok(
-  $$SELECT public.record_cron_heartbeat('F124 Mauvais', 200)$$,
+  $$SELECT public.record_cron_heartbeat('F125 Mauvais', 200)$$,
   '23514', NULL,
   'un nom de cron hors format est refusé'
 );

@@ -17,7 +17,7 @@
 --     Un échec ne remplace jamais la date du dernier succès : la garde peut dire « dernier
 --     envoi réel le … » même un soir rouge.
 -- Lecture par la garde : `PROD_SUPABASE_DB_URL` (secret existant, lecture seule de fait).
--- pgTAP : supabase/tests/124_cron_heartbeats.test.sql.
+-- pgTAP : supabase/tests/125_cron_heartbeats.test.sql.
 -- =========================================================
 
 CREATE TABLE IF NOT EXISTS public.cron_heartbeats (
