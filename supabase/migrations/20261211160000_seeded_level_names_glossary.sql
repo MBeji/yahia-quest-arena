@@ -48,8 +48,8 @@ UPDATE public.parcours AS p
     ('ecole-3eme-sec-eco-gestion', '3e Économie et Gestion', 'Secondary Year 3 — Economics & Management', 'الثالثة اقتصاد وتصرف'),
     ('ecole-3eme-sec-techniques', '3e Sciences techniques', 'Secondary Year 3 — Technical Sciences', 'الثالثة علوم تقنية'),
     ('ecole-3eme-sec-info', '3e Sciences de l''informatique', 'Secondary Year 3 — Computer Science', 'الثالثة علوم الإعلامية'),
-    -- Baccalauréat (pas un concours : « préparation au Bac »)
-    ('concours-bac', 'Préparation au Bac', 'Bac exam prep', 'الإعداد للباكالوريا'),
+    -- Baccalauréat (pas un concours : « Préparation Bac », comme ses sections)
+    ('concours-bac', 'Préparation Bac', 'Bac exam prep', 'الإعداد للباكالوريا'),
     -- Parcours libre IB : nom français en français, « الباكالوريا » en arabe
     ('ib', 'IB — Baccalauréat international', 'IB — International Baccalaureate', 'الباكالوريا الدولية IB')
   ) AS v(id, name_fr, name_en, name_ar)

@@ -1,7 +1,7 @@
 -- =========================================================
 -- Stabilisation 2026-12, axe langue (S5d) — noms de niveaux semés selon le glossaire.
 -- ---------------------------------------------------------
--- La migration 20261211110000 réécrit les noms de parcours et de classes. Les gardes
+-- La migration 20261211160000 réécrit les noms de parcours et de classes. Les gardes
 -- du gate ne lisent que les catalogues : ce test tient les DONNÉES aux mêmes règles,
 -- pour tout parcours ou classe ajouté plus tard.
 -- =========================================================
