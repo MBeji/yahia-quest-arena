@@ -22,114 +22,12 @@
  * Usage :
  *   npm run perf:budget              # construit dist/ (env factice) puis mesure
  *   npm run perf:budget -- --no-build   # dist/ déjà construit (CI, après smoke:shell)
+ *   npm run perf:budget -- --no-build --shifts   # + chaque décalage de mise en page et sa source
  */
-
-import { spawnSync } from "node:child_process";
-import http from "node:http";
-import { readFile } from "node:fs/promises";
-import { existsSync } from "node:fs";
-import { createRequire } from "node:module";
-import { dirname, extname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
-import { brotliCompressSync, constants as zlib } from "node:zlib";
 
 import { BUDGETS, LCP_RUNS } from "./budget.mjs";
 import { launchChromium, measurePage } from "./measure-pages.mjs";
-
-const ROOT = resolve(import.meta.dirname, "../..");
-const CLIENT_DIR = join(ROOT, "dist/client");
-const SERVER_ENTRY = join(ROOT, "dist/server/index.js");
-const PORT = 8131;
-const ORIGIN = `http://localhost:${PORT}`;
-
-const DUMMY_ENV = {
-  VITE_SUPABASE_URL: "https://smoke-test.supabase.co",
-  VITE_SUPABASE_PUBLISHABLE_KEY: "smoke-dummy-anon-key",
-  SUPABASE_URL: "https://smoke-test.supabase.co",
-  SUPABASE_PUBLISHABLE_KEY: "smoke-dummy-anon-key",
-};
-
-const MIME = {
-  ".js": "text/javascript",
-  ".css": "text/css",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".woff2": "font/woff2",
-  ".webmanifest": "application/manifest+json",
-  ".json": "application/json",
-  ".html": "text/html; charset=utf-8",
-};
-
-/** Ce que le CDN compresse ; une police woff2 ou un PNG le sont déjà. */
-const COMPRESSIBLE = /^(text\/|application\/(json|manifest\+json|javascript)|image\/svg)/;
-
-function buildProdBundle() {
-  console.log("▶ perf:budget — construction du bundle de production (env factice)…");
-  const require = createRequire(import.meta.url);
-  const vitePkgPath = require.resolve("vite/package.json");
-  const viteBin = join(dirname(vitePkgPath), require(vitePkgPath).bin.vite);
-  const res = spawnSync(process.execPath, [viteBin, "build"], {
-    cwd: ROOT,
-    stdio: "inherit",
-    env: { ...process.env, ...DUMMY_ENV },
-  });
-  if (res.status !== 0) {
-    console.error("✖ vite build a échoué — pas de mesure possible.");
-    process.exit(1);
-  }
-}
-
-/** Brotli au niveau maximal, mis en cache : un actif haché ne se compresse qu'une fois. */
-const compressed = new Map();
-function brotli(key, body) {
-  if (key && compressed.has(key)) return compressed.get(key);
-  const out = brotliCompressSync(body, {
-    params: { [zlib.BROTLI_PARAM_QUALITY]: zlib.BROTLI_MAX_QUALITY },
-  });
-  if (key) compressed.set(key, out);
-  return out;
-}
-
-function send(req, res, status, headers, body, cacheKey) {
-  const type = String(headers["content-type"] ?? "");
-  const acceptsBr = String(req.headers["accept-encoding"] ?? "").includes("br");
-  if (acceptsBr && COMPRESSIBLE.test(type) && body.length > 512) {
-    const out = brotli(cacheKey, body);
-    res.writeHead(status, { ...headers, "content-encoding": "br", "content-length": out.length });
-    return res.end(out);
-  }
-  res.writeHead(status, { ...headers, "content-length": body.length });
-  return res.end(body);
-}
-
-function startServer(worker) {
-  return new Promise((resolveStarted) => {
-    const server = http.createServer(async (req, res) => {
-      const url = new URL(req.url, ORIGIN);
-      try {
-        if (url.pathname.startsWith("/assets/") || extname(url.pathname)) {
-          try {
-            const body = await readFile(join(CLIENT_DIR, url.pathname));
-            const type = MIME[extname(url.pathname)] ?? "application/octet-stream";
-            return send(req, res, 200, { "content-type": type }, body, url.pathname);
-          } catch {
-            // Pas un fichier statique : la fonction SSR répond.
-          }
-        }
-        const request = new Request(ORIGIN + req.url, { headers: { ...req.headers } });
-        const response = await worker.fetch(request, {}, { waitUntil: () => {} });
-        const headers = Object.fromEntries(response.headers);
-        delete headers["content-length"];
-        delete headers["content-encoding"];
-        return send(req, res, response.status, headers, Buffer.from(await response.arrayBuffer()));
-      } catch (error) {
-        res.writeHead(500);
-        res.end(String(error));
-      }
-    });
-    server.listen(PORT, () => resolveStarted(server));
-  });
-}
+import { ORIGIN, buildProdBundle, serveDist } from "./serve-dist.mjs";
 
 const kb = (bytes) => bytes / 1024;
 const fmt = (n, unit) =>
@@ -149,11 +47,6 @@ const METRICS = [
 ];
 
 if (!process.argv.includes("--no-build")) buildProdBundle();
-if (!existsSync(SERVER_ENTRY)) {
-  console.error("✖ perf:budget — dist/ absent : lancer sans --no-build, ou `npm run build` avant.");
-  process.exit(1);
-}
-Object.assign(process.env, DUMMY_ENV);
 
 // « Pas de base » doit vouloir dire RÉPONSE IMMÉDIATE, pas « attendre ». Une page dont le
 // rendu serveur lit la base (`/programme` depuis #1266) attend sinon que l'hôte factice
@@ -162,21 +55,13 @@ Object.assign(process.env, DUMMY_ENV);
 // erreur HTTP (500 : ni 503 ni 520, les deux statuts que le client rejoue), et la page
 // retombe sur son rendu sans donnée. Ce que ce détour a montré de la PRODUCTION est noté
 // à docs/performance-audit.md §0-quater (rt-09) : base injoignable = 7 s d'attente.
-const realFetch = globalThis.fetch;
-globalThis.fetch = (input, init) => {
-  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-  if (url.startsWith(DUMMY_ENV.SUPABASE_URL)) {
-    return Promise.resolve(
-      Response.json(
-        { message: "perf:budget : aucune base en face", code: "PERF_BUDGET_NO_DB" },
-        { status: 500 },
-      ),
-    );
-  }
-  return realFetch(input, init);
-};
-const worker = (await import(pathToFileURL(SERVER_ENTRY).href)).default;
-const server = await startServer(worker);
+const server = await serveDist({
+  supabase: () =>
+    Response.json(
+      { message: "perf:budget : aucune base en face", code: "PERF_BUDGET_NO_DB" },
+      { status: 500 },
+    ),
+});
 const browser = await launchChromium();
 
 let failed = false;
@@ -207,6 +92,14 @@ try {
     // Non budgétés, mais c'est par eux qu'on lit un LCP qui dérape : serveur (TTFB),
     // feuille de style (FCP), ou contenu posé après coup (LCP loin du FCP).
     console.log(`  · TTFB ${Math.round(median.ttfb)} ms · FCP ${Math.round(median.fcp)} ms`);
+    // `--shifts` : ce qui bouge, sur le dernier chargement (S2-10) — un CLS se corrige à sa
+    // source, jamais en relevant le plafond.
+    if (process.argv.includes("--shifts")) {
+      for (const shift of runs[runs.length - 1].shifts) {
+        console.log(`    décalage à ${shift.time} ms : ${shift.value.toFixed(4)}`);
+        for (const source of shift.sources) console.log(`      ${source}`);
+      }
+    }
     for (const [key, label, read, unit] of METRICS) {
       const value = read(median);
       const max = budget[key];
