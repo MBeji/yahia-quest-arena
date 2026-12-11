@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { errorMessage, failWithClientError } from "@/shared/lib/safe-error";
 import { logger } from "@/shared/lib/logger";
 import type { Database } from "@/shared/integrations/supabase/types";
-import { RECALL_LOCKED_MESSAGE, RECALL_NOT_ELIGIBLE_MESSAGE } from "./recall-messages";
+import { RECALL_NOT_ELIGIBLE_MESSAGE } from "./recall-messages";
 
 type Supabase = SupabaseClient<Database>;
 
@@ -26,15 +26,6 @@ export function toPerQuestion(value: unknown): RecallVerdict[] | null {
     })
     .filter((v): v is RecallVerdict => v !== null);
 }
-
-/**
- * Recall mode (étude 17). The RPC raises a stable token per gate; the localized
- * surfaces live in the zero-import `recall-messages.ts` module (importing them
- * from `quest.server` into a client route would pull server code into the client
- * `index` chunk). Re-exported here for consumers that already reach for this
- * helper module; `quest.server.ts` raises them.
- */
-export { RECALL_LOCKED_MESSAGE, RECALL_NOT_ELIGIBLE_MESSAGE };
 
 /** A recall play-set question — prompt only, options empty by construction (R-1). */
 export type RecallQuestion = {

@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middleware";
 import { isRateLimited } from "@/shared/lib/rate-limit";
-import { failWithClientError } from "@/shared/lib/safe-error";
+import { failWithClientError, failRateLimited } from "@/shared/lib/safe-error";
 
 export type BugReportStatus = "open" | "resolved" | "dismissed";
 
@@ -36,7 +36,7 @@ export const reportBug = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `bug_${userId}`, 5, 60_000)) {
-      throw new Error("Trop de signalements. Réessaie dans une minute.");
+      failRateLimited("bug-report.reportBug");
     }
 
     const { error } = await supabase.from("bug_reports").insert({

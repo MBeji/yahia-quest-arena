@@ -323,7 +323,7 @@ describe("placement.server — les lectures d'entrée et du Hall", () => {
     rateLimited.mockResolvedValueOnce(true);
 
     await expect(claimPlacementSessions({ data: { tokens: [TOKEN] } })).rejects.toThrow(
-      /Trop de requêtes/,
+      /^RATE_LIMITED$/,
     );
     expect(rpc).not.toHaveBeenCalled();
   });
@@ -393,7 +393,7 @@ describe("placement.server — les lectures d'entrée et du Hall", () => {
     });
 
     await expect(startPlacementSession({ data: { subjectId: "math" } })).rejects.toThrow(
-      /Trop de requêtes/,
+      /^RATE_LIMITED$/,
     );
   });
 });

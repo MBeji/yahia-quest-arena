@@ -157,7 +157,7 @@ export type ExercisePlayerStrategy = {
   reportDeparture?: (args: { sessionId: string; awaySeconds: number }) => Promise<number | null>;
   /** Premium paywall (connected only). */
   renderPremiumLock?: (ctx: {
-    message: string;
+    comingSoon: boolean;
     subjectId: string | null;
     contentLang: QuestContentLang;
   }) => ReactNode;
@@ -751,7 +751,7 @@ export function ExercisePlayer({
         // celle du navigateur (« Failed to fetch »), qui n'est pas pour un élève.
         message={
           failure instanceof Error && failure.message && !(failure instanceof TypeError)
-            ? failure.message
+            ? userFacingError(failure, t.errors)
             : t.errors.sessionStartFailed
         }
         retryLabel={t.common.retry}

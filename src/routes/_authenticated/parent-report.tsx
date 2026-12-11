@@ -48,6 +48,7 @@ import { useEntrance } from "@/shared/lib/motion";
 import { LoadingState } from "@/components/ui/loading-state";
 import { GOAL_TARGET_MAX } from "@/shared/constants/gamification";
 import { BackLink } from "@/components/ui/back-link";
+import { userFacingError } from "@/shared/lib/error-message";
 
 export const Route = createFileRoute("/_authenticated/parent-report")({
   head: () => ({ meta: [{ title: pageTitle((t) => t.layout.parentReport) }] }),
@@ -539,7 +540,9 @@ function FamilyGoalCard({ studentId }: { studentId: string }) {
       });
     },
     onError: (error) => {
-      toast.error(error instanceof Error ? error.message : t.parentReport.linkFailed);
+      toast.error(
+        userFacingError(error, { ...t.errors, errorFallback: t.parentReport.linkFailed }),
+      );
     },
   });
 

@@ -8,6 +8,7 @@ import { useT } from "@/lib/i18n";
 import { isRtlText } from "@/shared/lib/utils";
 import type { ContentReportStatus } from "../content-report.server";
 import { listContentReports, resolveContentReport } from "../content-report.server";
+import { userFacingError } from "@/shared/lib/error-message";
 
 function StatusBadge({ status }: { status: ContentReportStatus }) {
   const t = useT();
@@ -53,7 +54,8 @@ export function ContentReportsAdmin() {
       qc.invalidateQueries({ queryKey: ["content-reports-admin"] });
       qc.invalidateQueries({ queryKey: ["open-reports-count"] });
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : t.contentReport.updateError),
+    onError: (e) =>
+      toast.error(userFacingError(e, { ...t.errors, errorFallback: t.contentReport.updateError })),
     onSettled: () => setPendingId(null),
   });
 

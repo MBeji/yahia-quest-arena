@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Flag, Loader2, Check } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { reportContentError } from "../content-report.server";
+import { userFacingError } from "@/shared/lib/error-message";
 
 /**
  * "Signaler une erreur" — lets a learner flag a suspected mistake in the current
@@ -32,7 +33,8 @@ export function ReportErrorButton({
       setMessage("");
       toast.success(t.contentReport.sent);
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : t.contentReport.error),
+    onError: (e) =>
+      toast.error(userFacingError(e, { ...t.errors, errorFallback: t.contentReport.error })),
   });
 
   if (sent) {

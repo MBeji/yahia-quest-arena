@@ -5,7 +5,6 @@ import {
   failRateLimited,
   failWithClientError,
   isRateLimitedError,
-  RATE_LIMITED_FR,
 } from "@/shared/lib/safe-error";
 
 const mockLoggerError = vi.fn();
@@ -26,11 +25,11 @@ describe("failWithClientError", () => {
 
   // La borne durable des RPC (audit S-1) lève SQLSTATE PT429. Traduit en erreur
   // générique, l'élève lisait « impossible de corriger » et réessayait aussitôt.
-  it("turns a durable rate-limit refusal into « trop de requêtes », not the generic message", () => {
+  it("turns a durable rate-limit refusal into the RATE_LIMITED code, not a French sentence", () => {
     const refusal = { code: "PT429", message: "RATE_LIMITED", details: null, hint: null };
     expect(() =>
       failWithClientError("quest.checkAnswersPublic", refusal, "Impossible de corriger."),
-    ).toThrowError(RATE_LIMITED_FR);
+    ).toThrowError(/^RATE_LIMITED$/);
     // Un refus de cadence n'est pas une erreur serveur : il ne nourrit pas l'alerte.
     expect(mockLoggerError).not.toHaveBeenCalled();
     expect(mockLoggerWarn).toHaveBeenCalledWith("quest.checkAnswersPublic: rate limited");

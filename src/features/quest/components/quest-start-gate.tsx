@@ -42,7 +42,13 @@ export function QuestStartGate({
   contentLang: QuestContentLang;
 }) {
   if (gate.kind === "premium") {
-    return strategy.renderPremiumLock?.({ message: gate.message, subjectId, contentLang }) ?? null;
+    return (
+      strategy.renderPremiumLock?.({
+        comingSoon: gate.comingSoon,
+        subjectId,
+        contentLang,
+      }) ?? null
+    );
   }
 
   if (gate.kind === "quiz") {

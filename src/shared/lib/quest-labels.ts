@@ -56,6 +56,9 @@ export type QuestLabels = {
   quizTooFast: string;
   quizRecorded: string;
   eliteLockedTitle: string;
+  /** Porte de parcours fermée (dormante en phase gratuite) — jamais « premium ». */
+  parcoursLockedBody: string;
+  parcoursComingSoonBody: string;
   numericPlaceholder: string;
   numericHint: string;
   numericInvalid: string;
@@ -156,6 +159,16 @@ export function buildQuestLabels(qlang: QuestContentLang): QuestLabels {
       ar: "👑 تحدّي النخبة مقفل",
       fr: "👑 Défi élite verrouillé",
       en: "👑 Elite challenge locked",
+    }[qlang],
+    parcoursLockedBody: {
+      ar: "هذا المسار غير مفتوح لك بعد.",
+      fr: "Ce parcours n'est pas encore ouvert pour toi.",
+      en: "This track isn't open to you yet.",
+    }[qlang],
+    parcoursComingSoonBody: {
+      ar: "هذا المسار سيُتاح قريبًا.",
+      fr: "Ce parcours sera bientôt disponible.",
+      en: "This track is coming soon.",
     }[qlang],
     // Native numeric entry (Tier B — B1). Math notation stays LTR/Western digits
     // in every language (project rule), hence the Western example in Arabic too.

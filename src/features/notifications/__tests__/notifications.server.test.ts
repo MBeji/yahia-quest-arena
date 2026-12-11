@@ -154,7 +154,7 @@ describe("notifications.server — le digest enrichi (étude 08 lot 2)", () => {
   it("est limité en fréquence, comme l'objectif famille", async () => {
     mockRateLimited.mockResolvedValue(true);
     const { set } = await load();
-    await expect(set({ data: { enabled: true } })).rejects.toThrow(/Too many/);
+    await expect(set({ data: { enabled: true } })).rejects.toThrow(/^RATE_LIMITED$/);
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
