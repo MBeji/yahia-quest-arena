@@ -915,6 +915,30 @@ export type Database = {
           },
         ];
       };
+      cron_heartbeats: {
+        Row: {
+          job: string;
+          last_ok_at: string | null;
+          last_run_at: string;
+          last_status: number;
+          last_summary: NonNullable<Json>;
+        };
+        Insert: {
+          job: string;
+          last_ok_at?: string | null;
+          last_run_at: string;
+          last_status: number;
+          last_summary?: NonNullable<Json>;
+        };
+        Update: {
+          job?: string;
+          last_ok_at?: string | null;
+          last_run_at?: string;
+          last_status?: number;
+          last_summary?: NonNullable<Json>;
+        };
+        Relationships: [];
+      };
       daily_objectives: {
         Row: {
           coin_reward: number;
@@ -4587,6 +4611,10 @@ export type Database = {
           p_student: string;
         };
         Returns: boolean;
+      };
+      record_cron_heartbeat: {
+        Args: { p_job: string; p_status: number; p_summary?: Json };
+        Returns: undefined;
       };
       record_learning_pulse: {
         Args: {
