@@ -100,7 +100,7 @@ describe("duel — matchDuel", () => {
   it("blocks when rate limited", async () => {
     mockIsRateLimited.mockResolvedValue(true);
     const { matchDuel } = await import("@/features/duel");
-    await expect((matchDuel as unknown as AnyFn)()).rejects.toThrow(/appariement/i);
+    await expect((matchDuel as unknown as AnyFn)()).rejects.toThrow("RATE_LIMITED");
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
@@ -331,7 +331,7 @@ describe("duel — submitDuelAnswer", () => {
   it("blocks when rate limited", async () => {
     mockIsRateLimited.mockResolvedValue(true);
     const { submitDuelAnswer } = await import("@/features/duel");
-    await expect((submitDuelAnswer as unknown as AnyFn)(input)).rejects.toThrow(/réponses/i);
+    await expect((submitDuelAnswer as unknown as AnyFn)(input)).rejects.toThrow("RATE_LIMITED");
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
