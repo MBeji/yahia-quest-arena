@@ -14,6 +14,8 @@ import {
   XCircle,
 } from "lucide-react";
 import { useParentT } from "@/lib/i18n/parent";
+import { useI18n } from "@/lib/i18n/hooks";
+import { scopeLabel } from "../insights/scope-label";
 import { LoadingState } from "@/components/ui/loading-state";
 import { isolateLtrRuns, signedNumber } from "@/shared/lib/bidi";
 import { getStudentDailyReport, getStudentDailyReportByCode } from "../parent-report.server";
@@ -607,6 +609,7 @@ function ScopePicker({
   onScope: (next: string) => void;
 }) {
   const t = useParentT();
+  const { locale } = useI18n();
 
   // Rien à choisir tant que l'élève n'a touché qu'une seule piste.
   if (scopes.length < 2) return null;
@@ -615,32 +618,33 @@ function ScopePicker({
     <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/50 bg-surface-2 p-3 print:hidden">
       <span className="text-xs text-muted-foreground">{t.parentDaily.scopeLabel}</span>
       <div className="flex flex-wrap gap-1.5">
-        {[{ key: "all", label: t.parentDaily.scopeAll, isCurrent: false }, ...scopes].map(
-          (entry) => {
-            // On surligne ce que le SERVEUR dit avoir appliqué, pas ce qui a été
-            // cliqué : une clé périmée retombe sur « tout », et le bouton doit
-            // alors suivre les chiffres affichés.
-            const active = applied === entry.key;
-            return (
-              <button
-                key={entry.key}
-                type="button"
-                onClick={() => onScope(entry.key)}
-                aria-pressed={active}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition [@media(pointer:coarse)]:min-h-11 ${
-                  active
-                    ? "bg-[image:var(--gradient-gold)] text-primary-foreground"
-                    : "border border-border/60 bg-surface-3 text-muted-foreground hover:border-gold/60"
-                }`}
-              >
-                {isolateLtrRuns(entry.label)}
-                {entry.isCurrent && (
-                  <span className="ms-1.5 text-2xs opacity-80">{t.parentDaily.scopeClassHint}</span>
-                )}
-              </button>
-            );
-          },
-        )}
+        {[
+          { key: "all", label: t.parentDaily.scopeAll, isCurrent: false },
+          ...scopes.map((entry) => ({ ...entry, label: scopeLabel(entry, locale) })),
+        ].map((entry) => {
+          // On surligne ce que le SERVEUR dit avoir appliqué, pas ce qui a été
+          // cliqué : une clé périmée retombe sur « tout », et le bouton doit
+          // alors suivre les chiffres affichés.
+          const active = applied === entry.key;
+          return (
+            <button
+              key={entry.key}
+              type="button"
+              onClick={() => onScope(entry.key)}
+              aria-pressed={active}
+              className={`rounded-lg px-3 py-1.5 text-sm font-medium transition [@media(pointer:coarse)]:min-h-11 ${
+                active
+                  ? "bg-[image:var(--gradient-gold)] text-primary-foreground"
+                  : "border border-border/60 bg-surface-3 text-muted-foreground hover:border-gold/60"
+              }`}
+            >
+              {isolateLtrRuns(entry.label)}
+              {entry.isCurrent && (
+                <span className="ms-1.5 text-2xs opacity-80">{t.parentDaily.scopeClassHint}</span>
+              )}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
