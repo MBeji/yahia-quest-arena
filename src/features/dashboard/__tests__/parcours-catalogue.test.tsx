@@ -116,6 +116,78 @@ describe("ProgrammeCatalogue", () => {
   });
 });
 
+// S4d (2026-12-11) — publié (`available`) mais sans aucune matière : la carte menait à une page
+// qui n'avait rien à servir. Elle se lit « Bientôt disponible » et ne mène nulle part.
+describe("ProgrammeCatalogue / ExtrasCatalogue — parcours publié sans matière (S4d)", () => {
+  it("une classe publiée vide n'est pas un lien et se dit « bientôt »", () => {
+    const { container } = render(
+      <ProgrammeCatalogue
+        parcours={[
+          p({ id: "ecole-1ere-base", name_fr: "1ère année de base", subjects_count: 4 }),
+          p({ id: "ecole-2eme-base", name_fr: "2ème année de base", subjects_count: 0 }),
+        ]}
+      />,
+    );
+    expect(container.querySelectorAll('a[href="/niveau/$parcoursId"]')).toHaveLength(1);
+    expect(screen.getByText(/Bientôt disponible/)).toBeInTheDocument();
+  });
+
+  it("un extra publié vide n'est pas un lien", () => {
+    const libre = { kind: "libre", grade_cycle: null, grade_order: null } as const;
+    const { container } = render(
+      <ExtrasCatalogue
+        parcours={[
+          p({
+            ...libre,
+            id: "anglais",
+            name_fr: "Anglais",
+            theme_id: "anglais",
+            subjects_count: 7,
+          }),
+          p({
+            ...libre,
+            id: "education-islamique",
+            name_fr: "Éducation islamique",
+            theme_id: "education-islamique",
+            subjects_count: 0,
+          }),
+        ]}
+      />,
+    );
+    expect(container.querySelectorAll('a[href="/niveau/$parcoursId"]')).toHaveLength(1);
+    expect(screen.getByText(/Bientôt disponible/)).toBeInTheDocument();
+  });
+
+  it("une section de lycée publiée vide n'offre pas de vote (le serveur le refuserait)", () => {
+    const interest: ParcoursInterestState = {
+      counts: {},
+      mine: new Set<string>(),
+      togglingId: null,
+      onToggle: vi.fn(),
+    };
+    const { container } = render(
+      <LyceeYearSections
+        year="bac"
+        interest={interest}
+        sections={[
+          p({
+            id: "concours-bac-info",
+            name_fr: "Bac Informatique",
+            kind: "concours",
+            grade_cycle: "secondaire",
+            grade_slug: "bac-info",
+            grade_selectable: true,
+            subjects_count: 0,
+          }),
+        ]}
+      />,
+    );
+    expect(container.querySelectorAll('a[href="/niveau/$parcoursId"]')).toHaveLength(0);
+    expect(screen.getByText(/Bientôt disponible/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Ça m'intéresse/ })).not.toBeInTheDocument();
+  });
+});
+
 describe("ProgrammeCatalogue — lycée drill-down (étude 16 R-1/R-2)", () => {
   const lycee: CatalogueParcours[] = [
     p({

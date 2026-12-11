@@ -45,6 +45,7 @@ import { recoverStreak } from "@/features/progression/progression.server";
 import { useExitOnRefusedSession } from "@/features/auth";
 import { EnablePushCard } from "@/features/notifications";
 import { SubjectPathCard } from "@/features/dashboard/components/subject-path-card";
+import { EmptyParcoursNotice } from "@/features/dashboard/components/empty-parcours-notice";
 import { MotivationalQuote } from "@/features/dashboard/components/motivational-quote";
 import { DashboardGoalsSkeleton } from "@/features/dashboard/components/dashboard-goals-skeleton";
 import { DashboardFocus } from "@/features/dashboard/components/dashboard-focus";
@@ -386,21 +387,28 @@ function Dashboard() {
               </Link>
             }
           />
-          <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-            {t.dashboard.pathsTitle}
-          </h3>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {subjects.map((s, i) => (
-              <motion.div key={s.id} {...entrance(prefersReduced, "rise", i * 0.05)}>
-                <SubjectPathCard
-                  subject={s}
-                  stat={stats[s.id]}
-                  stars={progress[s.id]}
-                  premiumLocked={lockedSet.has(s.id)}
-                />
-              </motion.div>
-            ))}
-          </div>
+          {subjects.length === 0 ? (
+            // Un parcours sans matière (S4d) : pas de « Voies à conquérir » sur une grille vide.
+            <EmptyParcoursNotice />
+          ) : (
+            <>
+              <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+                {t.dashboard.pathsTitle}
+              </h3>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {subjects.map((s, i) => (
+                  <motion.div key={s.id} {...entrance(prefersReduced, "rise", i * 0.05)}>
+                    <SubjectPathCard
+                      subject={s}
+                      stat={stats[s.id]}
+                      stars={progress[s.id]}
+                      premiumLocked={lockedSet.has(s.id)}
+                    />
+                  </motion.div>
+                ))}
+              </div>
+            </>
+          )}
         </section>
 
         {/* Bannière de rentrée (étude 22, R-4) — proposée, jamais imposée : elle n'apparaît que

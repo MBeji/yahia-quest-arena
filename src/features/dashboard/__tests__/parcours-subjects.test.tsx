@@ -87,6 +87,22 @@ describe("ParcoursSubjects", () => {
     expect(screen.getByText(/Contenu bientôt disponible/)).toBeInTheDocument();
   });
 
+  // S4d (2026-12-11) — le parcours `arabe`, publié sans matière : « Choisis une matière pour
+  // lire le cours » s'affichait juste au-dessus de « Contenu bientôt disponible ».
+  it("une page sans matière ne dit pas « Choisis une matière » et n'offre pas l'inscription", () => {
+    render(
+      <ParcoursSubjects
+        parcours={{ name_fr: "Améliore ton arabe", status: "available", kind: "libre" }}
+        subjects={[]}
+        isAuthenticated
+        onChoose={() => undefined}
+      />,
+    );
+    expect(screen.getByText(/Contenu bientôt disponible/)).toBeInTheDocument();
+    expect(screen.queryByText(/Choisis une matière/)).not.toBeInTheDocument();
+    expect(screen.queryByTestId("niveau-choose")).not.toBeInTheDocument();
+  });
+
   it("annonce le reste du programme en cartes « bientôt », jamais cliquables", () => {
     const { container } = render(
       <ParcoursSubjects
