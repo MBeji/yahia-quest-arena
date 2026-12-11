@@ -4,7 +4,8 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middleware";
 import { MAX_CHOICE_LENGTH } from "@/shared/lib/answer-formats";
 import { isRateLimited } from "@/shared/lib/rate-limit";
-import { failWithClientError } from "@/shared/lib/safe-error";
+import { failRateLimited, failWithClientError } from "@/shared/lib/safe-error";
+import { examErrorCodeIn } from "./exam-error-codes";
 
 /**
  * Étude 02 — examen blanc : la couche serveur.
@@ -23,27 +24,14 @@ import { failWithClientError } from "@/shared/lib/safe-error";
  */
 
 /**
- * Les signaux métier voyagent dans le message de l'exception SQL (motif
- * `DUNGEON_LOCKED` / `PARCOURS_LOCKED`). Ils sont traduits ici — et seulement
- * ici — pour que l'élève lise une phrase et non un code.
+ * Les signaux métier voyagent dans le message de l'exception SQL (motif `DUNGEON_LOCKED` /
+ * `PARCOURS_LOCKED`). Un refus de l'examen part en CODE stable (`MOCK_EXAM_*`), que l'écran
+ * traduit dans la langue de l'élève (stabilisation S5e) ; le reste est une panne, dite par
+ * le repli.
  */
-const EXAM_ERRORS: ReadonlyArray<readonly [string, string]> = [
-  ["MOCK_EXAM_NOT_FOUND", "Cet examen n'est pas disponible."],
-  ["MOCK_EXAM_EMPTY", "Cet examen n'a plus d'épreuve — il sera republié bientôt."],
-  [
-    "MOCK_EXAM_ALREADY_RANKED",
-    "Tu as déjà passé cet examen en mode classé. Tu peux le refaire en entraînement.",
-  ],
-  ["MOCK_EXAM_SESSION_NOT_FOUND", "Cette copie est introuvable."],
-  ["MOCK_EXAM_FINISHED", "Cette copie est déjà rendue."],
-  ["MOCK_EXAM_NOT_FINISHED", "Le corrigé s'ouvre une fois la copie rendue."],
-  ["MOCK_EXAM_DEADLINE_PASSED", "Le temps est écoulé — ta copie a été rendue en l'état."],
-];
-
 function failWithExamError(context: string, error: { message: string }, fallback: string): never {
-  for (const [code, message] of EXAM_ERRORS) {
-    if (error.message.includes(code)) throw new Error(message);
-  }
+  const code = examErrorCodeIn(error.message);
+  if (code) throw new Error(code);
   failWithClientError(context, error, fallback);
 }
 
@@ -229,7 +217,7 @@ export const startMockExam = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `exam_start_${userId}`, 5, 30_000)) {
-      throw new Error("Trop d'ouvertures d'examen. Attends un instant.");
+      failRateLimited("exam.startMockExam");
     }
 
     const client = supabase;
@@ -272,7 +260,7 @@ export const saveMockAnswers = createServerFn({ method: "POST" })
 
     // Généreux : l'autosave d'une épreuve de 90 minutes tape souvent.
     if (await isRateLimited(supabase, `exam_save_${userId}`, 120, 60_000)) {
-      throw new Error("Trop de sauvegardes. Attends un instant.");
+      failRateLimited("exam.saveMockAnswers");
     }
 
     const patch: Record<string, string> = {};
@@ -304,7 +292,7 @@ export const finishMockExam = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `exam_finish_${userId}`, 5, 30_000)) {
-      throw new Error("Trop de rendus. Attends un instant.");
+      failRateLimited("exam.finishMockExam");
     }
 
     const client = supabase;

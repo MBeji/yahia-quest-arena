@@ -5,6 +5,7 @@ import { arBadges } from "../badges/ar";
 import { arGuide } from "../guide/ar";
 import { arInstall } from "../install/ar";
 import { arInvite } from "../invite/ar";
+import { arExamErrors } from "../exam/ar";
 import { arKeep } from "../keep/ar";
 import { arParent } from "../parent/ar";
 import { arPlacement } from "../placement/ar";
@@ -15,6 +16,7 @@ import { enBadges } from "../badges/en";
 import { enGuide } from "../guide/en";
 import { enInstall } from "../install/en";
 import { enInvite } from "../invite/en";
+import { enExamErrors } from "../exam/en";
 import { enKeep } from "../keep/en";
 import { enParent } from "../parent/en";
 import { enPlacement } from "../placement/en";
@@ -25,6 +27,7 @@ import { frBadges } from "../badges/fr";
 import { frGuide } from "../guide/fr";
 import { frInstall } from "../install/fr";
 import { frInvite } from "../invite/fr";
+import { frExamErrors } from "../exam/fr";
 import { frKeep } from "../keep/fr";
 import { frParent } from "../parent/fr";
 import { frPlacement } from "../placement/fr";
@@ -69,6 +72,7 @@ const FR = catalogue({
   placement: frPlacement as unknown as Tree,
   install: frInstall as unknown as Tree,
   keep: frKeep as unknown as Tree,
+  examErrors: frExamErrors as unknown as Tree,
   invite: frInvite as unknown as Tree,
   study: frStudy as unknown as Tree,
 });
@@ -82,6 +86,7 @@ const AR = catalogue({
   placement: arPlacement as unknown as Tree,
   install: arInstall as unknown as Tree,
   keep: arKeep as unknown as Tree,
+  examErrors: arExamErrors as unknown as Tree,
   invite: arInvite as unknown as Tree,
   study: arStudy as unknown as Tree,
 });
@@ -95,6 +100,7 @@ const EN = catalogue({
   placement: enPlacement as unknown as Tree,
   install: enInstall as unknown as Tree,
   keep: enKeep as unknown as Tree,
+  examErrors: enExamErrors as unknown as Tree,
   invite: enInvite as unknown as Tree,
   study: enStudy as unknown as Tree,
 });

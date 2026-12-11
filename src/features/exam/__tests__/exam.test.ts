@@ -142,7 +142,7 @@ describe("startMockExam", () => {
 
     await expect(
       (startMockExam as unknown as AnyFn)({ data: { examId: EXAM_ID, kind: "ranked" } }),
-    ).rejects.toThrow(/déjà passé cet examen en mode classé/);
+    ).rejects.toThrow(/^MOCK_EXAM_ALREADY_RANKED$/);
   });
 
   it("ne fuit pas le détail d'une erreur SQL inconnue", async () => {
@@ -174,7 +174,7 @@ describe("startMockExam", () => {
 
     await expect(
       (startMockExam as unknown as AnyFn)({ data: { examId: EXAM_ID, kind: "ranked" } }),
-    ).rejects.toThrow(/Trop d'ouvertures/);
+    ).rejects.toThrow(/^RATE_LIMITED$/);
     expect(mockRpc).not.toHaveBeenCalled();
   });
 });
@@ -215,7 +215,7 @@ describe("saveMockAnswers", () => {
       (saveMockAnswers as unknown as AnyFn)({
         data: { sessionId: SESSION_ID, answers: [{ questionId: QUESTION_ID, choice: "a" }] },
       }),
-    ).rejects.toThrow(/temps est écoulé/);
+    ).rejects.toThrow(/^MOCK_EXAM_DEADLINE_PASSED$/);
   });
 });
 
@@ -263,7 +263,7 @@ describe("getMockExamReview", () => {
 
     await expect(
       (getMockExamReview as unknown as AnyFn)({ data: { sessionId: SESSION_ID } }),
-    ).rejects.toThrow(/corrigé s'ouvre une fois la copie rendue/);
+    ).rejects.toThrow(/^MOCK_EXAM_NOT_FINISHED$/);
   });
 });
 
