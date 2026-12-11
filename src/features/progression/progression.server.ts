@@ -4,7 +4,7 @@ import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middlew
 import { STREAK_RECOVERY_COST, STREAK_RECOVERY_WINDOW_DAYS } from "@/shared/constants/gamification";
 import { getTodayUtc } from "@/shared/lib/dates";
 import { streakRecoveryBlock } from "@/shared/lib/streak-recovery";
-import { failWithClientError } from "@/shared/lib/safe-error";
+import { failWithClientError, failRateLimited } from "@/shared/lib/safe-error";
 import { isRateLimited } from "@/shared/lib/rate-limit";
 import { logger } from "@/shared/lib/logger";
 import {
@@ -23,7 +23,7 @@ export const recoverStreak = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `streak_recover_${userId}`, 3, 60_000)) {
-      throw new Error("Trop de tentatives. Réessaie dans une minute.");
+      failRateLimited("progression.recoverStreak");
     }
 
     const { data: profile, error: profileErr } = await supabase
@@ -159,7 +159,7 @@ export const disputeInference = createServerFn({ method: "POST" })
     // Un geste d'élève, pas une API de masse : le graphe compte 62 compétences, personne n'a
     // besoin d'en contester dix par minute.
     if (await isRateLimited(context.supabase, `dispute_inference_${userId}`, 10, 60_000)) {
-      throw new Error("Trop de contestations d'affilée. Réessaie dans une minute.");
+      failRateLimited("progression.disputeInference");
     }
     const res = await context.supabase.rpc("dispute_inference", { p_competency: data.competency });
     if (res.error) {
@@ -208,7 +208,7 @@ export const setClassChapters = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `class_chapters_${userId}`, 30, 60_000)) {
-      throw new Error("Trop de modifications. Réessaie dans une minute.");
+      failRateLimited("progression.setClassChapters");
     }
 
     const { data: count, error } = await supabase.rpc("set_class_chapters", {
@@ -241,7 +241,7 @@ export const setStudyPreferences = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `study_prefs_${userId}`, 30, 60_000)) {
-      throw new Error("Trop de modifications. Réessaie dans une minute.");
+      failRateLimited("progression.setStudyPreferences");
     }
 
     const { error } = await supabase.rpc("set_study_preferences", {

@@ -362,7 +362,7 @@ describe("END-TO-END: content report lifecycle", () => {
         exerciseId: EX,
         message: "Another quick report.",
       }),
-    ).rejects.toThrow(/Trop de signalements/);
+    ).rejects.toThrow(/^RATE_LIMITED$/);
   });
 
   it("reportContentError rejects a too-short message (invalid input)", async () => {

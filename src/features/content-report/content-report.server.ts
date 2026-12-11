@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middleware";
 import { isRateLimited } from "@/shared/lib/rate-limit";
-import { failWithClientError } from "@/shared/lib/safe-error";
+import { failWithClientError, failRateLimited } from "@/shared/lib/safe-error";
 
 export type ContentReportStatus = "open" | "resolved" | "dismissed";
 
@@ -52,7 +52,7 @@ export const reportContentError = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `report_${userId}`, 5, 60_000)) {
-      throw new Error("Trop de signalements. Réessaie dans une minute.");
+      failRateLimited("content-report.reportContentError");
     }
 
     // Les unions fermées de l'application, posées AVANT l'appel : le type généré

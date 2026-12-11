@@ -9,7 +9,7 @@ import {
   MIN_SECONDS_PER_QUESTION,
   QUIZ_PASS_THRESHOLD_PCT,
 } from "@/shared/constants/gamification";
-import { errorMessage, failWithClientError } from "@/shared/lib/safe-error";
+import { errorMessage, failWithClientError, failRateLimited } from "@/shared/lib/safe-error";
 import { MAX_CHOICE_LENGTH } from "@/shared/lib/answer-formats";
 import { assertAnswerFormats } from "@/features/quest/answer-format-guard";
 import { logger } from "@/shared/lib/logger";
@@ -665,7 +665,7 @@ export const revealHint = createServerFn({ method: "POST" })
     // Rate limit: max 10 reveals per 10 seconds (the client also guards against
     // re-spending on an already-revealed question).
     if (await isRateLimited(supabase, `hint_${userId}`, 10, 10_000)) {
-      throw new Error("Too many hint requests. Please slow down.");
+      failRateLimited("quest.revealHint");
     }
 
     const { data: result, error } = await supabase.rpc("consume_hint", {
@@ -734,7 +734,7 @@ export const submitAttempt = createServerFn({ method: "POST" })
       supabase.from("exercises").select("mode").eq("id", data.exerciseId).single(),
     ]);
     if (limited) {
-      throw new Error("Too many submissions. Please slow down.");
+      failRateLimited("quest.submitAttempt");
     }
     if (formatRefusal) {
       throw formatRefusal.error;

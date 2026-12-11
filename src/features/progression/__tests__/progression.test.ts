@@ -355,7 +355,7 @@ describe("gamification.progression — disputeInference", () => {
     const { disputeInference } = await import("@/features/progression/progression.server");
 
     await expect((disputeInference as unknown as Call)({ competency: "x" })).rejects.toThrow(
-      /Trop de contestations/,
+      /^RATE_LIMITED$/,
     );
     expect(mockRpc).not.toHaveBeenCalled();
   });
