@@ -9,8 +9,8 @@
  * rules:
  *   - the start_exercise_session RPC is server-authoritative for starting a mission
  *     (it wraps the premium resolver resolve_exercise_access + the quiz gate):
- *       PARCOURS_LOCKED → "Parcours premium" (paywall)
- *       PARCOURS_COMING_SOON → "bientôt disponible"; QUIZ_LOCKED → "quiz de compréhension"
+ *       PARCOURS_LOCKED, PARCOURS_COMING_SOON, QUIZ_LOCKED → the same code to the
+ *       client, which picks the lock screen and its text (stabilisation S5e)
  *       success → the created session is returned (free preview or entitled)
  *   - practice/boss locked until the chapter comprehension quiz is passed
  *   - getSubject surfaces the parcours viewer ctx {level, isPremium, hasEntitlement}
@@ -246,7 +246,7 @@ describe("FREE vs PREMIUM E2E: premium-parcours mission gate", () => {
     mockRpc.mockReset();
   });
 
-  it("blocks a FREE user when the start RPC denies the mission (/Parcours premium/)", async () => {
+  it("blocks a FREE user when the start RPC denies the mission (PARCOURS_LOCKED)", async () => {
     const { startExerciseSession } = await import("@/features/quest");
 
     mockRpc.mockImplementation(
@@ -254,11 +254,11 @@ describe("FREE vs PREMIUM E2E: premium-parcours mission gate", () => {
     );
 
     await expect((startExerciseSession as unknown as Fn)({ exerciseId: EX })).rejects.toThrow(
-      /Parcours premium/,
+      /^PARCOURS_LOCKED$/,
     );
   });
 
-  it("surfaces /bientôt disponible/ when the parcours is coming soon", async () => {
+  it("surfaces PARCOURS_COMING_SOON when the parcours is coming soon", async () => {
     const { startExerciseSession } = await import("@/features/quest");
 
     mockRpc.mockImplementation(
@@ -266,7 +266,7 @@ describe("FREE vs PREMIUM E2E: premium-parcours mission gate", () => {
     );
 
     await expect((startExerciseSession as unknown as Fn)({ exerciseId: EX })).rejects.toThrow(
-      /bientôt disponible/,
+      /^PARCOURS_COMING_SOON$/,
     );
   });
 
@@ -309,7 +309,7 @@ describe("FREE vs PREMIUM E2E: comprehension-quiz gate", () => {
     mockRpc.mockReset();
   });
 
-  it("blocks practice until the chapter quiz is passed (/quiz de compréhension/), then allows it", async () => {
+  it("blocks practice until the chapter quiz is passed (QUIZ_LOCKED), then allows it", async () => {
     const { startExerciseSession } = await import("@/features/quest");
 
     // 1) Quiz NOT passed → the start RPC raises QUIZ_LOCKED → practice locked.
@@ -317,7 +317,7 @@ describe("FREE vs PREMIUM E2E: comprehension-quiz gate", () => {
       rpcByName({ start_exercise_session: { error: { message: "QUIZ_LOCKED" } } }),
     );
     await expect((startExerciseSession as unknown as Fn)({ exerciseId: EX })).rejects.toThrow(
-      /quiz de compréhension/,
+      /^QUIZ_LOCKED$/,
     );
 
     // 2) Quiz passed → the RPC returns the created session.

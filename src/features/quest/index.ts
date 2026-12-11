@@ -17,9 +17,10 @@ export type { ExerciseParcours } from "./quest.parcours.server";
 // tirer tout `quest.server` dans le chunk qui l'importe.
 export { checkQuestion } from "./quest.check.server";
 export { reportSessionDeparture } from "./quest.guard.server";
-// Zero-import module — importing these plain strings must NOT pull the server
-// module into the client `index` chunk (bundle-budget regression, étude 17).
-export { RECALL_LOCKED_MESSAGE, RECALL_NOT_ELIGIBLE_MESSAGE } from "./recall-messages";
+// Module sans import d'exécution — le lire ne doit PAS tirer le module serveur dans le
+// chunk `index` du client (régression de budget, étude 17). Codes des portes : S5e.
+export { startGateCode, startGateOutcome } from "./start-gate-codes";
+export type { StartGateCode } from "./start-gate-codes";
 export { computeNextExerciseId } from "./next-exercise";
 export { noXpReason } from "./no-xp-reason";
 export { exerciseRouteFor } from "./exercise-route";

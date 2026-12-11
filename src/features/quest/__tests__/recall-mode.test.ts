@@ -205,19 +205,19 @@ describe("quest recall — startExerciseSession", () => {
     });
   });
 
-  it("surfaces the locked message on a RECALL_LOCKED gate", async () => {
+  it("surfaces the RECALL_LOCKED code on a RECALL_LOCKED gate", async () => {
     mockRpc.mockReturnValue({ data: null, error: { message: "RECALL_LOCKED" } });
-    await expect(start("recall")).rejects.toThrow(/débloquer le mode Rappel/);
+    await expect(start("recall")).rejects.toThrow(/^RECALL_LOCKED$/);
   });
 
-  it("surfaces the not-eligible message on a RECALL_NOT_ELIGIBLE gate", async () => {
+  it("surfaces the RECALL_NOT_ELIGIBLE code on a RECALL_NOT_ELIGIBLE gate", async () => {
     mockRpc.mockReturnValue({ data: null, error: { message: "RECALL_NOT_ELIGIBLE" } });
-    await expect(start("recall")).rejects.toThrow(/mode Rappel/);
+    await expect(start("recall")).rejects.toThrow(/^RECALL_NOT_ELIGIBLE$/);
   });
 
-  it("maps an INVALID_VARIANT programming error to the not-eligible surface", async () => {
+  it("maps an INVALID_VARIANT programming error to the not-eligible code", async () => {
     mockRpc.mockReturnValue({ data: null, error: { message: "INVALID_VARIANT" } });
-    await expect(start("recall")).rejects.toThrow(/mode Rappel/);
+    await expect(start("recall")).rejects.toThrow(/^RECALL_NOT_ELIGIBLE$/);
   });
 });
 

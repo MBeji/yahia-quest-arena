@@ -6,14 +6,14 @@ import { useMemo, useState } from "react";
 import { Crown } from "lucide-react";
 import { toast } from "sonner";
 import {
-  RECALL_LOCKED_MESSAGE,
-  RECALL_NOT_ELIGIBLE_MESSAGE,
   checkQuestion,
   reportSessionDeparture,
   getExerciseParcours,
   revealHint,
   startExerciseSession,
   getAttemptProgress,
+  startGateCode,
+  startGateOutcome,
   submitAttempt,
 } from "@/features/quest";
 // La ROUTE compose aussi l'accueil différé (étude 38, lot 2) : la carte de classe est
@@ -96,16 +96,9 @@ function QuestPage() {
           const res = await startSession({ data: { exerciseId: exId, variant: v } });
           return { ok: true, sessionId: res.sessionId, revealed: res.revealed };
         } catch (e) {
-          const msg = e instanceof Error ? e.message : "";
-          // The server fn raises localized, stable messages per gate.
-          if (msg.startsWith("Parcours premium")) {
-            return { ok: false, kind: "premium", message: msg };
-          }
-          if (msg.includes("quiz de compréhension")) return { ok: false, kind: "quiz" };
-          if (msg === RECALL_LOCKED_MESSAGE) return { ok: false, kind: "recall", reason: "locked" };
-          if (msg === RECALL_NOT_ELIGIBLE_MESSAGE) {
-            return { ok: false, kind: "recall", reason: "not-eligible" };
-          }
+          // Le serveur rend un code stable par porte ; l'écran choisit ses textes (S5e).
+          const code = startGateCode(e);
+          if (code) return startGateOutcome(code);
           throw e instanceof Error ? e : new Error(t.errors.sessionStartFailed);
         }
       },
@@ -145,14 +138,16 @@ function QuestPage() {
         check({ data: { exerciseId: exId, sessionId, questionId, choice } }),
       reportDeparture: async ({ sessionId, awaySeconds }) =>
         (await reportDeparture({ data: { sessionId, awaySeconds } })).focusLosses,
-      renderPremiumLock: ({ message, subjectId, contentLang }) => {
+      renderPremiumLock: ({ comingSoon, subjectId, contentLang }) => {
         const QL = buildQuestLabels(contentLang);
         return (
           <div className="mx-auto max-w-md px-6 py-12 text-center">
             <div className="rounded-3xl border border-[color:var(--neon-gold)]/40 bg-[color:var(--neon-gold)]/5 p-8">
               <Crown className="mx-auto h-12 w-12 text-[color:var(--neon-gold)]" />
               <h1 className="mt-4 font-display text-2xl font-bold">{QL.eliteLockedTitle}</h1>
-              <p className="mt-3 text-sm text-muted-foreground">{message}</p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                {comingSoon ? QL.parcoursComingSoonBody : QL.parcoursLockedBody}
+              </p>
               <SubscriptionPaywall />
               {subjectId && (
                 <BackLink to="/matiere/$subjectId" params={{ subjectId }} className="mt-5 mb-0">
