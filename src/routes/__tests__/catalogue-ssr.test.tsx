@@ -19,6 +19,9 @@ vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => () => undefined,
 }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
+// La langue de la requête (cookie) — simulée : hors navigateur, ni cookie ni en-tête.
+const requete = vi.hoisted(() => ({ locale: "fr" as "fr" | "en" | "ar" }));
+vi.mock("@/lib/i18n/shell-locale", () => ({ getShellLocale: () => requete.locale }));
 vi.mock("@/shared/lib/logger", () => ({
   logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn() },
 }));
@@ -78,6 +81,7 @@ import { Route as MatiereRoute } from "../_public/matiere.$subjectId";
 import { Route as NiveauRoute } from "../_public/niveau.$parcoursId";
 import { Route as ProgrammeRoute } from "../_public/programme";
 import { Route as LyceeRoute } from "../_public/programme_.lycee.$annee";
+import { loadCatalogue } from "@/lib/i18n/catalogues";
 import { Route as ExtrasRoute } from "../_public/extras";
 
 type Head = {
@@ -265,13 +269,33 @@ describe("/programme/lycee/$annee — un titre par année", () => {
   it("les trois années ne partagent plus le même titre, et se décrivent", () => {
     const titles = ["2eme", "3eme", "bac"].map((annee) => titleOf(lyceeHead(annee)));
     expect(new Set(titles).size).toBe(3);
-    expect(titles[2]).toBe(
-      "Baccalauréat (4ème année secondaire) — toutes les sections du lycée · Na9ra Nal3ab",
+    expect(titles).toEqual([
+      "2e année — Lycée · Na9ra Nal3ab",
+      "3e année — Lycée · Na9ra Nal3ab",
+      "Baccalauréat — Lycée · Na9ra Nal3ab",
+    ]);
+    expect(lyceeHead("bac").meta.find((tag) => tag.name === "description")?.content).toMatch(
+      /^Baccalauréat \(4e année secondaire\) du lycée tunisien/,
     );
     expect(metaOf(lyceeHead("bac"), "og:url")).toBe(
       "https://www.na9ranal3ab.tn/programme/lycee/bac",
     );
     expect(lyceeHead("2eme").meta.some((tag) => tag.name === "description")).toBe(true);
+  });
+
+  // Stabilisation S5e : « 2ème année secondaire » était codé en dur, en français ancien,
+  // dans les trois langues. Le titre suit désormais la langue de la requête.
+  it.each([
+    ["en", "2nd year — High school · Na9ra Nal3ab"],
+    ["ar", "السنة الثانية ثانوي · نقرا نلعب"],
+  ] as const)("titre dans la langue de la requête (%s)", async (locale, expected) => {
+    await loadCatalogue(locale);
+    requete.locale = locale;
+    try {
+      expect(titleOf(lyceeHead("2eme"))).toBe(expected);
+    } finally {
+      requete.locale = "fr";
+    }
   });
 
   it("année inconnue (page 404) : titre générique, rien d'inventé", () => {
