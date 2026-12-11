@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/shared/integrations/supabase/auth-middleware";
 import { isRateLimited } from "@/shared/lib/rate-limit";
-import { failWithClientError } from "@/shared/lib/safe-error";
+import { failRateLimited, failWithClientError } from "@/shared/lib/safe-error";
 
 function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" ? (value as Record<string, unknown>) : {};
@@ -19,7 +19,9 @@ export const purchaseShopItem = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
 
     if (await isRateLimited(supabase, `purchase_${userId}`, 10, 10_000)) {
-      throw new Error("Too many purchases. Please slow down.");
+      // Code stable, traduit côté client (`error-message.ts`) — l'anglais seul
+      // s'affichait dans les trois langues.
+      failRateLimited("shop.purchaseShopItem");
     }
 
     const { data: result, error } = await supabase.rpc("purchase_shop_item", {

@@ -16,6 +16,7 @@ import { useSound } from "@/lib/sound";
 import { trackProductEvent } from "@/shared/lib/product-events";
 import { pageTitle } from "@/lib/i18n/head";
 import { localizeShopItem } from "@/shared/lib/shop-item-locale";
+import { translatedError } from "@/shared/lib/error-message";
 
 // Radar + inventory and the badges/shop grids are lazy — heavy (recharts / many
 // cards). They used to live at the very bottom of the dashboard; étude 15 lot 6
@@ -82,7 +83,9 @@ function BoutiquePage() {
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
     },
     onError: (error) =>
-      toast.error(error instanceof Error ? error.message : t.dashboard.purchaseFailed),
+      toast.error(
+        translatedError(error, { ...t.errors, errorFallback: t.dashboard.purchaseFailed }),
+      ),
   });
   const equipMutation = useMutation({
     // é31 lot 7 — `equip_cosmetic` sert les trois emplacements ; équiper un cadre
@@ -96,7 +99,7 @@ function BoutiquePage() {
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
     },
     onError: (error) =>
-      toast.error(error instanceof Error ? error.message : t.dashboard.equipFailed),
+      toast.error(translatedError(error, { ...t.errors, errorFallback: t.dashboard.equipFailed })),
   });
   const activateMutation = useMutation({
     mutationFn: (payload: { itemCode: string }) => activateItem({ data: payload }),
@@ -107,7 +110,9 @@ function BoutiquePage() {
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
     },
     onError: (error) =>
-      toast.error(error instanceof Error ? error.message : t.dashboard.activationFailed),
+      toast.error(
+        translatedError(error, { ...t.errors, errorFallback: t.dashboard.activationFailed }),
+      ),
   });
 
   // Un échec — ou une réponse sans profil — n'est pas un chargement : l'indicateur
