@@ -46,6 +46,8 @@ const METRICS = [
   ["cls", "CLS", (m) => m.cls, "cls"],
 ];
 
+// Lus AVANT d'importer le bundle serveur : il réécrit `process.argv` (constaté le 2026-12-11).
+const SHOW_SHIFTS = process.argv.includes("--shifts");
 if (!process.argv.includes("--no-build")) buildProdBundle();
 
 // « Pas de base » doit vouloir dire RÉPONSE IMMÉDIATE, pas « attendre ». Une page dont le
@@ -92,10 +94,12 @@ try {
     // Non budgétés, mais c'est par eux qu'on lit un LCP qui dérape : serveur (TTFB),
     // feuille de style (FCP), ou contenu posé après coup (LCP loin du FCP).
     console.log(`  · TTFB ${Math.round(median.ttfb)} ms · FCP ${Math.round(median.fcp)} ms`);
-    // `--shifts` : ce qui bouge, sur le dernier chargement (S2-10) — un CLS se corrige à sa
-    // source, jamais en relevant le plafond.
-    if (process.argv.includes("--shifts")) {
-      for (const shift of runs[runs.length - 1].shifts) {
+    // `--shifts` : ce qui bouge (S2-10) — un CLS se corrige à sa source, jamais en relevant le
+    // plafond. Le premier chargement qui a bougé : tous ne bougent pas (§4.7 du rapport).
+    if (SHOW_SHIFTS) {
+      const moved = runs.filter((r) => r.shifts.length > 0);
+      console.log(`    décalages : ${moved.length} chargement(s) sur ${runs.length}`);
+      for (const shift of moved[0]?.shifts ?? []) {
         console.log(`    décalage à ${shift.time} ms : ${shift.value.toFixed(4)}`);
         for (const source of shift.sources) console.log(`      ${source}`);
       }
