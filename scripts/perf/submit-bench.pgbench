@@ -1,0 +1,1 @@
+SELECT perf_bench_submit_next();
