@@ -4,8 +4,9 @@
 > projet qui va servir comme référence pour la suite »), à la mise en pause du chantier de
 > stabilisation. Complétée le même jour sur remarque du propriétaire : le dossier marketing
 > (§ 2.6) et les documents restés sans renvoi (§ 9, contrôle de complétude). **Re-datée le
-> 2026-12-12** après la vague 5 du chantier (§ 3, § 4, § 6, § 7, § 8) : `main` à #1473 au moteur,
-> à privé#1050 au dépôt de contenu.
+> 2026-12-12** après la vague 5 du chantier (§ 3, § 4, § 6, § 7, § 8), puis à sa clôture le même
+> jour — le sondage de justesse est clos et publié : `main` à #1474 au moteur, à privé#1054 au
+> dépôt de contenu.
 >
 > **Ce fichier ne remplace aucun autre.** [`AGENTS.md`](../AGENTS.md) reste la règle (il gagne en
 > cas de désaccord) et [`STATUS.md`](../STATUS.md) reste l'état vivant et la feuille de route.
@@ -25,7 +26,7 @@
 | **Production**         | `https://www.na9ranal3ab.tn` — application sur Vercel, base et authentification sur Supabase, CI et gardes sur GitHub Actions. Offres gratuites partout : leurs limites sont dans [`mode-run.md`](./mode-run.md) § 5                                                                     |
 | **Deux bases**         | la **prod** et une base **TEST** réservée aux tests de bout en bout. Leurs identifiants : [`scripts/shared/prod-targets.mjs`](../scripts/shared/prod-targets.mjs) et [`docs/agents/README.md`](./agents/README.md). Ne jamais les confondre                                              |
 | **Qui fait quoi**      | Le propriétaire donne le besoin, les priorités et les arbitrages. Une session exécute de bout en bout, jusqu'à la production constatée ([`zero-intervention.md`](./agents/zero-intervention.md))                                                                                         |
-| **Phase (2026-12-11)** | **Stabilisation** depuis le 2026-12-02 : aucune fonctionnalité neuve. Chantier mis en pause le 2026-12-11, **repris le même jour** (vague 5 en cours). Le mode run n'est **pas encore déclaré** : la décision revient au propriétaire (§ 7, F)                                           |
+| **Phase (2026-12-12)** | **Stabilisation** depuis le 2026-12-02 : aucune fonctionnalité neuve. Chantier mis en pause le 2026-12-11, **repris le même jour** ; la vague 5 est livrée, et close le 2026-12-12. Le mode run n'est **pas encore déclaré** : la décision revient au propriétaire (§ 7, F)              |
 
 **Deux chaînes de livraison, à ne pas confondre.**
 
@@ -147,20 +148,20 @@ dans la compétence concernée, pas ailleurs.
 
 ## 3. État de référence au 2026-12-12
 
-| Fait                        | Valeur                                                                                                                                                                                                                                                                       | Constaté par                       |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `main` du moteur            | #1473 (`61539bd`) ; dernier déploiement de code : `f23ee73` (#1470)                                                                                                                                                                                                          | `git`, déploiements GitHub         |
-| `main` du dépôt de contenu  | privé#1050 (`25e8614`) ; sept sujets mergés pas encore publiés (issue `content-drift` privé#1040, une publication lancée à 12:19 UTC)                                                                                                                                        | `git`, API GitHub                  |
-| Catalogue en production     | 36 parcours, dont 32 disponibles et 4 annoncés, aucun payant · 136 matières · 1 340 chapitres · 7 768 exercices · 47 944 questions                                                                                                                                           | lecture SQL de la prod, 12:25 UTC  |
-| Comptes                     | 124 profils                                                                                                                                                                                                                                                                  | même lecture                       |
-| Base                        | 192 Mo sur 500 (plafond de l'offre gratuite) ; 256 migrations appliquées, les mêmes que `main`                                                                                                                                                                               | même lecture                       |
-| Erreurs d'exécution en prod | aucune sur 48 h                                                                                                                                                                                                                                                              | erreurs d'exécution Vercel         |
-| Push                        | dernière passe du cron le 2026-12-11 à 18:31 UTC : réponse 200, audience 32, 1 envoi                                                                                                                                                                                         | `cron_heartbeats`, même lecture    |
-| Sauvegarde de la base       | dernières sauvegardes le 2026-12-11 à 16:08 UTC et le 2026-12-12 à 09:55 UTC, lancées par le relais (17 h 47 d'écart, sous la borne de 26 h) ; le run planifié de 01:36 UTC a sauté à raison                                                                                 | runs `db-backup` du dépôt privé    |
-| PR ouvertes                 | aucune au moteur ; au dépôt privé, six PR de campagnes de contenu et privé#1038 (corrections du sondage, brouillon)                                                                                                                                                          | API GitHub                         |
-| Issues ouvertes au moteur   | #1471 (`status-perime`, traitée par #1473 ; se referme seule) ; #1468 (nightly du 2026-12-11 : rouge attendu, qualifié dans l'issue, à relire après la nuit suivante, § 8-2) ; #1387, #660 (montées majeures) ; #1002, #937 (décisions, § 7) ; #1087, #962 (relevés vivants) | API GitHub                         |
-| Issues ouvertes au privé    | privé#1040 (`content-drift`) ; 13 constats `content-audit` (privé#989 à privé#1001) ; privé#979 (reliquats de vocalisation)                                                                                                                                                  | API GitHub                         |
-| Sondage de justesse         | 98 lots sur 98 audités ; corrections des 15 derniers lots à publier (§ 6)                                                                                                                                                                                                    | rapport privé, session de justesse |
+| Fait                        | Valeur                                                                                                                                                                                                                                                                                                 | Constaté par                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `main` du moteur            | #1474 (`5812729`) ; dernier déploiement de code : `f23ee73` (#1470)                                                                                                                                                                                                                                    | `git`, déploiements GitHub                                |
+| `main` du dépôt de contenu  | privé#1054 (`b0ff5ba`) ; corrections du sondage publiées le 2026-12-12 à 13:16 UTC (run 48976284202, 28 matières) ; trois sujets de campagnes en cours mergés pas encore publiés (issue `content-drift` privé#1040)                                                                                    | `git`, API GitHub, `content_releases`                     |
+| Catalogue en production     | 36 parcours, dont 32 disponibles et 4 annoncés, aucun payant · 136 matières · 1 340 chapitres · 7 768 exercices · 47 944 questions                                                                                                                                                                     | lecture SQL de la prod, 12:25 UTC                         |
+| Comptes                     | 124 profils                                                                                                                                                                                                                                                                                            | même lecture                                              |
+| Base                        | 192 Mo sur 500 (plafond de l'offre gratuite) ; 256 migrations appliquées, les mêmes que `main`                                                                                                                                                                                                         | même lecture                                              |
+| Erreurs d'exécution en prod | aucune sur 48 h                                                                                                                                                                                                                                                                                        | erreurs d'exécution Vercel                                |
+| Push                        | dernière passe du cron le 2026-12-11 à 18:31 UTC : réponse 200, audience 32, 1 envoi                                                                                                                                                                                                                   | `cron_heartbeats`, même lecture                           |
+| Sauvegarde de la base       | dernières sauvegardes le 2026-12-11 à 16:08 UTC et le 2026-12-12 à 09:55 UTC, lancées par le relais (17 h 47 d'écart, sous la borne de 26 h) ; le run planifié de 01:36 UTC a sauté à raison                                                                                                           | runs `db-backup` du dépôt privé                           |
+| PR ouvertes                 | aucune au moteur ; au dépôt privé, trois PR de campagnes de contenu (privé#1030, privé#1036, privé#1045)                                                                                                                                                                                               | API GitHub                                                |
+| Issues ouvertes au moteur   | #1471 (`status-perime`, traitée par #1473 ; se referme au prochain passage de la garde) ; #1468 (nightly du 2026-12-11 : rouge attendu, qualifié dans l'issue, à relire après la nuit suivante, § 8-1) ; #1387, #660 (montées majeures) ; #1002, #937 (décisions, § 7) ; #1087, #962 (relevés vivants) | API GitHub                                                |
+| Issues ouvertes au privé    | privé#1040 (`content-drift`) ; 13 constats `content-audit` (privé#989 à privé#1001) ; privé#979 (reliquats de vocalisation)                                                                                                                                                                            | API GitHub                                                |
+| Sondage de justesse         | clos : 98 lots sur 98, 9 935 questions re-résolues ; six réponses fausses, toutes corrigées et publiées (§ 6)                                                                                                                                                                                          | rapport privé, `content_releases`, lecture SQL de la prod |
 
 ## 4. Le chantier de stabilisation (2026-12-02 → 2026-12-12)
 
@@ -173,16 +174,16 @@ puis deux le 12-11). La façon de conduire un tel chantier est devenue un playbo
 
 ### 4.1 Par axe : le défaut mesuré, le correctif, la garde, le reste
 
-| Axe                       | Ce qui était cassé, mesuré                                                                                                                                                                                                                                                                          | Corrigé par                                                                                                                                                                                                                                              | La garde qui l'empêche de revenir                                                                                                                                            | Reste                                                                                                                                                                                                                              |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Connexion**             | 103 refus « Invalid token » : l'horloge de l'appareil. Panne du 2026-12-02 (11 min) : la publication du contenu verrouillait une table                                                                                                                                                              | #1402 ; #1389, plafond de verrou #1409, #1419, privé#975                                                                                                                                                                                                 | `client-errors-watch`, `db:check-locks`, sonde de santé base **et** auth                                                                                                     | palier connecté réel de la matrice d'authentification ; WebKit ; déconnexion sur un ou tous les appareils (§ 7-D)                                                                                                                  |
-| **Performance**           | page matière lente (TTFB 853 ms en français, 1 523 ms en arabe) ; des appels dont le coût suivait la taille du catalogue, pas l'activité de l'élève ; une validation d'exercice dont le coût suivait l'historique de l'élève                                                                        | #1404, mesuré en prod (#1405) : 569 et 379 ms ; chemin élève p95 ≤ 109 ms ; index sur la session (#1448) : validation à 12 ms, plate                                                                                                                     | `perf:budget`, `build:check` (checks requis) ; pgTAP 123 ; bancs `submit-bench.sql` et `measure-inp.mjs`                                                                     | INP de la quête **connectée** (le lecteur public est mesuré : 120 ms pour un seuil de 200) ; budgets à leur plafond (`index` 242,95 Ko pour 243, `dashboard-` 36,83 pour 37)                                                       |
-| **Sécurité de la base**   | fonctions privilégiées exécutables sans compte ; `search_path` modifiable sur 18 fonctions                                                                                                                                                                                                          | #1416, #1418, #1419, #1427 ; rapport #1429                                                                                                                                                                                                               | cliquets pgTAP ; la suite pgTAP bloque l'auto-merge des PR de migration (#1431)                                                                                              | refus des mots de passe compromis : réservé à l'offre payante (§ 7-E)                                                                                                                                                              |
-| **Parcours et affichage** | erreurs d'exécution à l'ouverture d'une matière ; redirections, contrastes ; aucun test ne traversait un parcours complet ; un parcours publié sans matière proposé à l'inscription                                                                                                                 | #1399, #1406 ; matrice automatisée #1438 ; quatre défauts de langue des écrans connectés (#1439, #1441, #1442) ; écrans du visiteur et règle `isParcoursOpen` (#1460)                                                                                    | matrice des parcours jouée chaque nuit ; captures des 16 écrans connectés et des 14 écrans du visiteur × 3 langues à la demande ; garde « deux élèves sur le même appareil » | 17 parcours sur 32 vus « page seulement » (pas de contenu en base TEST) ; texte coupé sur trois écrans connectés et bulle d'aide à 360 px (§ 8-6) ; statut de « Améliore ton arabe » (§ 7-D)                                       |
-| **Langue de l'interface** | fautes, contresens et incohérences dans les trois catalogues (2 035 clés relues deux fois) ; données et refus du serveur en français seul                                                                                                                                                           | français #1401, arabe #1408, anglais #1425 ; boutique, niveaux, rapport parent (#1447, #1450, #1453, #1454) ; refus du serveur dits par un code (#1455, #1461, #1463, #1464, #1465) ; #1467                                                              | `typography.test.ts`, `lexicon.test.ts`, glossaire versionné ; règle de lint `local/no-hardcoded-jsx-text` (#1469)                                                           | nom des matières sous une interface d'une autre langue et autres arbitrages du § 7-D ; restes mineurs (`langue-interface.md` § 6.8) ; pages légales et consoles d'administration exemptées de la règle, en français                |
-| **Exploitation**          | push en panne depuis 19 jours sans alerte ; sauvegardes en clair en artefacts du dépôt public ; tests nocturnes morts trois nuits ; 36 h sans sauvegarde ; aucune alerte « migration non appliquée » ; une garde du push qui ne pouvait pas mesurer, une garde de régression qui épuisait ses tours | #1400 ; #1393, privé#984, privé#1002 ; #1432 ; privé#1022 ; #1435 ; #1449, #1451, #1458 ; [`mode-run.md`](./mode-run.md)                                                                                                                                 | `push-cron-watch` (lit la preuve durable `cron_heartbeats`), `guard-watch` (voit un run mort au démarrage), relais de sauvegarde, `migration-lag-watch`                      | détection en 10 min et jeton de la garde de régression révoqué (gestes du propriétaire, § 7-B) ; nightly à relire après la première nuit avec preuve durable (#1468, § 8-2) ; une alerte de sauvegarde hors du dépôt privé (§ 8-5) |
-| **Corpus — lisibilité**   | résidus de rendu ; 252 explications qui citaient « la réponse B » alors que les options sont mélangées                                                                                                                                                                                              | balayage de 1 072 chapitres ; explications réécrites dans 36 matières                                                                                                                                                                                    | `qa-render-residues` (#1394) ; le renvoi par lettre est une erreur du gate (#1420)                                                                                           | captures à 360 px par matière ; deux contrôles non jouables en session cloud                                                                                                                                                       |
-| **Corpus — justesse**     | la justesse n'était pas mesurée : des audits étaient déclarés sans rapport                                                                                                                                                                                                                          | re-résolution à l'aveugle des 98 lots : 4 réponses fausses sur 8 259 questions, corrigées et publiées ; 258 constats P1 corrigés sur 277 ; les 15 derniers lots audités le 2026-12-11, deux réponses fausses de plus, corrections à publier (privé#1038) | méthode outillée et versionnée au dépôt privé ; `content-audit` deux fois par semaine                                                                                        | publication des corrections des 15 derniers lots (§ 8-1) ; audits complets de la vague 2 ; arbitrages du § 7-C                                                                                                                     |
+| Axe                       | Ce qui était cassé, mesuré                                                                                                                                                                                                                                                                          | Corrigé par                                                                                                                                                                                                | La garde qui l'empêche de revenir                                                                                                                                            | Reste                                                                                                                                                                                                                              |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Connexion**             | 103 refus « Invalid token » : l'horloge de l'appareil. Panne du 2026-12-02 (11 min) : la publication du contenu verrouillait une table                                                                                                                                                              | #1402 ; #1389, plafond de verrou #1409, #1419, privé#975                                                                                                                                                   | `client-errors-watch`, `db:check-locks`, sonde de santé base **et** auth                                                                                                     | palier connecté réel de la matrice d'authentification ; WebKit ; déconnexion sur un ou tous les appareils (§ 7-D)                                                                                                                  |
+| **Performance**           | page matière lente (TTFB 853 ms en français, 1 523 ms en arabe) ; des appels dont le coût suivait la taille du catalogue, pas l'activité de l'élève ; une validation d'exercice dont le coût suivait l'historique de l'élève                                                                        | #1404, mesuré en prod (#1405) : 569 et 379 ms ; chemin élève p95 ≤ 109 ms ; index sur la session (#1448) : validation à 12 ms, plate                                                                       | `perf:budget`, `build:check` (checks requis) ; pgTAP 123 ; bancs `submit-bench.sql` et `measure-inp.mjs`                                                                     | INP de la quête **connectée** (le lecteur public est mesuré : 120 ms pour un seuil de 200) ; budgets à leur plafond (`index` 242,95 Ko pour 243, `dashboard-` 36,83 pour 37)                                                       |
+| **Sécurité de la base**   | fonctions privilégiées exécutables sans compte ; `search_path` modifiable sur 18 fonctions                                                                                                                                                                                                          | #1416, #1418, #1419, #1427 ; rapport #1429                                                                                                                                                                 | cliquets pgTAP ; la suite pgTAP bloque l'auto-merge des PR de migration (#1431)                                                                                              | refus des mots de passe compromis : réservé à l'offre payante (§ 7-E)                                                                                                                                                              |
+| **Parcours et affichage** | erreurs d'exécution à l'ouverture d'une matière ; redirections, contrastes ; aucun test ne traversait un parcours complet ; un parcours publié sans matière proposé à l'inscription                                                                                                                 | #1399, #1406 ; matrice automatisée #1438 ; quatre défauts de langue des écrans connectés (#1439, #1441, #1442) ; écrans du visiteur et règle `isParcoursOpen` (#1460)                                      | matrice des parcours jouée chaque nuit ; captures des 16 écrans connectés et des 14 écrans du visiteur × 3 langues à la demande ; garde « deux élèves sur le même appareil » | 17 parcours sur 32 vus « page seulement » (pas de contenu en base TEST) ; texte coupé sur trois écrans connectés et bulle d'aide à 360 px (§ 8-6) ; statut de « Améliore ton arabe » (§ 7-D)                                       |
+| **Langue de l'interface** | fautes, contresens et incohérences dans les trois catalogues (2 035 clés relues deux fois) ; données et refus du serveur en français seul                                                                                                                                                           | français #1401, arabe #1408, anglais #1425 ; boutique, niveaux, rapport parent (#1447, #1450, #1453, #1454) ; refus du serveur dits par un code (#1455, #1461, #1463, #1464, #1465) ; #1467                | `typography.test.ts`, `lexicon.test.ts`, glossaire versionné ; règle de lint `local/no-hardcoded-jsx-text` (#1469)                                                           | nom des matières sous une interface d'une autre langue et autres arbitrages du § 7-D ; restes mineurs (`langue-interface.md` § 6.8) ; pages légales et consoles d'administration exemptées de la règle, en français                |
+| **Exploitation**          | push en panne depuis 19 jours sans alerte ; sauvegardes en clair en artefacts du dépôt public ; tests nocturnes morts trois nuits ; 36 h sans sauvegarde ; aucune alerte « migration non appliquée » ; une garde du push qui ne pouvait pas mesurer, une garde de régression qui épuisait ses tours | #1400 ; #1393, privé#984, privé#1002 ; #1432 ; privé#1022 ; #1435 ; #1449, #1451, #1458 ; [`mode-run.md`](./mode-run.md)                                                                                   | `push-cron-watch` (lit la preuve durable `cron_heartbeats`), `guard-watch` (voit un run mort au démarrage), relais de sauvegarde, `migration-lag-watch`                      | détection en 10 min et jeton de la garde de régression révoqué (gestes du propriétaire, § 7-B) ; nightly à relire après la première nuit avec preuve durable (#1468, § 8-2) ; une alerte de sauvegarde hors du dépôt privé (§ 8-5) |
+| **Corpus — lisibilité**   | résidus de rendu ; 252 explications qui citaient « la réponse B » alors que les options sont mélangées                                                                                                                                                                                              | balayage de 1 072 chapitres ; explications réécrites dans 36 matières                                                                                                                                      | `qa-render-residues` (#1394) ; le renvoi par lettre est une erreur du gate (#1420)                                                                                           | captures à 360 px par matière ; deux contrôles non jouables en session cloud                                                                                                                                                       |
+| **Corpus — justesse**     | la justesse n'était pas mesurée : des audits étaient déclarés sans rapport                                                                                                                                                                                                                          | re-résolution à l'aveugle des 98 lots, sondage clos le 2026-12-12 : 6 réponses fausses sur 9 935 questions, toutes corrigées et publiées ; 331 constats P1 corrigés sur 359 ; aucune matière classée rouge | méthode outillée et versionnée au dépôt privé ; `content-audit` deux fois par semaine                                                                                        | audits complets de la vague 2 (§ 8-2) ; arbitrages du § 7-C                                                                                                                                                                        |
 
 ### 4.2 Ce que le chantier a lui-même cassé ou manqué
 
@@ -268,29 +269,44 @@ L'outillage, les consignes et les rapports par chapitre sont versionnés au dép
 (`FableEtudes/stabilisation-2026-12/` : `outils/`, `BRIEF-AUDITEUR.md`, `BRIEF-CORRECTEUR.md`,
 `audits/`).
 
-**État au 2026-12-11** : 83 lots sur 98 rendus, soit 8 259 questions re-résolues sur un
-échantillon de 9 935 (le corpus en compte 47 036). **Quatre réponses fausses** trouvées, corrigées
-et publiées. Des constats de gravité P1 (ambiguïté, distracteur défendable, notion non enseignée,
-faute de langue visible), 258 sont corrigés sur 277 ; 4 sont transmis à l'axe lisibilité, 15
-attendent un arbitrage (§ 7-C). Aucune matière sondée n'est classée rouge. Les taux par matière, le
-classement et l'ordre de la vague 2 restent au rapport privé (`corpus-justesse.md` § 3 et § 6).
+**État au 2026-12-12 : le sondage est clos.** Les 98 lots sont rendus : 9 935 questions
+re-résolues à l'aveugle, sur les 111 matières sources — celles qui se compilent vers les 136 de la
+production (le corpus comptait 47 036 questions au tirage de l'échantillon). **Six réponses
+fausses** trouvées, soit 0,06 %, toutes corrigées et **publiées**. Les deux dernières étaient en
+éveil scientifique de 2ᵉ année (chapitre du temps : l'anniversaire rangé parmi les événements non
+périodiques, contre la définition du chapitre et contre le guide officiel) : corrigées par
+privé#1038, publiées le 2026-12-12 (run 48976284202, 28 matières), clé relue en production le même
+jour. Des constats de gravité P1 (ambiguïté, distracteur défendable, notion non enseignée, faute de
+langue visible), 331 sont corrigés sur 359 ; 4 sont transmis à l'axe lisibilité, 24 attendent un
+arbitrage (§ 7-C).
 
-**Mise à jour du 2026-12-12** : les 15 derniers lots (1 676 questions) sont audités depuis le
-2026-12-11 — les 98 lots le sont donc tous. **Deux réponses fausses de plus**, en éveil
-scientifique de 2ᵉ année (chapitre du temps : l'anniversaire rangé parmi les événements non
-périodiques, contre la définition du chapitre et contre le guide officiel), corrigées sur
-privé#1038 et **pas encore publiées** à cette date. Le tableau par matière et le verdict face aux
-critères de sortie viennent avec la clôture de la session (`corpus-justesse.md` § 3 et § 5).
+**Verdict face aux critères de sortie** (`corpus-justesse.md` § 5) : les quatre sont remplis. Le
+corpus est **juste sur ses clés** — et chaque clé fausse venait d'une erreur de cours ou de
+définition, jamais d'un calcul : c'est le cours qu'il faut relire d'abord. Il n'est **pas fini** :
+4,98 % des questions sondées portent un défaut majeur (intervalle [4,57 ; 5,43]). Aucune matière
+n'est classée rouge ; 29 sont vertes, 82 restent au-dessus du seuil de 2 % qui dispense d'un audit
+complet. Les taux par matière et le classement restent au rapport privé (`corpus-justesse.md` § 3).
 
 **Ce que le sondage a appris.**
 
 - Un audit déclaré sans rapport ne vaut rien : « un audit fait se **versionne** ».
-- Les matières les plus fragiles ne sont pas celles qu'on attendait : ce sont les pistes libres
-  d'anglais qui ouvrent la vague 2.
+- Les matières les plus fragiles ne sont pas celles qu'on attendait : les taux les plus hauts sont
+  dans les pistes libres (entraînement logique, niveaux avancés des langues), hors programme
+  scolaire. L'ordre de la vague 2 suit pourtant l'enjeu, pas le taux : le Bac d'abord.
 - Les défauts les plus fréquents ne sont pas des clés fausses mais une explication ou un fait de
   cours faux sur une réponse juste, une ambiguïté, une notion testée sans avoir été enseignée —
   invisibles à tout contrôle automatique.
+- Ces défauts se rangent en trois familles : le diagnostic d'un distracteur jamais recalculé
+  (« l'erreur fréquente donne … »), la notion testée par une mission « défi » sans avoir été
+  enseignée, et la langue des matières de langue (énoncé cassé par un gabarit, règle « toujours /
+  jamais » trop absolue).
 - Quand trois langues portent le même contenu, un constat se reporte dans les trois.
+
+**Vague 2** (`corpus-justesse.md` § 6) : des audits **complets** — toutes les questions d'une
+matière, et non plus un échantillon — chiffrés à environ 1 700 jetons par question. Dans l'ordre :
+les matières principales du Bac (priorité du propriétaire, environ 2 900 questions), le collège,
+les matières du primaire les plus jouées, puis les pistes libres en commençant par l'entraînement
+logique.
 
 **En run** (`corpus-justesse.md` § 7, proposition) : re-sonder chaque trimestre un chapitre tiré au
 sort par matière, et toute matière dont un chapitre a changé ; tout signalement d'élève déclenche
@@ -338,86 +354,91 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
 
 10. **Trigonométrie et chapitre « angles et cercle » de mathématiques de 9ᵉ** : garder ou retirer
     ce qui dépasse le programme.
-11. **Neuf écarts de chapitrage** (un contenu rangé dans un chapitre que le manuel place ailleurs)
-    à confronter aux manuels.
+11. **Dix écarts de chapitrage** (un contenu rangé dans un chapitre que le manuel place ailleurs)
+    à confronter aux manuels — le dixième : la soustraction avec emprunt en 2ᵉ année, que la fiche
+    du programme exclut.
 12. **Un chapitre d'arabe de 8ᵉ** attend deux pages du manuel, illisibles dans la copie du Drive
     `cnp-officiel` : les fournir, ou une copie allégée du fichier.
-13. **Lecture du gel pour le contenu** : la décision du 2026-12-02 dit que le contenu ne reçoit que
+13. **Éducation islamique du primaire — points de fond.** Le nombre de versets de deux sourates
+    suit un compte que la fiche du programme ne prescrit pas (elle prescrit la lecture de Qālūn),
+    et le découpage affiché de la Fātiḥa ne correspond pas au nombre de versets annoncé ; les
+    obligations et les usages du tayammum sont testés sans figurer au cours ; cinq formulations de
+    fiqh sont relevées sans être tranchées. Une session ne tranche pas un point religieux :
+    désigner la référence (lecture et compte des versets) et la personne qui relit.
+14. **Lecture du gel pour le contenu** : la décision du 2026-12-02 dit que le contenu ne reçoit que
     de la qualité, et `STATUS.md` § 6.0 limite à deux les campagnes ouvertes ; le 2026-12-12, six
     PR de contenu neuf sont ouvertes au dépôt privé, sous la priorité du Bac. Confirmer que le gel
     ne vise que le moteur, pour que les deux textes disent vrai.
 
-Le détail des points 10 à 12 est au rapport privé (`corpus-justesse.md` § 4 et § 5).
+Le détail des points 10 à 13 est au rapport privé (`corpus-justesse.md` § 4 et § 5).
 
 ### D. Produit et langue
 
-14. **Déconnexion** : sur l'appareil seul, ou sur tous (`fiabilite-connexion.md`, F12).
-15. **Pages légales en arabe et en anglais** — recommandation : les traduire, « la version
+15. **Déconnexion** : sur l'appareil seul, ou sur tous (`fiabilite-connexion.md`, F12).
+16. **Pages légales en arabe et en anglais** — recommandation : les traduire, « la version
     française fait foi ».
-16. **Nom arabe de « La Forge »** — recommandation : « المَسبك » et le verbe « صاغ ».
-17. **Mécanisme de pluriel** — recommandation : après le gel, c'est du code.
-18. **Lettres d'options A-B-C-D dans un exercice en arabe** — recommandation : les garder.
-19. **Libellés de quête et nom des matières** : dans la langue du contenu, ou dans celle de
+17. **Nom arabe de « La Forge »** — recommandation : « المَسبك » et le verbe « صاغ ».
+18. **Mécanisme de pluriel** — recommandation : après le gel, c'est du code.
+19. **Lettres d'options A-B-C-D dans un exercice en arabe** — recommandation : les garder.
+20. **Libellés de quête et nom des matières** : dans la langue du contenu, ou dans celle de
     l'interface (`parcours-affichage.md` § 8 ; `langue-interface.md` § 6.8). Pour les matières, la
     seconde réponse demande des noms traduits au dépôt privé, puis une migration additive.
-20. **Langue d'un visiteur sans préférence enregistrée, et traduction des textes de
+21. **Langue d'un visiteur sans préférence enregistrée, et traduction des textes de
     référencement** (restes de #1228).
-21. **Périmètre par défaut du rapport parent** (`performance.md` § 9, S2-07).
-22. **« Améliore ton arabe »** : le parcours est publié sans aucune matière ; aucun élève n'y est
+22. **Périmètre par défaut du rapport parent** (`performance.md` § 9, S2-07).
+23. **« Améliore ton arabe »** : le parcours est publié sans aucune matière ; aucun élève n'y est
     inscrit (lecture de la prod, 2026-12-12). L'application ne le propose plus (#1460), mais son
     statut en base n'a pas changé. Recommandation : le repasser en « bientôt » jusqu'à sa première
     matière.
 
-Les points 15 à 18 sont détaillés dans [`langue-interface.md`](./stabilisation-2026-12/langue-interface.md) § 5.
+Les points 16 à 19 sont détaillés dans [`langue-interface.md`](./stabilisation-2026-12/langue-interface.md) § 5.
 
 ### E. Plateforme et dépendances
 
-23. **Offre Supabase** : rester en offre gratuite, ou payer — ce qui apporterait le refus des mots
+24. **Offre Supabase** : rester en offre gratuite, ou payer — ce qui apporterait le refus des mots
     de passe compromis, des sauvegardes côté plateforme et une base plus grande. À trancher avec la
     taille de l'instance (`performance.md`, S2-04).
-24. **Montées majeures** : Node 26 (#1387) et TypeScript 7 (#660). Recommandation : reporter après
+25. **Montées majeures** : Node 26 (#1387) et TypeScript 7 (#660). Recommandation : reporter après
     le gel, chacune dans une PR isolée (`exploitation-run.md`, Reprise 7).
-25. **#937** — recommandation : fermer ; il n'en reste que le point suivant.
-26. **Prix du rachat de série (A16)** : il couvre 53 % des jours manqués pour une cible de 20 %.
+26. **#937** — recommandation : fermer ; il n'en reste que le point suivant.
+27. **Prix du rachat de série (A16)** : il couvre 53 % des jours manqués pour une cible de 20 %.
     Desserrer le seuil ou renchérir (`STATUS.md` § 6.2).
-27. **Un déclencheur externe pour les gardes** (au lieu du planificateur de GitHub) —
+28. **Un déclencheur externe pour les gardes** (au lieu du planificateur de GitHub) —
     recommandation : pas maintenant ; le relais interne suffit tant que le dépôt bouge chaque jour.
-28. **Restes de `STATUS.md` § 6.2** : l'exercice de portabilité (étude 25, lot 7), les trois
+29. **Restes de `STATUS.md` § 6.2** : l'exercice de portabilité (étude 25, lot 7), les trois
     gabarits d'e-mail français à coller dans la console Supabase, les démarches externes (études 23
     et 24).
 
 ### F. La décision qui clôt le chantier
 
-29. **Déclarer le mode run.** Quand le propriétaire le dit, une session l'inscrit dans `STATUS.md`
+30. **Déclarer le mode run.** Quand le propriétaire le dit, une session l'inscrit dans `STATUS.md`
     § 1 et au journal des décisions. Tant que ce n'est pas dit, la phase reste « stabilisation ».
 
 ## 8. Ce qui reste aux sessions, dans l'ordre
 
-État au 2026-12-12, après la vague 5, sans rien ouvrir de neuf :
+État au 2026-12-12, la vague 5 close (ses six sessions sont archivées), sans rien ouvrir de neuf :
 
-1. **Clore la vague 5.** La session de justesse publie les corrections des 15 derniers lots — dont
-   les deux réponses fausses — et rend le verdict du sondage complet (`corpus-justesse.md` § 5).
-2. **Constater ce que seul le temps montre** (`exploitation-run.md`, Reprise 13 et 14) : le nightly
+1. **Constater ce que seul le temps montre** (`exploitation-run.md`, Reprise 13 et 14) : le nightly
    de la nuit du 12 au 13 décembre doit rendre la suite « Push — envoi réel prouvé » verte, sur la
    preuve durable — #1468 se referme alors, et un rouge serait un vrai signal ; aucune issue
    `sauvegarde-perimee` ne doit s'ouvrir d'ici au 2026-12-14. Déjà constaté : la garde du push a
    refermé #1445 sur un créneau mesuré (#1472), et le relais a lancé deux sauvegardes.
-3. **Vague 2 de justesse** : les audits complets, dans l'ordre du rapport privé (§ 6) — les pistes
-   libres d'anglais d'abord.
-4. **Les constats `content-audit` ouverts au dépôt privé** (privé#989 à privé#1001) et privé#979.
-5. **Exploitation** : une alerte de fraîcheur de la sauvegarde qui ne dépende pas des Actions du
+2. **Vague 2 de justesse** : les audits complets, dans l'ordre du rapport privé (§ 6) — les
+   matières principales du Bac d'abord ; une seule session coûteuse à la fois (§ 7, point 9).
+3. **Les constats `content-audit` ouverts au dépôt privé** (privé#989 à privé#1001) et privé#979.
+4. **Exploitation** : une alerte de fraîcheur de la sauvegarde qui ne dépende pas des Actions du
    dépôt privé (`STATUS.md` § 8, L-16) ; la même redondance sur `pat-expiry-watch` ; le dump
    d'avant-migration vers le dépôt privé ; une relance bornée du démarrage de la base dans
    `db-tests.yml` (`exploitation-run.md`, Reprise 2, 4 et 6).
-6. **Parcours et affichage** : texte coupé sur trois écrans connectés (carte des duels, titre du
+5. **Parcours et affichage** : texte coupé sur trois écrans connectés (carte des duels, titre du
    chapitre voisin dans le cours, noms des articles de la boutique) et bulle d'aide flottante à
    360 px (`parcours-affichage.md` § 9) ; donner du contenu en base TEST aux 17 parcours vus « page
    seulement » ; palier connecté réel de la matrice d'authentification.
-7. **Langue** : les restes mineurs de `langue-interface.md` § 6.8 (repli français du mode Rappel,
+6. **Langue** : les restes mineurs de `langue-interface.md` § 6.8 (repli français du mode Rappel,
    un mot en dur dans un message de liaison de compte, deux doutes de traduction en arabe).
-8. **Performance** : INP de la quête connectée (`performance.md` § 9 et § 10) ; tout ajout au chunk
+7. **Performance** : INP de la quête connectée (`performance.md` § 9 et § 10) ; tout ajout au chunk
    `index` doit être compensé ailleurs (242,95 Ko pour 243).
-9. **Lisibilité du corpus** : captures à 360 px par matière ; `overflow:check` et `manuel:check`
+8. **Lisibilité du corpus** : captures à 360 px par matière ; `overflow:check` et `manuel:check`
    à faire jouer par la CI (`corpus-lisibilite.md`, privé).
 
 ## 9. Tenir cette base à jour
