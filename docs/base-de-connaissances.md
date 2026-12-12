@@ -6,7 +6,9 @@
 > (§ 2.6) et les documents restés sans renvoi (§ 9, contrôle de complétude). **Re-datée le
 > 2026-12-12** après la vague 5 du chantier (§ 3, § 4, § 6, § 7, § 8), puis à sa clôture le même
 > jour — le sondage de justesse est clos et publié : `main` à #1474 au moteur, à privé#1054 au
-> dépôt de contenu.
+> dépôt de contenu. **Complétée le 2026-12-12** sur commande du propriétaire : le suivi des
+> campagnes de contenu sur les 13 niveaux et ce qui reste à faire (§ 6.1), toute priorité de
+> contenu supprimée.
 >
 > **Ce fichier ne remplace aucun autre.** [`AGENTS.md`](../AGENTS.md) reste la règle (il gagne en
 > cas de désaccord) et [`STATUS.md`](../STATUS.md) reste l'état vivant et la feuille de route.
@@ -90,18 +92,18 @@
 
 ### 2.4 Contenu pédagogique
 
-| Sujet                                                  | Document                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Le moteur de contenu (compilation, gates, formats)     | [`content-generation-pipeline.md`](./content-generation-pipeline.md)                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| **Générer du contenu — la procédure unique**           | compétence [`campagne`](https://github.com/MBeji/yahia-quest-content/blob/main/.claude/skills/campagne/SKILL.md) du dépôt privé (depuis le 2026-11-03) : choix du couple par le propriétaire, lecture des sources, écriture chapitre par chapitre, audit, livraison, **publication**. Côté moteur, ce qu'une session doit savoir avant : [`campagnes-contenu.md`](./agents/campagnes-contenu.md)                                                                                                          |
-| Les 43 compétences pédagogiques                        | [`.claude/skills/`](https://github.com/MBeji/yahia-quest-content/tree/main/.claude/skills) du dépôt privé : `campagne` (la procédure), 14 `content-*` (dont [`content-ingest`](https://github.com/MBeji/yahia-quest-content/blob/main/.claude/skills/content-ingest/SKILL.md) : règles de fidélité ; `content-audit` ; `content-engine` : socle commun), `curriculum-architect`, 27 `prof-*` (un professeur par matière et par cycle). Elles se chargent quand la session est ouverte dans le dépôt privé |
-| Quel couple niveau × matière traiter, et dans l'ordre  | [`FableEtudes/PILOTAGE.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/PILOTAGE.md) (privé) — priorité fixée le 2026-11-03 : le Bac, matières principales d'abord                                                                                                                                                                                                                                                                                                                 |
-| Règles de fidélité aux manuels, sources admises        | [`CLAUDE.md`](https://github.com/MBeji/yahia-quest-content/blob/main/CLAUDE.md) du dépôt privé (« Corpus officiel »), compétence [`content-ingest`](https://github.com/MBeji/yahia-quest-content/blob/main/.claude/skills/content-ingest/SKILL.md)                                                                                                                                                                                                                                                        |
-| Études et conception                                   | [`FableEtudes/README.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/README.md) (privé, index des études ; livrées : `EtudeRealisé/` ; gabarit : `_TEMPLATE.md`) ; instantané public : `STATUS.md` § 4                                                                                                                                                                                                                                                                            |
-| Prendre une étude et l'exécuter, réserver ses fichiers | [`FableEtudes/CONTRIBUER.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/CONTRIBUER.md) (privé)                                                                                                                                                                                                                                                                                                                                                                                   |
-| Journaux de campagne par couple, annexe de méthode     | `FableEtudes/_campagne-*/` (privé) ; [`FableEtudes/METHODE-GENERATION-CONTENU.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/METHODE-GENERATION-CONTENU.md) (annexe : la procédure est la compétence `campagne`)                                                                                                                                                                                                                                                                 |
-| Programme go-live                                      | [`FableEtudes/go-live/`](https://github.com/MBeji/yahia-quest-content/tree/main/FableEtudes/go-live) (privé) ; `STATUS.md` § 5                                                                                                                                                                                                                                                                                                                                                                            |
-| Justesse et lisibilité du corpus, mesurées             | [`FableEtudes/stabilisation-2026-12/corpus-justesse.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/stabilisation-2026-12/corpus-justesse.md) et `corpus-lisibilite.md` (privé) ; synthèse : § 6 ci-dessous                                                                                                                                                                                                                                                                       |
+| Sujet                                                                  | Document                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Le moteur de contenu (compilation, gates, formats)                     | [`content-generation-pipeline.md`](./content-generation-pipeline.md)                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **Générer du contenu — la procédure unique**                           | compétence [`campagne`](https://github.com/MBeji/yahia-quest-content/blob/main/.claude/skills/campagne/SKILL.md) du dépôt privé (depuis le 2026-11-03) : choix du couple par le propriétaire, lecture des sources, écriture chapitre par chapitre, audit, livraison, **publication**. Côté moteur, ce qu'une session doit savoir avant : [`campagnes-contenu.md`](./agents/campagnes-contenu.md)                                                                                                          |
+| Les 43 compétences pédagogiques                                        | [`.claude/skills/`](https://github.com/MBeji/yahia-quest-content/tree/main/.claude/skills) du dépôt privé : `campagne` (la procédure), 14 `content-*` (dont [`content-ingest`](https://github.com/MBeji/yahia-quest-content/blob/main/.claude/skills/content-ingest/SKILL.md) : règles de fidélité ; `content-audit` ; `content-engine` : socle commun), `curriculum-architect`, 27 `prof-*` (un professeur par matière et par cycle). Elles se chargent quand la session est ouverte dans le dépôt privé |
+| Suivi du contenu : niveau × matière × anciens examens, et ce qui reste | [`FableEtudes/PILOTAGE.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/PILOTAGE.md) (privé) — le seul fichier de suivi des campagnes : les 13 niveaux, sans priorité ni file d'attente (décision du 2026-12-12) ; synthèse : § 6.1 ci-dessous                                                                                                                                                                                                                                     |
+| Règles de fidélité aux manuels, sources admises                        | [`CLAUDE.md`](https://github.com/MBeji/yahia-quest-content/blob/main/CLAUDE.md) du dépôt privé (« Corpus officiel »), compétence [`content-ingest`](https://github.com/MBeji/yahia-quest-content/blob/main/.claude/skills/content-ingest/SKILL.md)                                                                                                                                                                                                                                                        |
+| Études et conception                                                   | [`FableEtudes/README.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/README.md) (privé, index des études ; livrées : `EtudeRealisé/` ; gabarit : `_TEMPLATE.md`) ; instantané public : `STATUS.md` § 4                                                                                                                                                                                                                                                                            |
+| Prendre une étude et l'exécuter, réserver ses fichiers                 | [`FableEtudes/CONTRIBUER.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/CONTRIBUER.md) (privé)                                                                                                                                                                                                                                                                                                                                                                                   |
+| Journaux de campagne par couple, annexe de méthode                     | [`FableEtudes/campagnes/`](https://github.com/MBeji/yahia-quest-content/tree/main/FableEtudes/campagnes) (privé, un dossier par campagne — les anciens `_campagne-*` y sont rangés depuis le 2026-12-12 ; index : `PILOTAGE.md` § 5) ; [`FableEtudes/METHODE-GENERATION-CONTENU.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/METHODE-GENERATION-CONTENU.md) (annexe : la procédure est la compétence `campagne`)                                                               |
+| Programme go-live                                                      | [`FableEtudes/go-live/`](https://github.com/MBeji/yahia-quest-content/tree/main/FableEtudes/go-live) (privé) ; `STATUS.md` § 5                                                                                                                                                                                                                                                                                                                                                                            |
+| Justesse et lisibilité du corpus, mesurées                             | [`FableEtudes/stabilisation-2026-12/corpus-justesse.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/stabilisation-2026-12/corpus-justesse.md) et `corpus-lisibilite.md` (privé) ; synthèse : § 6 ci-dessous                                                                                                                                                                                                                                                                       |
 
 ### 2.5 Rapports du chantier de stabilisation (2026-12)
 
@@ -304,13 +306,64 @@ complet. Les taux par matière et le classement restent au rapport privé (`corp
 
 **Vague 2** (`corpus-justesse.md` § 6) : des audits **complets** — toutes les questions d'une
 matière, et non plus un échantillon — chiffrés à environ 1 700 jetons par question. Dans l'ordre :
-les matières principales du Bac (priorité du propriétaire, environ 2 900 questions), le collège,
+les matières principales du Bac (environ 2 900 questions), le collège,
 les matières du primaire les plus jouées, puis les pistes libres en commençant par l'entraînement
 logique.
 
 **En run** (`corpus-justesse.md` § 7, proposition) : re-sonder chaque trimestre un chapitre tiré au
 sort par matière, et toute matière dont un chapitre a changé ; tout signalement d'élève déclenche
 la re-résolution du chapitre entier.
+
+### 6.1 Suivi des campagnes de contenu — les 13 niveaux, et ce qui reste
+
+**Un seul fichier de suivi, au dépôt privé : `FableEtudes/PILOTAGE.md`.** Il porte, pour chacun des
+13 niveaux, une ligne par matière : la fiche de programme, les chapitres en place, les anciens
+examens exploités, ce qui reste. Les journaux de toutes les campagnes sont rangés dans
+`FableEtudes/campagnes/`. Ce qui suit en est la synthèse.
+
+**Aucune priorité de contenu** (décision du propriétaire du 2026-12-12, qui remplace « le Bac
+d'abord » du 2026-11-03 et l'ordre « la 9ᵉ puis la 6ᵉ ») : la liste ci-dessous est un inventaire,
+dans l'ordre scolaire ; le propriétaire choisit le couple niveau × matière à chaque campagne.
+
+État mesuré le 2026-12-12 sur le `main` du dépôt privé (après privé#1068) par `programme:etat` et
+les registres d'examens. « Fiche solide » = validée par une relecture indépendante, ou complète.
+Il n'y a d'examen national qu'en 6ᵉ, en 9ᵉ et au baccalauréat.
+
+| Niveau                     | Matières suivies | Fiches solides | Chapitres en place | Anciens examens                                                                                                                                                  | Reste à faire                                                                                                                             |
+| -------------------------- | ---------------- | -------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 1ʳᵉ de base                | 4                | 0              | 34                 | —                                                                                                                                                                | compléter les 4 fiches                                                                                                                    |
+| 2ᵉ de base                 | 4                | 1              | 35                 | —                                                                                                                                                                | compléter 3 fiches                                                                                                                        |
+| 3ᵉ de base                 | 5                | 0              | 41                 | —                                                                                                                                                                | compléter les 5 fiches                                                                                                                    |
+| 4ᵉ de base                 | 5                | 0              | 55                 | —                                                                                                                                                                | compléter les 5 fiches                                                                                                                    |
+| 5ᵉ de base                 | 5                | 2              | 58                 | —                                                                                                                                                                | compléter 3 fiches ; 8 chapitres d'éducation islamique                                                                                    |
+| 6ᵉ de base                 | 6                | 4              | 72                 | 4 matières sur 6 : 68 sujets du concours (2008-2026), 129 missions                                                                                               | arabe : fiche puis examens ; éducation islamique : matière à écrire                                                                       |
+| 7ᵉ de base                 | 3                | 1              | 34                 | —                                                                                                                                                                | compléter 2 fiches (arabe, anglais)                                                                                                       |
+| 8ᵉ de base                 | 3                | 1              | 38                 | —                                                                                                                                                                | compléter 2 fiches (arabe, anglais)                                                                                                       |
+| 9ᵉ de base                 | 6                | 5              | 82                 | les 5 matières à épreuve : 183 sujets du concours (2001-2026), 385 missions, 34 épreuves blanches                                                                | fiche d'arabe partielle à dessein ; quatre défauts connus                                                                                 |
+| 1ʳᵉ secondaire             | 8                | 6              | 94                 | —                                                                                                                                                                | arabe et histoire-géographie : fiche puis matière entière                                                                                 |
+| 2ᵉ secondaire (4 sections) | 11               | 2              | 160                | —                                                                                                                                                                | arabe de Lettres (fiche, 8 chapitres) ; fiche d'anglais ; 4 sujets à rattacher à leur fiche                                               |
+| 3ᵉ secondaire (6 sections) | 9                | 4              | 98                 | —                                                                                                                                                                | 5 sujets d'anglais à rattacher à leur fiche                                                                                               |
+| Baccalauréat (6 sections)  | 31               | 16             | 442                | 4 matières : 80 sujets (2009-2024), 281 missions — gestion, mathématiques (sections Mathématiques et Sciences expérimentales), chimie de la section informatique | examens de toutes les autres matières ; anglais 12 chapitres ; philosophie des sections scientifiques 2 chapitres ; 13 sujets à rattacher |
+
+**Ce qui reste à faire, sans ordre** (détail et lignes par matière : `PILOTAGE.md` § 2 et § 3) :
+
+- **Anciens examens** — 6ᵉ : arabe, éducation islamique. Baccalauréat : mathématiques des sections
+  Sciences techniques, Sciences de l'informatique et Économie-gestion ; physique des quatre
+  sections ; chimie de Sciences expérimentales ; informatique ; technologie ; philosophie ;
+  français ; anglais. Sessions restantes d'une matière déjà exploitée : gestion 2020 et suivantes,
+  mathématiques de la section Mathématiques 2009-2014. Épreuves blanches : il n'en existe qu'en 9ᵉ.
+- **Chapitres** — éducation islamique de 5ᵉ, arabe de 2ᵉ secondaire Lettres, anglais
+  et philosophie du Bac ; matières entières : éducation islamique de 6ᵉ, arabe et
+  histoire-géographie de 1ʳᵉ secondaire.
+- **Matières jamais ouvertes** — au Bac : SVT de Sciences expérimentales, chimie de la section
+  Mathématiques et technologie (génie électrique), dont les manuels dépassent la limite de 10 Mo
+  du connecteur Drive ; économie (aucun manuel au
+  Drive) ; arabe. Ailleurs : histoire-géographie, éducation civique et les autres matières sans
+  fiche.
+- **Fiches à compléter** — presque tout le primaire de la 1ʳᵉ à la 5ᵉ, l'arabe et l'anglais de 7ᵉ
+  et de 8ᵉ, l'arabe et l'éducation islamique de 6ᵉ, quelques matières du secondaire.
+- **Rattachements** — 22 sujets compilés depuis une source commune n'ont pas de fiche rattachée.
+- **Défauts connus** — une dizaine, listés au `PILOTAGE.md` § 3-E.
 
 ## 7. Ce qui attend le propriétaire — la liste unique
 
@@ -367,7 +420,8 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
     désigner la référence (lecture et compte des versets) et la personne qui relit.
 14. **Lecture du gel pour le contenu** : la décision du 2026-12-02 dit que le contenu ne reçoit que
     de la qualité, et `STATUS.md` § 6.0 limite à deux les campagnes ouvertes ; le 2026-12-12, six
-    PR de contenu neuf sont ouvertes au dépôt privé, sous la priorité du Bac. Confirmer que le gel
+    PR de contenu neuf sont ouvertes au dépôt privé (la priorité du Bac qui les ordonnait est supprimée
+    depuis le 2026-12-12, § 6.1). Confirmer que le gel
     ne vise que le moteur, pour que les deux textes disent vrai.
 
 Le détail des points 10 à 13 est au rapport privé (`corpus-justesse.md` § 4 et § 5).
@@ -416,6 +470,9 @@ Les points 16 à 19 sont détaillés dans [`langue-interface.md`](./stabilisatio
 
 ## 8. Ce qui reste aux sessions, dans l'ordre
 
+Ce qui reste **en contenu** (chapitres, fiches, anciens examens) n'est pas ici mais au § 6.1 : il
+n'a pas d'ordre.
+
 État au 2026-12-12, la vague 5 close (ses six sessions sont archivées), sans rien ouvrir de neuf :
 
 1. **Constater ce que seul le temps montre** (`exploitation-run.md`, Reprise 13 et 14) : le nightly
@@ -423,8 +480,8 @@ Les points 16 à 19 sont détaillés dans [`langue-interface.md`](./stabilisatio
    preuve durable — #1468 se referme alors, et un rouge serait un vrai signal ; aucune issue
    `sauvegarde-perimee` ne doit s'ouvrir d'ici au 2026-12-14. Déjà constaté : la garde du push a
    refermé #1445 sur un créneau mesuré (#1472), et le relais a lancé deux sauvegardes.
-2. **Vague 2 de justesse** : les audits complets, dans l'ordre du rapport privé (§ 6) — les
-   matières principales du Bac d'abord ; une seule session coûteuse à la fois (§ 7, point 9).
+2. **Vague 2 de justesse** : les audits complets listés au rapport privé (§ 6) ; une seule
+   session coûteuse à la fois (§ 7, point 9).
 3. **Les constats `content-audit` ouverts au dépôt privé** (privé#989 à privé#1001) et privé#979.
 4. **Exploitation** : une alerte de fraîcheur de la sauvegarde qui ne dépende pas des Actions du
    dépôt privé (`STATUS.md` § 8, L-16) ; la même redondance sur `pat-expiry-watch` ; le dump
