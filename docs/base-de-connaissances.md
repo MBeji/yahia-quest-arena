@@ -325,7 +325,7 @@ examens exploités, ce qui reste. Les journaux de toutes les campagnes sont rang
 d'abord » du 2026-11-03 et l'ordre « la 9ᵉ puis la 6ᵉ ») : la liste ci-dessous est un inventaire,
 dans l'ordre scolaire ; le propriétaire choisit le couple niveau × matière à chaque campagne.
 
-État mesuré le 2026-12-12 sur le `main` du dépôt privé (après privé#1066) par `programme:etat` et
+État mesuré le 2026-12-12 sur le `main` du dépôt privé (après privé#1068) par `programme:etat` et
 les registres d'examens. « Fiche solide » = validée par une relecture indépendante, ou complète.
 Il n'y a d'examen national qu'en 6ᵉ, en 9ᵉ et au baccalauréat.
 
@@ -335,7 +335,7 @@ Il n'y a d'examen national qu'en 6ᵉ, en 9ᵉ et au baccalauréat.
 | 2ᵉ de base                 | 4                | 1              | 35                 | —                                                                                                                                                                | compléter 3 fiches                                                                                                                        |
 | 3ᵉ de base                 | 5                | 0              | 41                 | —                                                                                                                                                                | compléter les 5 fiches                                                                                                                    |
 | 4ᵉ de base                 | 5                | 0              | 55                 | —                                                                                                                                                                | compléter les 5 fiches                                                                                                                    |
-| 5ᵉ de base                 | 5                | 2              | 55                 | —                                                                                                                                                                | compléter 3 fiches ; 3 chapitres de mathématiques et 8 d'éducation islamique                                                              |
+| 5ᵉ de base                 | 5                | 2              | 58                 | —                                                                                                                                                                | compléter 3 fiches ; 8 chapitres d'éducation islamique                                                                                    |
 | 6ᵉ de base                 | 6                | 4              | 72                 | 4 matières sur 6 : 68 sujets du concours (2008-2026), 129 missions                                                                                               | arabe : fiche puis examens ; éducation islamique : matière à écrire                                                                       |
 | 7ᵉ de base                 | 3                | 1              | 34                 | —                                                                                                                                                                | compléter 2 fiches (arabe, anglais)                                                                                                       |
 | 8ᵉ de base                 | 3                | 1              | 38                 | —                                                                                                                                                                | compléter 2 fiches (arabe, anglais)                                                                                                       |
@@ -352,7 +352,7 @@ Il n'y a d'examen national qu'en 6ᵉ, en 9ᵉ et au baccalauréat.
   sections ; chimie de Sciences expérimentales ; informatique ; technologie ; philosophie ;
   français ; anglais. Sessions restantes d'une matière déjà exploitée : gestion 2020 et suivantes,
   mathématiques de la section Mathématiques 2009-2014. Épreuves blanches : il n'en existe qu'en 9ᵉ.
-- **Chapitres** — 5ᵉ (mathématiques, éducation islamique), arabe de 2ᵉ secondaire Lettres, anglais
+- **Chapitres** — éducation islamique de 5ᵉ, arabe de 2ᵉ secondaire Lettres, anglais
   et philosophie du Bac ; matières entières : éducation islamique de 6ᵉ, arabe et
   histoire-géographie de 1ʳᵉ secondaire.
 - **Matières jamais ouvertes** — au Bac : SVT de Sciences expérimentales, chimie de la section
