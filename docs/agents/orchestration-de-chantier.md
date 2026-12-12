@@ -71,6 +71,17 @@ Un brief qui ne peut pas remplir le bloc 4 n'est pas mûr : la mission n'est pas
 - **Compter avant de lancer.** Mesuré sur le sondage de justesse : un lot de chapitres coûte
   environ 4 minutes et 200 000 jetons ; vingt lots dans une session consomment les deux tiers
   d'une fenêtre de cinq heures. Une vague se taille sur ce qui reste du quota, pas l'inverse.
+- **Le coût par lot ne dit rien de la vitesse.** Mesuré le 2026-12-11 : un dollar dépensé par une
+  session fille du palier le plus capable pèse environ un point de la fenêtre de cinq heures ;
+  cinq filles (71 $) l'ont menée de 23 % à 100 %, et une session de justesse à quinze lots a
+  dépensé 47 $ en 47 minutes. Une seule fille coûteuse à la fois.
+- **La fenêtre est partagée.** Les autres sessions du compte — campagnes de contenu, usage du
+  propriétaire — y puisent aussi. Lire l'utilisation sur une fille avant de lancer, et garder une
+  marge : une saturation arrête tout le monde, propriétaire compris.
+- **Un rappel peut ne jamais sonner.** Un réveil planifié qui tombe pendant une saturation n'est
+  pas rejoué à la remise à zéro : le 2026-12-11, le contrôle du soir n'a été lu que dix-sept
+  heures plus tard. Tout rappel dont dépend une preuve se double d'un second, posé après la
+  remise à zéro (`STATUS.md` § 8, L-15).
 - **Le palier de modèle suit la mission.** Le plus capable pour ce qui demande du jugement :
   audit, diagnostic d'une panne, arbitrage d'un désaccord, sécurité. Le palier intermédiaire pour
   appliquer une correction déjà spécifiée ou un balayage mécanique. Aucun modèle pour ce qu'un
