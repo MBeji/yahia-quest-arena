@@ -153,6 +153,17 @@ export function makeAnthropicProvider(factory: AnthropicFactory = defaultFactory
           throw new AiError("AI_OUTPUT_REJECTED", { detail: "refusal" });
         }
 
+        if (message.stop_reason === "max_tokens" && req.feature !== "verify") {
+          // Réponse COUPÉE au plafond de la surface. Depuis Claude Sonnet 5 et
+          // Claude Opus 5, un appel qui ne dit rien de `thinking` réfléchit, et
+          // `max_tokens` borne la réflexion ET la réponse : un plafond court
+          // (`AI_MAX_TOKENS`) peut rendre une réponse tronquée, voire vide. La
+          // laisser passer pour un succès cachait le défaut ; un rebut typé le
+          // compte (R-13) et laisse l'appelant faire son repli habituel.
+          // `verify` est exempté : la moindre réponse y prouve déjà la clé.
+          throw new AiError("AI_OUTPUT_REJECTED", { detail: "max_tokens" });
+        }
+
         return {
           text: textOf(message),
           usage: usageOf(message.usage),

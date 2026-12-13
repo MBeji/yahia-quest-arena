@@ -124,6 +124,27 @@ describe("l'appel", () => {
   });
 });
 
+describe("une réponse coupée au plafond est un rebut, pas un succès", () => {
+  it("rejette une sortie arrêtée sur max_tokens", async () => {
+    // Sur un modèle qui réfléchit par défaut, la réflexion consomme le même
+    // plafond que la réponse : le texte rendu peut être tronqué ou vide.
+    const { factory } = fakeSdk({ stop_reason: "max_tokens" });
+    await expect(makeAnthropicProvider(factory).generate(req, cred)).rejects.toMatchObject({
+      code: "AI_OUTPUT_REJECTED",
+      detail: "max_tokens",
+    });
+  });
+
+  it("laisse passer verify : la moindre réponse y prouve la clé", async () => {
+    const { factory } = fakeSdk({ stop_reason: "max_tokens" });
+    const result = await makeAnthropicProvider(factory).generate(
+      { ...req, feature: "verify", maxTokens: 16 },
+      cred,
+    );
+    expect(result.text).toBe("Voici pourquoi.");
+  });
+});
+
 describe("R-5 — rien du SDK ne franchit la frontière", () => {
   it("re-type une erreur d'authentification, sans son message", async () => {
     const create = vi
