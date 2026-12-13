@@ -3,11 +3,11 @@
   "roles": {
     "architecte": {
       "provider": "anthropic",
-      "model": "claude-fable-5"
+      "model": "claude-fable-5-2"
     },
     "executeur": {
       "provider": "anthropic",
-      "model": "claude-sonnet-4-6"
+      "model": "claude-sonnet-5-5"
     },
     "garde-tests": {
       "provider": "anthropic",
