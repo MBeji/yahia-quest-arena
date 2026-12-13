@@ -181,6 +181,14 @@ jobs:
             coverage to go green; if you cannot tell a stale test from a real bug, treat
             it as a real bug and report it. If everything is already green and covered,
             open no PR and post a short "all green" summary in the job log instead.
+
+            Limits of this run: 40 turns (`--max-turns`) inside a 30-minute job. A
+            green sweep usually takes about 25 turns. If you will not finish, stop at a
+            clean point: push only what is green, open the draft PR or issue with what
+            is done and what is left. A run that hits the cap leaves no trace, because
+            the log hides your output. If the environment blocks you (a missing file,
+            an auth or permission refusal, a command that does not do what it should),
+            report that as the outcome. Do not work around it.
           claude_args: |
             --model ${{ steps.model.outputs.model }}
             --max-turns 40

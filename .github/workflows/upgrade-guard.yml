@@ -412,6 +412,15 @@ jobs:
             the result file to the path in `UPGRADE_GUARD_RESULT` (schema in the skill); set
             has_patch_minor ONLY if you repaired the lot to green in step 1. If there is
             nothing you can do, say so in the job log and open nothing.
+
+            Limits of this run: 60 turns (`--max-turns`) inside a 60-minute job, shared
+            with the slow suites that run before you. Step 1 comes first because its lot
+            is already half done. Take the major groups one at a time and finish each
+            one (a PR or a tracker comment) before you start the next. Write the result
+            file as you go, not only at the end. If you run short, the groups you did not
+            reach wait for the next night: list them in the job log. If the environment
+            blocks you (a missing file, an auth or permission refusal, a command that does
+            not do what it should), report that in the result file. Do not work around it.
           claude_args: |
             --model ${{ steps.model.outputs.model }}
             --max-turns 60

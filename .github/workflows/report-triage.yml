@@ -296,6 +296,14 @@ jobs:
             the more cautious one. When in doubt about auto-merge, do NOT arm
             it. If the queue only contains non-actionable reports, open no PR —
             the tracking issue is the only output.
+
+            Limits of this run: 60 turns (`--max-turns`) inside a 45-minute job.
+            The tracking issue is the one output that must exist. If the queue is
+            larger than the run, file it first with every report, then take the
+            fix PRs in order of severity. List the reports still untouched in the
+            issue. If the environment blocks you (a missing file, an auth or
+            permission refusal, a command that does not do what it should), say
+            so in the issue. Do not work around it.
           claude_args: |
             --model ${{ steps.model.outputs.model }}
             --max-turns 60
