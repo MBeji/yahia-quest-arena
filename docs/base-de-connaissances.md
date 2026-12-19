@@ -327,6 +327,12 @@ matière. 103 défauts corrigés ; onze touchent au programme et attendent le pr
 point 10). Rang suivant : les maths de 9ᵉ, en deux sessions. Coût constaté : environ 38 $ pour
 1 382 questions.
 
+**Rang 2, première moitié, le 2026-12-19** (privé#1105) : les maths de 9ᵉ, chapitres 01 à 07,
+857 questions ; 08 à 10 étaient déjà audités en entier au sondage. Aucune clé fausse ; 11 P0 et 45
+P1, 53 corrigés. Le cours ne traitait pas la statistique en classes que testent 13 missions
+d'examen : comblé sans titre neuf. Part de questions à défaut : 6,5 % sur cette moitié, pour 2,5 %
+au sondage. Seconde moitié (chapitres 11 à 20) lancée le même jour.
+
 **En run** (`corpus-justesse.md` § 7, proposition) : re-sonder chaque trimestre un chapitre tiré au
 sort par matière, et toute matière dont un chapitre a changé ; tout signalement d'élève déclenche
 la re-résolution du chapitre entier.
@@ -422,13 +428,15 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
 
 ### C. Contenu — arbitrages pédagogiques
 
-10. **Ce qui dépasse le programme en mathématiques** : garder ou retirer. En 9ᵉ, la trigonométrie
-    et le chapitre « angles et cercle ». Depuis l'audit complet du 2026-12-19, en 4ᵉ : les degrés
-    (chapitres 15 et 18, que la fiche marque ⛔), le classement des triangles par leurs côtés
-    (chapitre 16, une notion de 5ᵉ) et l'hectomètre (chapitre 08, à confronter au manuel 102407).
-    Le même audit pose deux questions de méthode : la soustraction posée en 3ᵉ et en 4ᵉ (par
-    décomposition, ou par « الطرح بالزيادة » comme le dit la fiche) et, à confirmer, le comptage
-    des syllabes à la pause en arabe de 1ʳᵉ (chapitre 03).
+10. **Ce qui dépasse le programme en mathématiques — tranché le 2026-12-19** : rien n'est retiré, tout
+    se range dans une section optionnelle (journal des décisions). Concerne, en 9ᵉ, la trigonométrie,
+    « angles et cercle », les systèmes, les fonctions et l'encadrement par les « quatre produits » du
+    chapitre 17 ; en 4ᵉ, les degrés (chapitres 15 et 18), le classement des triangles par leurs côtés
+    (chapitre 16) et l'hectomètre (chapitre 08). Le rangement revient à une session (§ 8, point 1).
+    **Restent ouverts** : la soustraction posée en 3ᵉ et en 4ᵉ (par décomposition, ou par
+    « الطرح بالزيادة » comme le dit la fiche) ; le comptage des syllabes à la pause en arabe de 1ʳᵉ
+    (chapitre 03), à confirmer ; la terminologie du manuel sur toutes les maths de 9ᵉ (جذاء,
+    التفكيك إلى جذاء عوامل, الموسّط), glosée une fois dans deux chapitres, son alignement à décider.
 11. **Dix écarts de chapitrage** (un contenu rangé dans un chapitre que le manuel place ailleurs)
     à confronter aux manuels — le dixième : la soustraction avec emprunt en 2ᵉ année, que la fiche
     du programme exclut.
@@ -500,7 +508,7 @@ nightly est vert chaque nuit depuis le 2026-12-13 (#1468 refermée le 2026-12-12
 n'ont jamais laissé plus de 15 h 20 d'écart, aucune issue `sauvegarde-perimee` ne s'est ouverte.
 
 1. **Vague 2 de justesse** : les audits complets, dans l'ordre révisé du § 6 (l'usage mesuré
-   d'abord) ; rang 1 fait le 2026-12-19, rang suivant les maths de 9ᵉ en deux sessions ; une seule session coûteuse à la fois (§ 7, point 9).
+   d'abord) ; rang 1 fait le 2026-12-19, rang 2 (maths de 9ᵉ) en deux sessions, la première faite le même jour ; puis le rangement du hors-programme en section optionnelle (§ 7, point 10) ; une seule session coûteuse à la fois (§ 7, point 9).
 2. **Les constats `content-audit` ouverts au dépôt privé** (privé#989 à privé#1001) et privé#979.
 3. **Exploitation** : une alerte de fraîcheur de la sauvegarde qui ne dépende pas des Actions du
    dépôt privé (`STATUS.md` § 8, L-16) ; la même redondance sur `pat-expiry-watch` ; le dump

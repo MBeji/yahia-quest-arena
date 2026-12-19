@@ -2,7 +2,7 @@
 
 <!-- roadmap-sync: since-pr=1098 -->
 
-> **Instantané daté du 2026-12-12** (`main` à **#<!--status-sync:main-pr-->1482<!--/status-sync-->** ;
+> **Instantané daté du 2026-12-12** (`main` à **#<!--status-sync:main-pr-->1483<!--/status-sync-->** ;
 > stabilisation : vague 5 livrée (2026-12-11) et close (2026-12-12), sondage de justesse clos et publié ; revue de passage en run à jour, décision du propriétaire attendue ;
 > porte d'entrée : [`docs/base-de-connaissances.md`](./docs/base-de-connaissances.md)). **Document unique** pour
 > savoir où en est le projet ET ce qui reste à faire : phase, décisions qui gouvernent, état réel
