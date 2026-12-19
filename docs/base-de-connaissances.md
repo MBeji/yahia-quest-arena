@@ -333,6 +333,15 @@ P1, 53 corrigés. Le cours ne traitait pas la statistique en classes que testent
 d'examen : comblé sans titre neuf. Part de questions à défaut : 6,5 % sur cette moitié, pour 2,5 %
 au sondage. Seconde moitié (chapitres 11 à 20) lancée le même jour.
 
+**Rang 2, seconde moitié, le 2026-12-19** (privé#1111, en attente de publication) : chapitres 11 à 19,
+1 034 questions. Aucune clé fausse ; 44 P0 et 65 P1, 105 corrigés, 4 reportés. 32 des 44 P0 sont
+des étiquettes d'erreur, montrées à l'élève qui choisit un distracteur, qui nomment une erreur ne
+produisant pas ce distracteur ; une règle de cours était fausse (la formule du milieu n'exige pas
+un repère orthonormé, seule la distance l'exige). Sur toute la matière : 2 519 questions sur 2 698
+re-résolues, aucune clé fausse, 7,2 % de questions porteuses d'un défaut majeur. Reste le chapitre
+20 (179 questions), faute de budget : il rejoint la session de rangement du hors-programme (§ 7,
+point 10).
+
 **En run** (`corpus-justesse.md` § 7, proposition) : re-sonder chaque trimestre un chapitre tiré au
 sort par matière, et toute matière dont un chapitre a changé ; tout signalement d'élève déclenche
 la re-résolution du chapitre entier.
@@ -436,7 +445,8 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
     **Restent ouverts** : la soustraction posée en 3ᵉ et en 4ᵉ (par décomposition, ou par
     « الطرح بالزيادة » comme le dit la fiche) ; le comptage des syllabes à la pause en arabe de 1ʳᵉ
     (chapitre 03), à confirmer ; la terminologie du manuel sur toutes les maths de 9ᵉ (جذاء,
-    التفكيك إلى جذاء عوامل, الموسّط), glosée une fois dans deux chapitres, son alignement à décider.
+    التفكيك إلى جذاء عوامل, الموسّط), glosée une fois dans deux chapitres, son alignement à décider ; deux écarts relevés ensuite par l'audit de la seconde moitié : « معيّن (O, I, J) » dans le manuel pour « معلّم متعامد ومتجانس » dans
+    le cours, et « طالس » pour « طاليس ».
 11. **Dix écarts de chapitrage** (un contenu rangé dans un chapitre que le manuel place ailleurs)
     à confronter aux manuels — le dixième : la soustraction avec emprunt en 2ᵉ année, que la fiche
     du programme exclut.
@@ -508,7 +518,7 @@ nightly est vert chaque nuit depuis le 2026-12-13 (#1468 refermée le 2026-12-12
 n'ont jamais laissé plus de 15 h 20 d'écart, aucune issue `sauvegarde-perimee` ne s'est ouverte.
 
 1. **Vague 2 de justesse** : les audits complets, dans l'ordre révisé du § 6 (l'usage mesuré
-   d'abord) ; rang 1 fait le 2026-12-19, rang 2 (maths de 9ᵉ) en deux sessions, la première faite le même jour ; puis le rangement du hors-programme en section optionnelle (§ 7, point 10) ; une seule session coûteuse à la fois (§ 7, point 9).
+   d'abord) ; rang 1 fait le 2026-12-19, rang 2 (maths de 9ᵉ) fait le même jour en deux sessions, sauf le chapitre 20 ; puis le rangement du hors-programme en section optionnelle (§ 7, point 10) ; une seule session coûteuse à la fois (§ 7, point 9).
 2. **Les constats `content-audit` ouverts au dépôt privé** (privé#989 à privé#1001) et privé#979.
 3. **Exploitation** : une alerte de fraîcheur de la sauvegarde qui ne dépende pas des Actions du
    dépôt privé (`STATUS.md` § 8, L-16) ; la même redondance sur `pat-expiry-watch` ; le dump
