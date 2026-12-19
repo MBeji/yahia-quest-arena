@@ -6,7 +6,8 @@
 > (§ 2.6) et les documents restés sans renvoi (§ 9, contrôle de complétude). **Re-datée le
 > 2026-12-12** après la vague 5 du chantier (§ 3, § 4, § 6, § 7, § 8), puis à sa clôture le même
 > jour — le sondage de justesse est clos et publié : `main` à #1474 au moteur, à privé#1054 au
-> dépôt de contenu. **Complétée le 2026-12-12** sur commande du propriétaire : le suivi des
+> dépôt de contenu. **Re-constatée le 2026-12-19** après une semaine d'arrêt du chantier (§ 3,
+> § 6, § 7 point 5, § 8) : `main` à #1478 au moteur, à privé#1091 au dépôt de contenu. **Complétée le 2026-12-12** sur commande du propriétaire : le suivi des
 > campagnes de contenu sur les 13 niveaux et ce qui reste à faire (§ 6.1), toute priorité de
 > contenu supprimée.
 >
@@ -150,20 +151,20 @@ dans la compétence concernée, pas ailleurs.
 
 ## 3. État de référence au 2026-12-12
 
-| Fait                        | Valeur                                                                                                                                                                                                                                                                                                 | Constaté par                                              |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| `main` du moteur            | #1474 (`5812729`) ; dernier déploiement de code : `f23ee73` (#1470)                                                                                                                                                                                                                                    | `git`, déploiements GitHub                                |
-| `main` du dépôt de contenu  | privé#1054 (`b0ff5ba`) ; corrections du sondage publiées le 2026-12-12 à 13:16 UTC (run 48976284202, 28 matières) ; trois sujets de campagnes en cours mergés pas encore publiés (issue `content-drift` privé#1040)                                                                                    | `git`, API GitHub, `content_releases`                     |
-| Catalogue en production     | 36 parcours, dont 32 disponibles et 4 annoncés, aucun payant · 136 matières · 1 340 chapitres · 7 768 exercices · 47 944 questions                                                                                                                                                                     | lecture SQL de la prod, 12:25 UTC                         |
-| Comptes                     | 124 profils                                                                                                                                                                                                                                                                                            | même lecture                                              |
-| Base                        | 192 Mo sur 500 (plafond de l'offre gratuite) ; 256 migrations appliquées, les mêmes que `main`                                                                                                                                                                                                         | même lecture                                              |
-| Erreurs d'exécution en prod | aucune sur 48 h                                                                                                                                                                                                                                                                                        | erreurs d'exécution Vercel                                |
-| Push                        | dernière passe du cron le 2026-12-11 à 18:31 UTC : réponse 200, audience 32, 1 envoi                                                                                                                                                                                                                   | `cron_heartbeats`, même lecture                           |
-| Sauvegarde de la base       | dernières sauvegardes le 2026-12-11 à 16:08 UTC et le 2026-12-12 à 09:55 UTC, lancées par le relais (17 h 47 d'écart, sous la borne de 26 h) ; le run planifié de 01:36 UTC a sauté à raison                                                                                                           | runs `db-backup` du dépôt privé                           |
-| PR ouvertes                 | aucune au moteur ; au dépôt privé, trois PR de campagnes de contenu (privé#1030, privé#1036, privé#1045)                                                                                                                                                                                               | API GitHub                                                |
-| Issues ouvertes au moteur   | #1471 (`status-perime`, traitée par #1473 ; se referme au prochain passage de la garde) ; #1468 (nightly du 2026-12-11 : rouge attendu, qualifié dans l'issue, à relire après la nuit suivante, § 8-1) ; #1387, #660 (montées majeures) ; #1002, #937 (décisions, § 7) ; #1087, #962 (relevés vivants) | API GitHub                                                |
-| Issues ouvertes au privé    | privé#1040 (`content-drift`) ; 13 constats `content-audit` (privé#989 à privé#1001) ; privé#979 (reliquats de vocalisation)                                                                                                                                                                            | API GitHub                                                |
-| Sondage de justesse         | clos : 98 lots sur 98, 9 935 questions re-résolues ; six réponses fausses, toutes corrigées et publiées (§ 6)                                                                                                                                                                                          | rapport privé, `content_releases`, lecture SQL de la prod |
+| Fait                        | Valeur                                                                                                                                                                                    | Constaté par                                              |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `main` du moteur            | #1478 (`e5ecaa8`) le 2026-12-19                                                                                                                                                           | `git`                                                     |
+| `main` du dépôt de contenu  | privé#1091 (`9c4e140`) ; aucune issue `content-drift` ouverte                                                                                                                             | `git`, API GitHub                                         |
+| Catalogue en production     | 36 parcours, dont 32 disponibles et 4 annoncés, aucun payant · 137 matières · 1 549 chapitres · 9 100 exercices · 56 036 questions                                                        | lecture SQL de la prod, 2026-12-19 07:00 UTC              |
+| Comptes                     | 131 profils ; 110 tentatives d'exercice en 30 jours, venues de moins de dix élèves                                                                                                        | même lecture                                              |
+| Base                        | 178 Mo sur 500 (plafond de l'offre gratuite) ; 256 migrations appliquées, les mêmes que `main`                                                                                            | même lecture                                              |
+| Erreurs d'exécution en prod | aucune sur la période lue                                                                                                                                                                 | erreurs d'exécution Vercel, 2026-12-19                    |
+| Push                        | dernière passe du cron le 2026-12-18 à 18:31 UTC : réponse 200, audience 35, 1 envoi ; nightly vert chaque nuit du 2026-12-13 au 2026-12-19, #1468 refermée le 2026-12-12                 | `cron_heartbeats`, runs du nightly                        |
+| Sauvegarde de la base       | 24 runs `db-backup` verts du 2026-12-12 au 2026-12-19, jamais plus de 15 h 20 entre deux ; aucune issue `sauvegarde-perimee` depuis le 2026-12-10                                         | runs `db-backup` du dépôt privé                           |
+| PR ouvertes                 | aucune au moteur ; au dépôt privé, deux PR de campagnes de contenu (privé#1080, privé#1088 en brouillon)                                                                                  | API GitHub                                                |
+| Issues ouvertes au moteur   | #1479 (trois arbitrages de la couche IA, audit du 2026-12-13) ; #1387, #660 (montées majeures) ; #1002, #937 (décisions, § 7) ; #1087, #962 (relevés vivants)                             | API GitHub                                                |
+| Issues ouvertes au privé    | privé#1084 (`garde-en-panne` : l'audit de contenu tombe sur un jeton révoqué, § 7 point 5) ; 13 constats `content-audit` (privé#989 à privé#1001) ; privé#979 (reliquats de vocalisation) | API GitHub                                                |
+| Sondage de justesse         | clos : 98 lots sur 98, 9 935 questions re-résolues ; six réponses fausses, toutes corrigées et publiées (§ 6)                                                                             | rapport privé, `content_releases`, lecture SQL de la prod |
 
 ## 4. Le chantier de stabilisation (2026-12-02 → 2026-12-12)
 
@@ -305,10 +306,16 @@ complet. Les taux par matière et le classement restent au rapport privé (`corp
 - Quand trois langues portent le même contenu, un constat se reporte dans les trois.
 
 **Vague 2** (`corpus-justesse.md` § 6) : des audits **complets** — toutes les questions d'une
-matière, et non plus un échantillon — chiffrés à environ 1 700 jetons par question. Dans l'ordre :
-les matières principales du Bac (environ 2 900 questions), le collège,
-les matières du primaire les plus jouées, puis les pistes libres en commençant par l'entraînement
-logique.
+matière, et non plus un échantillon — chiffrés à environ 1 700 jetons par question. **Ordre révisé
+le 2026-12-19** : la décision du 2026-12-12 supprime toute priorité de contenu, et l'ordre « le Bac
+d'abord » en venait. Il suit désormais l'usage mesuré croisé avec le taux de défauts : une
+correction ne sert que si un élève voit la question. Sur les 30 jours au 2026-12-19, les matières
+jouées sont la 9ᵉ (`arabic` et `french`, déjà vertes ; `math` à 2,5 % ; `sciences-vie-terre` à
+5,1 %, surtout des accords en arabe) et le primaire (maths de 3ᵉ à 6,2 %, de 4ᵉ à 9,1 %, arabe de
+1ʳᵉ à 9,5 %), tandis que les matières du Bac n'ont reçu aucune tentative. D'abord les maths de 3ᵉ
+et de 4ᵉ et l'arabe de 1ʳᵉ (1 382 questions), puis les maths de 9ᵉ (2 698 questions, deux
+sessions), puis une passe de langue ciblée en sciences de 9ᵉ ; le reste suit le classement du
+rapport, relu à chaque vague contre l'usage du mois.
 
 **En run** (`corpus-justesse.md` § 7, proposition) : re-sonder chaque trimestre un chapitre tiré au
 sort par matière, et toute matière dont un chapitre a changé ; tout signalement d'élève déclenche
@@ -387,7 +394,7 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
    la revue.
 4. **Date d'expiration du domaine `.tn`**, à relever et inscrire (`mode-run.md` § 6).
 5. **Date d'expiration du jeton d'automatisation des audits** (#1002) : à lire sur le compte.
-   Recommandation : fermer la moitié « PAT » de l'issue, garder l'autre jusqu'à cette lecture. **Constat R1f (2026-12-11)** : le jeton OAuth de la garde de régression (`CLAUDE_CODE_OAUTH_TOKEN`) est **révoqué** depuis l'après-midi du 2026-12-11 (run 48808852162 : « OAuth token revoked ») — le régénérer (`claude setup-token`) et reposer le secret ; seul le propriétaire le peut.
+   Recommandation : fermer la moitié « PAT » de l'issue, garder l'autre jusqu'à cette lecture. **Constat du 2026-12-19** : la garde de régression du moteur est verte depuis le 2026-12-15, son jeton a donc été renouvelé ; le secret du **dépôt privé** est resté l'ancien — l'audit de contenu est rouge le 2026-12-13 et le 2026-12-17 (« 401 OAuth access token has been revoked », privé#1084) et aucun audit pédagogique n'est rendu depuis le 2026-12-10. Reposer le jeton renouvelé dans les secrets du dépôt privé (`CLAUDE_CODE_OAUTH_TOKEN`). **Constat R1f (2026-12-11)** : le jeton OAuth de la garde de régression (`CLAUDE_CODE_OAUTH_TOKEN`) est **révoqué** depuis l'après-midi du 2026-12-11 (run 48808852162 : « OAuth token revoked ») — le régénérer (`claude setup-token`) et reposer le secret ; seul le propriétaire le peut.
 6. **Search Console, « Introuvable (404) »** (courriel du 2026-12-10) : fournir cinq à dix
    adresses d'exemple. Hypothèse à vérifier, pas une conclusion : des adresses de matière
    inconnues répondent 404 depuis #1406, ce qui est le comportement voulu.
@@ -473,29 +480,26 @@ Les points 16 à 19 sont détaillés dans [`langue-interface.md`](./stabilisatio
 Ce qui reste **en contenu** (chapitres, fiches, anciens examens) n'est pas ici mais au § 6.1 : il
 n'a pas d'ordre.
 
-État au 2026-12-12, la vague 5 close (ses six sessions sont archivées), sans rien ouvrir de neuf :
+État au 2026-12-19, sans rien ouvrir de neuf. Ce que seul le temps montrait est constaté : le
+nightly est vert chaque nuit depuis le 2026-12-13 (#1468 refermée le 2026-12-12), les sauvegardes
+n'ont jamais laissé plus de 15 h 20 d'écart, aucune issue `sauvegarde-perimee` ne s'est ouverte.
 
-1. **Constater ce que seul le temps montre** (`exploitation-run.md`, Reprise 13 et 14) : le nightly
-   de la nuit du 12 au 13 décembre doit rendre la suite « Push — envoi réel prouvé » verte, sur la
-   preuve durable — #1468 se referme alors, et un rouge serait un vrai signal ; aucune issue
-   `sauvegarde-perimee` ne doit s'ouvrir d'ici au 2026-12-14. Déjà constaté : la garde du push a
-   refermé #1445 sur un créneau mesuré (#1472), et le relais a lancé deux sauvegardes.
-2. **Vague 2 de justesse** : les audits complets listés au rapport privé (§ 6) ; une seule
-   session coûteuse à la fois (§ 7, point 9).
-3. **Les constats `content-audit` ouverts au dépôt privé** (privé#989 à privé#1001) et privé#979.
-4. **Exploitation** : une alerte de fraîcheur de la sauvegarde qui ne dépende pas des Actions du
+1. **Vague 2 de justesse** : les audits complets, dans l'ordre révisé du § 6 (l'usage mesuré
+   d'abord) ; une seule session coûteuse à la fois (§ 7, point 9).
+2. **Les constats `content-audit` ouverts au dépôt privé** (privé#989 à privé#1001) et privé#979.
+3. **Exploitation** : une alerte de fraîcheur de la sauvegarde qui ne dépende pas des Actions du
    dépôt privé (`STATUS.md` § 8, L-16) ; la même redondance sur `pat-expiry-watch` ; le dump
    d'avant-migration vers le dépôt privé ; une relance bornée du démarrage de la base dans
    `db-tests.yml` (`exploitation-run.md`, Reprise 2, 4 et 6).
-5. **Parcours et affichage** : texte coupé sur trois écrans connectés (carte des duels, titre du
+4. **Parcours et affichage** : texte coupé sur trois écrans connectés (carte des duels, titre du
    chapitre voisin dans le cours, noms des articles de la boutique) et bulle d'aide flottante à
    360 px (`parcours-affichage.md` § 9) ; donner du contenu en base TEST aux 17 parcours vus « page
    seulement » ; palier connecté réel de la matrice d'authentification.
-6. **Langue** : les restes mineurs de `langue-interface.md` § 6.8 (repli français du mode Rappel,
+5. **Langue** : les restes mineurs de `langue-interface.md` § 6.8 (repli français du mode Rappel,
    un mot en dur dans un message de liaison de compte, deux doutes de traduction en arabe).
-7. **Performance** : INP de la quête connectée (`performance.md` § 9 et § 10) ; tout ajout au chunk
+6. **Performance** : INP de la quête connectée (`performance.md` § 9 et § 10) ; tout ajout au chunk
    `index` doit être compensé ailleurs (242,95 Ko pour 243).
-8. **Lisibilité du corpus** : captures à 360 px par matière ; `overflow:check` et `manuel:check`
+7. **Lisibilité du corpus** : captures à 360 px par matière ; `overflow:check` et `manuel:check`
    à faire jouer par la CI (`corpus-lisibilite.md`, privé).
 
 ## 9. Tenir cette base à jour
