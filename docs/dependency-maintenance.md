@@ -256,6 +256,15 @@ d'appliquer ; si une préversion entre, il remonte le lockfile jusqu'au paquet d
 peer), l'écarte, le nomme dans la PR et applique le reste. L'assumer reste un geste à part : une PR
 dédiée, `[allow-prerelease]` dans son titre.
 
+**Assumée le 2026-12-19 : `@emnapi/core` 2.0.0-beta.2**, avec vite 8.2.6. Un avis critique
+([GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7), vite >=8.2.0 <8.2.5)
+a fait échouer `audit:deps` sur toute PR. La seule version corrigée publiée, vite 8.2.6 (la 8.2.5
+n'existe pas), exige rolldown ~1.2.18, dont le binding optionnel `@rolldown/binding-wasm32-wasi`
+épingle `@emnapi/core` et `@emnapi/runtime` en 2.0.0-beta.2 ; aucune version de rolldown à partir
+de 1.2.16 ne fait autrement (la 1.2.15 d'avant épinglait déjà une alpha, 2.0.0-alpha.5). Ce binding
+ne s'installe que sur une cible `wasm32` : ni la CI, ni Vercel, ni un poste ne le chargent. À
+revoir quand `@emnapi/core` 2.0.0 sort en stable, ou quand rolldown cesse de l'épingler.
+
 ## Rules
 
 - Never merge dependency updates without CI green.

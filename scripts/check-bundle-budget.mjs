@@ -64,12 +64,20 @@ const BUDGETS = {
   // des chunks paresseux (`bilan-`, `study-report-view-`, `study-plan-card-`, `i18n-study-`).
   // `vendor-react-` est à 188,68 KB : le KB vient de sa marge, pas d'un relèvement. La règle
   // d'au-dessus tient toujours — la prochaine route devra d'abord rendre de la place ici.
-  "index-": 243 * 1024,
+  //
+  // 2026-12-19 — UN CORRECTIF DE SÉCURITÉ, PAS UNE FONCTIONNALITÉ : 456 = 244 + 212. L'avis
+  // critique GHSA-p4f5-76q4-ffq7 impose vite 8.2.6, qui tire rolldown 1.2.15 → 1.2.19. Le même
+  // code source sort plus lourd de quelques dizaines d'octets : 242,97 KB en local, 243,00 en CI,
+  // pour 243. Le KB vient, comme le 2026-11-22, de la marge de `vendor-react-` (188,68 KB
+  // mesurés) ; la somme ne monte pas d'un octet. La règle tient : une route ou un écran de plus
+  // rend d'abord de la place ici.
+  "index-": 244 * 1024,
   // `react` + `react-dom` + `scheduler`, et rien d'autre. 188,68 KB mesurés. La marge
-  // (25 KB) est la part du plafond commun que `index-` ne prend pas ; `react` 19.3 en
-  // demande 28 (docs/dependency-maintenance.md) : il la dépassera de 3 KB, et c'est à ce
-  // moment-là, chiffres en main, que la somme des deux plafonds se rediscute — pas avant.
-  "vendor-react-": 213 * 1024,
+  // (23 KB depuis le 2026-12-19, 24 avant) est la part du plafond commun que `index-` ne
+  // prend pas ; `react` 19.3 en demande 28 (docs/dependency-maintenance.md) : il la
+  // dépassera de 5 KB, et c'est à ce moment-là, chiffres en main, que la somme des deux
+  // plafonds se rediscute — pas avant.
+  "vendor-react-": 212 * 1024,
   // ---------------------------------------------------------------------------
   // Catalogues i18n. DEUX budgets depuis le 2026-08-26, parce que le catalogue
   // n'est plus monolithique :
