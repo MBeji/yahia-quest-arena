@@ -7,7 +7,8 @@
 > 2026-12-12** après la vague 5 du chantier (§ 3, § 4, § 6, § 7, § 8), puis à sa clôture le même
 > jour — le sondage de justesse est clos et publié : `main` à #1474 au moteur, à privé#1054 au
 > dépôt de contenu. **Re-constatée le 2026-12-19** après une semaine d'arrêt du chantier (§ 3,
-> § 6, § 7 point 5, § 8) : `main` à #1481 au moteur, à privé#1091 au dépôt de contenu. **Complétée le 2026-12-12** sur commande du propriétaire : le suivi des
+> § 6, § 7 point 5, § 8) : `main` à #1481 au moteur, à privé#1091 au dépôt de contenu. **Complétée le 2026-12-19** au
+> premier rang de la vague 2 de justesse (§ 3, § 6, § 7 point 10, § 8) : privé#1095, publié. **Complétée le 2026-12-12** sur commande du propriétaire : le suivi des
 > campagnes de contenu sur les 13 niveaux et ce qui reste à faire (§ 6.1), toute priorité de
 > contenu supprimée.
 >
@@ -151,20 +152,20 @@ dans la compétence concernée, pas ailleurs.
 
 ## 3. État de référence au 2026-12-12
 
-| Fait                        | Valeur                                                                                                                                                                                    | Constaté par                                              |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `main` du moteur            | #1481 (`7dc567c`) le 2026-12-19 : vite 8.2.6, contre un avis de sécurité critique qui rougissait `audit:deps` sur toute PR                                                                | `git`                                                     |
-| `main` du dépôt de contenu  | privé#1091 (`9c4e140`) ; aucune issue `content-drift` ouverte                                                                                                                             | `git`, API GitHub                                         |
-| Catalogue en production     | 36 parcours, dont 32 disponibles et 4 annoncés, aucun payant · 137 matières · 1 549 chapitres · 9 100 exercices · 56 036 questions                                                        | lecture SQL de la prod, 2026-12-19 07:00 UTC              |
-| Comptes                     | 131 profils ; 110 tentatives d'exercice en 30 jours, venues de moins de dix élèves                                                                                                        | même lecture                                              |
-| Base                        | 178 Mo sur 500 (plafond de l'offre gratuite) ; 256 migrations appliquées, les mêmes que `main`                                                                                            | même lecture                                              |
-| Erreurs d'exécution en prod | aucune sur la période lue                                                                                                                                                                 | erreurs d'exécution Vercel, 2026-12-19                    |
-| Push                        | dernière passe du cron le 2026-12-18 à 18:31 UTC : réponse 200, audience 35, 1 envoi ; nightly vert chaque nuit du 2026-12-13 au 2026-12-19, #1468 refermée le 2026-12-12                 | `cron_heartbeats`, runs du nightly                        |
-| Sauvegarde de la base       | 24 runs `db-backup` verts du 2026-12-12 au 2026-12-19, jamais plus de 15 h 20 entre deux ; aucune issue `sauvegarde-perimee` depuis le 2026-12-10                                         | runs `db-backup` du dépôt privé                           |
-| PR ouvertes                 | aucune au moteur ; au dépôt privé, deux PR de campagnes de contenu (privé#1080, privé#1088 en brouillon)                                                                                  | API GitHub                                                |
-| Issues ouvertes au moteur   | #1479 (trois arbitrages de la couche IA, audit du 2026-12-13) ; #1387, #660 (montées majeures) ; #1002, #937 (décisions, § 7) ; #1087, #962 (relevés vivants)                             | API GitHub                                                |
-| Issues ouvertes au privé    | privé#1084 (`garde-en-panne` : l'audit de contenu tombe sur un jeton révoqué, § 7 point 5) ; 13 constats `content-audit` (privé#989 à privé#1001) ; privé#979 (reliquats de vocalisation) | API GitHub                                                |
-| Sondage de justesse         | clos : 98 lots sur 98, 9 935 questions re-résolues ; six réponses fausses, toutes corrigées et publiées (§ 6)                                                                             | rapport privé, `content_releases`, lecture SQL de la prod |
+| Fait                        | Valeur                                                                                                                                                                                                                    | Constaté par                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `main` du moteur            | #1481 (`7dc567c`) le 2026-12-19 : vite 8.2.6, contre un avis de sécurité critique qui rougissait `audit:deps` sur toute PR                                                                                                | `git`                                                     |
+| `main` du dépôt de contenu  | privé#1095 (`406c15f`) le 2026-12-19, publié le jour même ; `content-drift` privé#1096 refermée                                                                                                                           | `git`, API GitHub                                         |
+| Catalogue en production     | 36 parcours, dont 32 disponibles et 4 annoncés, aucun payant · 137 matières · 1 549 chapitres · 9 100 exercices · 56 036 questions                                                                                        | lecture SQL de la prod, 2026-12-19 07:00 UTC              |
+| Comptes                     | 131 profils ; 110 tentatives d'exercice en 30 jours, venues de moins de dix élèves                                                                                                                                        | même lecture                                              |
+| Base                        | 178 Mo sur 500 (plafond de l'offre gratuite) ; 256 migrations appliquées, les mêmes que `main`                                                                                                                            | même lecture                                              |
+| Erreurs d'exécution en prod | aucune sur la période lue                                                                                                                                                                                                 | erreurs d'exécution Vercel, 2026-12-19                    |
+| Push                        | dernière passe du cron le 2026-12-18 à 18:31 UTC : réponse 200, audience 35, 1 envoi ; nightly vert chaque nuit du 2026-12-13 au 2026-12-19, #1468 refermée le 2026-12-12                                                 | `cron_heartbeats`, runs du nightly                        |
+| Sauvegarde de la base       | 24 runs `db-backup` verts du 2026-12-12 au 2026-12-19, jamais plus de 15 h 20 entre deux ; aucune issue `sauvegarde-perimee` depuis le 2026-12-10                                                                         | runs `db-backup` du dépôt privé                           |
+| PR ouvertes                 | aucune au moteur ; au dépôt privé, deux PR de campagnes de contenu (privé#1080, privé#1088 en brouillon)                                                                                                                  | API GitHub                                                |
+| Issues ouvertes au moteur   | #1479 (trois arbitrages de la couche IA, audit du 2026-12-13) ; #1387, #660 (montées majeures) ; #1002, #937 (décisions, § 7) ; #1087, #962 (relevés vivants)                                                             | API GitHub                                                |
+| Issues ouvertes au privé    | privé#1084 (`garde-en-panne` : l'audit de contenu tombe sur un jeton révoqué, § 7 point 5) ; 13 constats `content-audit` (privé#989 à privé#1001) ; privé#979 (reliquats de vocalisation)                                 | API GitHub                                                |
+| Sondage de justesse         | clos : 98 lots sur 98, 9 935 questions re-résolues ; six réponses fausses, toutes corrigées et publiées (§ 6) ; vague 2 : trois matières du primaire auditées en entier le 2026-12-19, une clé fausse corrigée et publiée | rapport privé, `content_releases`, lecture SQL de la prod |
 
 ## 4. Le chantier de stabilisation (2026-12-02 → 2026-12-12)
 
@@ -317,6 +318,15 @@ et de 4ᵉ et l'arabe de 1ʳᵉ (1 382 questions), puis les maths de 9ᵉ (2 698
 sessions), puis une passe de langue ciblée en sciences de 9ᵉ ; le reste suit le classement du
 rapport, relu à chaque vague contre l'usage du mois.
 
+**Rang 1 fait le 2026-12-19** (privé#1095, publié le jour même, la clé corrigée relue en base) :
+les maths de 3ᵉ et de 4ᵉ et l'arabe de 1ʳᵉ sont auditées en entier, 1 382 questions. Une seule
+clé fausse, en maths de 4ᵉ (un nombre à composer à partir de ses chiffres). Sur l'audit complet, la
+part de questions porteuses d'un défaut est de 11,9 % en maths de 3ᵉ, 9,9 % en maths de 4ᵉ et
+9,6 % en arabe de 1ʳᵉ, pour 6,2 %, 9,1 % et 9,5 % au sondage : le sondage sous-estime une petite
+matière. 103 défauts corrigés ; onze touchent au programme et attendent le propriétaire (§ 7,
+point 10). Rang suivant : les maths de 9ᵉ, en deux sessions. Coût constaté : environ 38 $ pour
+1 382 questions.
+
 **En run** (`corpus-justesse.md` § 7, proposition) : re-sonder chaque trimestre un chapitre tiré au
 sort par matière, et toute matière dont un chapitre a changé ; tout signalement d'élève déclenche
 la re-résolution du chapitre entier.
@@ -412,8 +422,13 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
 
 ### C. Contenu — arbitrages pédagogiques
 
-10. **Trigonométrie et chapitre « angles et cercle » de mathématiques de 9ᵉ** : garder ou retirer
-    ce qui dépasse le programme.
+10. **Ce qui dépasse le programme en mathématiques** : garder ou retirer. En 9ᵉ, la trigonométrie
+    et le chapitre « angles et cercle ». Depuis l'audit complet du 2026-12-19, en 4ᵉ : les degrés
+    (chapitres 15 et 18, que la fiche marque ⛔), le classement des triangles par leurs côtés
+    (chapitre 16, une notion de 5ᵉ) et l'hectomètre (chapitre 08, à confronter au manuel 102407).
+    Le même audit pose deux questions de méthode : la soustraction posée en 3ᵉ et en 4ᵉ (par
+    décomposition, ou par « الطرح بالزيادة » comme le dit la fiche) et, à confirmer, le comptage
+    des syllabes à la pause en arabe de 1ʳᵉ (chapitre 03).
 11. **Dix écarts de chapitrage** (un contenu rangé dans un chapitre que le manuel place ailleurs)
     à confronter aux manuels — le dixième : la soustraction avec emprunt en 2ᵉ année, que la fiche
     du programme exclut.
@@ -485,7 +500,7 @@ nightly est vert chaque nuit depuis le 2026-12-13 (#1468 refermée le 2026-12-12
 n'ont jamais laissé plus de 15 h 20 d'écart, aucune issue `sauvegarde-perimee` ne s'est ouverte.
 
 1. **Vague 2 de justesse** : les audits complets, dans l'ordre révisé du § 6 (l'usage mesuré
-   d'abord) ; une seule session coûteuse à la fois (§ 7, point 9).
+   d'abord) ; rang 1 fait le 2026-12-19, rang suivant les maths de 9ᵉ en deux sessions ; une seule session coûteuse à la fois (§ 7, point 9).
 2. **Les constats `content-audit` ouverts au dépôt privé** (privé#989 à privé#1001) et privé#979.
 3. **Exploitation** : une alerte de fraîcheur de la sauvegarde qui ne dépende pas des Actions du
    dépôt privé (`STATUS.md` § 8, L-16) ; la même redondance sur `pat-expiry-watch` ; le dump
