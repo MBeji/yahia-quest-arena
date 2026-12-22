@@ -333,14 +333,13 @@ P1, 53 corrigés. Le cours ne traitait pas la statistique en classes que testent
 d'examen : comblé sans titre neuf. Part de questions à défaut : 6,5 % sur cette moitié, pour 2,5 %
 au sondage. Seconde moitié (chapitres 11 à 20) lancée le même jour.
 
-**Rang 2, seconde moitié, le 2026-12-19** (privé#1111, en attente de publication) : chapitres 11 à 19,
+**Rang 2, seconde moitié, le 2026-12-19** (privé#1111, publié le 2026-12-22) : chapitres 11 à 19,
 1 034 questions. Aucune clé fausse ; 44 P0 et 65 P1, 105 corrigés, 4 reportés. 32 des 44 P0 sont
 des étiquettes d'erreur, montrées à l'élève qui choisit un distracteur, qui nomment une erreur ne
 produisant pas ce distracteur ; une règle de cours était fausse (la formule du milieu n'exige pas
 un repère orthonormé, seule la distance l'exige). Sur toute la matière : 2 519 questions sur 2 698
 re-résolues, aucune clé fausse, 7,2 % de questions porteuses d'un défaut majeur. Reste le chapitre
-20 (179 questions), faute de budget : il rejoint la session de rangement du hors-programme (§ 7,
-point 10).
+20 (179 questions), faute de budget : à auditer hors des heures de campagne.
 
 **En run** (`corpus-justesse.md` § 7, proposition) : re-sonder chaque trimestre un chapitre tiré au
 sort par matière, et toute matière dont un chapitre a changé ; tout signalement d'élève déclenche
@@ -437,11 +436,12 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
 
 ### C. Contenu — arbitrages pédagogiques
 
-10. **Ce qui dépasse le programme en mathématiques — tranché le 2026-12-19** : rien n'est retiré, tout
-    se range dans une section optionnelle (journal des décisions). Concerne, en 9ᵉ, la trigonométrie,
-    « angles et cercle », les systèmes, les fonctions et l'encadrement par les « quatre produits » du
-    chapitre 17 ; en 4ᵉ, les degrés (chapitres 15 et 18), le classement des triangles par leurs côtés
-    (chapitre 16) et l'hectomètre (chapitre 08). Le rangement revient à une session (§ 8, point 1).
+10. **Ce qui dépasse le programme — tranché le 2026-12-19, rangé le 2026-12-22** (privé#1128) : rien
+    n'est retiré ni déplacé. Le domaine à part dit désormais « اختياري — خارج البرنامج الرسمي » (cinq
+    chapitres en maths de 9ᵉ, cinq en SVT de 9ᵉ) ; les parties mêlées à un chapitre du programme
+    (trigonométrie en 9ᵉ, degrés et classement des triangles en 4ᵉ…) sont marquées « اختياري » sur place.
+    Les déplacer effacerait les tentatives des élèves : l'identifiant d'un exercice vient de son
+    chapitre. Leurs questions comptent toujours dans le score de leur mission.
     **Restent ouverts** : la soustraction posée en 3ᵉ et en 4ᵉ (par décomposition, ou par
     « الطرح بالزيادة » comme le dit la fiche) ; le comptage des syllabes à la pause en arabe de 1ʳᵉ
     (chapitre 03), à confirmer ; la terminologie du manuel sur toutes les maths de 9ᵉ (جذاء,
@@ -518,7 +518,7 @@ nightly est vert chaque nuit depuis le 2026-12-13 (#1468 refermée le 2026-12-12
 n'ont jamais laissé plus de 15 h 20 d'écart, aucune issue `sauvegarde-perimee` ne s'est ouverte.
 
 1. **Vague 2 de justesse** : les audits complets, dans l'ordre révisé du § 6 (l'usage mesuré
-   d'abord) ; rang 1 fait le 2026-12-19, rang 2 (maths de 9ᵉ) fait le même jour en deux sessions, sauf le chapitre 20 ; puis le rangement du hors-programme en section optionnelle (§ 7, point 10) ; une seule session coûteuse à la fois (§ 7, point 9).
+   d'abord) ; rang 1 fait le 2026-12-19, rang 2 (maths de 9ᵉ) fait le même jour en deux sessions, sauf le chapitre 20, qui est le prochain pas ; hors-programme rangé le 2026-12-22 (§ 7, point 10) ; une seule session coûteuse à la fois (§ 7, point 9).
 2. **Les constats `content-audit` ouverts au dépôt privé** (privé#989 à privé#1001) et privé#979.
 3. **Exploitation** : une alerte de fraîcheur de la sauvegarde qui ne dépende pas des Actions du
    dépôt privé (`STATUS.md` § 8, L-16) ; la même redondance sur `pat-expiry-watch` ; le dump
