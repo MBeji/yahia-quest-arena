@@ -125,16 +125,24 @@ function figureMarkup(token: string, index: number, caption: string | null, lang
 const UNDERSCORE_ITALIC =
   /(^|[\s([«"'“‘’—–-]|<strong>|<del>)_(?=[\p{L}\p{N}«"“‘([¿¡]|<strong>|<del>)([^_\n]*?[^\s_])_(?=$|[\s.,;:!?)\]»"'”’…—–-]|<\/strong>|<\/del>)/gmu;
 /**
- * Un `\*`, `\_` ou `\.` d'auteur (échappement Markdown) : mis à l'abri du formatage, rendu nu.
+ * Un `\*`, `\_`, `\.` ou `\|` d'auteur (échappement Markdown) : mis à l'abri du formatage, rendu nu.
  * `\.` est la façon standard d'écrire un numéro qui n'ouvre PAS une liste (`1\. la répétition`).
+ * `\|` est la barre DANS une cellule de tableau (`\|z\|`, `Zn \| Zn²⁺`) : sans abri, elle ouvrait
+ * une colonne de plus.
  */
-const ESCAPED_MARK = /\\([*_.])/g;
-const SHELTER: Record<string, string> = { "*": "\uE000", _: "\uE001", ".": "\uE004" };
+const ESCAPED_MARK = /\\([*_.|])/g;
+const SHELTER: Record<string, string> = {
+  "*": "\uE000",
+  _: "\uE001",
+  ".": "\uE004",
+  "|": "\uE005",
+};
 const unshelter = (s: string) =>
   s
     .replace(/\uE000/g, "*")
     .replace(/\uE001/g, "_")
-    .replace(/\uE004/g, ".");
+    .replace(/\uE004/g, ".")
+    .replace(/\uE005/g, "|");
 
 const toPlainText = (s: string) =>
   unshelter(

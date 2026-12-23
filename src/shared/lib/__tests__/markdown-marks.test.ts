@@ -162,3 +162,22 @@ describe("code — en ligne et en bloc", () => {
     expect(html).toContain('<code class="lesson-code" dir="ltr">had + participe</code>');
   });
 });
+
+describe("renderLesson — la barre échappée dans un tableau", () => {
+  // `\|` est la barre écrite DANS une cellule (module, schéma de pile, effectif bâtonné).
+  // Coupée comme un séparateur, elle ouvrait des colonnes et laissait un `\` à l'écran.
+  it("garde dans sa cellule une barre échappée", () => {
+    const result = html("| z | module |\n|---|---|\n| −z | \\|z\\| |\n| kz | \\|k\\|\\|z\\| |");
+    expect(result).toContain("<tr><td>−z</td><td>|z|</td></tr>");
+    expect(result).toContain("<tr><td>kz</td><td>|k||z|</td></tr>");
+    expect(result).not.toContain("\\");
+  });
+
+  it("la garde aussi dans un en-tête, un gras et un code en ligne", () => {
+    const result = html("| \\|u\\| (V) | **\\|a\\|** |\n|---|---|\n| 0 | `a \\| b` |");
+    expect(result).toContain('<th scope="col">|u| (V)</th>');
+    expect(result).toContain("<strong>|a|</strong>");
+    expect(result).toContain('<code class="lesson-code" dir="ltr">a | b</code>');
+    expect(result.match(/<t[hd]\b/g)).toHaveLength(4);
+  });
+});
