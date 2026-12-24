@@ -51,6 +51,8 @@
     "content:videos:check": "node scripts/content/check-videos.mjs",
     "content:manuel:check": "node --experimental-strip-types scripts/content/check-manuel-links.ts",
     "content:manuel:fetch": "node --experimental-strip-types scripts/content/fetch-manuel.ts",
+    "content:manuel:split": "node --experimental-strip-types scripts/content/manuel-parts.ts split",
+    "content:manuel:join": "node --experimental-strip-types scripts/content/manuel-parts.ts join",
     "programme:check": "node --experimental-strip-types scripts/content/suivi.ts",
     "programme:index": "node --experimental-strip-types scripts/content/suivi.ts --index",
     "programme:etat": "node --experimental-strip-types scripts/content/etat.ts",

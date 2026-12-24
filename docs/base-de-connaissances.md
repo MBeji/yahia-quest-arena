@@ -387,9 +387,9 @@ Il n'y a d'examen national qu'en 6ᵉ, en 9ᵉ et au baccalauréat.
   et philosophie du Bac ; matières entières : éducation islamique de 6ᵉ, arabe et
   histoire-géographie de 1ʳᵉ secondaire.
 - **Matières jamais ouvertes** — au Bac : SVT de Sciences expérimentales, chimie de la section
-  Mathématiques et technologie (génie électrique), dont les manuels dépassent la limite de 10 Mo
-  du connecteur Drive ; économie (aucun manuel au
-  Drive) ; arabe. Ailleurs : histoire-géographie, éducation civique et les autres matières sans
+  Mathématiques et technologie (génie électrique) — leurs manuels dépassent la limite de 10 Mio du
+  connecteur Drive et s'y lisent depuis le 2026-12-24 en morceaux recollés
+  (`content:manuel:join`) ; économie (aucun manuel au Drive) ; arabe. Ailleurs : histoire-géographie, éducation civique et les autres matières sans
   fiche.
 - **Fiches à compléter** — presque tout le primaire de la 1ʳᵉ à la 5ᵉ, l'arabe et l'anglais de 7ᵉ
   et de 8ᵉ, l'arabe et l'éducation islamique de 6ᵉ, quelques matières du secondaire.
@@ -450,8 +450,10 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
 11. **Dix écarts de chapitrage** (un contenu rangé dans un chapitre que le manuel place ailleurs)
     à confronter aux manuels — le dixième : la soustraction avec emprunt en 2ᵉ année, que la fiche
     du programme exclut.
-12. **Un chapitre d'arabe de 8ᵉ** attend deux pages du manuel, illisibles dans la copie du Drive
-    `cnp-officiel` : les fournir, ou une copie allégée du fichier.
+12. **L'arabe de 8ᵉ** attendait des pages du manuel `101808`, dont les trois tomes dépassent la
+    limite du connecteur Drive. Le tome 2 est au Drive en morceaux depuis le 2026-12-24 et se lit
+    en session ; **les tomes 1 et 3 restent à découper** par la même procédure (skill `campagne`,
+    étape 3).
 13. **Éducation islamique du primaire — points de fond.** Le nombre de versets de deux sourates
     suit un compte que la fiche du programme ne prescrit pas (elle prescrit la lecture de Qālūn),
     et le découpage affiché de la Fātiḥa ne correspond pas au nombre de versets annoncé ; les
