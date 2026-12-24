@@ -161,6 +161,33 @@ Si le bundle n'existe pas : `node scripts/cloud/ca-bundle.mjs`. Détail dans
 Un code peut n'exister qu'en tomes (`222104` est servi en `P01`/`P02`, pas en `P00`) :
 `suivi/corpus-cnp.json` dit lesquels.
 
+### Un manuel de plus de 10 Mio ne passe pas le connecteur Drive — le découper
+
+Mesuré le 2026-12-24 : le connecteur Google Drive refuse de **télécharger** un fichier de plus de
+10 Mio (10 485 760 octets — 10 125 717 passent, 10 583 890 non) et ne porte qu'environ **7,5 Mo par
+envoi** (7 400 000 passent, 9 000 000 non). 71 PDF du dossier `cnp-officiel` dépassent la première
+limite (1,42 Go). Un tel manuel se range au Drive en **morceaux d'octets de 7 Mo au plus**, avec un
+manifeste, et se recolle dans la session :
+
+```bash
+npm run content:manuel:split -- <scratch>/225432P00.pdf   # → <scratch>/decoupes/225432P00.pdf.part01, .part02, .parts.json
+npm run content:manuel:join -- <manifeste et morceaux>    # → ~/.cache/yqa-manuels/225432P00.pdf, empreinte vérifiée
+```
+
+- **Des octets, pas des plages de pages.** Le recollage rend le fichier d'origine, à l'octet près :
+  mêmes numéros de page que dans les fiches et les `chapter.json`, même couche texte, aucune
+  bibliothèque PDF. Le manifeste (`<fichier>.parts.json`) porte la taille et le sha256 de chaque
+  morceau et du tout ; le PDF ne prend son nom qu'une fois les deux vérifiés.
+- **`join` reconnaît un morceau à son contenu, jamais à son nom** : le connecteur range un
+  téléchargement sous un nom opaque. On lui passe les chemins tels qu'ils viennent, dans n'importe
+  quel ordre. Morceau manquant, abîmé ou étranger : il le nomme, n'écrit rien et sort en 2.
+- **`split` se lance dans le scratch de la session**, pas dans `~/.cache` ni dans un dépôt : le
+  connecteur n'envoie par référence qu'un fichier de ce dossier-là. La commande imprime, pour
+  chaque fichier, son titre, sa taille et la référence à passer telle quelle. Elle refuse un
+  fichier qui n'est pas un PDF du registre et n'écrase jamais un découpage existant.
+- Où vivent les morceaux au Drive, et comment un PDF trop gros arrive jusqu'à la session : skill
+  `campagne`, étape 3 (dépôt privé).
+
 ## Vérifier l'existant AVANT de générer
 
 Le registre `programmes-officiels/suivi/` dit ce qui est **déjà transcrit** (plages de pages,
