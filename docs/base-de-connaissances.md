@@ -451,9 +451,9 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
     à confronter aux manuels — le dixième : la soustraction avec emprunt en 2ᵉ année, que la fiche
     du programme exclut.
 12. **L'arabe de 8ᵉ** attendait des pages du manuel `101808`, dont les trois tomes dépassent la
-    limite du connecteur Drive. Le tome 2 est au Drive en morceaux depuis le 2026-12-24 et se lit
-    en session ; **les tomes 1 et 3 restent à découper** par la même procédure (skill `campagne`,
-    étape 3).
+    limite du connecteur Drive. Les trois tomes sont au Drive en morceaux depuis le 2026-12-24 et
+    se lisent en session (skill `campagne`, étape 3) : ce point n'attend plus le propriétaire, la
+    relecture est un travail de session.
 13. **Éducation islamique du primaire — points de fond.** Le nombre de versets de deux sourates
     suit un compte que la fiche du programme ne prescrit pas (elle prescrit la lecture de Qālūn),
     et le découpage affiché de la Fātiḥa ne correspond pas au nombre de versets annoncé ; les
