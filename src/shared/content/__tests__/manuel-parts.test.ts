@@ -4,6 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 import {
   copyFileSync,
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
@@ -228,6 +229,13 @@ describe("splitManuel", () => {
       expect(splitManuel(misnamed, join(dir, "out"))).toMatchObject({ ok: false, code: 1 });
       expect(splitManuel(join(dir, "999999P00.pdf"), join(dir, "out"))).toMatchObject({
         ok: false,
+        message: expect.stringContaining("introuvable"),
+      });
+      // Un dossier nommé comme un manuel s'ouvre mais n'est pas un fichier : même refus.
+      mkdirSync(join(dir, "dossier", "111111P00.pdf"), { recursive: true });
+      expect(splitManuel(join(dir, "dossier", "111111P00.pdf"), join(dir, "out"))).toMatchObject({
+        ok: false,
+        code: 1,
         message: expect.stringContaining("introuvable"),
       });
       writeFileSync(join(dir, "000000P00.pdf"), "");

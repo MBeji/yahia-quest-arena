@@ -27,6 +27,7 @@ import { createHash } from "node:crypto";
 import {
   closeSync,
   existsSync,
+  fstatSync,
   mkdirSync,
   openSync,
   readFileSync,
@@ -75,6 +76,18 @@ function readExactly(fd: number, buffer: Buffer, length: number, position: numbe
   }
 }
 
+/**
+ * Ouvre en lecture, ou `null`. On ouvre d'abord et on interroge le descripteur ensuite : tester un
+ * chemin puis l'ouvrir laisserait le fichier changer entre les deux.
+ */
+function openForRead(file: string): number | null {
+  try {
+    return openSync(file, "r");
+  } catch {
+    return null;
+  }
+}
+
 /** Taille et empreinte d'un fichier, lues en flux : un manuel fait jusqu'à 60 Mo. */
 export function hashFile(file: string): { bytes: number; sha256: string } {
   const hash = createHash("sha256");
@@ -108,32 +121,32 @@ export function splitManuel(file: string, outDir: string, partBytes = PART_BYTES
       message: `« ${name} » n'est pas un nom de manuel — attendu <code><tome>.pdf (225432P00.pdf)`,
     };
   }
-  if (!existsSync(file) || !statSync(file).isFile()) {
-    return { ok: false, code: 1, message: `${file} est introuvable` };
-  }
-  const plan = planParts(statSync(file).size, partBytes);
-  if (!plan) {
-    return { ok: false, code: 1, message: `${file} est vide ou demanderait plus de 99 morceaux` };
-  }
-  const targets = [
-    ...plan.map((part) => join(outDir, partFileName(name, part.index))),
-    join(outDir, manifestFileName(name)),
-  ];
-  const taken = targets.find((target) => existsSync(target));
-  if (taken) {
-    return {
-      ok: false,
-      code: 1,
-      message: `${taken} existe déjà — manuel déjà découpé ; supprimer ses morceaux ou passer un autre --out`,
-    };
-  }
+  const fd = openForRead(file);
+  if (fd === null) return { ok: false, code: 1, message: `${file} est introuvable` };
 
   const written: string[] = [];
-  const whole = createHash("sha256");
-  const buffer = Buffer.alloc(plan[0].bytes);
-  const parts: FileDigest[] = [];
-  const fd = openSync(file, "r");
   try {
+    const stat = fstatSync(fd);
+    if (!stat.isFile()) return { ok: false, code: 1, message: `${file} est introuvable` };
+    const plan = planParts(stat.size, partBytes);
+    if (!plan) {
+      return { ok: false, code: 1, message: `${file} est vide ou demanderait plus de 99 morceaux` };
+    }
+    const targets = [
+      ...plan.map((part) => join(outDir, partFileName(name, part.index))),
+      join(outDir, manifestFileName(name)),
+    ];
+    const taken = targets.find((target) => existsSync(target));
+    if (taken) {
+      return {
+        ok: false,
+        code: 1,
+        message: `${taken} existe déjà — manuel déjà découpé ; supprimer ses morceaux ou passer un autre --out`,
+      };
+    }
+    const whole = createHash("sha256");
+    const buffer = Buffer.alloc(plan[0].bytes);
+    const parts: FileDigest[] = [];
     const head = Buffer.alloc(8);
     if (!looksLikePdf(head.subarray(0, readSync(fd, head, 0, 8, 0)))) {
       return {
@@ -179,9 +192,14 @@ export function splitManuel(file: string, outDir: string, partBytes = PART_BYTES
 function findManifest(paths: string[]): { manifest: PartsManifest; path: string }[] {
   const found: { manifest: PartsManifest; path: string }[] = [];
   for (const path of paths) {
-    if (statSync(path).size > MANIFEST_MAX_BYTES) continue;
-    const manifest = parseManifest(readFileSync(path, "utf8"));
-    if (manifest) found.push({ manifest, path });
+    const fd = openSync(path, "r");
+    try {
+      if (fstatSync(fd).size > MANIFEST_MAX_BYTES) continue;
+      const manifest = parseManifest(readFileSync(fd, "utf8"));
+      if (manifest) found.push({ manifest, path });
+    } finally {
+      closeSync(fd);
+    }
   }
   return found;
 }
