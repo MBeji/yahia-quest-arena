@@ -98,8 +98,6 @@ function figureMarkup(token: string, index: number, caption: string | null, lang
   );
 }
 
-/** Inverse exact de `escapeHtml` (on n'échappe que ces trois entités) + emphase markdown
- *  retirée : le sommaire est du TEXTE rendu par React, pas du HTML. */
 /**
  * Prettier, qui formate tout le corpus, réécrit l'italique `*mot*` en `_mot_` et protège
  * un astérisque littéral en `\*`. Le rendu ne connaissait que `*…*` : 700+ leçons
@@ -107,13 +105,15 @@ function figureMarkup(token: string, index: number, caption: string | null, lang
  * blanc ou une ponctuation ouvrante et ne ferme qu'avant un blanc ou une ponctuation : les
  * indices de formule (`S_D`, `t_u⃗`, `∫_{1/2}`) ne sont jamais pris pour de l'italique.
  *
- * Ce qui SUIT le souligné ouvrant peut être une lettre, un chiffre, un guillemet ou une
- * parenthèse ouvrante, ou un gras (`<strong>`, déjà émis à ce stade). La règle n'acceptait
- * qu'une lettre ou un chiffre : un exemple cité (`_« Faut-il vraiment… »_`, `_"Where do you
- * live?"_`) ou qui s'ouvre sur un mot en gras (`_**Certes**, la réforme…_`) gardait ses deux
- * soulignés à l'écran — ~1 950 passages dans 135 cours, surtout de français et d'anglais
- * (mesuré le 2026-11-15). C'est le caractère qui PRÉCÈDE le souligné qui protège les indices
- * de formule, et il n'a pas changé ; un blanc à compléter (`___`) n'ouvre toujours rien.
+ * Ce qui SUIT le souligné ouvrant est libre, sauf un blanc, une accolade et une ponctuation
+ * fermante. La règle tenait une liste des ouvertures permises, élargie une première fois le
+ * 2026-11-15 (guillemet, parenthèse, gras) ; il y manquait le tiret d'un suffixe (`_-ed_`),
+ * les points de suspension, l'apostrophe (`_'ll_`), `£`… — ~550 passages dans 177 leçons,
+ * surtout d'anglais (mesuré le 2026-12-25). C'est le caractère qui PRÉCÈDE le souligné qui protège les indices
+ * de formule ; un blanc à compléter (`___`) n'ouvre toujours rien.
+ *
+ * Il se ferme aussi devant la ponctuation arabe (`،` `؛` `؟`), devant une barre
+ * (`_le_/_la_`, ou celle d'une cellule de tableau) et en fin de titre : la balise `</h2>` est déjà émise à ce stade.
  *
  * L'italique peut aussi vivre DANS un gras ou un barré (`**_gras italique_**`,
  * `~~_a powerful argument_~~`) : il s'ouvre alors juste après `<strong>` / `<del>` et se
@@ -123,7 +123,7 @@ function figureMarkup(token: string, index: number, caption: string | null, lang
  * 2026-11-18) montraient leurs soulignés à l'écran.
  */
 const UNDERSCORE_ITALIC =
-  /(^|[\s([«"'“‘’—–-]|<strong>|<del>)_(?=[\p{L}\p{N}«"“‘([¿¡]|<strong>|<del>)([^_\n]*?[^\s_])_(?=$|[\s.,;:!?)\]»"'”’…—–-]|<\/strong>|<\/del>)/gmu;
+  /(^|[\s([«"'“‘’—–/-]|<strong>|<del>|<h[1-3][^>\n]*>)_(?=[^\s_{}),;\]»<]|<strong>|<del>|<em>)([^_\n]*?[^\s_])_(?=$|[\s.,;:!?،؛؟)\]»"'”’…—–/|-]|<\/strong>|<\/del>|<\/h[1-3]>)/gmu;
 /**
  * Un `\*`, `\_`, `\.` ou `\|` d'auteur (échappement Markdown) : mis à l'abri du formatage, rendu nu.
  * `\.` est la façon standard d'écrire un numéro qui n'ouvre PAS une liste (`1\. la répétition`).
@@ -144,6 +144,15 @@ const unshelter = (s: string) =>
     .replace(/\uE004/g, ".")
     .replace(/\uE005/g, "|");
 
+/**
+ * Le titre d'un bloc ou d'une carte : du texte d'auteur, échappé (R-1), où seul l'italique
+ * souligné est rendu. Pas `*…*` : un titre de maths écrit `ℝ*` ou `t*`, qui n'ouvre rien.
+ */
+const titleMarkup = (title: string) =>
+  escapeHtml(title).replace(UNDERSCORE_ITALIC, "$1<em>$2</em>");
+
+/** Inverse exact de `escapeHtml` (on n'échappe que ces trois entités) + emphase markdown
+ *  retirée : le sommaire est du TEXTE rendu par React, pas du HTML. */
 const toPlainText = (s: string) =>
   unshelter(
     s
@@ -562,8 +571,7 @@ function renderBlock(seg: Extract<Segment, { kind: "block" }>, ctx: Ctx): string
   const className = seg.type ? `lesson-blk lesson-blk--${seg.type}` : "lesson-blk";
   const head =
     (label ? `<span class="lesson-blk__label">${escapeHtml(label)}</span>` : "") +
-    // Le titre est du texte d'auteur : échappé, jamais interprété (R-1).
-    (seg.title ? `<p class="lesson-blk__title">${escapeHtml(seg.title)}</p>` : "");
+    (seg.title ? `<p class="lesson-blk__title">${titleMarkup(seg.title)}</p>` : "");
 
   // Le contrôle sur place : la réponse est REPLIÉE dans un `<details>` natif (étude 35 D-2).
   // Pas une ligne de script, pas un état React, pas un attribut de plus dans l'allowlist :
@@ -755,8 +763,7 @@ function renderCard(text: string, children: string[], ctx: Ctx): string {
   const essence = (titled ? titled[2] : body).replace(/^(\d+)\. /, "$1\\. ");
 
   const className = marked ? `lesson-card lesson-card--${marked.type}` : "lesson-card";
-  // Le titre est du texte d'auteur : échappé, jamais interprété (R-1).
-  const head = title ? `<h3 class="lesson-card__title">${escapeHtml(title)}</h3>` : "";
+  const head = title ? `<h3 class="lesson-card__title">${titleMarkup(title)}</h3>` : "";
   // L'essence et les sous-puces (exemples) forment le corps de la carte : elles lui
   // appartiennent, elles ne sont pas des cartes sœurs.
   // `resolved` : les renvois à la ligne ont été jugés par `renderSummary`, sur les lignes
