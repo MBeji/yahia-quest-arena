@@ -181,3 +181,51 @@ describe("renderLesson — la barre échappée dans un tableau", () => {
     expect(result.match(/<t[hd]\b/g)).toHaveLength(4);
   });
 });
+
+// 2026-12-25 — un suffixe cité (`_-ed_`) gardait ses soulignés : ~550 passages, 177 leçons.
+describe("renderLesson — l'italique souligné", () => {
+  it("renders underscore italic that opens on a hyphen, an ellipsis, an apostrophe or a sign", () => {
+    const result = html(
+      "Add _-ed_ or _-ing_ : _…because it rains_, _'ll_, _£40 a week_, _— Oui, dit-il._ et _?_.",
+    );
+    for (const text of [
+      "-ed",
+      "-ing",
+      "…because it rains",
+      "'ll",
+      "£40 a week",
+      "— Oui, dit-il.",
+      "?",
+    ]) {
+      expect(result).toContain(`<em>${text}</em>`);
+    }
+    expect(result).not.toContain("_");
+  });
+
+  it("closes underscore italic before Arabic punctuation, a slash or the end of a heading", () => {
+    const result = html(
+      "## Dropping _if_\n\nفي _مكتب_، ثمّ _كتب_؛ وهل _قرأ_؟\n\nSeuls _le_/_la_ changent.",
+    );
+    expect(html("| Phrase | Rôle |\n|---|---|\n| _elle dort._| verbe |")).toContain(
+      "<td><em>elle dort.</em></td>",
+    );
+    expect(result).toContain("Dropping <em>if</em></h2>");
+    for (const text of ["مكتب", "كتب", "قرأ", "le", "la"]) {
+      expect(result).toContain(`<em>${text}</em>`);
+    }
+    expect(result).not.toContain("_");
+  });
+
+  it("renders underscore italic in a block title and a card title, but keeps a maths star", () => {
+    const block = html("::: exemple La terminaison _-tion_ sur ℝ* et t*\nTexte.\n:::");
+    expect(block).toContain("La terminaison <em>-tion</em> sur ℝ* et t*</p>");
+    const card = renderSummary("- **The word _string_** — thin cord.").html;
+    expect(card).toContain("The word <em>string</em></h3>");
+  });
+
+  it("never interprets author HTML in a title", () => {
+    const result = html("::: exemple Le _<img src=x>_ cité\nTexte.\n:::");
+    expect(result).not.toContain("<img");
+    expect(result).toContain("&lt;img src=x&gt;");
+  });
+});

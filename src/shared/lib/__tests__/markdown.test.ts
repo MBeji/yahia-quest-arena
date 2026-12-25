@@ -118,6 +118,7 @@ describe("renderLesson", () => {
     it("leaves formula subscripts alone", () => {
       const result = html("L'aire S_D vaut 4, t_u(M) = M' et ∫_{1} f + ∫_{2} g.");
       expect(result).not.toContain("<em>");
+      expect(html("Soit ( _{n}, _{p} ) et (_, _), puis v_-1 + v_-2.")).not.toContain("<em>");
       expect(result).toContain("S_D");
       expect(result).toContain("∫_{1} f + ∫_{2} g");
     });
