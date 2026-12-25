@@ -1,8 +1,9 @@
 # Mode run — exploiter Na9ra Nal3ab sans le casser
 
 > **Statut** : rédigé le 2026-12-02 par l'axe R1 du chantier « Stabilisation & passage en mode
-> run ». Il entre en vigueur à la **revue de passage en run** (go / no-go, inscrite dans
-> [`STATUS.md`](../STATUS.md) §1). D'ici là, le gel des fonctionnalités du 2026-12-02 gouverne
+> run ». **En vigueur depuis le 2026-12-25**, déclaré par le propriétaire avec les trois réserves de la
+> [revue de passage](./stabilisation-2026-12/revue-de-passage-en-run.md) § 4 (inscrit dans
+> [`STATUS.md`](../STATUS.md) §1). Il remplace le gel des fonctionnalités du 2026-12-02
 > ([journal](./journal-decisions.md)). [`AGENTS.md`](../AGENTS.md) gagne en cas de conflit.
 > Chaque chiffre de ce document est **mesuré** (source entre parenthèses) ou marqué _objectif_.
 
