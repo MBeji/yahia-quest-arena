@@ -1224,8 +1224,7 @@ export const ar: TranslationKeys = {
     spendRecent: "آخر الطلبات",
     spendNone: "لا إنفاق بعد.",
     adviceTitle: "هذا النموذج يخفق كثيرا",
-    adviceBody:
-      "{model}: أكثر من نصف الأسئلة المولَّدة يُرفض منذ أسبوع. أنتم تدفعون مقابل عمل مهدور.",
+    adviceBody: "{model}: أكثر من نصف الأسئلة المولَّدة يُرفض منذ أسبوع. أنتم تدفعون مقابل عمل مهدور.",
     adviceSuggest: "هذه النماذج تجتاز العتبة: {models}",
     feedbackUp: "مفيد",
     feedbackDown: "الإبلاغ عن خطأ",
