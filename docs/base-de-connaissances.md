@@ -30,7 +30,7 @@
 | **Production**         | `https://www.na9ranal3ab.tn` — application sur Vercel, base et authentification sur Supabase, CI et gardes sur GitHub Actions. Offres gratuites partout : leurs limites sont dans [`mode-run.md`](./mode-run.md) § 5                                                                     |
 | **Deux bases**         | la **prod** et une base **TEST** réservée aux tests de bout en bout. Leurs identifiants : [`scripts/shared/prod-targets.mjs`](../scripts/shared/prod-targets.mjs) et [`docs/agents/README.md`](./agents/README.md). Ne jamais les confondre                                              |
 | **Qui fait quoi**      | Le propriétaire donne le besoin, les priorités et les arbitrages. Une session exécute de bout en bout, jusqu'à la production constatée ([`zero-intervention.md`](./agents/zero-intervention.md))                                                                                         |
-| **Phase (2026-12-12)** | **Stabilisation** depuis le 2026-12-02 : aucune fonctionnalité neuve. Chantier mis en pause le 2026-12-11, **repris le même jour** ; la vague 5 est livrée, et close le 2026-12-12. Le mode run n'est **pas encore déclaré** : la décision revient au propriétaire (§ 7, F)              |
+| **Phase (2026-12-25)** | **Mode run**, déclaré par le propriétaire le 2026-12-25, avec trois réserves encore ouvertes (§ 4.3). Règles : [`mode-run.md`](./mode-run.md) § 1. Le chantier de stabilisation (2026-12-02 → 2026-12-12) est clos                                                                       |
 
 **Deux chaînes de livraison, à ne pas confondre.**
 
@@ -226,7 +226,8 @@ La [revue de passage en run](./stabilisation-2026-12/revue-de-passage-en-run.md)
 2026-12-06 puis à sa mise à jour du 2026-12-11 : **la plateforme peut être déclarée en mode run,
 avec trois réserves** — la détection d'une panne en dix minutes (un geste du propriétaire), les
 suites de l'incident de sauvegardes (décisions du propriétaire), et une couverture encore
-incomplète, assumée et planifiée (§ 8).
+incomplète, assumée et planifiée (§ 8). **Le propriétaire l'a déclarée en mode run le 2026-12-25** ;
+les trois réserves restent ouvertes.
 
 ## 5. Exploiter au quotidien — l'essentiel
 
@@ -355,6 +356,8 @@ examens exploités, ce qui reste. Les journaux de toutes les campagnes sont rang
 **Aucune priorité de contenu** (décision du propriétaire du 2026-12-12, qui remplace « le Bac
 d'abord » du 2026-11-03 et l'ordre « la 9ᵉ puis la 6ᵉ ») : la liste ci-dessous est un inventaire,
 dans l'ordre scolaire ; le propriétaire choisit le couple niveau × matière à chaque campagne.
+**Révisée le 2026-12-25** : ce programme officiel passe avant les parcours publics, sur lesquels rien
+ne se fait pour le moment ; le choix de chaque couple ne change pas de main.
 
 État mesuré le 2026-12-12 sur le `main` du dépôt privé (après privé#1068) par `programme:etat` et
 les registres d'examens. « Fiche solide » = validée par une relecture indépendante, ou complète.
@@ -463,8 +466,8 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
 14. **Lecture du gel pour le contenu** : la décision du 2026-12-02 dit que le contenu ne reçoit que
     de la qualité, et `STATUS.md` § 6.0 limite à deux les campagnes ouvertes ; le 2026-12-12, six
     PR de contenu neuf sont ouvertes au dépôt privé (la priorité du Bac qui les ordonnait est supprimée
-    depuis le 2026-12-12, § 6.1). Confirmer que le gel
-    ne vise que le moteur, pour que les deux textes disent vrai.
+    depuis le 2026-12-12, § 6.1). **Tranché le 2026-12-25** : en déclarant le mode run, le propriétaire
+    a choisi huit couples de contenu neuf ; les campagnes continuent sur les couples qu'il choisit.
 
 Le détail des points 10 à 13 est au rapport privé (`corpus-justesse.md` § 4 et § 5).
 
@@ -507,8 +510,9 @@ Les points 16 à 19 sont détaillés dans [`langue-interface.md`](./stabilisatio
 
 ### F. La décision qui clôt le chantier
 
-30. **Déclarer le mode run.** Quand le propriétaire le dit, une session l'inscrit dans `STATUS.md`
-    § 1 et au journal des décisions. Tant que ce n'est pas dit, la phase reste « stabilisation ».
+30. **Déclarer le mode run** — **fait le 2026-12-25** : inscrit dans `STATUS.md` § 1 et au journal
+    des décisions. Restent au propriétaire les gestes des points 1 à 3, qui lèvent deux des trois
+    réserves (§ 4.3).
 
 ## 8. Ce qui reste aux sessions, dans l'ordre
 
