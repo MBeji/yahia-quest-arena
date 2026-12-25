@@ -59,8 +59,7 @@ export const arPublic: TranslationKeys["public"] = {
     personaStudentTitle: "أنا تلميذ",
     personaStudentDesc: "اعثر على قسمك، اقرأ الدروس وتدرّب على التمارين.",
     personaParentTitle: "أنا وليّ",
-    personaParentDesc:
-      "تابعوا التقدّم الحقيقي لابنكم ونقاط قوته وما عليه مراجعته — حساب وليّ مجّاني.",
+    personaParentDesc: "تابعوا التقدّم الحقيقي لابنكم ونقاط قوته وما عليه مراجعته — حساب وليّ مجّاني.",
     personaTeacherTitle: "أنا مدرّس",
     personaTeacherDesc: "دروس مطابقة للبرنامج الرسمي، قابلة للطباعة بنقرة واحدة للقسم.",
     personaStudentCta: "استكشف البرنامج",
@@ -201,8 +200,7 @@ export const arPublic: TranslationKeys["public"] = {
     otherChapters: "فصول أخرى",
     chaptersProgress: "الفصول: {done}/{total}",
     quizContract: "انجح في الاختبار ({pct}٪ على الأقل) لفتح مهمّات هذا الفصل.",
-    unrestrictedBanner:
-      "وصول تجريبي (حساب المشرف): كل المهمّات مفتوحة، بلا اختبار ولا ترتيب مفروض.",
+    unrestrictedBanner: "وصول تجريبي (حساب المشرف): كل المهمّات مفتوحة، بلا اختبار ولا ترتيب مفروض.",
     manuelTitle: "الكتاب المدرسي الرسمي",
     manuelHint: "كتاب التلميذ الرسمي لهذه المادّة، للاطّلاع عليه مباشرة.",
     manuelOpen: "فتح الكتاب",

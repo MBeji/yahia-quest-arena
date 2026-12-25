@@ -30,6 +30,27 @@
       "since": "2026-11-30",
       "reason": "tailwind-merge 3.7.1 (patch) seul, mesuré sur main 39a8685 (build:check) : le chunk d'entrée index- passe de 242,45 à 243,69 kB pour un budget de 243, à imports inchangés (+1,24 kB de tailwind-merge dans index-, d'après les sourcemaps du lot #1376)",
       "liftWhen": "le chunk d'entrée rend au moins 1,3 kB, ou une version de tailwind-merge revient sous ce poids"
+    },
+    {
+      "packages": [
+        "@radix-ui/react-alert-dialog",
+        "@radix-ui/react-avatar",
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-label",
+        "@radix-ui/react-popover",
+        "@radix-ui/react-slot",
+        "@radix-ui/react-switch",
+        "@radix-ui/react-tooltip"
+      ],
+      "since": "2026-12-25",
+      "reason": "mesuré sur main 96c23363 (build:check), à imports inchangés : les huit paquets montés ensemble font passer vendor-radix- de 84,37 à 94,74 kB pour un budget de 88 ; montés en partie, c'est pire, car leurs paquets internes se dupliquent (react-tooltip 1.5.1 seul : 114,48 kB ; les six patchs sans popover ni tooltip : 134,78 kB). Lot rouge du 2026-12-25",
+      "liftWhen": "les huit montent ensemble et tiennent dans 88 kB, ou le budget `vendor-radix-` est ré-arbitré"
+    },
+    {
+      "packages": ["@tanstack/react-router", "@tanstack/react-start", "@tanstack/router-plugin"],
+      "since": "2026-12-25",
+      "reason": "react-router 1.172.1, react-start 1.170.3 et router-plugin 1.170.3 montés ensemble, mesurés sur main 96c23363 (build:check) : le chunk d'entrée index- passe de 242,97 à 248,98 kB pour un budget de 244, à imports inchangés. Lot rouge du 2026-12-25",
+      "liftWhen": "le chunk d'entrée rend au moins 5 kB, ou une version du routeur revient sous ce poids"
     }
   ]
 }

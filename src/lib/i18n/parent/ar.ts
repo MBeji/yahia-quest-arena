@@ -76,8 +76,7 @@ export const arParent: ParentTranslations = {
     namedErrorsWorsening: "في ازدياد",
     namedErrorsStable: "مستقرّ",
     compareTitle: "مؤشّر على مساره",
-    compareSource:
-      "معدّل تلاميذ المنصّة النشطين ({n}) في «{parcours}» خلال 4 أسابيع. مؤشّر لا ترتيب.",
+    compareSource: "معدّل تلاميذ المنصّة النشطين ({n}) في «{parcours}» خلال 4 أسابيع. مؤشّر لا ترتيب.",
     compareScore: "معدّل النتائج: {child}٪ · المنصّة {avg}٪",
     compareTime: "في الأسبوع: {child} د · المنصّة {avg} د",
     examsTitle: "الامتحانات التجريبيّة",
@@ -107,8 +106,7 @@ export const arParent: ParentTranslations = {
     insightAttempts: "مهمّات: {n}",
     adviceTitle: "نصيحة الأسبوع",
     adviceReviewCta: "مراجعة هذا الفصل",
-    adviceWeakness:
-      "اجعلوه يراجع «{chapter}» في مادّة {subject}: قراءة الدرس ثم إعادة مهمّات الفصل.",
+    adviceWeakness: "اجعلوه يراجع «{chapter}» في مادّة {subject}: قراءة الدرس ثم إعادة مهمّات الفصل.",
     adviceKeepUp:
       "لم تُرصد أي ثغرة هذا الشهر. شجّعوا {name} على مواصلة هذا النسق — المواظبة تصنع الفرق.",
     adviceInactive: "نشاط قليل مؤخرًا: اقترحوا حصّة قصيرة من 15 دقيقة اليوم لاستعادة النسق.",
@@ -119,8 +117,7 @@ export const arParent: ParentTranslations = {
     pushTitle: "استلموا التقرير كلّ أحد",
     pushDesc: "فعّلوا الإشعارات ليصلكم تنبيه عندما يجهز تقرير ابنكم الأسبوعي.",
     digestTitle: "ملخّص الأسبوع بالأرقام",
-    digestDesc:
-      "كلّ مساء أحد: وقت التعلّم والمهمّات والسلسلة وفصل للمراجعة معًا، بدل التذكير البسيط.",
+    digestDesc: "كلّ مساء أحد: وقت التعلّم والمهمّات والسلسلة وفصل للمراجعة معًا، بدل التذكير البسيط.",
     digestLockNote: "تذكر الرسالة اسم ابنكم وقد تظهر على شاشة القفل.",
     digestOn: "تمّ: سيصلكم الملخّص مساء الأحد.",
     digestOff: "أُوقف الملخّص. سيصلكم التذكير البسيط.",
@@ -265,16 +262,14 @@ export const arParent: ParentTranslations = {
     subjectsEmpty: "لم تُدرس أيّ مادّة في هذه الفترة.",
     colSubject: "المادّة",
     colCoverage: "الفصول المُتقَنة",
-    coverageHint:
-      "يُحتسب الفصل عندما تُنجَز كلّ مهمّاته بنجاح (60٪ على الأقلّ)، ومنها اختبار الفهم.",
+    coverageHint: "يُحتسب الفصل عندما تُنجَز كلّ مهمّاته بنجاح (60٪ على الأقلّ)، ومنها اختبار الفهم.",
     gapsTitle: "ما ينقص لاعتماد فصل",
     gapsSubtitle: "الأقرب إلى الهدف أوّلًا — خطوة واحدة، ويُحتسب الفصل.",
     gapsMissions: "مهمّات متبقّية: {n}",
     gapsQuiz: "إعادة اختبار الفهم، دون تسرّع",
     gapsBoth: "مهمّات متبقّية: {n}، ثمّ الاختبار",
     gapsMissionCount: "مهمّات: {done}/{total}",
-    gapsQuizHint:
-      "يتطلّب الاختبار 80٪ و4 ثوانٍ على الأقلّ لكلّ سؤال — الإجابة السريعة جدًّا لا تعتمده.",
+    gapsQuizHint: "يتطلّب الاختبار 80٪ و4 ثوانٍ على الأقلّ لكلّ سؤال — الإجابة السريعة جدًّا لا تعتمده.",
     scopeLabel: "العرض:",
     scopeClass: "قسمه",
     scopeClassHint: "(قسمه)",

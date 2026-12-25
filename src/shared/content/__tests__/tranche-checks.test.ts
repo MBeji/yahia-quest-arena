@@ -163,8 +163,7 @@ describe("nearPairs — les doublons littéraux", () => {
   });
 
   it("deux figures différentes font deux questions", () => {
-    const fig = (x: number) =>
-      `ما نوعُ هذه الزاوية؟ <svg viewBox="0 0 9 9"><line x1="${x}"/></svg>`;
+    const fig = (x: number) => `ما نوعُ هذه الزاوية؟ <svg viewBox="0 0 9 9"><line x1="${x}"/></svg>`;
     const opts = ["حادّة", "قائمة", "منفرجة", "مستقيمة"];
     expect(
       nearPairs([
@@ -312,14 +311,7 @@ describe("freshRefs / measureTranche(fresh) — le cliquet", () => {
   it("vocaliser une question publiée ne la rend pas neuve", () => {
     const q = (prompt: string, texts: string[]) => mcq("01-a/quiz#1", texts, 1, { prompt });
     const base = [q("ما لون السماء؟", ["أحمر", "أزرق صافٍ في النهار", "أخضر", "أسود"])];
-    const vocalised = [
-      q("مَا لَوْنُ السَّمَاءِ؟", [
-        "أَحْمَرُ",
-        "أَزْرَقُ صَافٍ فِي النَّهَارِ",
-        "أَخْضَرُ",
-        "أَسْوَدُ",
-      ]),
-    ];
+    const vocalised = [q("مَا لَوْنُ السَّمَاءِ؟", ["أَحْمَرُ", "أَزْرَقُ صَافٍ فِي النَّهَارِ", "أَخْضَرُ", "أَسْوَدُ"])];
     expect(freshRefs(vocalised, base).size).toBe(0);
     // un mot changé, lui, la rend neuve
     const reworded = [q("ما لون البحر؟", ["أحمر", "أزرق صافٍ في النهار", "أخضر", "أسود"])];
