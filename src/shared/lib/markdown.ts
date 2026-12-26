@@ -480,6 +480,15 @@ function renderChunk(lines: string[], ctx: Ctx, resolved = false): string {
     // Italic
     .replace(STAR_ITALIC, "<em>$1</em>")
     .replace(UNDERSCORE_ITALIC, "$1<em>$2</em>")
+    // Une LISTE citée (`> - …`) : une seule citation, et ses items en vrais `<li>`. Ligne à
+    // ligne, chaque item devenait sa propre citation, tiret compris. Tout tient sur une ligne :
+    // la passe des listes, plus bas, pose le `<ul>` autour des items.
+    .replace(/^&gt; - .+(?:\n&gt; - .+)*$/gm, (list) => {
+      const items = list
+        .split("\n")
+        .map((l) => `<li class="lesson-li">${l.slice("&gt; - ".length)}</li>`);
+      return `<blockquote class="lesson-quote">${items.join("")}</blockquote>`;
+    })
     // Blockquotes — celles qui n'ont pas été promues en bloc typé
     .replace(/^&gt; (.+)$/gm, '<blockquote class="lesson-quote">$1</blockquote>')
     // Inline code / math $$
