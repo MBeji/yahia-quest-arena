@@ -257,7 +257,29 @@ describe("TutorPanel — US-4, le mini-check", () => {
     // L'explication reste le PLANCHER (R-15) : elle est toujours à l'écran
     // pendant que l'élève répond à la question de vérification.
     expect(screen.getByText(/additionné les dénominateurs/)).toBeTruthy();
-    expect(screen.getByText(/Combien fait 1\/2 \+ 1\/3/)).toBeTruthy();
+    expect(screen.getByTestId("tutor-minicheck").textContent).toContain("Combien fait 1/2 + 1/3 ?");
+  });
+
+  it("dessine les figures de la question et de ses options, jamais leur code", async () => {
+    const figure = '<svg viewBox="0 0 10 10"><rect width="9" height="9" /></svg>';
+    fetchCheck.mockResolvedValueOnce({
+      ok: true,
+      questionId: "33333333-3333-4333-8333-333333333333",
+      prompt: `Quel solide ? ${figure}`,
+      options: [
+        { id: "a", text: figure },
+        { id: "b", text: "Un cube" },
+      ],
+      tag: null,
+      lang: "fr",
+    });
+    const user = userEvent.setup();
+    await openExplanation(user);
+    await user.click(screen.getByTestId("tutor-minicheck-start"));
+
+    const check = await screen.findByTestId("tutor-minicheck");
+    expect(check.querySelectorAll("svg")).toHaveLength(2);
+    expect(check.textContent).not.toContain("<svg");
   });
 
   it("se tait poliment quand aucune question du stock ne convient", async () => {

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { QuestionInput, type McqOptionRender } from "@/components/game/question-input";
+import { RichField } from "@/components/ui/svg-figure";
 import type { QuestLabels } from "@/shared/lib/quest-labels";
 import { isValidAnswerFormat } from "@/shared/lib/answer-formats";
 import { shuffleOptions, type BaseOption } from "@/shared/lib/question-utils";
@@ -57,9 +58,8 @@ export function DuelArena({
           .replace("{n}", String(questionIndex + 1))
           .replace("{total}", String(total))}
       </p>
-      <h2 className="font-display text-lg font-bold" dir={rtl ? "rtl" : undefined}>
-        {question.prompt}
-      </h2>
+      {/* Un énoncé peut porter une figure `<svg>` : rendu brut, l'élève lit son code. */}
+      <RichField raw={question.prompt} as="h2" className="font-display text-lg font-bold" />
 
       <QuestionInput
         questionType={question.questionType}

@@ -10,6 +10,7 @@ import { DuelArena } from "../components/duel-arena";
 import type { DuelState } from "../duel.server";
 
 const L = fr.duel;
+const FIGURE = '<svg viewBox="0 0 10 10"><rect width="9" height="9" /></svg>';
 
 const mkState = (over: Partial<DuelState>): DuelState => ({
   duelId: "d1",
@@ -73,11 +74,42 @@ describe("DuelRecap", () => {
         { questionId: "q1", prompt: "2+2 ?", correctChoice: "4", explanation: "deux et deux" },
       ],
     });
-    render(<DuelRecap state={state} labels={L} />);
+    const { container } = render(<DuelRecap state={state} questions={[]} labels={L} />);
     expect(screen.getByText(shown(L.resultWin))).toBeInTheDocument();
     expect(screen.getByText(/Ton score : 3\/3/)).toBeInTheDocument();
     expect(screen.getByText(shown(L.reviewTitle))).toBeInTheDocument();
-    expect(screen.getByText(/Bonne réponse : 4/)).toBeInTheDocument();
+    expect(container.textContent).toContain(L.correctAnswer.replace("{answer}", "4"));
+  });
+});
+
+describe("DuelRecap — la correction", () => {
+  const review = [{ questionId: "q1", prompt: "2+2 ?", correctChoice: "b", explanation: null }];
+  const asked = (text: string) => [
+    {
+      id: "q1",
+      prompt: "2+2 ?",
+      questionType: "mcq",
+      options: [
+        { id: "a", text: "cinq" },
+        { id: "b", text },
+      ],
+    },
+  ];
+
+  it("donne le TEXTE de la bonne option : sa lettre a changé avec le mélange", () => {
+    const { container } = render(
+      <DuelRecap state={mkState({ review })} questions={asked("quatre")} labels={L} />,
+    );
+    expect(container.textContent).toContain(L.correctAnswer.replace("{answer}", "quatre"));
+  });
+
+  it("dessine les figures de l'énoncé, de la réponse et de l'explication", () => {
+    const withFigures = [{ ...review[0], prompt: `Aire ? ${FIGURE}`, explanation: `Vu ${FIGURE}` }];
+    const { container } = render(
+      <DuelRecap state={mkState({ review: withFigures })} questions={asked(FIGURE)} labels={L} />,
+    );
+    expect(container.querySelectorAll("svg")).toHaveLength(3);
+    expect(container.textContent).not.toContain("<svg");
   });
 });
 
@@ -116,6 +148,26 @@ describe("DuelArena (US-2 play screen)", () => {
 
     fireEvent.click(submitBtn);
     expect(onSubmit).toHaveBeenCalledWith("a");
+  });
+
+  it("dessine la figure de l'énoncé au lieu d'en afficher le code", () => {
+    const { container } = render(
+      <DuelArena
+        question={{ ...question, prompt: `Quelle aire ? ${FIGURE}` }}
+        questionIndex={0}
+        total={3}
+        rtl={false}
+        questLabels={buildQuestLabels("fr")}
+        labels={L}
+        submitting={false}
+        tooFast={false}
+        onSubmit={vi.fn()}
+        opponent={null}
+      />,
+    );
+    expect(screen.getByRole("heading", { name: "Quelle aire ?" })).toBeInTheDocument();
+    expect(container.querySelectorAll("svg")).toHaveLength(1);
+    expect(container.textContent).not.toContain("<svg");
   });
 
   it("shows the too-fast warning when flagged", () => {

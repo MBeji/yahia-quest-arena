@@ -21,6 +21,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, GraduationCap, RefreshCw, ThumbsDown, ThumbsUp } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { OptionContent, RichField } from "@/components/ui/svg-figure";
 import { useT } from "@/lib/i18n";
 import { explainMistake, rateTutorMessage, type TutorExplanation } from "../tutor.server";
 import {
@@ -376,9 +377,9 @@ function TutorMiniCheckBlock({
         {/* `dir="auto"` : la langue de SORTIE est celle de la MATIÈRE (R-3), qui
             peut différer de celle de l'interface. Le navigateur lit le premier
             caractère fort et tranche mieux qu'une prop héritée. */}
-        <p dir="auto" className="mt-1 text-sm">
-          {state.check.prompt}
-        </p>
+        <div dir="auto" className="mt-1 text-sm">
+          <RichField raw={state.check.prompt} />
+        </div>
         <div className="mt-2 flex flex-col gap-1">
           {state.check.options.map((option) => (
             <Button
@@ -387,10 +388,13 @@ function TutorMiniCheckBlock({
               variant="outline"
               size="sm"
               dir="auto"
-              className="justify-start text-start"
+              // `Button` est taillé pour un libellé court et une icône : une ligne
+              // sans retour, et tout `svg` ramené à 16 px. Une option est un
+              // contenu — elle se replie, et sa figure garde une taille lisible.
+              className="h-auto min-h-8 justify-start py-1.5 text-start whitespace-normal [&_svg]:size-16"
               onClick={() => void answer(option.id)}
             >
-              {option.text}
+              <OptionContent raw={option.text} />
             </Button>
           ))}
         </div>
@@ -412,9 +416,9 @@ function TutorMiniCheckBlock({
         {state.correct ? t.tutor.miniCheck.correctBody : t.tutor.miniCheck.wrongBody}
       </p>
       {state.explanation ? (
-        <p dir="auto" className="mt-2 text-sm whitespace-pre-wrap">
-          {state.explanation}
-        </p>
+        <div dir="auto" className="mt-2 text-sm">
+          <RichField raw={state.explanation} />
+        </div>
       ) : null}
       {escalationCopy ? (
         <p className="mt-2 text-sm" data-testid="tutor-escalation">
