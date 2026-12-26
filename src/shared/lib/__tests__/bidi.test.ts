@@ -134,7 +134,7 @@ describe("isolateLtrRuns", () => {
     // `2 = 2ab` s'ouvre par un nombre et porte des lettres : il est isolé lui aussi
     // (rendu en `2ab = 2` avant le correctif des coefficients).
     expect(isolateLtrRuns("(نعلم أنّ 2 = 2ab) = (b − a)² ✓ ثمّ")).toBe(
-      `(نعلم أنّ ${LRI}2 = 2ab${PDI}) ${LRI}= (b − a)²${PDI} ✓ ثمّ`,
+      `(نعلم أنّ ${LRI}2 = 2ab${PDI}) = ${LRI}(b − a)²${PDI} ✓ ثمّ`,
     );
     // Deux membres de phrase arabes séparés par un signe : plus rien à isoler.
     const lines = "(المستقيم 1) ⊥ (المستقيم 2)";
@@ -232,16 +232,57 @@ describe("isolateLtrRuns", () => {
     expect(isolateLtrRuns("النتيجة = 8 دنانير")).toBe("النتيجة = 8 دنانير");
   });
 
-  it("does NOT isolate numbers, units, percentages, degrees or fractions", () => {
+  it("does NOT isolate numbers, units, percentages or fractions", () => {
     for (const s of [
       "العدد 25 زوجي",
       "المساحة 12 صم² كبيرة",
-      "الزاوية 90° قائمة",
       "الكسر 1/2 يساوي 0.5",
       "النسبة 50% من الكل",
     ]) {
       expect(isolateLtrRuns(s)).toBe(s);
     }
+  });
+
+  // Mesuré dans Chromium (`dir=rtl`, 2026-12-26) : après un mot arabe, `90°` se dessinait `°90` et
+  // `5°C` se dessinait `C°5` — sur la même page que `AOB = 45°`, juste.
+  it("isole une mesure d'angle ou une température collée, et elle seule", () => {
+    expect(isolateLtrRuns("الزاوية 90° قائمة")).toBe(`الزاوية ${LRI}90°${PDI} قائمة`);
+    expect(isolateLtrRuns("قيسها 62,5°.")).toBe(`قيسها ${LRI}62,5°${PDI}.`);
+    expect(isolateLtrRuns("من 5°C إلى 0°C ليلًا")).toBe(
+      `من ${LRI}5°C${PDI} إلى ${LRI}0°C${PDI} ليلًا`,
+    );
+    expect(isolateLtrRuns("نحسب 5°C + 3°C = 8°C ثمّ")).toBe(`نحسب ${LRI}5°C + 3°C = 8°C${PDI} ثمّ`);
+    // la somme se lit avec la phrase, comme toute arithmétique de chiffres : seuls les atomes sont isolés
+    expect(isolateLtrRuns("المجموع: 60° + 70° = 130° ثمّ")).toBe(
+      `المجموع: ${LRI}60°${PDI} + ${LRI}70°${PDI} = ${LRI}130°${PDI} ثمّ`,
+    );
+    // derrière une lettre latine, le nombre hérite déjà de son sens : un isolat couperait la suite
+    expect(isolateLtrRuns("الزاوية AOB = 45° حادّة")).toBe("الزاوية AOB = 45° حادّة");
+  });
+
+  // Le signe qui relie une formule au mot arabe voisin est de la phrase. Dans l'isolat il passait à
+  // l'autre bout : `المساحة = (AB × CH) ÷ 2` se dessinait `المساحة (AB × CH) ÷ 2 =`, et
+  // `10 ← رقمٌ` se dessinait `← 10 رقمٌ`, la flèche pointée vers ce qu'elle quitte.
+  it("laisse à la phrase le signe de liaison qui borde une formule", () => {
+    expect(isolateLtrRuns("المساحة = (AB × CH) ÷ 2 وهي")).toBe(
+      `المساحة = ${LRI}(AB × CH) ÷ 2${PDI} وهي`,
+    );
+    expect(isolateLtrRuns("كتلة الطماطم + 500 g = 2 kg.")).toBe(
+      `كتلة الطماطم + ${LRI}500 g = 2 kg${PDI}.`,
+    );
+    expect(isolateLtrRuns("الوزن 500 g — لذلك نقيس")).toBe(`الوزن ${LRI}500 g${PDI} — لذلك نقيس`);
+    expect(isolateLtrRuns("ما قيمة (2x + 3) = ؟")).toBe(`ما قيمة ${LRI}(2x + 3)${PDI} = ؟`);
+    expect(isolateLtrRuns("الدرجة 0°C ← ارتفاع")).toBe(`الدرجة ${LRI}0°C${PDI} ← ارتفاع`);
+    for (const s of ["المقام 10 ← رقمٌ واحد، 100 ← رقمان", "الصبغيّ ← ADN ← المورّثة"]) {
+      expect(isolateLtrRuns(s)).toBe(s);
+    }
+  });
+
+  it("garde à la formule son signe intérieur, son signe collé et sa relation d'ordre", () => {
+    expect(isolateLtrRuns("نضاعف: 2 → 4 → 8 ثمّ")).toBe(`نضاعف: ${LRI}2 → 4 → 8${PDI} ثمّ`);
+    expect(isolateLtrRuns("القيمة = −5 دائمًا")).toBe(`القيمة = ${LRI}−5${PDI} دائمًا`);
+    expect(isolateLtrRuns("الشعاع AB→ هو")).toBe(`الشعاع ${LRI}AB→${PDI} هو`);
+    expect(isolateLtrRuns("الشرط ≤ 3 يُدخل الطرفين")).toBe(`الشرط ${LRI}≤ 3${PDI} يُدخل الطرفين`);
   });
 
   // Un nombre à chiffre manquant (case vide U+25A2) est UN nombre : la case, neutre, prenait le
@@ -339,7 +380,7 @@ describe("isolateLtrRuns", () => {
   // `3,14 − π` s'affichait `π − 3,14` (la différence à l'envers), `2 × π × r` de même.
   it("isolates a digit-first formula whose letter is Greek", () => {
     expect(isolateLtrRuns("فالعدد 3,14 − π سالب")).toContain(` ${LRI}3,14 − π${PDI} `);
-    expect(isolateLtrRuns("المحيط = 2 × π × r هو")).toContain(` ${LRI}= 2 × π × r${PDI} `);
+    expect(isolateLtrRuns("المحيط = 2 × π × r هو")).toContain(` = ${LRI}2 × π × r${PDI} `);
     expect(isolateLtrRuns("المحيط 2 × π × r هو")).toContain(` ${LRI}2 × π × r${PDI} `);
     expect(isolateLtrRuns("نكتب 6 − 2π ثمّ")).toContain(` ${LRI}6 − 2π${PDI} `);
     expect(isolateLtrRuns("القياس 90 − α بالدرجة")).toContain(` ${LRI}90 − α${PDI} `);
