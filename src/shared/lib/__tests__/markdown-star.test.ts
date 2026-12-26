@@ -14,9 +14,9 @@ describe("l'astérisque : italique ou notation", () => {
     "B4 = 2*A4 et D4 = D3 + B3*0,5",
     "Carre (x) rend x * x et Cube (x) rend x * Carre (x)",
   ])("garde les étoiles de « %s »", (line) => {
-    const text = html(line).replace(/<[^>]+>/g, "");
-    expect(html(line)).not.toContain("<em>");
-    expect(text.match(/\*/g)).toHaveLength(line.match(/\*/g)?.length ?? 0);
+    const rendered = html(line);
+    expect(rendered).not.toContain("<em>");
+    expect(rendered.split("*")).toHaveLength(line.split("*").length);
   });
 
   it("rend toujours l'italique, même collé à une particule arabe ou près d'une étoile", () => {
