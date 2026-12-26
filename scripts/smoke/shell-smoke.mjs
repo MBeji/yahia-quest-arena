@@ -35,6 +35,14 @@ const ORIGIN = `http://localhost:${PORT}`;
 /** La face arabe complète : aucune page publique ne doit la demander. */
 const FULL_ARABIC_FACE = "/fonts/noto-kufi-arabic-var.woff2";
 
+/** La face qui dessine la flèche des vecteurs, et des lettres du corpus à vérifier avec elle. */
+const VECTOR_FACE = "/fonts/space-grotesk-vecteurs-var.woff2";
+const VECTOR_SAMPLES = [
+  ["i\u20d7", "i"],
+  ["AB\u20d7", "AB"],
+  ["\u03a9\u20d7", "\u03a9"],
+];
+
 // Dummy env: inlined into the client bundle at build time and read by the SSR
 // runtime. Values are never dialled (all external requests are blocked below).
 const DUMMY_ENV = {
@@ -398,6 +406,67 @@ const worker = (await import(pathToFileURL(SERVER_ENTRY).href)).default;
 const server = await startServer(worker);
 const browser = await launchChromium();
 
+/**
+ * LA FLÈCHE DES VECTEURS — « i⃗ » s'affichait « i□ » sur Android (2026-12-26) : le navigateur
+ * veut une seule police pour la lettre et son signe, et aucune police du téléphone n'a les
+ * deux. La face « Space Grotesk Vecteurs » les porte. Un test jsdom ne choisit pas de police ;
+ * seul un vrai navigateur dit laquelle il prend. Trois faits, dans l'ordre :
+ *
+ *  1. une page sans vecteur ne télécharge pas la face ;
+ *  2. le texte courant, qui demande d'abord Space Grotesk, la charge dès qu'un vecteur paraît
+ *     (la machine de CI a d'autres polices : c'est la nôtre qui doit être choisie) ;
+ *  3. la flèche se pose SUR la lettre : « i⃗ » n'est pas plus large que « i ». Un carré, ou
+ *     une flèche posée à côté, élargit le mot.
+ */
+async function probeVectors(browser) {
+  const failures = [];
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.route(
+    (url) => url.origin !== ORIGIN,
+    (route) => route.abort(),
+  );
+  const requested = [];
+  page.on("request", (request) => requested.push(new URL(request.url()).pathname));
+
+  try {
+    await page.goto(ORIGIN + "/", { waitUntil: "load", timeout: 30_000 });
+    await page.waitForTimeout(1_000);
+    if (requested.includes(VECTOR_FACE))
+      failures.push(`${VECTOR_FACE} requested by a page that shows no vector`);
+
+    for (const [glyph, bare] of VECTOR_SAMPLES) {
+      const measured = await page.evaluate(
+        async ([withArrow, without]) => {
+          const width = async (text) => {
+            const span = document.createElement("span");
+            span.className = "font-sans";
+            span.style.cssText = "position:absolute;font-size:40px;white-space:pre";
+            span.textContent = text;
+            document.body.append(span);
+            span.getBoundingClientRect();
+            await document.fonts.ready;
+            const { width: value } = span.getBoundingClientRect();
+            span.remove();
+            return value;
+          };
+          return [await width(withArrow), await width(without)];
+        },
+        [glyph, bare],
+      );
+      if (Math.abs(measured[0] - measured[1]) > 1)
+        failures.push(`"${glyph}" is ${measured[0]}px wide, "${bare}" ${measured[1]}px`);
+    }
+    if (!requested.includes(VECTOR_FACE))
+      failures.push(`a vector on screen did not request ${VECTOR_FACE}`);
+  } catch (error) {
+    failures.push(`vector probe failed: ${error.message}`);
+  }
+
+  await context.close();
+  return failures;
+}
+
 let failed = false;
 for (const [path, marker] of Object.entries(PAGES)) {
   const failures = await probePage(browser, path, marker);
@@ -418,6 +487,19 @@ for (const storage of Object.keys(STORAGE_DENIAL)) {
   } else {
     failed = true;
     console.error(`✖ / with storage ${storage} FAILED:`);
+    for (const failure of failures) console.error(`    ${failure.split("\n").join("\n    ")}`);
+  }
+}
+
+{
+  const failures = await probeVectors(browser);
+  if (failures.length === 0) {
+    console.log(
+      "✔ vectors: the arrow sits on its letter, and only a page with vectors pays for it",
+    );
+  } else {
+    failed = true;
+    console.error("✖ vectors FAILED:");
     for (const failure of failures) console.error(`    ${failure.split("\n").join("\n    ")}`);
   }
 }

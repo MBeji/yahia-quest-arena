@@ -75,6 +75,23 @@
     U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
     U+A720-A7FF;
 }
+/* La flèche des vecteurs, U+20D7 (2026-12-26). Le corpus écrit « i⃗ » en texte, 31 000
+   fois dans 19 matières. Android a bien le signe, mais dans une police de symboles sans
+   lettres ; or le navigateur veut UNE police pour le couple « lettre + signe », n'en
+   trouve pas, et affiche un carré : « i□ ». Cette face porte les deux. Ses lettres sont
+   celles de Space Grotesk, et leur plage est déclarée parce que le couple entier doit y
+   tenir ; elle passe APRÈS Space Grotesk, donc une lettre seule ne la télécharge jamais.
+   Fabriquée par `scripts/fonts/space-grotesk-vecteurs.py` (SIL OFL 1.1). */
+@font-face {
+  font-family: "Space Grotesk Vecteurs";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-vecteurs-var.woff2") format("woff2");
+  unicode-range:
+    U+0027-0029, U+0030-0039, U+0041-005A, U+0061-007A, U+0394, U+03A9, U+1D62, U+2032-2033,
+    U+2080-2084, U+2099, U+20D7, U+1D4A2;
+}
 @font-face {
   font-family: "Noto Kufi Arabic";
   font-style: normal;
@@ -147,10 +164,10 @@
      portait jusqu'au 2026-11-14 — une face de science-fiction, étroite en glyphes
      (zéro barré, « 1 » et « 7 » ambigus) et sans arabe : un titre arabe et un
      titre français de la même page ne se ressemblaient pas. */
-  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Space Grotesk Vecteurs", "Inter", system-ui, sans-serif;
   /* Le logotype, et lui seul. Jamais sur un titre ni sur un chiffre. */
   --font-brand: "Orbitron", "Space Grotesk", system-ui, sans-serif;
-  --font-sans: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", "Space Grotesk Vecteurs", "Inter", system-ui, sans-serif;
   --font-arabic: "Noto Kufi Arabic", "Noto Sans Arabic", system-ui, sans-serif;
   --font-brand-ar: "Noto Kufi Arabic Brand", system-ui, sans-serif;
   /* L'énoncé des petits lecteurs (1ʳᵉ-4ᵉ de base) — et lui seul. */

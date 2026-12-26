@@ -110,7 +110,13 @@ Règles qui en découlent :
 - `font-brand` ne se pose **que** sur le logotype. Jamais sur un titre, jamais sur un chiffre.
 - Le fichier Orbitron reste préchargé : le logotype est dans l'en-tête de chaque page.
 
-`src/__tests__/self-hosted-fonts.test.ts` épingle les deux rôles.
+- `"Space Grotesk Vecteurs"` suit toujours `"Space Grotesk"` dans `--font-sans` et
+  `--font-display` : c'est elle qui dessine la flèche de « i⃗ ». Aucune police d'un téléphone
+  Android ne porte la lettre et la flèche ensemble ; sans elle, l'élève lit « i□ ». Un nouveau
+  signe à poser sur une lettre s'ajoute dans `scripts/fonts/space-grotesk-vecteurs.py`.
+
+`src/__tests__/self-hosted-fonts.test.ts` épingle ces rôles ; `smoke:shell` vérifie dans un
+vrai navigateur que la flèche se pose sur la lettre.
 
 ### L'exception assumée : l'énoncé des petits lecteurs
 

@@ -39,6 +39,7 @@ describe("routes Vercel — Cache-Control des fichiers de public/", () => {
       "/fonts/space-grotesk-latin-var.woff2",
       "/fonts/orbitron-latin-var.woff2",
       "/fonts/space-grotesk-latin-ext-var.woff2",
+      "/fonts/space-grotesk-vecteurs-var.woff2",
       "/fonts/noto-kufi-arabic-var.woff2",
       "/fonts/noto-kufi-arabic-brand-var.woff2",
     ]) {
