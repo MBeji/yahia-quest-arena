@@ -129,7 +129,7 @@ function DuelPlayPage() {
       </BackLink>
 
       {settled ? (
-        <DuelRecap state={state} labels={t.duel} />
+        <DuelRecap state={state} questions={questions} labels={t.duel} />
       ) : iFinished || !currentQuestion ? (
         <div className="space-y-4 rounded-2xl border border-gold/30 bg-surface-3 p-6 text-center backdrop-blur-md">
           <p className="font-medium" role="status">

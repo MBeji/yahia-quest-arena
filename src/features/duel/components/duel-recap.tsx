@@ -1,5 +1,6 @@
+import { OptionContent, RichField } from "@/components/ui/svg-figure";
 import type { TranslationKeys } from "@/lib/i18n/types";
-import type { DuelState } from "../duel.server";
+import type { DuelQuestion, DuelState } from "../duel.server";
 import { computeOutcome } from "../duel-outcome";
 
 type DuelLabels = TranslationKeys["duel"];
@@ -8,8 +9,21 @@ type DuelLabels = TranslationKeys["duel"];
  * US-5: the final recap — verdict, both scores, and the correction. Shown ONLY
  * once the duel is settled (the route gates on status); the opponent's score is
  * revealed here (server-side, post-settlement — R-3 held during play).
+ *
+ * `correctChoice` est l'IDENTIFIANT de l'option, et l'arène mélange les options :
+ * la lettre lue pendant le duel n'est pas cet identifiant. On affiche donc le
+ * TEXTE de l'option, pris dans `questions` ; la valeur brute ne reste que pour
+ * les types sans option correspondante (numérique, mise en ordre, appariement).
  */
-export function DuelRecap({ state, labels }: { state: DuelState; labels: DuelLabels }) {
+export function DuelRecap({
+  state,
+  questions,
+  labels,
+}: {
+  state: DuelState;
+  questions: DuelQuestion[];
+  labels: DuelLabels;
+}) {
   const outcome = computeOutcome(state);
   const verdictClass =
     outcome === "resultWin"
@@ -17,6 +31,11 @@ export function DuelRecap({ state, labels }: { state: DuelState; labels: DuelLab
       : outcome === "resultLoss"
         ? "text-destructive"
         : "text-muted-foreground";
+  const answerText = (questionId: string, choice: string | null) =>
+    questions.find((q) => q.id === questionId)?.options.find((o) => o.id === choice)?.text ??
+    choice ??
+    "—";
+  const [answerBefore = "", answerAfter = ""] = labels.correctAnswer.split("{answer}");
 
   return (
     <div className="space-y-4">
@@ -41,11 +60,15 @@ export function DuelRecap({ state, labels }: { state: DuelState; labels: DuelLab
               key={r.questionId}
               className="rounded-xl border border-border/50 bg-surface-2 p-3 text-sm backdrop-blur-md"
             >
-              <p className="font-medium">{r.prompt}</p>
+              <RichField raw={r.prompt} className="font-medium" />
               <p className="text-success">
-                {labels.correctAnswer.replace("{answer}", r.correctChoice ?? "—")}
+                {answerBefore}
+                <OptionContent raw={answerText(r.questionId, r.correctChoice)} />
+                {answerAfter}
               </p>
-              {r.explanation ? <p className="mt-1 text-muted-foreground">{r.explanation}</p> : null}
+              {r.explanation ? (
+                <RichField raw={r.explanation} className="mt-1 text-muted-foreground" />
+              ) : null}
             </div>
           ))}
         </div>

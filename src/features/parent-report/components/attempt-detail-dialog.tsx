@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, EyeOff, XCircle } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { LoadingState } from "@/components/ui/loading-state";
-import { RichField } from "@/components/ui/svg-figure";
+import { OptionContent, RichField } from "@/components/ui/svg-figure";
 import { DifficultyStars } from "@/components/game/difficulty-stars";
 import { useParentT } from "@/lib/i18n/parent";
 import { isolateLtrRuns } from "@/shared/lib/bidi";
@@ -118,23 +118,23 @@ function QuestionRow({ question, index }: { question: AttemptQuestion; index: nu
             <div className="flex flex-wrap gap-x-2">
               <dt className="text-muted-foreground">{t.parentDaily.childAnswer}</dt>
               <dd className={`font-semibold ${tone}`}>
-                {isolateLtrRuns(answerLabel(question, question.answer) ?? "—")}
+                <OptionContent raw={answerLabel(question, question.answer) ?? "—"} />
               </dd>
             </div>
             {!question.isCorrect && question.correctOption && (
               <div className="flex flex-wrap gap-x-2">
                 <dt className="text-muted-foreground">{t.parentDaily.expectedAnswer}</dt>
                 <dd className="font-semibold text-success">
-                  {isolateLtrRuns(answerLabel(question, question.correctOption) ?? "—")}
+                  <OptionContent raw={answerLabel(question, question.correctOption) ?? "—"} />
                 </dd>
               </div>
             )}
           </dl>
 
           {question.explanation && (
-            <p className="mt-2 rounded-md bg-surface-2 p-2 text-xs text-muted-foreground">
-              {isolateLtrRuns(question.explanation)}
-            </p>
+            <div className="mt-2 rounded-md bg-surface-2 p-2 text-xs text-muted-foreground">
+              <RichField raw={question.explanation} />
+            </div>
           )}
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
+import { extractFigure } from "@/shared/lib/figure";
 import { isMathExpression, isRtlText } from "@/shared/lib/utils";
 import {
   isValidAnswerFormat,
@@ -63,7 +64,8 @@ export type QuestionInputProps = {
    * mcq prompts). Defaults to "classic".
    */
   variant?: "classic" | "recall";
-  /** Accessible name of the radiogroup (the question prompt). */
+  /** Accessible name of the radiogroup: the question prompt, whose embedded
+   *  figure (if any) is dropped — a screen reader would read its markup aloud. */
   prompt: string;
   /** Shuffled display options — mcq only (ignored by other types). */
   options: DisplayOption[];
@@ -103,7 +105,8 @@ const YOUNG = {
   numeric: "font-kids text-3xl font-bold",
 } as const;
 
-export function QuestionInput(props: QuestionInputProps) {
+export function QuestionInput({ prompt, ...rest }: QuestionInputProps) {
+  const props = { ...rest, prompt: extractFigure(prompt).text };
   // Recall (étude 17) overrides the per-type input: a mastered QCM is replayed
   // as free text, so the variant wins over questionType.
   if (props.variant === "recall") return <FreeTextInput {...props} />;

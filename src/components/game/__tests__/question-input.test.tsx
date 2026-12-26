@@ -52,6 +52,11 @@ function renderInput(overrides: Partial<Parameters<typeof QuestionInput>[0]> = {
 }
 
 describe("QuestionInput — mcq (historical radiogroup)", () => {
+  it("names the group after the prompt's text, never its figure markup", () => {
+    renderInput({ prompt: 'Quelle aire ? <svg viewBox="0 0 10 10"><rect width="9" /></svg>' });
+    expect(screen.getByRole("radiogroup", { name: "Quelle aire ?" })).toBeInTheDocument();
+  });
+
   it("renders a radiogroup with the display letters and forwards selection", () => {
     const { onChange } = renderInput();
     expect(screen.getByRole("radiogroup", { name: "2+2 ?" })).toBeInTheDocument();
