@@ -583,6 +583,9 @@ commentaires et le guide de notation étaient fausses, vérifiées dans Chromium
   (`LINK_SIGN`, `bidi.ts`) ; collé (`−5`) ou intérieur (`2 → 4`), il reste à la formule.
 - **`90°` se dessinait `°90`** et `5°C` se dessinait `C°5` (~1 700 fois), sur la même page que
   `AOB = 45°`, juste. Un angle est désormais un atome, comme une grandeur.
+- **`جتا(30°) = √3/2` se lisait `جتا √3/2 = (30°)`** : l'argument d'une fonction au nom arabe (جا،
+  جتا، ظا، م.م.ق، م.م.أ) et l'exposant collé au mot (`صم²`) sont de la phrase. La liste des fonctions
+  est fermée, parce que `و(AC) ⊥ (BD)` commence de la même façon et doit rester entière.
 
 Une flèche ne se miroite jamais : entre deux mots arabes, on écrit `←` (sens de lecture) ;
 `content:qa` refuse `→` à cet endroit. À l'intérieur d'une formule (`1 → 2 → 4`), on écrit `→`.

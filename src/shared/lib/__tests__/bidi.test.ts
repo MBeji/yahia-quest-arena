@@ -278,8 +278,32 @@ describe("isolateLtrRuns", () => {
     }
   });
 
+  // `جتا(30°) = √3/2` se dessinait `جتا √3/2 = (30°)` : la valeur collée au nom de la fonction,
+  // l'argument rejeté au bout. ~200 égalités, trigonométrie de 9ᵉ et PGCD/PPCM de 7ᵉ.
+  it("rend à une fonction au nom arabe son exposant et son argument", () => {
+    expect(isolateLtrRuns("جتا(30°) = √3/2 دائمًا")).toBe(
+      `جتا${LRI}(30°)${PDI} = ${LRI}√3/2${PDI} دائمًا`,
+    );
+    expect(isolateLtrRuns("فجا²(x) + جتا²(x) = 1 ثمّ")).toBe(
+      `فجا²${LRI}(x)${PDI} + جتا²${LRI}(x)${PDI} = 1 ثمّ`,
+    );
+    expect(isolateLtrRuns("م.م.ق(8 ; 12) = 4 وهو")).toBe(`م.م.ق${LRI}(8 ; 12)${PDI} = 4 وهو`);
+    // l'exposant d'une unité arabe reste à son unité
+    expect(isolateLtrRuns("المساحة 12 صم² = (3 + 1) × 3")).toBe(
+      `المساحة 12 صم² = ${LRI}(3 + 1) × 3${PDI}`,
+    );
+    // « et » collé à une formule n'est pas une fonction : la formule reste entière
+    expect(isolateLtrRuns("و(d₂) ⊥ (d₃) إذن")).toBe(`و${LRI}(d₂) ⊥ (d₃)${PDI} إذن`);
+    expect(isolateLtrRuns("و(−4)² = 16 موجب")).toBe(`و${LRI}(−4)² = 16${PDI} موجب`);
+  });
+
   it("garde à la formule son signe intérieur, son signe collé et sa relation d'ordre", () => {
     expect(isolateLtrRuns("نضاعف: 2 → 4 → 8 ثمّ")).toBe(`نضاعف: ${LRI}2 → 4 → 8${PDI} ثمّ`);
+    // « ⇒ » suit la règle des autres flèches
+    expect(isolateLtrRuns("ومنه 5 + 3 = 8 ⇒ 8 − 3 = 5 ثمّ")).toBe(
+      `ومنه ${LRI}5 + 3 = 8 ⇒ 8 − 3 = 5${PDI} ثمّ`,
+    );
+    expect(isolateLtrRuns("متساويان ⇐ قائم")).toBe("متساويان ⇐ قائم");
     expect(isolateLtrRuns("القيمة = −5 دائمًا")).toBe(`القيمة = ${LRI}−5${PDI} دائمًا`);
     expect(isolateLtrRuns("الشعاع AB→ هو")).toBe(`الشعاع ${LRI}AB→${PDI} هو`);
     expect(isolateLtrRuns("الشرط ≤ 3 يُدخل الطرفين")).toBe(`الشرط ${LRI}≤ 3${PDI} يُدخل الطرفين`);
