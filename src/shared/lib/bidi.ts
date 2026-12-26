@@ -161,11 +161,13 @@ const LEADING_SIGN_LETTER =
  * un mot latin qui suit un nombre (`2 mots`, `3 et`) n'en est pas une. L'unité ne doit être
  * suivie ni d'une lettre ni d'un chiffre. Les unités en écriture ARABE (`12 صم²`, `10 مي`) ne
  * sont pas concernées : elles coupent le segment, et le navigateur les range déjà bien.
+ *
+ * Le degré Celsius se lit aussi COLLÉ au nombre (`5°C`) : il se dessinait `C°5`.
  */
 const SI_UNIT =
   "(?:°[CF]|(?:da|[µnmcdhkMG])?(?:mol|Wh|Hz|Pa|[mgLlsVAWNJCFΩT])|min|bar|dB|tr|[htK])(?:⁻?[¹²³])?";
 const QUANTITY = new RegExp(
-  `(?<![A-Za-z\\d.,])\\d[\\d.,\\u00A0\\u202F]*(?:[–-]\\d[\\d.,]*)?[ \\u00A0\\u202F]${SI_UNIT}(?:[/·.]${SI_UNIT})*(?![A-Za-z\\u00C0-\\u024F\\d])`,
+  `(?<![A-Za-z\\d.,])\\d[\\d.,\\u00A0\\u202F]*(?:[–-]\\d[\\d.,]*)?(?:[ \\u00A0\\u202F]|(?=°))${SI_UNIT}(?:[/·.]${SI_UNIT})*(?![A-Za-z\\u00C0-\\u024F\\d])`,
   "u",
 );
 
@@ -217,7 +219,8 @@ export function signedNumber(value: number): string {
  * Wrap every non-Arabic run that carries a bidi-flipping glyph (see
  * {@link BIDI_FLIP_SIGNAL}) or a tight signed number (see {@link SIGNED_NUMBER})
  * in `text` with LTR isolates — and, inside any other run, each number with a
- * missing digit (`2▢4`, see {@link GAP_NUMBER_RE}) on its own — so it renders left-to-right even inside RTL prose.
+ * missing digit (`2▢4`, see {@link GAP_NUMBER_RE}) and each angle (`90°`, see {@link isAngleMeasure})
+ * on its own — so it renders left-to-right even inside RTL prose.
  * Runs that are plain arithmetic, units or bare numbers are left alone — the
  * native bidi algorithm already orders them correctly, and isolating them would
  * reverse them — except a quantity carrying a LATIN unit ({@link QUANTITY}), which the native
@@ -263,16 +266,27 @@ function isolatePiece(piece: string): string {
  * comme une opération), `_` entre deux chiffres n'apparaît que dans des URL, et `؟` est une
  * lettre arabe forte qui coupe déjà le segment — aucun n'est touché.
  */
-const GAP_NUMBER_RE = /[\d▢]+(?:[.,][\d▢]+)*/gu;
+const GAP_NUMBER_RE = /[\d▢]+(?:[.,][\d▢]+)*°?/gu;
 const isGapNumber = (token: string) => /\d/u.test(token) && token.includes("▢");
+
+/**
+ * Une MESURE D'ANGLE — `90°`, `62,5°` — est l'autre atome : après un mot arabe, le signe « ° » est un
+ * neutre que la phrase emporte de l'autre côté du nombre (`قيسها 90° دائمًا` dessiné `°90`, mesuré dans
+ * Chromium le 2026-12-26, environ 1 700 fois dans le corpus). L'atome seul est isolé : la somme
+ * `60° + 70° = 130°` se lit avec la phrase, comme toute arithmétique de chiffres. Derrière une
+ * lettre latine (`AOB = 45°`), le nombre et son signe héritent déjà de son sens : on n'y touche
+ * pas — un isolat au milieu de cette suite la couperait en deux.
+ */
+const isAngleMeasure = (token: string, before: string) =>
+  token.endsWith("°") && !/[A-Za-z\u0391-\u03A9\u03B1-\u03C9]/u.test(before);
 
 /** Un morceau d'un segment non arabe, jugé : à isoler (`math`) ou laissé à la phrase. */
 type Span = { text: string; math: boolean };
 
 /**
  * Découpe un morceau non arabe en ce qui s'isole et ce qui reste de la prose. Le morceau entier
- * s'il le demande ({@link needsLtrIsolate}), ponctuation de bord dehors ; sinon ses seuls nombres
- * à chiffre manquant ({@link GAP_NUMBER_RE}). `isolateLtrRuns` et `splitMathRuns` passent tous deux
+ * s'il le demande ({@link needsLtrIsolate}), ponctuation de bord dehors ; sinon ses seuls atomes :
+ * nombres à chiffre manquant ({@link GAP_NUMBER_RE}) et mesures d'angle ({@link isAngleMeasure}). `isolateLtrRuns` et `splitMathRuns` passent tous deux
  * par ici : ils isolent exactement les mêmes runs.
  */
 function isolationSpans(piece: string): Span[] {
@@ -295,7 +309,8 @@ function isolationSpans(piece: string): Span[] {
   const spans: Span[] = [];
   let from = 0;
   for (const match of piece.matchAll(GAP_NUMBER_RE)) {
-    if (!isGapNumber(match[0])) continue;
+    const before = piece.slice(0, match.index);
+    if (!isGapNumber(match[0]) && !isAngleMeasure(match[0], before)) continue;
     if (match.index > from) spans.push({ text: piece.slice(from, match.index), math: false });
     spans.push({ text: match[0], math: true });
     from = match.index + match[0].length;
@@ -457,6 +472,20 @@ const NOWRAP_MAX = 32;
  * ou une lettre dans son run (`2 → 4`, `2Al + 3Cl₂ → 2AlCl₃`).
  */
 const PROSE_ARROW_RE = /^[\s←→⟵⟶⟸⟹⟺_…]+$/u;
+
+/**
+ * Un signe de LIAISON au bord d'une formule, espacé d'elle : la flèche de `10 ← رقمٌ واحد`, le `=` de
+ * `المساحة = (AB × CH) ÷ 2`, le `+` de `جا²(x) + جتا²(x) = 1`, le tiret de `500 g — لذلك`. Il relie la
+ * formule au mot arabe voisin : il est de la phrase. Dans l'isolat il passait à l'autre bout de la
+ * formule — `المساحة (AB × CH) ÷ 2 =`, `← 10 رقمٌ` ; dehors, neutre entre deux forts droite-à-gauche,
+ * il se dessine entre les deux, là où l'auteur l'a écrit.
+ *
+ * Restent à la formule : un signe COLLÉ (`−5`, `AB→`), un signe intérieur (`2 → 4`), et les relations
+ * d'ordre et d'appartenance (`الشرط ≤ 3`, `∈`), dont le glyphe se retourne au niveau de la phrase.
+ */
+const LINK_SIGN = "[=≈≠+\\-−–—×÷←→⟵⟶⟸⟹⟺⇐⇒⇔]";
+const LEADING_LINK_RE = new RegExp(`^\\s*${LINK_SIGN}(?=\\s)`, "u");
+const TRAILING_LINK_RE = new RegExp(`\\s+${LINK_SIGN}\\s*$`, "u");
 
 /** La condition exacte qu'applique {@link isolateLtrRuns} à un segment non arabe. */
 function needsLtrIsolate(segment: string): boolean {
@@ -634,7 +663,8 @@ function peelEdgePunctuation(segment: string): [lead: string, core: string, tail
     const head = /^\s*\(/u.exec(core)?.[0];
     const opener =
       !bracketed && head && isUnmatchedOpener(core, head.length - 1) ? head : undefined;
-    const peeled = punctuation ?? closer ?? opener;
+    const link = LEADING_LINK_RE.exec(core)?.[0];
+    const peeled = punctuation ?? closer ?? opener ?? link;
     if (!peeled) break;
     lead += peeled;
     core = core.slice(peeled.length);
@@ -651,7 +681,8 @@ function peelEdgePunctuation(segment: string): [lead: string, core: string, tail
     const last = /\s*\)\s*$/u.exec(core)?.[0];
     const closer =
       !bracketed && last && isUnmatchedCloser(core, core.lastIndexOf(")")) ? last : undefined;
-    const peeled = punctuation ?? tick ?? opener ?? closer;
+    const link = TRAILING_LINK_RE.exec(core)?.[0];
+    const peeled = punctuation ?? tick ?? opener ?? closer ?? link;
     if (!peeled) break;
     tail = peeled + tail;
     core = core.slice(0, core.length - peeled.length);

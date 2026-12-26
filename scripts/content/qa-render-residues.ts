@@ -16,6 +16,7 @@
  *  - tableau en citation (`> |`) ou indenté → le tableau n'est pas reconnu
  *  - `**` ou backtick dans le titre/la légende d'une directive `::: type …` → non interprété
  *  - caractère invisible/de contrôle (hors LRM, RLM, ZWJ, ZWNJ) ou chiffre arabo-indien
+ *  - `→` entre deux mots arabes              → pointe en arrière (« عشب → أرنب » : du lapin vers l'herbe)
  */
 import type { Flag } from "./qa-checks.ts";
 
@@ -36,6 +37,22 @@ const hasInvisible = (t: string): boolean =>
     );
   });
 const EASTERN_DIGIT = /[٠-٩۰-۹]/;
+
+/**
+ * Une flèche `→` entre deux mots arabes. Elle se dessine telle qu'écrite (le bidi ne miroite pas
+ * les flèches) dans une phrase qui va de droite à gauche : elle montre donc le mot d'AVANT. 257
+ * au corpus le 2026-12-26, dont des chaînes alimentaires où l'élève qui suivait les flèches
+ * choisissait la réponse fausse. Un chiffre ou une lettre latine voisine en fait une flèche de
+ * formule, que le renderer isole de gauche à droite : elle n'est pas jugée ici.
+ */
+const BACKWARD_ARROW =
+  /\p{Script=Arabic}[^\p{L}\p{N}\n←→⇐⇒]*[→⟶][^\p{L}\p{N}\n←→⇐⇒]*\p{Script=Arabic}/u;
+/** Parcours publics non repris (décision du propriétaire, 2026-12-25) : à retirer une fois corrigés. */
+const ARROWS_ON_HOLD = new Set(["fiqh", "iq-training-ar"]);
+const hasBackwardArrow = (t: string, where: string): boolean =>
+  BACKWARD_ARROW.test(t) && !ARROWS_ON_HOLD.has(where.split("/")[0]);
+const BACKWARD_ARROW_MSG =
+  "`→` between two Arabic words points backwards on screen — write `←` (reading direction)";
 
 /** Texte hors figures SVG, même nombre de lignes (les numéros de ligne restent justes). */
 function withoutSvg(text: string): string {
@@ -76,6 +93,7 @@ export function auditRenderResidues(text: string, where: string): Flag[] {
       err(n, "invisible/control character (only LRM, RLM, ZWJ, ZWNJ are allowed)");
     if (EASTERN_DIGIT.test(line))
       err(n, "Eastern Arabic digit — the product uses Western digits everywhere");
+    if (hasBackwardArrow(line, where)) err(n, BACKWARD_ARROW_MSG);
   });
   if (fence) err(fenceLine, "a ``` code block is opened and never closed");
   return flags;
@@ -90,6 +108,7 @@ export function auditFieldResidues(text: string, where: string): Flag[] {
   if (hasInvisible(t)) err("invisible/control character in a question field");
   if (EASTERN_DIGIT.test(t))
     err("Eastern Arabic digit — the product uses Western digits everywhere");
+  if (hasBackwardArrow(t, where)) err(BACKWARD_ARROW_MSG);
   return flags;
 }
 

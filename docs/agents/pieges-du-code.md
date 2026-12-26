@@ -572,6 +572,21 @@ ligne vide, ou par un saut forcé (`\` en fin de ligne) — jamais en comptant s
 — mot à mot, aucun mot ne doit disparaître. jsdom ne met rien en page : un test qui compte des
 `<p>` ne dit pas ce que l'élève voit.
 
+### Suite du 2026-12-26 : le signe qui relie une formule à la phrase, et le degré
+
+« Ça s'affiche bien tout seul » se mesure, ça ne se suppose pas. Deux croyances écrites dans les
+commentaires et le guide de notation étaient fausses, vérifiées dans Chromium :
+
+- **Le `=` de `المساحة = (AB × CH) ÷ 2`** était pris dans l'isolat de la formule et se dessinait à
+  l'autre bout de la ligne (~520 fois) ; la flèche de `10 ← رقمٌ واحد` pointait vers le nombre
+  qu'elle quitte. Un signe de liaison **espacé** au bord d'une formule est de la phrase
+  (`LINK_SIGN`, `bidi.ts`) ; collé (`−5`) ou intérieur (`2 → 4`), il reste à la formule.
+- **`90°` se dessinait `°90`** et `5°C` se dessinait `C°5` (~1 700 fois), sur la même page que
+  `AOB = 45°`, juste. Un angle est désormais un atome, comme une grandeur.
+
+Une flèche ne se miroite jamais : entre deux mots arabes, on écrit `←` (sens de lecture) ;
+`content:qa` refuse `→` à cet endroit. À l'intérieur d'une formule (`1 → 2 → 4`), on écrit `→`.
+
 ### Suite du 2026-11-18 : un marqueur que le rendu ne connaît pas s'affiche tel quel
 
 Deux marqueurs de l'auteur n'étaient pas rendus : `~~barré~~` (affiché avec ses tildes) et le

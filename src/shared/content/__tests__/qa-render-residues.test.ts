@@ -46,6 +46,26 @@ describe("auditRenderResidues — ce que le renderer ne sait pas lire", () => {
   it("refuse un chiffre arabo-indien", () => {
     expect(msgs("العدد ٣").join()).toContain("Eastern Arabic digit");
   });
+  it("refuse une flèche → entre deux mots arabes, qui pointe en arrière à l'écran", () => {
+    for (const line of ["عشب → أرنب", "**نبتةٌ** → «غزال»", "كيف؟ → مسرعًا", "$$ نبتة → أرنب $$"])
+      expect(msgs(line).join(), line).toContain("points backwards");
+    expect(
+      auditFieldResidues("عشب → أرنب", "s/c/01-pratique")
+        .map((f) => f.msg)
+        .join(),
+    ).toContain("points backwards");
+  });
+  it("accepte la flèche dans le sens de lecture et la flèche de formule", () => {
+    for (const line of [
+      "عشب ← أرنب",
+      "من (21 → 16,4) إلى",
+      "2Al + 3Cl₂ → 2AlCl₃",
+      "plante → lapin",
+    ])
+      expect(msgs(line), line).toEqual([]);
+    // Parcours publics non repris : la règle les attend, elle ne les bloque pas.
+    expect(auditRenderResidues("عشب → أرنب", "fiqh/c/cours")).toEqual([]);
+  });
 });
 
 describe("champs de question", () => {
