@@ -125,6 +125,17 @@ function figureMarkup(token: string, index: number, caption: string | null, lang
 const UNDERSCORE_ITALIC =
   /(^|[\s([«"'“‘’—–/-]|<strong>|<del>|<h[1-3][^>\n]*>)_(?=[^\s_{}),;\]»<]|<strong>|<del>|<em>)([^_\n]*?[^\s_])_(?=$|[\s.,;:!?،؛؟)\]»"'”’…—–/|-]|<\/strong>|<\/del>|<\/h[1-3]>)/gmu;
 /**
+ * L'italique `*…*`. Un astérisque collé à la DROITE d'une lettre, d'un chiffre ou d'une
+ * parenthèse n'ouvre rien : c'est l'étoile d'une notation (`ℝ*`, `ℝ₊*`, `N*`, `t*`) ou une
+ * multiplication (`2*A4`). Un blanc derrière l'ouverture ou devant la fermeture (`x * x`) non
+ * plus. Sans cela, deux étoiles sur une ligne disparaissaient en mettant en italique ce qui les
+ * sépare : « croissante sur ℝ* » se lisait « sur ℝ » (16 cours et résumés, mesuré le 2026-12-26).
+ *
+ * L'arabe est à part : ses particules s'écrivent collées au mot (`و*باعَ*`, `فـ*أَكْرَمَ*`), et sa
+ * notation ne porte pas d'étoile. `scx`, et non `sc` : la tatweel n'est d'écriture arabe que là.
+ */
+const STAR_ITALIC = /(?<![\p{N})\]₊₋⁺⁻′])(?<!(?!\p{scx=Arabic})\p{L})\*(?=\S)(.+?)(?<=\S)\*/gu;
+/**
  * Un `\*`, `\_`, `\.` ou `\|` d'auteur (échappement Markdown) : mis à l'abri du formatage, rendu nu.
  * `\.` est la façon standard d'écrire un numéro qui n'ouvre PAS une liste (`1\. la répétition`).
  * `\|` est la barre DANS une cellule de tableau (`\|z\|`, `Zn \| Zn²⁺`) : sans abri, elle ouvrait
@@ -161,7 +172,7 @@ const toPlainText = (s: string) =>
       .replace(/&amp;/g, "&")
       .replace(ESCAPED_MARK, (_m, c: string) => SHELTER[c])
       .replace(/\*\*/g, "")
-      .replace(/\*/g, "")
+      .replace(STAR_ITALIC, "$1")
       .replace(UNDERSCORE_ITALIC, "$1$2"),
   ).trim();
 
@@ -467,7 +478,7 @@ function renderChunk(lines: string[], ctx: Ctx, resolved = false): string {
     // (« environ ») ou un `~~ ~~` ne ferme rien.
     .replace(/~~(?=[^\s~])(.+?)(?<=[^\s~])~~/g, "<del>$1</del>")
     // Italic
-    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(STAR_ITALIC, "<em>$1</em>")
     .replace(UNDERSCORE_ITALIC, "$1<em>$2</em>")
     // Blockquotes — celles qui n'ont pas été promues en bloc typé
     .replace(/^&gt; (.+)$/gm, '<blockquote class="lesson-quote">$1</blockquote>')
