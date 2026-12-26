@@ -80,6 +80,22 @@ describe("Fontes auto-hébergées (levier 06)", () => {
     expect(prompt).toContain("font-kids");
   });
 
+  // 2026-12-26 — sur Android, « i⃗ » s'affichait « i□ » : aucune police du téléphone ne porte
+  // la lettre ET la flèche, et le navigateur ne mélange pas deux polices dans un même signe.
+  // Le rendu réel se prouve dans `smoke:shell` ; ici, le branchement.
+  it("porte la flèche des vecteurs dans le texte et les titres, juste après Space Grotesk", () => {
+    const face = CSS.split("@font-face").find((f) => f.includes('"Space Grotesk Vecteurs"')) ?? "";
+    const range = face.slice(0, face.indexOf("}"));
+    expect(range).toContain("U+20D7");
+    // Le couple « lettre + flèche » doit tenir ENTIER dans la plage déclarée.
+    expect(range).toContain("U+0041-005A");
+    expect(range).toContain("U+0061-007A");
+    for (const token of ["--font-sans", "--font-display"]) {
+      const stack = new RegExp(`${token}:\\s*([^;]+);`).exec(CSS)?.[1] ?? "";
+      expect(stack, token).toMatch(/^"Space Grotesk", "Space Grotesk Vecteurs"/);
+    }
+  });
+
   it("ne charge plus rien depuis Google : ni feuille, ni preconnect", () => {
     expect(ROOT_ROUTE).not.toContain("fonts.googleapis.com");
     expect(ROOT_ROUTE).not.toContain("fonts.gstatic.com");

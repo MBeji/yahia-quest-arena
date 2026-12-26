@@ -92,8 +92,9 @@ function appFontCss() {
   return [
     face("Space Grotesk", "space-grotesk-latin-var.woff2"),
     face("Space Grotesk", "space-grotesk-latin-ext-var.woff2"),
+    face("Space Grotesk Vecteurs", "space-grotesk-vecteurs-var.woff2"),
     face("Noto Kufi Arabic", "noto-kufi-arabic-var.woff2"),
-    'body{margin:0;font-family:"Space Grotesk","Noto Kufi Arabic",system-ui,sans-serif}',
+    'body{margin:0;font-family:"Space Grotesk","Space Grotesk Vecteurs","Noto Kufi Arabic",system-ui,sans-serif}',
   ].join("\n");
 }
 
@@ -167,7 +168,7 @@ async function openMeasuringPage(browser) {
   const page = await browser.newPage();
   await page.setContent(`<style>${appFontCss()}</style><div id="host"></div>`);
   await page.evaluate(async () => {
-    for (const family of ["Space Grotesk", "Noto Kufi Arabic"])
+    for (const family of ["Space Grotesk", "Space Grotesk Vecteurs", "Noto Kufi Arabic"])
       for (const weight of [400, 700]) await document.fonts.load(`${weight} 12px "${family}"`);
     await document.fonts.ready;
   });
