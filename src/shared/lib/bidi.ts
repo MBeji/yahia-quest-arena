@@ -65,7 +65,7 @@ const SEGMENT_RE = new RegExp(`[${ARABIC_CHARS}]+|[^${ARABIC_CHARS}]+`, "gu");
  * forms (`&lt;`, `&gt;`) count, so the helper is safe to run before or after HTML escaping.
  */
 const BIDI_FLIP_SIGNAL =
-  /[√∛∜()[\]{}⟨⟩⌊⌋⌈⌉<>≤≥≮≯∈∉∋∌⊂⊃⊄⊅⊆⊇⊈⊉⊊⊋←→⟵⟶⟸⟹⟺∑∏∫∠∡∢|‖]|&lt;|&gt;|&le;|&ge;/u;
+  /[√∛∜()[\]{}⟨⟩⌊⌋⌈⌉<>≤≥≮≯∈∉∋∌⊂⊃⊄⊅⊆⊇⊈⊉⊊⊋←→⟵⟶⟸⟹⟺⇐⇒⇔∑∏∫∠∡∢|‖]|&lt;|&gt;|&le;|&ge;/u;
 
 /**
  * A segment that is **only** whitespace and paired bracket characters with no
@@ -84,7 +84,7 @@ const SOLO_BRACKETS_RE = /^[\s()[\]{}⟨⟩⌊⌋⌈⌉]+$/u;
  * (`< > ≤ ≥ ∈ ⊂`…), arrows, large operators and grouping bars.  These glyphs
  * do not benefit from bidi-mirroring and must be forced LTR.
  */
-const STRONG_FLIP_SIGNAL = /[√∛∜<>≤≥≮≯∈∉∋∌⊂⊃⊄⊅⊆⊇⊈⊉⊊⊋←→⟵⟶⟸⟹⟺∑∏∫∠∡∢|‖]|&lt;|&gt;|&le;|&ge;/u;
+const STRONG_FLIP_SIGNAL = /[√∛∜<>≤≥≮≯∈∉∋∌⊂⊃⊄⊅⊆⊇⊈⊉⊊⊋←→⟵⟶⟸⟹⟺⇐⇒⇔∑∏∫∠∡∢|‖]|&lt;|&gt;|&le;|&ge;/u;
 
 /**
  * A **tight signed number** — a `+`/`−` glued directly to a digit (`−5`, `+90`,
@@ -471,7 +471,7 @@ const NOWRAP_MAX = 32;
  * (`_ ←`, `← →`), la lit à l'envers. Une flèche DE FORMULE garde son isolat : elle a un chiffre
  * ou une lettre dans son run (`2 → 4`, `2Al + 3Cl₂ → 2AlCl₃`).
  */
-const PROSE_ARROW_RE = /^[\s←→⟵⟶⟸⟹⟺_…]+$/u;
+const PROSE_ARROW_RE = /^[\s←→⟵⟶⟸⟹⟺⇐⇒⇔_…]+$/u;
 
 /**
  * Un signe de LIAISON au bord d'une formule, espacé d'elle : la flèche de `10 ← رقمٌ واحد`, le `=` de
@@ -578,7 +578,39 @@ function splitAtParentheticals(segments: string[]): Piece[][] {
       if (from < segment.length) pieces.push({ text: segment.slice(from), prose: false });
       return pieces;
     })
-    .map(splitAtQuotes);
+    .map(splitAtQuotes)
+    .map((pieces, index) => splitAfterArabicName(pieces, segments, index));
+}
+
+/** Un exposant collé au mot arabe qui le précède : `12 صم²`, `جا²(x)`. Il est de ce mot. */
+const GLUED_EXPONENT_RE = /^[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/u;
+/** Une fonction au nom arabe — sinus, cosinus, tangente, PPCM, PGCD — juste avant sa parenthèse. */
+const ARABIC_FUNCTION_RE = /(?<!\p{L}\p{M}*)[وف]?(?:جا|جتا|ظا|م\.م\.[قأ]|ق\.م\.أ)$/u;
+const ARGUMENT_RE = /^\([^()]*\)/u;
+
+/**
+ * Détache ce qui, en tête d'un segment, est COLLÉ au mot arabe d'avant : son exposant, puis
+ * l'argument de la fonction qu'il nomme. `جتا(30°) = √3/2` s'écrit de droite à gauche — le nom,
+ * l'argument, le signe, la valeur ; pris dans un seul isolat, `(30°) = √3/2` se dessinait à
+ * l'envers derrière `جتا`, la valeur collée au nom. L'argument est isolé seul, la suite jugée à part.
+ *
+ * La liste des fonctions est FERMÉE : `و(AC) ⊥ (BD)` commence aussi par une parenthèse collée à une
+ * lettre arabe, mais c'est la conjonction « et » devant une formule entière.
+ */
+function splitAfterArabicName(pieces: Piece[], segments: string[], index: number): Piece[] {
+  const [head, ...rest] = pieces;
+  if (index === 0 || !head || head.prose) return pieces;
+  const exponent = GLUED_EXPONENT_RE.exec(head.text)?.[0] ?? "";
+  const after = head.text.slice(exponent.length);
+  // `م.م.ق` tient sur cinq segments : on regarde la fin du texte, pas le seul segment d'avant.
+  const before = segments.slice(Math.max(0, index - 6), index).join("");
+  const argument = ARABIC_FUNCTION_RE.test(before) ? (ARGUMENT_RE.exec(after)?.[0] ?? "") : "";
+  return [
+    { text: exponent, prose: true },
+    { text: argument, prose: false },
+    { text: after.slice(argument.length), prose: false },
+    ...rest,
+  ].filter((piece) => piece.text);
 }
 
 /**
