@@ -453,9 +453,10 @@ function listItemBody(item: string): string {
  * lisait à l'envers, « إذا كان » à gauche (36 blocs de cours). La première LETTRE décide, comme
  * pour l'étiquette d'une figure — les balises et les entités (`&lt;`) n'en sont pas.
  */
+const OPENS_ON_ARABIC_LETTER = /^(?:<[^>]*>|&#?\w+;|[^\p{L}<&])*(?=\p{L})\p{Script=Arabic}/u;
+
 function displayMathClass(math: string): string {
-  const opensArabic = /^\P{L}*\p{Script=Arabic}/u.test(math.replace(/<[^>]*>|&#?\w+;/g, ""));
-  return opensArabic ? "lesson-math lesson-math--rtl" : "lesson-math";
+  return OPENS_ON_ARABIC_LETTER.test(math) ? "lesson-math lesson-math--rtl" : "lesson-math";
 }
 
 /**

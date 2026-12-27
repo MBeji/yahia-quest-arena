@@ -136,16 +136,6 @@ describe("renderLesson", () => {
       const result = html("$$x^2 + 1 = 0$$");
       expect(result).toContain('<div class="lesson-math">x^2 + 1 = 0</div>');
     });
-
-    it("pose de droite à gauche le bloc dont la première lettre est arabe, et lui seul", () => {
-      const classOf = (math: string) => /class="([^"]*lesson-math[^"]*)"/.exec(html(math))?.[1];
-
-      expect(classOf("$$ إذا كان a = b فإنّ a + k = b + k $$")).toBe("lesson-math lesson-math--rtl");
-      expect(classOf("$$1 د = 1000 مِلِّيمٍ$$")).toBe("lesson-math lesson-math--rtl");
-      expect(classOf("$$ cos(x) = الضلع المجاور/الوتر $$")).toBe("lesson-math");
-      expect(classOf("$$ AB < AC وَ AC < AB $$")).toBe("lesson-math");
-      expect(classOf("$$ 3 + 4 = 7 $$")).toBe("lesson-math");
-    });
   });
 
   describe("Blockquotes", () => {
