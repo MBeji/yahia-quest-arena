@@ -895,6 +895,13 @@ flowchart TD
 > doit passer avec — ou juste après — la bascule. Le levier est
 > `QUESTION_MARKUP_LEVEL` (une ligne, `"error"` → `"warn"`), sur le modèle de
 > `OPTION_REFERENCE_LEVEL`.
+>
+> **Seule exception, depuis le 2026-12-27 : le tableau de données.** Une ligne d'en-tête
+> `| a | b |`, sa ligne `|---|---|` et des lignes au même nombre de cellules s'affichent en vrai
+> tableau dans `prompt` et `explanation` ([`prompt-table.ts`](../src/shared/lib/prompt-table.ts)) —
+> 92 énoncés du programme scolaire montraient leurs barres et leurs tirets. La reconnaissance est
+> stricte pour ne jamais découper une valeur absolue (`|x − 1| = 4`) ; un tableau mal formé reste
+> du texte, et `content:qa` le refuse (`auditFieldResidues`). Pas de tableau dans une option.
 
 > **Piège n°7, en clair — une formule, une ligne.** Signalé en capture le 2026-08-24 sur
 > `math/04-equations-inequations` : l'énoncé

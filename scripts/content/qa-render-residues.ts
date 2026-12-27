@@ -19,6 +19,7 @@
  *  - flèche à contresens en arabe            → pointe en arrière (« عشب → أرنب » : du lapin vers l'herbe)
  */
 import { isolateLtrRuns } from "../../src/shared/lib/bidi.ts";
+import { isTableSeparator, splitPromptBlocks } from "../../src/shared/lib/prompt-table.ts";
 import type { Flag } from "./qa-checks.ts";
 
 const SVG = /<svg[\s\S]*?<\/svg>/gi;
@@ -138,6 +139,8 @@ export function auditFieldResidues(text: string, where: string): Flag[] {
     .map((line) => backwardArrow(line, where))
     .find(Boolean);
   if (arrow) err(arrow);
+  if (splitPromptBlocks(t).some((block) => block.kind === "line" && isTableSeparator(block.text)))
+    err("a table is displayed as raw `|---|` text — one header, one separator, same cell count");
   return flags;
 }
 
