@@ -460,10 +460,11 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
 13. **Éducation islamique du primaire — points de fond.** **Réglé le 2026-12-27** sur les pages des
     guides officiels de l'enseignant (1ʳᵉ à 4ᵉ) : le compte des versets affiché est celui des
     guides, le texte suit la lecture de Qālūn, le tayammum complet est au cours de 3ᵉ, le qunūt et
-    la position assise reprennent le texte du guide. **Reste une décision du propriétaire** : la
-    formule du rukūʿ en 3ᵉ. Les guides de 3ᵉ et de 4ᵉ écrivent « سبحان الله العظيم », ceux de 5ᵉ et
-    de 6ᵉ « سبحان ربي العظيم » ; notre cours de 3ᵉ a la seconde. Une session ne tranche pas un point
-    religieux : quand les documents officiels diffèrent, elle le constate et le demande.
+    la position assise reprennent le texte du guide. **Formule du rukūʿ en 3ᵉ : tranchée par le
+    propriétaire le 2026-12-27**, le cours suit le guide de 3ᵉ, « سبحان الله العظيم ». Les guides de
+    5ᵉ et de 6ᵉ écrivent « سبحان ربي العظيم » : l'écart entre années vient des documents officiels,
+    ce n'est pas une erreur à corriger. Une session ne tranche pas un point religieux : quand les
+    documents officiels diffèrent, elle le constate et le demande.
 14. **Lecture du gel pour le contenu** : la décision du 2026-12-02 dit que le contenu ne reçoit que
     de la qualité, et `STATUS.md` § 6.0 limite à deux les campagnes ouvertes ; le 2026-12-12, six
     PR de contenu neuf sont ouvertes au dépôt privé (la priorité du Bac qui les ordonnait est supprimée
