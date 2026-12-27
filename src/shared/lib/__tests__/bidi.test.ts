@@ -624,6 +624,26 @@ describe("isolateLtrRunsHtml", () => {
     expect(out).toContain('class="lesson-li"');
   });
 
+  it("isole la ligne de notation sans mot arabe d'une page arabe, hors cellules et blocs $$", () => {
+    const line = "<p>5 × 100 = 500 → <strong>5 m = 500 cm</strong>.</p>";
+    expect(isolateLtrRunsHtml(line, { rtlPage: true })).toBe(
+      `<p>${LRI}${nb("5 × 100 = 500 → ")}<strong>${nb("5 m = 500 cm")}${PDI}</strong>.</p>`,
+    );
+    const label = "<p><span>مثال</span> (x − 3)(x + 5) = 0</p>";
+    expect(isolateLtrRunsHtml(label, { rtlPage: true })).toBe(
+      `<p><span>مثال</span> ${LRI}${nb("(x − 3)(x + 5) = 0")}${PDI}</p>`,
+    );
+    // L'arithmétique de chiffres seuls suit la phrase, comme dans la phrase (convention du corpus)
+    for (const same of [
+      "<p>8 + 7 = 15</p>",
+      "<td>√50 = √(25 × 2)</td>",
+      '<div class="lesson-math">x² ≤ 4</div>',
+    ])
+      expect(isolateLtrRunsHtml(same, { rtlPage: true })).toBe(same);
+    // Sans page arabe, un cours en français ne change pas
+    expect(isolateLtrRunsHtml(line)).toBe(line);
+  });
+
   // 2026-11-15, cours « الأعداد الحقيقية » : `فيُكتب ℚ ⊂ ℝ` finissait une ligne sur `ℝ` et ouvrait
   // la suivante sur `⊂ ℚ` — coupée à une espace, la formule voit chaque moitié réordonnée
   // pour sa ligne. Dans le HTML d'un cours, une formule courte ne se coupe plus.

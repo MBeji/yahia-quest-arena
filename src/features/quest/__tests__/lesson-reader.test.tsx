@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import React from "react";
@@ -402,10 +403,11 @@ describe("LessonReader", () => {
     fireEvent.keyDown(document, { key: "Escape" });
   });
 
-  it("zooms an Arabic figure in the reading direction, not in a hardcoded ltr", () => {
-    // Une étiquette qui mêle chiffres et arabe se réordonne selon la direction de BASE.
-    // Le zoom forçait `ltr` : « 4 أصغر من 8 » y renvoyait le 4 derrière le 8, soit
-    // l'inverse de ce que la figure enseigne. Le zoom doit lire comme la page.
+  it("draws an Arabic figure in its own left-to-right frame, inline and zoomed", () => {
+    // Le SVG hérite de `direction` : dans la page arabe, une étiquette ancrée à gauche partait
+    // vers la gauche et sortait du dessin (25 figures coupées, 2026-12-27). L'ordre de LECTURE
+    // de « 4 أصغر من 8 » ne vient plus de la page mais de l'étiquette (`unicode-bidi: plaintext`,
+    // `styles.css`) : la figure garde donc le même sens dans la page et agrandie.
     const svg =
       '<svg viewBox="0 0 10 10"><g text-anchor="middle"><text x="5" y="5">4 أصغر من 8</text></g></svg>';
     const { container } = render(
@@ -421,16 +423,20 @@ describe("LessonReader", () => {
       />,
     );
 
-    // La plaque en ligne n'a pas de `dir` : elle hérite du RTL du conteneur de lecture.
     const inline = container.querySelector(".lesson-figure__plate");
     expect(inline).not.toBeNull();
-    expect(inline?.closest("[dir]")?.getAttribute("dir")).toBe("rtl");
+    expect(inline?.getAttribute("dir")).toBe("ltr");
+    expect(inline?.parentElement?.closest("[dir]")?.getAttribute("dir")).toBe("rtl");
 
     fireEvent.click(container.querySelector(".lesson-figure") as Element);
     const zoom = screen
       .getByTestId("lesson-figure-zoom")
       .querySelector(".lesson-figure__plate--zoom");
-    expect(zoom?.getAttribute("dir")).toBe("rtl");
+    expect(zoom?.getAttribute("dir")).toBe("ltr");
+    const css = readFileSync("src/styles.css", "utf8");
+    expect(css).toMatch(
+      /:is\(\.content-figure, \.lesson-figure__plate\) svg text \{\s*unicode-bidi: plaintext;/,
+    );
 
     fireEvent.keyDown(document, { key: "Escape" });
   });

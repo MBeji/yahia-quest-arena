@@ -16,8 +16,9 @@
  *  - tableau en citation (`> |`) ou indenté → le tableau n'est pas reconnu
  *  - `**` ou backtick dans le titre/la légende d'une directive `::: type …` → non interprété
  *  - caractère invisible/de contrôle (hors LRM, RLM, ZWJ, ZWNJ) ou chiffre arabo-indien
- *  - `→` entre deux mots arabes              → pointe en arrière (« عشب → أرنب » : du lapin vers l'herbe)
+ *  - flèche à contresens en arabe            → pointe en arrière (« عشب → أرنب » : du lapin vers l'herbe)
  */
+import { isolateLtrRuns } from "../../src/shared/lib/bidi.ts";
 import type { Flag } from "./qa-checks.ts";
 
 const SVG = /<svg[\s\S]*?<\/svg>/gi;
@@ -39,20 +40,43 @@ const hasInvisible = (t: string): boolean =>
 const EASTERN_DIGIT = /[٠-٩۰-۹]/;
 
 /**
- * Une flèche `→` entre deux mots arabes. Elle se dessine telle qu'écrite (le bidi ne miroite pas
- * les flèches) dans une phrase qui va de droite à gauche : elle montre donc le mot d'AVANT. 257
- * au corpus le 2026-12-26, dont des chaînes alimentaires où l'élève qui suivait les flèches
- * choisissait la réponse fausse. Un chiffre ou une lettre latine voisine en fait une flèche de
- * formule, que le renderer isole de gauche à droite : elle n'est pas jugée ici.
+ * Une flèche se dessine telle qu'écrite (le bidi ne miroite pas les flèches), mais ce qui l'entoure
+ * change de sens. Dans la phrase arabe on lit de droite à gauche : `←` avance, `→` montre le mot
+ * d'AVANT. Dans une formule, que le renderer isole de gauche à droite, c'est l'inverse : `1 ← 2 ← 4`
+ * se lit « 4, puis 2, puis 1 ». Plus de 500 au corpus le 2026-12-26, dont des chaînes alimentaires
+ * où l'élève qui suivait les flèches choisissait la réponse fausse.
+ *
+ * Le jugement est celui de l'écran : on isole le texte avec la fonction même de l'application, puis
+ * on regarde si la flèche est dans un isolat. Hors jugement : la flèche NOMMÉE (`السهم (←)`) et le
+ * bloc `$$` qui commence en latin, que la feuille de style pose de gauche à droite.
  */
-const BACKWARD_ARROW =
-  /\p{Script=Arabic}[^\p{L}\p{N}\n←→⇐⇒]*[→⟶][^\p{L}\p{N}\n←→⇐⇒]*\p{Script=Arabic}/u;
+const ARROW = /[←→⟵⟶⟸⟹⇐⇒]/u;
+const LEFT_ARROW = /[←⟵⟸⇐]/u;
 /** Parcours publics non repris (décision du propriétaire, 2026-12-25) : à retirer une fois corrigés. */
-const ARROWS_ON_HOLD = new Set(["fiqh", "iq-training-ar"]);
-const hasBackwardArrow = (t: string, where: string): boolean =>
-  BACKWARD_ARROW.test(t) && !ARROWS_ON_HOLD.has(where.split("/")[0]);
-const BACKWARD_ARROW_MSG =
-  "`→` between two Arabic words points backwards on screen — write `←` (reading direction)";
+const ARROWS_ON_HOLD = new Set(["fiqh", "iq-training-ar", "culture-generale-dungeon-ar"]);
+
+/** Le message si `line` porte une flèche à contresens, sinon `null`. */
+function backwardArrow(line: string, where: string): string | null {
+  if (!ARROW.test(line)) return null;
+  if (ARROWS_ON_HOLD.has(where.split("/")[0]) || /^\s*\$\$\s*[A-Za-z]/u.test(line)) return null;
+  // Au rendu, chaque cellule d'un tableau est un texte à part, et les marques d'emphase ont disparu.
+  for (const cell of line.trim().startsWith("|") ? line.split("|") : [line]) {
+    if (!/\p{Script=Arabic}/u.test(cell)) continue; // cellule de notation pure : posée en latin
+    const chars = [...isolateLtrRuns(cell.replace(/[*_]{1,2}/g, ""))];
+    let depth = 0;
+    for (const [i, char] of chars.entries()) {
+      if (char === "\u2066") depth += 1;
+      else if (char === "\u2069") depth -= 1;
+      else if (ARROW.test(char) && !(chars[i - 1] === "(" && chars[i + 1] === ")")) {
+        if (depth === 0 && !LEFT_ARROW.test(char))
+          return `\`${char}\` next to an Arabic word points backwards on screen — write \`←\` (\`⟸\`, \`⇐\`), the reading direction`;
+        if (depth > 0 && LEFT_ARROW.test(char))
+          return `\`${char}\` between two numbers or formulas points backwards on screen — write \`→\` (\`⟹\`, \`⇒\`)`;
+      }
+    }
+  }
+  return null;
+}
 
 /** Texte hors figures SVG, même nombre de lignes (les numéros de ligne restent justes). */
 function withoutSvg(text: string): string {
@@ -93,7 +117,8 @@ export function auditRenderResidues(text: string, where: string): Flag[] {
       err(n, "invisible/control character (only LRM, RLM, ZWJ, ZWNJ are allowed)");
     if (EASTERN_DIGIT.test(line))
       err(n, "Eastern Arabic digit — the product uses Western digits everywhere");
-    if (hasBackwardArrow(line, where)) err(n, BACKWARD_ARROW_MSG);
+    const arrow = backwardArrow(line, where);
+    if (arrow) err(n, arrow);
   });
   if (fence) err(fenceLine, "a ``` code block is opened and never closed");
   return flags;
@@ -108,7 +133,11 @@ export function auditFieldResidues(text: string, where: string): Flag[] {
   if (hasInvisible(t)) err("invisible/control character in a question field");
   if (EASTERN_DIGIT.test(t))
     err("Eastern Arabic digit — the product uses Western digits everywhere");
-  if (hasBackwardArrow(t, where)) err(BACKWARD_ARROW_MSG);
+  const arrow = t
+    .split("\n")
+    .map((line) => backwardArrow(line, where))
+    .find(Boolean);
+  if (arrow) err(arrow);
   return flags;
 }
 

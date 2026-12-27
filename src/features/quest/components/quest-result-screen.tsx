@@ -16,6 +16,7 @@ import { noXpReason } from "@/features/quest/no-xp-reason";
 import { getTrainingForMisconception } from "@/features/quest/quest.training";
 import { QuestRewardGrid } from "@/features/quest/components/quest-reward-grid";
 import { QuestReviewList } from "@/features/quest/components/quest-review-list";
+import { isolateLtrRuns } from "@/shared/lib/bidi";
 import { buildQuestLabels, type QuestContentLang } from "@/shared/lib/quest-labels";
 import type { BossSpeedTier } from "@/features/quest/boss-speed";
 import { Confetti } from "@/components/game/confetti";
@@ -140,7 +141,8 @@ export function QuestResultScreen({
   const resolveMisconceptionLabel = (tag: string): string | null => {
     const labels = misconceptionLabelByTag.get(tag);
     if (!labels) return null;
-    return locale === "ar" ? labels.ar : locale === "en" ? labels.en : labels.fr;
+    if (locale === "ar") return isolateLtrRuns(labels.ar);
+    return locale === "en" ? labels.en : labels.fr;
   };
   // « M'entraîner » (A12) : la compétence déclarée par le registre est résolue en
   // exercice par la MÊME RPC qu'é07 lot 4 — on ne crée pas un second chemin de

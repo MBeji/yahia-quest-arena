@@ -46,21 +46,36 @@ describe("auditRenderResidues — ce que le renderer ne sait pas lire", () => {
   it("refuse un chiffre arabo-indien", () => {
     expect(msgs("العدد ٣").join()).toContain("Eastern Arabic digit");
   });
-  it("refuse une flèche → entre deux mots arabes, qui pointe en arrière à l'écran", () => {
-    for (const line of ["عشب → أرنب", "**نبتةٌ** → «غزال»", "كيف؟ → مسرعًا", "$$ نبتة → أرنب $$"])
-      expect(msgs(line).join(), line).toContain("points backwards");
+  it("refuse une flèche à contresens dans la phrase arabe : elle montre le mot d'avant", () => {
+    for (const line of [
+      "عشب → أرنب",
+      "**نبتةٌ** → «غزال»",
+      "$$ نبتة → أرنب $$",
+      "المقام 10 → رقمٌ واحد",
+      "متساويان ⇒ المثلث قائم",
+      "| الحلقة | عشب → أرنب |",
+    ])
+      expect(msgs(line).join(), line).toContain("next to an Arabic word points backwards");
     expect(
-      auditFieldResidues("عشب → أرنب", "s/c/01-pratique")
+      auditFieldResidues("ما الجواب؟\nعشب → أرنب", "s/c/01-pratique")
         .map((f) => f.msg)
         .join(),
     ).toContain("points backwards");
   });
-  it("accepte la flèche dans le sens de lecture et la flèche de formule", () => {
+  it("refuse une flèche à contresens dans une formule, isolée de gauche à droite", () => {
+    for (const line of ["نضاعف: 1 ← 2 ← 4 ثمّ", "نحلّ: 3x − 2 = 19 ← 3x = 21.", "من 3 ⟸ 5 ثمّ"])
+      expect(msgs(line).join(), line).toContain("between two numbers or formulas");
+  });
+  it("accepte la flèche dans le sens de lecture, la flèche de formule et la flèche nommée", () => {
     for (const line of [
       "عشب ← أرنب",
+      "المقام 10 ← رقمٌ واحد",
       "من (21 → 16,4) إلى",
       "2Al + 3Cl₂ → 2AlCl₃",
       "plante → lapin",
+      "يربط بينها سهم (←) معناه الثابت",
+      "$$ IA = BC/2 ⇒ المثلث ABC قائم $$",
+      "| حساب سابقة k | ax + b = k ⟹ x = (k − b)/a |",
     ])
       expect(msgs(line), line).toEqual([]);
     // Parcours publics non repris : la règle les attend, elle ne les bloque pas.

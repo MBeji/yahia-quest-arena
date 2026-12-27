@@ -1062,6 +1062,12 @@ html:not(.reference) .lesson-figure__plate {
   height: auto;
   max-width: 30rem;
 }
+/* Une figure de contenu est posée `dir="ltr"` (son repère, donc ses ancres) ; le sens de
+   LECTURE de chaque étiquette, lui, se décide sur sa première lettre. Sans cette règle,
+   « 9 صم » s'y lisait « صم 9 » : 86 étiquettes de questions, 143 de cours (2026-12-27). */
+:is(.content-figure, .lesson-figure__plate) svg text {
+  unicode-bidi: plaintext;
+}
 /* Agrandie, la planche prend toute la place du dialogue : c'est tout l'intérêt. */
 .lesson-figure__plate--zoom svg {
   max-width: 100%;
@@ -1378,6 +1384,10 @@ html:not(.reference) .lesson-figure__plate {
   direction: ltr;
   unicode-bidi: isolate;
   text-align: center;
+}
+/* … sauf le bloc qui ouvre sur un mot arabe : c'est une phrase (`displayMathClass`, markdown.ts). */
+[dir="rtl"] .lesson-math.lesson-math--rtl {
+  direction: rtl;
 }
 /* Le tableau, lui, SUIT le sens de la page : en arabe la première colonne est à DROITE, donc
    un lecteur ouvre la ligne sur le « # » et la ferme sur la dernière colonne. Il a porté un

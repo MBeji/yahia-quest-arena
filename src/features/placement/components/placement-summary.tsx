@@ -8,6 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import { usePlacementT } from "@/lib/i18n/placement";
 import { PLACEMENT_MIN_CANDIDATES } from "@/shared/constants/placement";
 import { formatScoreOn20 } from "@/shared/constants/placement";
+import { isolateLtrRuns } from "@/shared/lib/bidi";
 import { cn, isRtlText } from "@/shared/lib/utils";
 
 import type { PlacementBilan, PlacementReviewItem } from "../placement.server";
@@ -73,7 +74,7 @@ export function PlacementSummary({
   }
 
   const misconceptionLabel = (m: NonNullable<PlacementReviewItem["misconception"]>) =>
-    locale === "ar" ? m.labelAr : locale === "en" ? m.labelEn : m.labelFr;
+    locale === "ar" ? isolateLtrRuns(m.labelAr) : locale === "en" ? m.labelEn : m.labelFr;
 
   return (
     <div className="space-y-8" data-testid="placement-summary">

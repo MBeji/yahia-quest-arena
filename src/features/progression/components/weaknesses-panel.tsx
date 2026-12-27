@@ -4,6 +4,7 @@ import { BookOpen, Dumbbell, Minus, Target, TrendingDown, TrendingUp } from "luc
 
 import { useI18n } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
+import { isolateLtrRuns } from "@/shared/lib/bidi";
 import type { WeaknessRow } from "@/shared/types/weakness";
 import { getCompetencyExercises } from "../progression.server";
 
@@ -34,7 +35,9 @@ import { getCompetencyExercises } from "../progression.server";
  */
 
 function pickLabel(row: WeaknessRow, locale: Locale): string {
-  return locale === "ar" ? row.label_ar : locale === "en" ? row.label_en : row.label_fr;
+  // En arabe, un libellé cite aussi des formules (« uₙ → +∞ ») : elles gardent leur sens.
+  if (locale === "ar") return isolateLtrRuns(row.label_ar);
+  return locale === "en" ? row.label_en : row.label_fr;
 }
 
 function TrendMark({

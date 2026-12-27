@@ -587,8 +587,26 @@ commentaires et le guide de notation étaient fausses, vérifiées dans Chromium
   جتا، ظا، م.م.ق، م.م.أ) et l'exposant collé au mot (`صم²`) sont de la phrase. La liste des fonctions
   est fermée, parce que `و(AC) ⊥ (BD)` commence de la même façon et doit rester entière.
 
-Une flèche ne se miroite jamais : entre deux mots arabes, on écrit `←` (sens de lecture) ;
-`content:qa` refuse `→` à cet endroit. À l'intérieur d'une formule (`1 → 2 → 4`), on écrit `→`.
+- **Une ligne de notation sans mot arabe** (`5 × 100 = 500 → 5 m = 500 cm`) passait à côté de
+  l'isolation, faute d'arabe contre quoi découper, et se lisait `m = 500 cm 5 → 500 = 100 × 5`
+  (52 lignes de cours). `isolateLtrRunsHtml(…, { rtlPage })` la juge comme dans une phrase.
+- **Un bloc `$$ … $$` qui ouvre sur un mot arabe est une phrase** (`إذا كان a = b فإنّ …`) : posé
+  `ltr` comme une formule, il se lisait à l'envers. Sa première lettre décide (`displayMathClass`).
+  `unicode-bidi: plaintext` ne convient pas ici : il saute les isolats, et neuf blocs ouverts par
+  une formule (`cos(x) = الضلع …`) auraient basculé.
+
+Une flèche ne se miroite jamais : entre deux mots arabes, on écrit `←` (sens de lecture) ; à
+l'intérieur d'une formule (`1 → 2 → 4`), `→`. `content:qa` refuse les deux contresens, en jugeant
+avec la fonction même de l'application.
+
+**Un SVG hérite de `direction`.** `SvgFigure` posait les figures des questions `dir="ltr"` et
+l'expliquait ; la planche des cours, elle, restait dans le sens de la page. En arabe, une étiquette
+sans `text-anchor` partait vers la gauche : 25 figures avaient un nom coupé, `8 cm` se lisait
+`cm 8`. Et le `ltr` des questions retournait `9 صم`. Les deux gestes vont ensemble : le **repère**
+du dessin est `ltr`, le **sens de lecture** de chaque étiquette vient de sa première lettre
+(`unicode-bidi: plaintext`). Six figures dessinées pour l'ancien comportement portent
+`direction="rtl"` dans le corpus. Une règle écrite pour un seul de deux chemins de rendu est à
+chercher dans l'autre.
 
 ### Suite du 2026-11-18 : un marqueur que le rendu ne connaît pas s'affiche tel quel
 
