@@ -231,7 +231,11 @@ export function signedNumber(value: number): string {
  * opening an énoncé) stays OUTSIDE the isolate — see {@link peelEdgePunctuation}.
  */
 export function isolateLtrRuns(text: string): string {
-  if (!text || !ARABIC_RE.test(text)) return text;
+  return ARABIC_RE.test(text) ? isolateRuns(text) : text;
+}
+
+/** {@link isolateLtrRuns}, sans demander que le texte porte de l'arabe. */
+function isolateRuns(text: string): string {
   const segments = text.match(SEGMENT_RE) ?? [];
   const pieces = splitAtParentheticals(segments);
   return segments
@@ -329,6 +333,16 @@ function isolationSpans(piece: string): Span[] {
 const INLINE_FORMATTING_TAG_RE = /^<\/?(?:strong|em)>$/u;
 
 /**
+ * Un bloc de texte courant. Dans une page arabe, sa ligne de notation SANS mot arabe
+ * (`<p>5 × 100 = 500 → <strong>5 m = 500 cm</strong>.</p>`) est posée de droite à gauche comme les
+ * autres : sans isolat, elle se lisait `m = 500 cm 5 → 500 = 100 × 5`. Elle est jugée par les mêmes
+ * règles que dans une phrase ; de même la suite d'une puce, et la formule qui suit une étiquette de
+ * bloc. Les cellules et les blocs `$$` n'y sont pas : la feuille de style leur donne déjà leur sens.
+ */
+const PROSE_BLOCK_TAG_RE =
+  /^<(?:(?:p|li|blockquote|h[1-6])\b|span class="lesson-li__more"|\/span>)/u;
+
+/**
  * HTML-aware variant of {@link isolateLtrRuns}: isolates math runs only inside
  * text content, never inside tag markup (so class names, ids and attributes are
  * left alone). Used by the markdown renderer on its final HTML output.
@@ -338,18 +352,23 @@ const INLINE_FORMATTING_TAG_RE = /^<\/?(?:strong|em)>$/u;
  * les morceaux de texte d'origine — un isolat peut ainsi s'ouvrir avant `<strong>` et se fermer
  * dedans, ce que l'algorithme bidi accepte : il travaille sur le paragraphe, pas sur la balise.
  */
-export function isolateLtrRunsHtml(html: string): string {
-  if (!html || !ARABIC_RE.test(html)) return html;
+export function isolateLtrRunsHtml(html: string, { rtlPage = false } = {}): string {
+  if (!html || !(rtlPage || ARABIC_RE.test(html))) return html;
   const parts = html.split(/(<[^>]*>)/);
   let group: number[] = [];
+  let openedBy = "";
   const flush = () => {
     const texts = group.map((index) => parts[index]);
-    isolateTextGroup(texts).forEach((text, k) => (parts[group[k]] = text));
+    if (ARABIC_RE.test(texts.join("")) || (rtlPage && PROSE_BLOCK_TAG_RE.test(openedBy)))
+      isolateTextGroup(texts).forEach((text, k) => (parts[group[k]] = text));
     group = [];
   };
   parts.forEach((part, index) => {
     if (!part.startsWith("<")) group.push(index);
-    else if (!INLINE_FORMATTING_TAG_RE.test(part)) flush();
+    else if (!INLINE_FORMATTING_TAG_RE.test(part)) {
+      flush();
+      openedBy = part;
+    }
   });
   flush();
   return parts.join("");
@@ -363,7 +382,7 @@ export function isolateLtrRunsHtml(html: string): string {
  */
 function isolateTextGroup(texts: string[]): string[] {
   const joined = texts.join("");
-  const isolated = isolateLtrRuns(joined);
+  const isolated = isolateRuns(joined);
   if (isolated === joined) return texts;
   if (isolated.replaceAll(LRI, "").replaceAll(PDI, "") !== joined) {
     return texts.map((text) => keepShortRunsTogether(isolateLtrRuns(text)));

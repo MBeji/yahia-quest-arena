@@ -271,7 +271,11 @@ export function ReportContent({
                   className="bg-surface-3 border-border/40 rounded-lg border p-2"
                 >
                   <p dir="auto" className="text-sm">
-                    {locale === "ar" ? row.labelAr : locale === "en" ? row.labelEn : row.labelFr}
+                    {locale === "ar"
+                      ? isolateLtrRuns(row.labelAr)
+                      : locale === "en"
+                        ? row.labelEn
+                        : row.labelFr}
                   </p>
                   <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-3 text-xs">
                     <span>

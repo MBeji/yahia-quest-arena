@@ -1,7 +1,7 @@
 import { createElement, Fragment, type ElementType, type ReactNode } from "react";
 import { extractFigure, sanitizeSvg } from "@/shared/lib/figure";
 import { isRtlText } from "@/shared/lib/utils";
-import { isDisplayEquation, splitMathRuns } from "@/shared/lib/bidi";
+import { isDisplayEquation, isolateLtrRunsHtml, splitMathRuns } from "@/shared/lib/bidi";
 
 /**
  * "Paper" surface every figure is drawn on. Two problems are solved here:
@@ -57,7 +57,7 @@ function memoizeByString<T>(compute: (input: string) => T): (input: string) => T
 }
 
 const figureOf = memoizeByString(extractFigure);
-const sanitizedSvgOf = memoizeByString(sanitizeSvg);
+const sanitizedSvgOf = memoizeByString((svg) => isolateLtrRunsHtml(sanitizeSvg(svg)));
 
 /**
  * Rend le texte d'un champ de contenu en gardant chaque formule d'un seul
@@ -128,12 +128,15 @@ const renderLines = memoizeByString((text: string): ReactNode => {
  * dessinées dans le repère gauche-à-droite de leur `viewBox` ; cet attribut leur
  * rend ce repère, sans toucher à `text-anchor="middle"`, que la direction
  * n'affecte pas.
+ *
+ * Le sens de LECTURE d'une étiquette, lui, reste le sien : `.content-figure` (`styles.css`)
+ * le fait décider par sa première lettre, sinon « 9 صم » se lirait « صم 9 ».
  */
 export function SvgFigure({ markup, className }: { markup: string; className?: string }) {
   return (
     <span
       dir="ltr"
-      className={className}
+      className={className ? `content-figure ${className}` : "content-figure"}
       dangerouslySetInnerHTML={{ __html: sanitizedSvgOf(markup) }}
     />
   );

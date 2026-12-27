@@ -62,6 +62,17 @@ describe("figure rendering — ancrée gauche-à-droite dans une page arabe", ()
   it("SvgFigure se pose dir=ltr", () => {
     const { container } = render(<SvgFigure markup={AXIS_TICK} />);
     expect(figureOf(container)?.getAttribute("dir")).toBe("ltr");
+    // La classe qui rend à chaque étiquette son sens de lecture (`styles.css`)
+    expect(figureOf(container)?.className).toBe("content-figure");
+  });
+
+  it("garde l'ordre d'une formule dans une étiquette arabe", () => {
+    const { container } = render(
+      <SvgFigure markup='<svg viewBox="0 0 9 9"><text x="1" y="1">المحيط = 2 × π × r</text></svg>' />,
+    );
+    expect(container.querySelector("text")?.textContent?.replaceAll("\u00a0", " ")).toBe(
+      "المحيط = \u20662 × π × r\u2069",
+    );
   });
 
   it("RichField garde la figure d'un énoncé arabe en dir=ltr, même sous un ancêtre dir=rtl", () => {

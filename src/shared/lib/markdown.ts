@@ -89,7 +89,8 @@ function figureMarkup(token: string, index: number, caption: string | null, lang
   const aria = caption ? `${number} — ${caption}` : number;
   return (
     `<figure class="lesson-figure" role="button" tabindex="0" aria-label="${escapeAttr(aria)}">` +
-    `<div class="lesson-figure__plate">${token}</div>` +
+    // `dir="ltr"` : un schéma se pose dans le repère de son `viewBox` (voir `SvgFigure`).
+    `<div class="lesson-figure__plate" dir="ltr">${token}</div>` +
     `<figcaption class="lesson-figure__caption">` +
     `<span class="lesson-figure__num">${escapeHtml(number)}</span>` +
     (caption ? `<span>${escapeHtml(caption)}</span>` : "") +
@@ -447,6 +448,18 @@ function listItemBody(item: string): string {
 }
 
 /**
+ * Un bloc `$$ … $$` est centré et posé de gauche à droite : c'est le sens d'une formule. Celui
+ * qui OUVRE sur un mot arabe est une phrase (`إذا كان a = b فإنّ …`, `1 د = 1000 مليم`) et se
+ * lisait à l'envers, « إذا كان » à gauche (36 blocs de cours). La première LETTRE décide, comme
+ * pour l'étiquette d'une figure — les balises et les entités (`&lt;`) n'en sont pas.
+ */
+const OPENS_ON_ARABIC_LETTER = /^(?:<[^>]*>|&#?\w+;|[^\p{L}<&])*(?=\p{L})\p{Script=Arabic}/u;
+
+function displayMathClass(math: string): string {
+  return OPENS_ON_ARABIC_LETTER.test(math) ? "lesson-math lesson-math--rtl" : "lesson-math";
+}
+
+/**
  * Le pipeline historique, appliqué à un segment : échappement d'abord, puis les seules balises
  * que ce module émet (R-1). Le compteur de `##` est partagé, pour que les ancres restent
  * uniques d'un segment à l'autre. `resolved` : les lignes sont déjà celles qu'on veut rendre
@@ -492,7 +505,10 @@ function renderChunk(lines: string[], ctx: Ctx, resolved = false): string {
     // Blockquotes — celles qui n'ont pas été promues en bloc typé
     .replace(/^&gt; (.+)$/gm, '<blockquote class="lesson-quote">$1</blockquote>')
     // Inline code / math $$
-    .replace(/\$\$(.+?)\$\$/g, '<div class="lesson-math">$1</div>')
+    .replace(
+      /\$\$(.+?)\$\$/g,
+      (_, math: string) => `<div class="${displayMathClass(math)}">${math}</div>`,
+    )
     // Horizontal rule
     .replace(/^---$/gm, '<hr class="lesson-hr" />')
     // Tables
@@ -639,7 +655,8 @@ function shelterFigures(md: string): { sheltered: string; figures: string[] } {
   const figures: string[] = [];
   const sheltered = md.replace(SVG_BLOCK, (svg) => {
     const token = figurePlaceholder(figures.length);
-    figures.push(sanitizeSvg(svg));
+    // Une étiquette arabe porte aussi des formules (« المحيط = 2 × π × r ») : mêmes isolats.
+    figures.push(isolateLtrRunsHtml(sanitizeSvg(svg)));
     return `\n\n${token}\n\n`;
   });
   return { sheltered, figures };
@@ -659,7 +676,7 @@ function finalize(
 ): string {
   // Keep inline math (`√64`, `√(25 × 2) = 5√2`, …) a contiguous LTR run inside
   // RTL prose; `$$ … $$` display blocks are already isolated via CSS.
-  const html = isolateLtrRunsHtml(body);
+  const html = isolateLtrRunsHtml(body, { rtlPage: lang === "ar" });
 
   const safe = DOMPurify.isSupported
     ? DOMPurify.sanitize(html, {

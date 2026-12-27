@@ -312,7 +312,7 @@ describe("renderLesson", () => {
     it("renders an inline svg as a real figure, not escaped text", () => {
       const result = html(`Look:\n\n${FIGURE}\n\ndone`);
       expect(result).toContain('<figure class="lesson-figure"');
-      expect(result).toContain('<div class="lesson-figure__plate">');
+      expect(result).toContain('<div class="lesson-figure__plate" dir="ltr">');
       expect(result).toContain("<svg");
       expect(result).toContain("<circle");
       // Must NOT have been escaped into literal text
@@ -324,7 +324,7 @@ describe("renderLesson", () => {
       expect(result).toContain('<h1 class="lesson-h1">Title</h1>');
       expect(result).toContain("<strong>bold</strong>");
       expect(result).toContain('<figure class="lesson-figure"');
-      expect(result).toContain('<div class="lesson-figure__plate">');
+      expect(result).toContain('<div class="lesson-figure__plate" dir="ltr">');
     });
 
     it("does not wrap the figure in a paragraph", () => {
@@ -344,7 +344,7 @@ describe("renderLesson", () => {
         '<svg viewBox="0 0 10 10"><script>alert(1)</script><circle cx="5" cy="5" r="4" onclick="alert(2)"/></svg>';
       const result = html(evil);
       expect(result).toContain('<figure class="lesson-figure"');
-      expect(result).toContain('<div class="lesson-figure__plate">');
+      expect(result).toContain('<div class="lesson-figure__plate" dir="ltr">');
       expect(result).not.toContain("<script");
       expect(result).not.toContain("onclick");
     });
@@ -628,7 +628,7 @@ describe("renderLesson — figures légendées", () => {
   it("habille une figure nue comme les autres, sans légende (les 66 cours legacy)", () => {
     const result = renderLesson(`Regarde :\n\n${SVG}`).html;
     expect(result).toContain('<figure class="lesson-figure"');
-    expect(result).toContain('<div class="lesson-figure__plate">');
+    expect(result).toContain('<div class="lesson-figure__plate" dir="ltr">');
     expect(result).toContain('<span class="lesson-figure__num">Figure 1</span>');
     expect(result).toContain("<circle");
   });

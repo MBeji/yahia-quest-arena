@@ -430,7 +430,7 @@ export function LessonReader({
                zoom — 96 étiquettes du corpus étaient dans ce cas. */
             <div
               className="lesson-figure__plate lesson-figure__plate--zoom"
-              dir={isRtl ? "rtl" : "ltr"}
+              dir="ltr"
               dangerouslySetInnerHTML={{ __html: zoomedFigure.svg }}
             />
           )}
