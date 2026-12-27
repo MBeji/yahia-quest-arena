@@ -427,6 +427,9 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
    n'a plus démarré aucun job (« recent account payments have failed or your spending limit needs
    to be increased »). Relever la cause dans « Billing & plans » et fixer un plafond qui tienne un
    mois de campagnes : la publication du contenu et la sauvegarde de la base en dépendent.
+   Estimation du 2026-12-27 : 9 000 à 10 000 minutes en décembre, dont environ 70 % des contrôles
+   récents sur des points de sauvegarde `wip/`. À décider : ne plus lancer les contrôles sur ces
+   branches, qui ne se fusionnent jamais.
 9. **Partage du quota de sessions** entre les campagnes de contenu et le chantier : la fenêtre de
    cinq heures a été saturée deux fois le 2026-12-11. Recommandation : une seule session coûteuse
    du chantier à la fois, lancée hors des heures de campagne.
@@ -509,6 +512,20 @@ Les points 16 à 19 sont détaillés dans [`langue-interface.md`](./stabilisatio
 30. **Déclarer le mode run** — **fait le 2026-12-25** : inscrit dans `STATUS.md` § 1 et au journal
     des décisions. Restent au propriétaire les gestes des points 1 à 3, qui lèvent deux des trois
     réserves (§ 4.3).
+
+### G. Ouvert à la fin des campagnes, le 2026-12-27
+
+31. **Histoire-géographie du Bac, chapitre 05 (Seconde Guerre mondiale)** — **tranché le
+    2026-12-27 : ne rien ajouter.** Le manuel parle du génocide sans nommer les victimes ni les
+    responsables ; le cours suit le manuel. Ce n'est pas un oubli : ne pas reposer la question.
+32. **Sources absentes du Drive** : sujets officiels d'histoire-géographie du Bac ; sessions 2020 et
+    suivantes du Bac hors mathématiques ; session 2025 d'arabe du concours de 6ᵉ ; manuels
+    d'économie de 3ᵉ secondaire et du Bac. Sans elles, ces missions et ces chapitres ne s'écrivent pas.
+33. **Vingt PR brouillon au dépôt privé** (points de sauvegarde `wip/` de campagnes finies, de
+    privé#1088 à privé#1511) — **fermées le 2026-12-27** à sa demande. Aucun fichier de contenu ajouté
+    n'y manquait à `main`. Leurs branches restent : `wip/gestion-3eme-sec-eco-gestion` et
+    `wip/arabe-bac-lettres` gardent des notes de lecture de manuels qui n'existent que là. Le dépôt
+    privé compte 128 branches `wip/` ce jour (point 7).
 
 ## 8. Ce qui reste aux sessions, dans l'ordre
 
