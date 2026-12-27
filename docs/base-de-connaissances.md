@@ -457,12 +457,13 @@ garde l'ordre des priorités produit ; cette liste rassemble **tout**, par famil
     limite du connecteur Drive. Les trois tomes sont au Drive en morceaux depuis le 2026-12-24 et
     se lisent en session (skill `campagne`, étape 3) : ce point n'attend plus le propriétaire, la
     relecture est un travail de session.
-13. **Éducation islamique du primaire — points de fond.** Le nombre de versets de deux sourates
-    suit un compte que la fiche du programme ne prescrit pas (elle prescrit la lecture de Qālūn),
-    et le découpage affiché de la Fātiḥa ne correspond pas au nombre de versets annoncé ; les
-    obligations et les usages du tayammum sont testés sans figurer au cours ; cinq formulations de
-    fiqh sont relevées sans être tranchées. Une session ne tranche pas un point religieux :
-    désigner la référence (lecture et compte des versets) et la personne qui relit.
+13. **Éducation islamique du primaire — points de fond.** **Réglé le 2026-12-27** sur les pages des
+    guides officiels de l'enseignant (1ʳᵉ à 4ᵉ) : le compte des versets affiché est celui des
+    guides, le texte suit la lecture de Qālūn, le tayammum complet est au cours de 3ᵉ, le qunūt et
+    la position assise reprennent le texte du guide. **Reste une décision du propriétaire** : la
+    formule du rukūʿ en 3ᵉ. Les guides de 3ᵉ et de 4ᵉ écrivent « سبحان الله العظيم », ceux de 5ᵉ et
+    de 6ᵉ « سبحان ربي العظيم » ; notre cours de 3ᵉ a la seconde. Une session ne tranche pas un point
+    religieux : quand les documents officiels diffèrent, elle le constate et le demande.
 14. **Lecture du gel pour le contenu** : la décision du 2026-12-02 dit que le contenu ne reçoit que
     de la qualité, et `STATUS.md` § 6.0 limite à deux les campagnes ouvertes ; le 2026-12-12, six
     PR de contenu neuf sont ouvertes au dépôt privé (la priorité du Bac qui les ordonnait est supprimée
