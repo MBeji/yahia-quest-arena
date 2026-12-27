@@ -1378,6 +1378,46 @@ html:not(.reference) .lesson-figure__plate {
   -webkit-overflow-scrolling: touch;
 }
 
+/* Le tableau de données d'un énoncé (`PromptTable`) : il défile dans son cadre sur un téléphone,
+   et reprend un corps de texte lisible là où l'énoncé est un titre. Chaque cellule prend le sens
+   de sa première lettre ; l'ordre des colonnes, lui, suit la langue de l'énoncé. */
+.prompt-table-frame {
+  display: block;
+  max-width: 100%;
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.prompt-table {
+  display: table;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: max(0.875rem, 0.75em);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+.prompt-table > [role="row"] {
+  display: table-row;
+}
+.prompt-table [role="columnheader"],
+.prompt-table [role="cell"] {
+  display: table-cell;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  text-align: start;
+  vertical-align: middle;
+}
+.prompt-table [role="columnheader"] {
+  background: color-mix(in oklab, var(--neon-violet) 12%, transparent);
+  font-weight: 600;
+}
+[dir="rtl"] > .prompt-table-frame [role="columnheader"],
+[dir="rtl"] > .prompt-table-frame [role="cell"] {
+  unicode-bidi: plaintext;
+  text-align: right; /* rtl-ok: une colonne arabe s'aligne à droite, même pour une formule. */
+}
+
 /* RTL subject pages (Math & Arabic): keep equations and numbers LTR.
    `.math-equation` n'est plus listée ici : sa règle ci-dessus vaut déjà dans les deux sens. */
 [dir="rtl"] .lesson-math {

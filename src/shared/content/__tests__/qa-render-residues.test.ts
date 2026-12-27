@@ -88,6 +88,11 @@ describe("champs de question", () => {
     expect(auditFieldResidues("la boucle `While`", "w")).toHaveLength(1);
     expect(auditFieldResidues("la boucle While", "w")).toHaveLength(0);
   });
+  it("refuse un tableau d'énoncé que l'élève lirait en barres et en tirets", () => {
+    const table = (sep: string) => auditFieldResidues(`Mesures\n| a | b |\n${sep}\n| 1 | 2 |`, "w");
+    expect(table("|---|---|")).toHaveLength(0);
+    expect(table("|---|---|---|")[0].msg).toContain("table");
+  });
   it("parcourt le quiz et les exercices", () => {
     const flags = auditQuestionFieldResidues(
       {

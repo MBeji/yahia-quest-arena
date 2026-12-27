@@ -89,7 +89,7 @@ export function QuestReviewList({
             className="rounded-2xl border border-border/50 bg-surface-1 p-4"
           >
             <div className="flex items-start justify-between gap-4">
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs uppercase tracking-widest text-muted-foreground">
                   {labels.questionN.replace("{n}", String(reviewIndex + 1))}
                 </div>

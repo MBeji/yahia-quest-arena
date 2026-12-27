@@ -1,5 +1,6 @@
 import { createElement, Fragment, type ElementType, type ReactNode } from "react";
 import { extractFigure, sanitizeSvg } from "@/shared/lib/figure";
+import { splitPromptBlocks } from "@/shared/lib/prompt-table";
 import { isRtlText } from "@/shared/lib/utils";
 import { isDisplayEquation, isolateLtrRunsHtml, splitMathRuns } from "@/shared/lib/bidi";
 
@@ -100,20 +101,44 @@ const renderRuns = memoizeByString((text: string): ReactNode => {
  * `<p>` imbriqué serait du HTML invalide.
  */
 const renderLines = memoizeByString((text: string): ReactNode => {
-  const lines = text.split("\n").filter((line) => line.trim() !== "");
-  if (lines.length <= 1) return renderRuns(text);
-  return lines.map((line, index) =>
-    isDisplayEquation(line) ? (
+  const blocks = splitPromptBlocks(text);
+  if (blocks.length <= 1 && blocks[0]?.kind !== "table") return renderRuns(text);
+  return blocks.map((block, index) =>
+    block.kind === "table" ? (
+      <PromptTable key={index} header={block.header} rows={block.rows} />
+    ) : isDisplayEquation(block.text) ? (
       <span key={index} className="math-equation">
-        {line.trim()}
+        {block.text.trim()}
       </span>
     ) : (
       <span key={index} className="block">
-        {renderRuns(line)}
+        {renderRuns(block.text)}
       </span>
     ),
   );
 });
+
+/**
+ * Le tableau de données d'un énoncé. Des `<span>` porteurs de rôles ARIA, et non une vraie
+ * `<table>` : l'énoncé est un `<h2>` ou un `<p>`, où le navigateur la sortirait de son parent.
+ */
+function PromptTable({ header, rows }: { header: string[]; rows: string[][] }) {
+  return (
+    <span className="prompt-table-frame">
+      <span role="table" className="prompt-table">
+        {[header, ...rows].map((cells, r) => (
+          <span key={r} role="row">
+            {cells.map((cell, c) => (
+              <span key={c} role={r === 0 ? "columnheader" : "cell"}>
+                {renderRuns(cell)}
+              </span>
+            ))}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
 
 /**
  * Renders a sanitized inline SVG figure. The markup is passed through

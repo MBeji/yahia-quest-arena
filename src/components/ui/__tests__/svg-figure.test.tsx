@@ -256,3 +256,21 @@ describe("figure rendering — une figure n'est assainie qu'une fois par chaîne
     expect(sanitize).toHaveBeenCalledTimes(514);
   });
 });
+
+describe("RichField — tableau de données dans un énoncé", () => {
+  const RAW =
+    "Mesures :\n| Astre | g (N·kg⁻¹) |\n|---|---|\n| Lune | 1,6 |\n| Terre | 9,8 |\nQuel astre ?";
+
+  it("pose les cellules au lieu des barres, avec un en-tête annoncé", () => {
+    const { container, getAllByRole } = render(<RichField raw={RAW} as="h2" />);
+    expect(container.textContent).not.toMatch(/\||---/);
+    expect(getAllByRole("columnheader").map((c) => c.textContent)).toEqual(["Astre", "g (N·kg⁻¹)"]);
+    expect(getAllByRole("cell")).toHaveLength(4);
+    expect(getAllByRole("row")).toHaveLength(3);
+  });
+
+  it("n'émet aucun élément interdit dans un titre ou un paragraphe", () => {
+    const { container } = render(<RichField raw={RAW} as="p" />);
+    expect(container.querySelector("p table, p div")).toBeNull();
+  });
+});
