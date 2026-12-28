@@ -10,7 +10,11 @@ const select = vi.fn(() => ({ single }));
 const eq = vi.fn(() => ({ select }));
 const update = vi.fn(() => ({ eq }));
 const upsert = vi.fn();
-const mockFrom = vi.fn(() => ({ update, upsert }));
+// Lecture du profil (`declareParentRole`) : `.select().eq().single()`, l'ordre inverse d'une écriture.
+const readSingle = vi.fn();
+const readEq = vi.fn(() => ({ single: readSingle }));
+const read = vi.fn(() => ({ eq: readEq }));
+const mockFrom = vi.fn(() => ({ update, upsert, select: read }));
 const mockRpc = vi.fn();
 const mockSupabase = { from: mockFrom, rpc: mockRpc };
 
@@ -60,7 +64,8 @@ beforeEach(() => {
   // here, so nothing needs a fresh graph — and re-importing the auth barrel per
   // test costs seconds of cold transform, enough to trip the 15 s timeout on a
   // cold CI runner.
-  for (const spy of [single, select, eq, update, upsert, mockFrom, mockRpc]) spy.mockClear();
+  for (const spy of [single, select, eq, update, upsert, readSingle, readEq, mockFrom, mockRpc])
+    spy.mockClear();
   single.mockResolvedValue({ data: { display_name: "Yahia" }, error: null });
   upsert.mockResolvedValue({ error: null });
   mockRpc.mockResolvedValue({ error: null });
@@ -144,5 +149,47 @@ describe("bootstrapProfile — same rule as the settings screen", () => {
         data: { displayName: `Ya${String.fromCharCode(0x200b)}hia`, role: "student" },
       }),
     ).rejects.toThrow();
+  });
+});
+
+describe("declareParentRole — « Je suis parent » après une inscription Google", () => {
+  const declare = async (profile: { role: string; current_parcours_id: string | null }) => {
+    readSingle.mockResolvedValue({ data: profile, error: null });
+    const { declareParentRole } = await import("@/features/auth");
+    return (declareParentRole as unknown as AnyFn)();
+  };
+
+  it("un compte neuf, né élève et sans classe, devient un compte parent", async () => {
+    await expect(declare({ role: "student", current_parcours_id: null })).resolves.toEqual({
+      role: "parent",
+    });
+    expect(readEq).toHaveBeenCalledWith("id", USER_ID);
+    expect(mockRpc).toHaveBeenCalledWith("set_profile_role", { p_role: "parent" });
+  });
+
+  // `set_profile_role` écrit sans regarder ce qui est là : ces trois cas sont tenus ICI.
+  it.each([
+    ["un élève qui a déjà une classe", "student", "ecole-9eme-base"],
+    ["un administrateur", "admin", null],
+    ["un parent", "parent", null],
+  ])("%s garde son rôle : rien n'est écrit", async (_cas, role, current_parcours_id) => {
+    await expect(declare({ role, current_parcours_id })).resolves.toEqual({ role });
+    expect(mockRpc).not.toHaveBeenCalled();
+  });
+
+  it("un refus de la base remonte en message sûr, jamais l'erreur brute", async () => {
+    mockRpc.mockResolvedValue({ error: { message: "Not authenticated", code: "P0001" } });
+    await expect(declare({ role: "student", current_parcours_id: null })).rejects.toThrow(
+      "profile_bootstrap_failed",
+    );
+  });
+
+  it("un profil illisible n'écrit rien", async () => {
+    readSingle.mockResolvedValue({ data: null, error: { message: "boom", code: "XX000" } });
+    const { declareParentRole } = await import("@/features/auth");
+    await expect((declareParentRole as unknown as AnyFn)()).rejects.toThrow(
+      "profile_bootstrap_failed",
+    );
+    expect(mockRpc).not.toHaveBeenCalled();
   });
 });

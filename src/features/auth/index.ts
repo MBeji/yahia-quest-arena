@@ -13,6 +13,7 @@ export { hubRouteForRole } from "./hub-route";
 export type { HubRoute } from "./hub-route";
 export {
   bootstrapProfile,
+  declareParentRole,
   setCurrentParcours,
   updateDisplayName,
   deleteAccount,

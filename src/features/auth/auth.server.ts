@@ -70,6 +70,42 @@ export const bootstrapProfile = createServerFn({ method: "POST" })
   });
 
 /**
+ * « Je suis parent » — turn a brand-new account into a parent one, after the fact.
+ *
+ * A Google signup carries no metadata, so `handle_new_user` always creates a STUDENT. This is how the
+ * choice reaches the profile: from `/auth` when it was made before leaving for Google, or from the
+ * first onboarding screen when it was not.
+ *
+ * `set_profile_role` writes whatever it is given, so the guard lives here: only a student who has not
+ * picked a class yet is converted. An admin would lose the consoles, and an established student who
+ * signs in through the signup screen would lose their space. Returns the role the account really has.
+ */
+export const declareParentRole = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { supabase, userId } = context;
+
+    const { data: profile, error: readError } = await supabase
+      .from("profiles")
+      .select("role,current_parcours_id")
+      .eq("id", userId)
+      .single();
+    if (readError) {
+      failWithClientError("auth.declareParentRole read", readError, "profile_bootstrap_failed");
+    }
+
+    if (profile.role !== "student" || profile.current_parcours_id !== null) {
+      return { role: profile.role };
+    }
+
+    const { error } = await supabase.rpc("set_profile_role", { p_role: "parent" });
+    if (error) {
+      failWithClientError("auth.declareParentRole", error, "profile_bootstrap_failed");
+    }
+    return { role: "parent" };
+  });
+
+/**
  * Persist the student's active parcours (chosen at onboarding).
  *
  * Goes through the `set_current_parcours` SECURITY DEFINER RPC, which self-scopes

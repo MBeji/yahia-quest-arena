@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/shared/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { linkStudentByCode } from "@/features/parent-report";
-import { bootstrapProfile } from "@/features/auth";
+import { bootstrapProfile, declareParentRole } from "@/features/auth";
 import { Label } from "@/components/ui/label";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { CrownMark } from "@/components/brand-mark";
@@ -26,6 +26,11 @@ import {
 import { EmailSentScreen, ForgotSentScreen } from "@/features/auth/components/auth-sent-screens";
 import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form";
 import { GoogleSignInButton } from "@/features/auth/components/google-sign-in-button";
+import { RolePicker, type SignupRole } from "@/features/auth/components/role-picker";
+import {
+  consumeGoogleParentChoice,
+  rememberGoogleParentChoice,
+} from "@/features/auth/google-signup-role";
 import { useEntrance } from "@/shared/lib/motion";
 import { trackProductEvent } from "@/shared/lib/product-events";
 import { consumeReturnTo, rememberReturnTo } from "@/shared/lib/return-to";
@@ -64,24 +69,35 @@ function AuthPage() {
   // arrivent tous, dans un ordre que personne ne maîtrise, et le premier doit gagner — le second
   // retrouverait une mémoire déjà consommée et renverrait au Hall par-dessus le retour.
   const left = useRef(false);
-  const leave = useCallback(() => {
-    if (left.current) return;
-    left.current = true;
-    const back = consumeReturnTo();
-    // REMPLACER, pas empiler : `/auth` renvoie aussitôt quiconque a une session. Resté dans
-    // l'historique, il transformait chaque Retour en saut vers le Hall — la page d'avant la
-    // connexion devenait inatteignable (audit du 2026-11-21, N-3).
-    if (back) router.history.replace(back);
-    else navigate({ to: "/dashboard", replace: true });
-  }, [navigate, router]);
+  const [busy, setBusy] = useState(false);
+  const runDeclareParent = useServerFn(declareParentRole);
+  const leave = useCallback(
+    async (session?: SignInProbe) => {
+      if (left.current) return;
+      left.current = true;
+      // Le choix « Parent » fait avant de partir chez Google se pose ICI, avant toute navigation : la
+      // coquille connectée lit le rôle une fois et enverrait un « élève » choisir sa classe. Seulement
+      // pour un vrai retour de Google ; un échec ne retient personne — l'assistant repose la question.
+      if (consumeGoogleParentChoice() && session && isFreshGoogleSignIn(session, Date.now())) {
+        setBusy(true);
+        await boundedAuthCall(runDeclareParent()).catch(() => undefined);
+      }
+      const back = consumeReturnTo();
+      // REMPLACER, pas empiler : `/auth` renvoie aussitôt quiconque a une session. Resté dans
+      // l'historique, il transformait chaque Retour en saut vers le Hall — la page d'avant la
+      // connexion devenait inatteignable (audit du 2026-11-21, N-3).
+      if (back) router.history.replace(back);
+      else navigate({ to: "/dashboard", replace: true });
+    },
+    [navigate, router, runDeclareParent],
+  );
   const isSignup = mode === "signup";
   const isForgot = mode === "forgot";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
-  const [role, setRole] = useState<"student" | "parent">(roleParam ?? "student");
+  const [role, setRole] = useState<SignupRole>(roleParam ?? "student");
   const [allianceCode, setAllianceCode] = useState("");
-  const [busy, setBusy] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
   const [forgotSent, setForgotSent] = useState(false);
   const [sentTo, setSentTo] = useState("");
@@ -166,13 +182,14 @@ function AuthPage() {
     supabase.auth.getSession().then(({ data }) => {
       if (data.session) {
         trackGoogleLogin(data.session);
-        leave();
+        void leave(data.session);
       }
     });
     const { data: authSub } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session) {
         trackGoogleLogin(session);
-        leave();
+        // Pas attendu : Supabase attend ses écouteurs, et l'appel serveur attend le jeton de Supabase.
+        void leave(session);
       }
     });
 
@@ -327,7 +344,7 @@ function AuthPage() {
           return;
         }
         toast.success(t.auth.toastSignupSuccess);
-        leave();
+        void leave();
       } else {
         const { error } = await boundedAuthCall(
           supabase.auth.signInWithPassword({ email, password }),
@@ -336,7 +353,7 @@ function AuthPage() {
         // `reason: "expired"` arrive avec le lot 3 (la session qui meurt).
         trackProductEvent("login", { method: "password", ...context });
         toast.success(t.auth.toastLoginSuccess);
-        leave();
+        void leave();
       }
     } catch (err) {
       const message = friendlyAuthError(t, err);
@@ -353,6 +370,7 @@ function AuthPage() {
   async function handleGoogle() {
     setFormError("");
     setBusy(true);
+    rememberGoogleParentChoice(isSignup && role === "parent");
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -475,6 +493,7 @@ function AuthPage() {
                   </p>
                 )}
               </div>
+              {isSignup && <RolePicker role={role} onChange={setRole} />}
               <GoogleSignInButton busy={busy} onClick={handleGoogle} />
 
               <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-widest text-muted-foreground">
@@ -483,30 +502,6 @@ function AuthPage() {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-3">
-                {isSignup && (
-                  <div className="rounded-xl border border-border/60 bg-background/30 p-3">
-                    <div className="mb-2 text-xs uppercase tracking-wider text-muted-foreground">
-                      {t.auth.roleLabel}
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setRole("student")}
-                        className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold transition ${role === "student" ? "bg-gold/15 text-gold border border-gold/40" : "bg-background/40 text-muted-foreground border border-border/50 hover:text-foreground"}`}
-                      >
-                        {t.auth.roleStudent}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setRole("parent")}
-                        className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold transition ${role === "parent" ? "bg-gold/15 text-gold border border-gold/40" : "bg-background/40 text-muted-foreground border border-border/50 hover:text-foreground"}`}
-                      >
-                        {t.auth.roleParent}
-                      </button>
-                    </div>
-                  </div>
-                )}
-
                 {isSignup && (
                   <div className="relative">
                     <Label htmlFor="auth-name" className="sr-only">
