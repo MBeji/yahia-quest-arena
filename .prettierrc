@@ -3,5 +3,16 @@
   "semi": true,
   "singleQuote": false,
   "trailingComma": "all",
-  "endOfLine": "lf"
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": [
+        "STATUS.md",
+        "docs/journal-decisions.md",
+        "docs/base-de-connaissances.md",
+        "docs/mode-run.md"
+      ],
+      "options": { "proseWrap": "never" }
+    }
+  ]
 }

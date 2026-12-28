@@ -168,7 +168,7 @@ Trois automatismes se déclenchent :
 ## 7. Clôture de session — ce qu'on laisse derrière soi
 
 Le merge n'est pas la fin de la session : une session finie **proprement** ne laisse ni
-demi-état, ni processus vivant, ni savoir enfermé dans la tête d'un agent. Les neuf points
+demi-état, ni processus vivant, ni savoir enfermé dans la tête d'un agent. Les douze points
 ci-dessous se déroulent **après** que le merge est réel, dans cet ordre. Ils ne remplacent
 aucun gate — aucun n'est automatisable, c'est justement pourquoi ils sont écrits.
 
@@ -277,6 +277,12 @@ aucun gate — aucun n'est automatisable, c'est justement pourquoi ils sont écr
     Et l'inverse coûte plus cher : une session **au milieu de son lot** perd son travail non
     poussé si on l'archive. Le 2026-09-21, une fille avait lu 158 pages et enchaînait sur la
     suite — la fermer aurait effacé la lecture. Lire le `post_turn_summary` avant d'archiver.
+
+12. **Les routines ont-elles vraiment livré ?** `list_triggers` : pour chaque routine du projet,
+    lire la **fin** de sa dernière session, pas `last_run`. Le 2026-12-28, la re-sonde de
+    `STATUS.md` affichait `SUCCEEDED` alors que son push était refusé (403 : dépôt absent de ses
+    sources) — elle n'avait rien livré. Une routine qui ne livre pas se nomme dans la réponse
+    finale, avec son remède.
 
 ## 8. Quand ça casse — le retour arrière
 

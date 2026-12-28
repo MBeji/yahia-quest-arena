@@ -197,10 +197,40 @@ Une conclusion n'est pas l'autre : `gh run list --status failure` ne rend ni `ti
 invalide, workflow appelé qui demande plus de droits que son appelant, appelé introuvable), et rien
 n'est évalué tant que le fichier ne change pas. Du 2026-12-07 au 2026-12-09 le nightly est mort
 ainsi, et `guard-watch` est passé six fois au vert. Depuis R1d, `scripts/ci/guard-watch.mjs`
-porte la liste (`RED_CONCLUSIONS` : `failure`, `timed_out`, `startup_failure`) et les deux
-workflows `guard-watch.yml` (moteur et privé) font un `gh run list --status` par conclusion. Un
-`startup_failure` n'est jamais écarté comme « zéro job » : zéro job est sa définition. Rejouée
-sur les 96 h précédant le 2026-12-10, la garde nomme les trois nuits (47791633123, 48052603812, 48301888126) ; l'ancienne ne voyait que les deux rouges de la garde du push.
+porte la liste (`RED_CONCLUSIONS`). Un `startup_failure` n'est jamais écarté comme « zéro job » :
+zéro job est sa définition.
+
+## `guard-watch` juge un état, pas une fenêtre (2026-12-28)
+
+Jusque-là la garde des gardes listait les rouges des huit dernières heures, puis refermait son
+issue dès que la fenêtre se vidait : une garde bihebdomadaire en panne depuis deux semaines
+passait pour réparée quelques heures après chaque rouge. Un seul script, `scripts/ci/guard-watch.mjs`,
+sert désormais les deux dépôts et pose une autre question : **cette garde est-elle cassée
+maintenant ?**
+
+- **Cassée jusqu'à preuve du contraire.** Elle le reste tant que l'étape qui a échoué n'a pas
+  réussi sur `main`. Un run vert qui a **sauté** cette étape (pré-gate) ne prouve rien.
+- **Un délai dépassé est un rouge.** GitHub le conclut `cancelled` ; l'annotation « exceeded the
+  maximum execution time » le distingue d'une annulation ordinaire.
+- **La cause est dans l'issue** : l'étape, son message d'erreur, la date du premier rouge de la
+  série, le nombre de runs. Quatre murs connus sont nommés avec leur remède (`WALLS` : jeton
+  Claude refusé, abonnement suspendu, quota, délai dépassé).
+- **Une issue par dépôt**, corps réécrit à chaque passage, un commentaire seulement quand une
+  garde tombe ou se répare, close d'elle-même quand toutes sont réparées.
+
+Pour lire l'état sans rien écrire (`--sync-issue` absent) :
+
+```bash
+node scripts/ci/guard-watch.mjs --repo MBeji/yahia-quest-arena
+```
+
+## Une routine est une minuterie, comme un workflow (2026-12-28)
+
+La règle 3 du contrat vaut pour les routines de claude.ai : **le savoir vit dans un skill du dépôt**,
+la routine ne porte que son invocation. Celle qui re-sonde `STATUS.md` portait 2 400 caractères de
+procédure hors dépôt, devenue fausse sans que rien ne le montre ; c'est maintenant
+[`status-resonde`](../../.claude/skills/status-resonde/SKILL.md). Et son `SUCCEEDED` ne dit que « la
+session a tourné » : ce qu'elle a livré se lit à la clôture (`docs/passation.md` § 7, point 12).
 
 ## Écrire une garde neuve — les deux pièges du 2026-09-22
 
@@ -231,7 +261,12 @@ sur deux sans que personne l'ait jamais énoncée.
 ne s'en aperçoit pas, son label existant depuis longtemps. Une garde neuve, elle,
 démarre sur un dépôt qui n'a pas encore son label.
 
-### 2. Les journaux d'un runner sont **illisibles** depuis une session cloud
+### 2. Les journaux d'un runner étaient **illisibles** depuis une session cloud
+
+> **2026-12-28 — ils se lisent** quand la politique réseau de l'environnement est ouverte :
+> `gh api repos/<o>/<r>/actions/jobs/<id>/logs` a rendu le journal complet du nightly. Essayer
+> d'abord. Ce qui suit vaut encore pour un environnement au réseau restreint, et la règle qu'on en
+> a tirée (des étapes nommées, une trace laissée derrière soi) vaut partout.
 
 C'est ce qui a coûté le plus cher, et rien ne peut le mécaniser.
 

@@ -252,6 +252,29 @@ prod migre au merge (DoD §7), personne ne merge à la main (2026-07-12), le seu
 est `git push`. Le jour où l'une de ces normes cède, la réponse est ici : remettre le garde de
 l'option A, ou passer à l'option B — deux lignes de `policy.json` et deux `if:` de workflow.
 
+### 2026-12-28 — les interdits de production sont tenus par du code, et le dépôt privé suit la même politique
+
+La règle écrite interdisait de dispatcher `db-migrate-prod.yml` et `release.yml` ; les dénis ne
+voyaient que `gh workflow run`, alors qu'une session cloud passe par `gh api` ou l'outil MCP. Le
+hook `guard-prod.mjs` lit ce que la commande **lance** et refuse ces seuls gestes, par toutes les
+voies ; citer un interdit dans un message ne déclenche rien. Aucun droit accordé le 2026-09-05
+n'est retiré.
+
+`cloud-autonomy` gagne le nom actuel du serveur de sessions cloud (`mcp__claude-code-remote`) : la
+règle portait l'ancien (`mcp__Claude_Code_Remote`), donc ne s'appliquait plus. Même serveur, même
+accord.
+
+Les réglages du dépôt privé étaient une copie à la main. Ils sont compilés d'ici
+(`npm run harness:sync -- --corpus <dir>`) et sa Content CI refuse un écart.
+
+Le contrôle d'avant commit (`precommit-checks`) quitte les hooks Claude pour `.husky/pre-commit` :
+il jugeait l'index **avant** la commande, donc `git add … && git commit …` lui échappait, et aucun
+hook de projet ne tourne dans une session ouverte sur plusieurs dépôts.
+
+Constaté le même jour : `gh` **est** présent en session cloud, limité à l'API REST (`gh api`) ;
+`gh pr` et `gh issue`, qui passent par GraphQL, sont refusés. Le « pas de `gh` » du 2026-09-05
+ci-dessus est de l'histoire.
+
 ## Ce que le mur « GitHub Free » coûte vraiment, et ce qu'on a construit dessous
 
 L'arbitrage du 2026-08-24 (rester en gratuit) ne rend pas le dépôt de corpus manuel : il
