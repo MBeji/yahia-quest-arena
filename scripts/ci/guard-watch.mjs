@@ -46,7 +46,7 @@ export const WINDOW_DAYS = 21;
 /** Au-delà, une annulation peut être un délai dépassé ; en deçà, c'est une file qui se vide. */
 const TIMEOUT_CANDIDATE_MS = 4 * 60_000;
 /** Runs relus par workflow, de chaque côté. Borne le coût, jamais le verdict (doute = panne). */
-const REDS_READ = 6;
+const REDS_READ = 12;
 const PROOF_RUNS_READ = 12;
 /** Une PR rouge a droit à ce répit : la session qui l'a poussée est encore dessus. */
 const SLEEPING_PR_HOURS = 3;
@@ -234,12 +234,15 @@ async function brokenInWorkflow({ api, repo, branch, since, workflow, reds }) {
   );
   // Un job tué par son délai conclut `cancelled` ; les annulations d'une file de concurrence,
   // qui se comptent par centaines (automerge), durent quelques secondes et s'arrêtent ici.
-  const killed = recent.filter(
-    (run) =>
-      run.conclusion === "cancelled" && at(run) >= since && durationMs(run) >= TIMEOUT_CANDIDATE_MS,
+  const killed = (run) => run.conclusion === "cancelled" && durationMs(run) >= TIMEOUT_CANDIDATE_MS;
+  const inWindow = [...reds, ...recent.filter((run) => at(run) >= since && killed(run))];
+  if (inWindow.length === 0) return [];
+  // La fenêtre dit QUELLES pannes regarder ; elle ne doit pas raccourcir leur série. Le
+  // 2026-12-28, `manuel-health` s'annonçait « 3 rouges depuis le 13 » pour dix depuis octobre.
+  const older = recent.filter(
+    (run) => at(run) < since && (RED_CONCLUSIONS.includes(run.conclusion) || killed(run)),
   );
-  const suspects = [...reds, ...killed].sort(byDateDesc).slice(0, REDS_READ);
-  if (suspects.length === 0) return [];
+  const suspects = [...inWindow, ...older].sort(byDateDesc).slice(0, REDS_READ);
 
   // Chaque panne distincte, du rouge le plus récent au plus ancien.
   const open = new Map();
@@ -247,8 +250,8 @@ async function brokenInWorkflow({ api, repo, branch, since, workflow, reds }) {
   suspects.forEach((run, i) => {
     for (const failure of failures[i]) {
       const key = keyOf(failure);
-      if (!open.has(key)) open.set(key, { ...failure, runs: [] });
-      open.get(key).runs.push(run);
+      if (!open.has(key) && at(run) >= since) open.set(key, { ...failure, runs: [] });
+      open.get(key)?.runs.push(run);
     }
   });
 
@@ -384,7 +387,7 @@ const row = (b, withCause) => {
     cell(where),
     ...(withCause ? [cell(b.cause.text ?? "non annotée — lire le log du run")] : []),
     `${b.count}${b.capped ? "+" : ""}`,
-    b.since.slice(0, 10),
+    `${b.capped ? "avant le " : ""}${b.since.slice(0, 10)}`,
     `[${b.last.created_at.slice(0, 16)}](${b.last.url})${proof}`,
   ];
   return `| ${cols.join(" | ")} |`;
