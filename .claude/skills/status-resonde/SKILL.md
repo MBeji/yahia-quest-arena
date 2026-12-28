@@ -26,6 +26,9 @@ Un refus 403 veut dire que le dépôt n'est pas dans les sources de la session. 
 (`add_repo`, accès `push`) ; sans cet outil, **s'arrêter là** : dire au propriétaire d'ajouter le
 dépôt aux sources de la routine, et ne pas dépenser une lecture complète qui ne donnera pas de PR.
 
+À jouer **avant** `npm install` : une fois husky en place, même un essai à blanc rejoue `verify`
+(3 minutes).
+
 ## 1. Constater
 
 ```bash
