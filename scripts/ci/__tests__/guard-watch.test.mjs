@@ -5,205 +5,435 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import {
-  LISTED_STATUSES,
   RED_CONCLUSIONS,
-  formatIssueBody,
-  groupByWorkflow,
+  cell,
+  collectBroken,
+  collectSleepingPrs,
+  createGhApi,
+  evidence,
+  failureOf,
+  formatIssue,
+  namesInBody,
   parseArgs,
-  runsFromFile,
-  selectRelevant,
+  pickCause,
+  syncIssue,
 } from "../guard-watch.mjs";
 
 /**
- * Fixtures calquées sur des runs RÉELS du dépôt de corpus, relevés le 2026-09-04 : les trois
- * `pull_request` mort-nés de la PR #343 (zéro job) et le vrai rouge de `Roadmap sync` que la
- * garde a correctement retenu le même jour. C'est ce couple qui donne son sens au module :
- * distinguer un rouge qui dit quelque chose d'un rouge qui n'a rien évalué.
+ * Le faux GitHub est calqué sur l'état RÉEL relevé le 2026-12-28 : gardes à agent mortes d'un
+ * jeton révoqué et verdies par leur propre cadence, `manuel-health` tué par son délai dix
+ * dimanches de suite sous la conclusion `cancelled`, nightly rouge deux nuits.
  */
-const run = (over = {}) => ({
-  databaseId: Math.floor(Math.random() * 1e9),
-  workflowName: "Content CI",
-  conclusion: "failure",
-  createdAt: "2026-09-04T11:26:13Z",
-  event: "schedule",
-  url: "https://github.com/o/r/actions/runs/1",
+const NOW = new Date("2026-12-28T12:00:00Z");
+const REPO = "o/r";
+const REVOKED = "Failed to authenticate. API Error: 401 OAuth access token has been revoked";
+const EXPIRED_15M = "The job has exceeded the maximum execution time of 15m0s";
+
+const step = (name, conclusion = "success") => ({ name, conclusion });
+const job = (steps, over = {}) => ({
+  id: 1,
+  name: "Balayage",
+  conclusion: steps.some((s) => s.conclusion === "failure") ? "failure" : "success",
+  steps,
   ...over,
 });
 
-describe("selectRelevant", () => {
-  it("retient `failure`, `timed_out` et `startup_failure`, et rien d'autre", () => {
-    expect([...RED_CONCLUSIONS].sort()).toEqual(["failure", "startup_failure", "timed_out"]);
+let nextId = 1;
+/** Un run et ses jobs ; `annotations` se pose sur chacun de ses jobs. */
+const run = (day, conclusion, jobs = [], over = {}) => {
+  const id = nextId++;
+  const start = `2026-12-${String(day).padStart(2, "0")}T01:00:00Z`;
+  return {
+    id,
+    conclusion,
+    created_at: start,
+    run_started_at: start,
+    updated_at: new Date(Date.parse(start) + (over.minutes ?? 1) * 60_000).toISOString(),
+    html_url: `https://github.com/o/r/actions/runs/${id}`,
+    jobs: jobs.map((j, i) => ({ ...j, id: id * 100 + i })),
+    annotations: over.annotations ?? [],
+  };
+};
+
+/** Un `api()` qui sert ces runs, et note chaque écriture. */
+function fakeGitHub({ workflows = [], issues = [], prs = [], checks = {}, broken = [] } = {}) {
+  const writes = [];
+  const all = workflows.flatMap((w, i) => w.runs.map((r) => ({ ...r, workflow_id: i + 1 })));
+  const api = async (path, { method = "GET", body } = {}) => {
+    if (method !== "GET") {
+      writes.push({ method, path, body });
+      return { number: 99 };
+    }
+    const url = new URL(path, "https://x/");
+    const p = url.pathname.replace(`/repos/${REPO}`, "");
+    if (broken.some((b) => p.includes(b))) throw new Error(`refus ${p}`);
+    if (p === "") return { default_branch: "main" };
+    if (p === "/actions/workflows") {
+      return {
+        workflows: workflows.map((w, i) => ({
+          id: i + 1,
+          name: w.name,
+          state: w.state ?? "active",
+        })),
+      };
+    }
+    let m = /^\/actions\/workflows\/(\d+)\/runs$/.exec(p);
+    if (m) return { workflow_runs: all.filter((r) => r.workflow_id === Number(m[1])) };
+    if (p === "/actions/runs") {
+      const wanted = url.searchParams.get("status");
+      return { workflow_runs: all.filter((r) => r.conclusion === wanted) };
+    }
+    m = /^\/actions\/runs\/(\d+)\/jobs$/.exec(p);
+    if (m) return { jobs: all.find((r) => r.id === Number(m[1])).jobs };
+    m = /^\/check-runs\/(\d+)\/annotations$/.exec(p);
+    if (m) {
+      const messages = all.find((r) => r.jobs.some((j) => j.id === Number(m[1]))).annotations;
+      return messages.map((message) => ({ annotation_level: "failure", message }));
+    }
+    if (p === "/pulls") return prs;
+    m = /^\/commits\/(\w+)\/check-runs$/.exec(p);
+    if (m) return { check_runs: checks[m[1]] ?? [] };
+    if (p === "/issues") return issues;
+    throw new Error(`route inattendue : ${path}`);
+  };
+  return { api, writes };
+}
+
+const broken = (workflows, extra) =>
+  collectBroken({ api: fakeGitHub({ workflows, ...extra }).api, repo: REPO, now: NOW });
+
+const swept = (conclusion) =>
+  job([step("Cadence"), step("Checkout", conclusion), step("Agent", conclusion)]);
+const agentDead = (day) =>
+  run(day, "failure", [job([step("Cadence"), step("Checkout"), step("Agent", "failure")])], {
+    annotations: ["Process completed with exit code 1.", REVOKED],
+  });
+
+describe("collectBroken — juger un état, pas une fenêtre", () => {
+  it("garde en panne une garde dont les runs verts ont SAUTÉ l'étape tombée", async () => {
+    // Le cœur du défaut : regression-guard rouge le 22 et le 25, verte entre-temps parce que
+    // sa cadence n'avait pas tiré. L'ancienne issue se refermait au bout de 8 h.
+    const out = await broken([
+      {
+        name: "Regression guard",
+        runs: [
+          agentDead(22),
+          run(23, "success", [swept("skipped")]),
+          agentDead(25),
+          run(26, "success", [swept("skipped")]),
+          run(27, "success", [swept("skipped")]),
+        ],
+      },
+    ]);
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({
+      workflow: "Regression guard",
+      job: "Balayage",
+      step: "Agent",
+      count: 2,
+      since: "2026-12-22T01:00:00Z",
+      greenWithoutProof: 2,
+    });
+    expect(out[0].cause.wall.id).toBe("jeton-claude");
+  });
+
+  it("la déclare réparée dès que cette étape a réussi une fois", async () => {
     const runs = [
-      run({ conclusion: "failure" }),
-      run({ conclusion: "timed_out" }),
-      run({ conclusion: "startup_failure" }),
-      run({ conclusion: "success" }),
-      // Un `cancelled` n'est pas un rouge : quelqu'un a voulu l'annuler.
-      run({ conclusion: "cancelled" }),
+      agentDead(25),
+      run(26, "success", [swept("success")]),
+      run(27, "success", [swept("skipped")]),
     ];
-    expect(selectRelevant(runs)).toHaveLength(3);
+    expect(await broken([{ name: "Regression guard", runs }])).toEqual([]);
   });
 
-  it("nomme les trois nuits mortes du nightly (2026-12-07 → 09, R1d), jamais écartées comme zéro job", () => {
-    // Runs réels : `startup_failure`, zéro job, sur `4f55f2f`. L'ancienne garde ne les listait pas.
-    const morts = [47791633123, 48052603812, 48301888126].map((databaseId) =>
-      run({ databaseId, workflowName: "Nightly tests", conclusion: "startup_failure" }),
-    );
-    const retenus = selectRelevant(morts, { dropIds: morts.map((r) => String(r.databaseId)) });
-    expect(retenus).toHaveLength(3);
-    expect(groupByWorkflow(retenus)).toEqual([
-      expect.objectContaining({ name: "Nightly tests", count: 3 }),
+  it("compte la série depuis le dernier succès, pas depuis le premier rouge connu", async () => {
+    const red = (day) => run(day, "failure", [job([step("E2E", "failure")])]);
+    const green = (day) => run(day, "success", [job([step("E2E")])]);
+    const out = await broken([
+      { name: "Nightly", runs: [red(11), green(12), green(20), red(27), red(28)] },
     ]);
+    expect(out[0]).toMatchObject({ count: 2, since: "2026-12-27T01:00:00Z" });
   });
 
-  it("le workflow liste chaque conclusion rouge, depuis le module", () => {
-    expect(LISTED_STATUSES).toEqual([...RED_CONCLUSIONS]);
-    const wf = readFileSync(
-      resolve(process.cwd(), ".github/workflows/guard-watch.yml"),
-      "utf8",
-    ).replace(/^\s*#.*$/gm, "");
-    expect(wf).toContain("m.LISTED_STATUSES");
-    expect(wf).toContain('--status "$st"');
-    expect(wf).not.toMatch(/--status failure\b/);
-  });
-
-  it("écarte les échecs de `pull_request` au moteur — ils ont déjà un propriétaire", () => {
-    const runs = [run({ event: "pull_request" }), run({ event: "schedule" })];
-    expect(selectRelevant(runs)).toHaveLength(1);
-  });
-
-  it("les GARDE au corpus, où aucun check requis ne bloque une PR rouge", () => {
-    const runs = [run({ event: "pull_request" }), run({ event: "schedule" })];
-    expect(selectRelevant(runs, { includePullRequest: true })).toHaveLength(2);
-  });
-
-  it("écarte les runs que l'appelant a constatés à zéro job", () => {
-    // Le cœur de privé#293 : 37 de ces runs comptés comme des « gardes en échec ».
-    const runs = [run({ databaseId: 1 }), run({ databaseId: 2 })];
-    expect(selectRelevant(runs, { dropIds: ["1"] })).toHaveLength(1);
-  });
-
-  it("compare les ids comme des chaînes — l'API rend un nombre, le shell une chaîne", () => {
-    expect(
-      selectRelevant([run({ databaseId: 33871495928 })], { dropIds: ["33871495928"] }),
-    ).toEqual([]);
-  });
-
-  it("accepte `id` comme `databaseId` — les deux formes de l'API GitHub", () => {
-    expect(selectRelevant([{ id: 7, conclusion: "failure" }], { dropIds: ["7"] })).toEqual([]);
-  });
-
-  it("alarme ENTIÈRE quand la liste d'écartés est vide ou absente", () => {
-    // L'invariant de polarité : une garde se trompe en criant, jamais en se taisant. Si le
-    // calcul des zéro-job échoue en amont, `dropIds` reste vide et rien n'est filtré.
-    const runs = [run(), run()];
-    expect(selectRelevant(runs, { dropIds: [] })).toHaveLength(2);
-    expect(selectRelevant(runs, { dropIds: undefined })).toHaveLength(2);
-    expect(selectRelevant(runs, {})).toHaveLength(2);
-  });
-
-  it("ne casse pas sur une entrée absurde", () => {
-    expect(selectRelevant(null)).toEqual([]);
-    expect(selectRelevant([null, undefined, "x"])).toEqual([]);
-  });
-});
-
-describe("groupByWorkflow", () => {
-  it("compte par workflow et garde le run le plus RÉCENT de chaque groupe", () => {
-    const groups = groupByWorkflow([
-      run({ workflowName: "Content CI", createdAt: "2026-09-04T10:00:00Z" }),
-      run({ workflowName: "Content CI", createdAt: "2026-09-04T12:00:00Z", url: "recent" }),
-      run({ workflowName: "Roadmap sync", createdAt: "2026-09-04T11:00:00Z" }),
+  it("voit un job tué par son délai, que GitHub conclut `cancelled`", async () => {
+    const killed = (day) =>
+      run(day, "cancelled", [job([step("Sonder", "cancelled")], { conclusion: "cancelled" })], {
+        minutes: 15,
+        annotations: [EXPIRED_15M, "The operation was canceled."],
+      });
+    const out = await broken([
+      { name: "Manuel health", runs: [killed(13), killed(20), killed(27)] },
     ]);
-    expect(groups[0]).toMatchObject({ name: "Content CI", count: 2 });
-    expect(groups[0].latest.url).toBe("recent");
-    expect(groups[1]).toMatchObject({ name: "Roadmap sync", count: 1 });
+    expect(out[0]).toMatchObject({ step: "Sonder", count: 3 });
+    expect(out[0].cause.wall.id).toBe("delai");
   });
 
-  it("classe les plus bruyants d'abord, puis par nom — un même état rend le même tableau", () => {
-    // Sans ordre stable, chaque passage réécrirait l'issue pour rien, à état identique.
-    const groups = groupByWorkflow([
-      run({ workflowName: "Zèbre" }),
-      run({ workflowName: "Alpha" }),
-      run({ workflowName: "Bruyant" }),
-      run({ workflowName: "Bruyant" }),
-    ]);
-    expect(groups.map((g) => g.name)).toEqual(["Bruyant", "Alpha", "Zèbre"]);
-  });
-
-  it("nomme un workflow sans nom plutôt que de rendre `undefined` au lecteur", () => {
-    expect(groupByWorkflow([{ conclusion: "failure" }])[0].name).toBe("(workflow sans nom)");
-  });
-});
-
-describe("formatIssueBody", () => {
-  const groups = groupByWorkflow([
-    run({
-      workflowName: "Roadmap sync",
-      createdAt: "2026-09-04T11:26:13Z",
-      url: "u",
-      event: "pull_request",
-    }),
-  ]);
-
-  it("rend la fenêtre, le tableau et la phrase de fermeture automatique", () => {
-    const body = formatIssueBody(groups, { windowHours: 8, since: "2026-09-04T03:26:13Z" });
-    expect(body).toContain("les **8 dernières heures**");
-    expect(body).toContain("2026-09-04T03:26:13Z");
-    expect(body).toContain("| Roadmap sync | 1 | [2026-09-04T11:26](u) | `pull_request` |");
-    expect(body).toContain("se referme toute seule");
-  });
-
-  it("n'annonce l'exclusion des `pull_request` que là où elle est vraie", () => {
-    // L'écrire au corpus, qui les inclut, ferait mentir l'issue sur son propre périmètre.
-    expect(formatIssueBody(groups, {})).toContain("volontairement exclus");
-    expect(formatIssueBody(groups, { includePullRequest: true })).not.toContain(
-      "volontairement exclus",
+  it("ignore une annulation voulue, courte ou longue", async () => {
+    const stopped = (day, minutes) =>
+      run(day, "cancelled", [job([step("Attente", "cancelled")], { conclusion: "cancelled" })], {
+        minutes,
+        annotations: ["The operation was canceled."],
+      });
+    expect(await broken([{ name: "Automerge", runs: [stopped(26, 0), stopped(27, 40)] }])).toEqual(
+      [],
     );
   });
 
-  it("oriente vers la cause hors dépôt, la leçon des 26 jours de report-triage", () => {
-    expect(formatIssueBody(groups, {})).toContain("supprimer le besoin");
+  it("n'oublie pas un `startup_failure`, qui n'a aucun job (R1d)", async () => {
+    // Runs réels : trois nuits de nightly mortes au démarrage, six passages verts de la garde.
+    const dead = [7, 8, 9].map((d) => run(d, "startup_failure"));
+    const out = await broken([{ name: "Nightly tests", runs: dead }]);
+    expect(out[0]).toMatchObject({ job: null, step: null, count: 3 });
+    const after = [...dead, run(10, "success", [job([step("E2E")])])];
+    expect(await broken([{ name: "Nightly tests", runs: after }])).toEqual([]);
+  });
+
+  it("oublie un workflow supprimé ou désactivé", async () => {
+    const runs = [run(20, "failure", [job([step("X", "failure")])])];
+    expect(await broken([{ name: "Vieux", state: "disabled_manually", runs }])).toEqual([]);
+  });
+
+  it("dans le doute, CRIE : un run illisible ne répare rien", async () => {
+    const red = run(25, "failure", [job([step("Agent", "failure")])]);
+    const green = run(26, "success", [job([step("Agent")])]);
+    const workflows = [{ name: "Garde", runs: [red, green] }];
+    expect(await broken(workflows)).toEqual([]);
+    expect(await broken(workflows, { broken: [`/actions/runs/${green.id}/jobs`] })).toHaveLength(1);
+  });
+
+  it("une annotation illisible tait la cause, pas la panne", async () => {
+    const red = run(25, "failure", [job([step("Agent", "failure")])]);
+    const out = await broken([{ name: "Garde", runs: [red] }], { broken: ["/annotations"] });
+    expect(out[0].cause).toEqual({ text: null, wall: null });
+  });
+
+  it("une liste de runs illisible fait échouer la garde, jamais « tout va bien »", async () => {
+    await expect(broken([], { broken: ["/actions/runs"] })).rejects.toThrow("refus");
+  });
+});
+
+describe("evidence", () => {
+  const alarm = failureOf(job([step("Mesurer"), step("Rouge si rien", "failure")]));
+
+  it("une étape d'ALERTE sautée après une mesure réussie est une réparation", () => {
+    // push-cron-watch, 2026-12-11 : « Rouge si aucun envoi réel n'est prouvé » ne tourne que
+    // sur un mauvais résultat ; l'exiger verte aurait laissé la garde en panne pour toujours.
+    const later = [job([step("Mesurer"), step("Rouge si rien", "skipped")])];
+    expect(evidence({ ...alarm, cause: { wall: null } }, later, "success")).toBe("ok");
+  });
+
+  it("sauf derrière un mur : un agent sans travail n'a pas retrouvé son jeton", () => {
+    const later = [job([step("Mesurer"), step("Rouge si rien", "skipped")])];
+    const { wall } = pickCause([{ message: REVOKED }]);
+    expect(evidence({ ...alarm, cause: { wall } }, later, "success")).toBeNull();
+  });
+
+  it("une étape disparue d'un run vert ne garde rien", () => {
+    expect(evidence(alarm, [job([step("Mesurer")])], "success")).toBe("ok");
+    expect(evidence(alarm, [], "success")).toBe("ok");
+    expect(evidence(alarm, [], "failure")).toBeNull();
+  });
+
+  it("distingue un job sauté d'un job réussi", () => {
+    expect(evidence(alarm, [job([], { conclusion: "skipped" })], "success")).toBeNull();
+  });
+});
+
+describe("pickCause", () => {
+  it("préfère l'annotation qui apprend quelque chose au code de sortie", () => {
+    const cause = pickCause([
+      { message: "Process completed with exit code 1.", annotation_level: "failure" },
+      { message: "vendor-icons 37,42 kB > 32 kB", annotation_level: "failure" },
+    ]);
+    expect(cause.text).toBe("vendor-icons 37,42 kB > 32 kB");
+  });
+
+  it("ne prend pas un avertissement pour la cause", () => {
+    expect(pickCause([{ message: "Node 20 déprécié", annotation_level: "warning" }]).text).toBe(
+      null,
+    );
+  });
+
+  it.each([
+    [REVOKED, "jeton-claude"],
+    ["Failed to authenticate: OAuth token revoked. Please log in again", "jeton-claude"],
+    ["Your organization has disabled Claude subscription access", "abonnement-claude"],
+    ["You've hit your weekly limit", "quota-claude"],
+    [EXPIRED_15M, "delai"],
+  ])("reconnaît le mur « %s »", (message, id) => {
+    expect(pickCause([{ message }]).wall.id).toBe(id);
+  });
+});
+
+describe("collectSleepingPrs", () => {
+  const pr = (number, ref, over = {}) => ({
+    number,
+    title: `PR ${number}`,
+    draft: false,
+    head: { ref, sha: `sha${number}` },
+    ...over,
+  });
+  const check = (conclusion, hoursAgo) => ({
+    name: "content-ci",
+    conclusion,
+    completed_at: new Date(NOW.getTime() - hoursAgo * 3_600_000).toISOString(),
+  });
+
+  it("ne retient que les PR rouges que plus personne ne regarde", async () => {
+    const { api } = fakeGitHub({
+      prs: [
+        pr(1, "claude/a"),
+        pr(2, "claude/b"),
+        pr(3, "wip/c"),
+        pr(4, "claude/d", { draft: true }),
+        pr(5, "claude/e"),
+      ],
+      checks: {
+        sha1: [check("failure", 5), check("failure", 5)],
+        sha2: [check("failure", 1)], // La session qui l'a poussée est encore dessus.
+        sha3: [check("failure", 5)],
+        sha4: [check("failure", 5)],
+        sha5: [check("success", 5)],
+      },
+    });
+    expect(await collectSleepingPrs({ api, repo: REPO, now: NOW })).toEqual([
+      { number: 1, title: "PR 1", checks: ["content-ci"] },
+    ]);
+  });
+});
+
+const sample = (over = {}) => ({
+  workflow: "Content audit",
+  job: "Audit",
+  step: "Agent",
+  cause: pickCause([{ message: REVOKED }]),
+  count: 5,
+  capped: false,
+  since: "2026-12-13T01:00:00Z",
+  last: { created_at: "2026-12-27T01:23:00Z", url: "https://x/1" },
+  greenWithoutProof: 0,
+  ...over,
+});
+
+describe("formatIssue", () => {
+  it("ne rend rien quand tout va bien", () => {
+    expect(formatIssue({ broken: [], sleeping: [] })).toBeNull();
+  });
+
+  it("nomme les gardes dans le titre et regroupe celles qui ont la même cause", () => {
+    const { title, body } = formatIssue({
+      broken: [sample(), sample({ workflow: "Regression guard" })],
+    });
+    expect(title).toBe("🚨 2 garde(s) en panne : Content audit, Regression guard");
+    expect(body.match(/Jeton Claude révoqué/g)).toHaveLength(1);
+    expect(body).toContain("claude setup-token");
+    expect(body).toContain(
+      "| Content audit | Audit › Agent | 5 | 2026-12-13 | [2026-12-27T01:23](https://x/1) |",
+    );
+  });
+
+  it("montre la cause annotée quand aucun mur ne la reconnaît, ou dit qu'elle manque", () => {
+    const cause = (text) => ({ text, wall: null });
+    const { body } = formatIssue({
+      broken: [sample({ cause: cause("a | b\nc") }), sample({ cause: cause(null) })],
+    });
+    expect(body).toContain("a \\| b c");
+    expect(body).toContain("non annotée");
+  });
+
+  it("dit combien de runs ont suivi sans rien prouver", () => {
+    expect(formatIssue({ broken: [sample({ greenWithoutProof: 3 })] }).body).toContain(
+      "3 run(s) depuis, étape non réussie",
+    );
+  });
+
+  it("liste les PR qui dorment, même sans garde en panne", () => {
+    const out = formatIssue({ sleeping: [{ number: 7, title: "Lot", checks: ["content-ci"] }] });
+    expect(out.title).toBe("🚨 1 PR rouge(s) qui dorment");
+    expect(out.body).toContain("- #7 — Lot (content-ci)");
+  });
+});
+
+describe("cell", () => {
+  it("tronque, aplatit et désamorce les mentions d'un texte venu d'un log", () => {
+    expect(cell("x".repeat(200))).toHaveLength(160);
+    expect(cell("ping @someone")).not.toContain("@someone");
+  });
+});
+
+describe("syncIssue", () => {
+  const issue = formatIssue({ broken: [sample()] });
+
+  it("ouvre une issue quand aucune ne l'est", async () => {
+    const { api, writes } = fakeGitHub();
+    expect(await syncIssue({ api, repo: REPO, label: "garde-rouge", issue })).toContain("ouverte");
+    expect(writes.at(-1)).toMatchObject({ method: "POST", path: `repos/${REPO}/issues` });
+    expect(writes.at(-1).body.labels).toEqual(["garde-rouge"]);
+  });
+
+  it("met à jour l'issue ouverte, et ne commente que les gardes NOUVELLES", async () => {
+    const { api, writes } = fakeGitHub({ issues: [{ number: 4, body: issue.body }] });
+    await syncIssue({ api, repo: REPO, label: "garde-rouge", issue });
+    expect(writes.map((w) => w.method)).toEqual(["PATCH"]);
+
+    const more = formatIssue({ broken: [sample(), sample({ workflow: "Nightly" })] });
+    await syncIssue({ api, repo: REPO, label: "garde-rouge", issue: more });
+    expect(writes.at(-1).body.body).toBe("➕ Nouvelle(s) garde(s) en panne : Nightly.");
+  });
+
+  it("referme avec un mot, et se tait quand il n'y a rien à refermer", async () => {
+    const open = fakeGitHub({ issues: [{ number: 4, body: "" }] });
+    await syncIssue({ api: open.api, repo: REPO, label: "garde-rouge", issue: null });
+    expect(open.writes.at(-1)).toMatchObject({ method: "PATCH", body: { state: "closed" } });
+    const none = fakeGitHub();
+    await syncIssue({ api: none.api, repo: REPO, label: "garde-rouge", issue: null });
+    expect(none.writes).toEqual([]);
+  });
+
+  it("relit les gardes d'une issue, et accepte celle de l'ancien format", () => {
+    expect(namesInBody(issue.body)).toEqual(["Content audit"]);
+    expect(namesInBody("### 🚨 Gardes en échec")).toBeNull();
+  });
+});
+
+describe("createGhApi", () => {
+  it("rend le JSON de la commande, et lève sur un échec", async () => {
+    const ok = createGhApi({ command: "echo" });
+    await expect(ok("repos/o/r")).rejects.toThrow(); // `echo` rend « api repos/o/r … » : pas du JSON.
+    await expect(createGhApi({ command: "false" })("repos/o/r")).rejects.toThrow(
+      "gh api repos/o/r",
+    );
+    expect(await createGhApi({ command: "true" })("repos/o/r")).toBeNull();
   });
 });
 
 describe("parseArgs", () => {
-  it("lit les options du workflow", () => {
-    expect(
-      parseArgs([
-        "--runs",
-        "runs.json",
-        "--out",
-        "corps.md",
-        "--window-hours",
-        "12",
-        "--since",
-        "2026-09-04T00:00:00Z",
-        "--include-pull-request",
-      ]),
-    ).toMatchObject({
-      runs: "runs.json",
-      out: "corps.md",
-      windowHours: 12,
-      since: "2026-09-04T00:00:00Z",
-      includePullRequest: true,
+  it("lit les options des deux workflows", () => {
+    expect(parseArgs(["--repo", "o/r", "--sleeping-prs", "--sync-issue"])).toEqual({
+      repo: "o/r",
+      label: "garde-rouge",
+      sleepingPrs: true,
+      sync: true,
+      out: null,
     });
   });
 
-  it("découpe les ids écartés sur espaces ET sauts de ligne — ce qu'une boucle shell produit", () => {
-    expect(parseArgs(["--drop-ids", "1 2\n3\n"]).dropIds).toEqual(["1", "2", "3"]);
-    expect(parseArgs(["--drop-ids", ""]).dropIds).toEqual([]);
-    expect(parseArgs([]).dropIds).toEqual([]);
-  });
-
-  it("retombe sur 8 h si la valeur est absurde — jamais sur zéro, qui rendrait la garde aveugle", () => {
-    expect(parseArgs(["--window-hours", "zéro"]).windowHours).toBe(8);
-    expect(parseArgs(["--window-hours", "0"]).windowHours).toBe(8);
+  it("refuse une option inconnue ou l'absence de dépôt", () => {
+    expect(() => parseArgs(["--repo", "o/r", "--window-hours", "8"])).toThrow("--window-hours");
+    expect(() => parseArgs([])).toThrow("--repo");
   });
 });
 
-describe("runsFromFile", () => {
-  it("rend une liste vide plutôt que d'exploser sur un fichier absent", () => {
-    expect(runsFromFile("/nexiste/pas.json")).toEqual([]);
+describe("le workflow du moteur", () => {
+  const wf = readFileSync(resolve(process.cwd(), ".github/workflows/guard-watch.yml"), "utf8");
+
+  it("appelle ce module, avec les droits de lire les annotations", () => {
+    expect(wf).toContain("node scripts/ci/guard-watch.mjs --repo");
+    expect(wf).toContain("--sync-issue");
+    expect(wf).toMatch(/^\s+checks: read/m);
+  });
+
+  it("`failure`, `timed_out` et `startup_failure` sont les rouges listés", () => {
+    expect(RED_CONCLUSIONS).toEqual(["failure", "timed_out", "startup_failure"]);
   });
 });

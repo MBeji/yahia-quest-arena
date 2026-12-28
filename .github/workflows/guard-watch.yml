@@ -26,18 +26,14 @@ name: Garde des gardes (un rouge programmé se voit)
 # n'a rien à recâbler quand on ajoute un workflow : c'est la seule forme qui
 # ne se périme pas.
 #
-# CE QU'ELLE NE FAIT PAS : juger, relancer, corriger. Elle rend un rouge
-# VISIBLE et se tait dès qu'il n'y en a plus.
+# CE QU'ELLE NE FAIT PAS : juger, relancer, corriger. Elle rend une panne VISIBLE et se tait
+# quand elle est réparée — réparée, pas « plus rouge depuis 8 h ».
 #
-# Éprouvée d'abord dans le dépôt de corpus (privé #226) : à son premier vrai
-# passage elle a relevé deux échecs et ouvert son issue avec le bon tableau.
-#
-# OÙ VIT LA DÉCISION — depuis l'étude 32 (L3b), dans `scripts/ci/guard-watch.mjs`,
-# le MÊME fichier que celui qu'appelle le dépôt de corpus. Ce workflow ne garde
-# que ce qui a besoin d'un jeton : lister les runs, sonder les jobs, ouvrir ou
-# refermer l'issue. Les deux fichiers ne partageaient auparavant AUCUNE ligne pour
-# deux différences de fond seulement — et deux copies d'une même règle divergent,
-# ce que ce projet a payé trois fois sur le seul test « zéro job ».
+# OÙ VIT LA DÉCISION — tout entière dans `scripts/ci/guard-watch.mjs` depuis le 2026-12-28
+# (étude 37 L3), le MÊME fichier que celui du dépôt de corpus : quels runs comptent, ce qui
+# vaut réparation, la cause, l'issue. Ce workflow ne fournit que le jeton. L'ancienne version
+# lisait une fenêtre de 8 h et refermait son issue sur des gardes toujours mortes ; l'en-tête
+# du module raconte ce que ça a coûté.
 
 on:
   schedule:
@@ -54,6 +50,8 @@ permissions:
   contents: read
   issues: write
   actions: read
+  # Lire les annotations des jobs : c'est là que la cause est écrite.
+  checks: read
   # Lister les lots de dépendances ouverts (job `lot-fige`).
   pull-requests: read
 
@@ -64,14 +62,6 @@ jobs:
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      # `gh` tourne sans checkout : sans ça il échoue sur « not a git
-      # repository ».
-      GH_REPO: ${{ github.repository }}
-      LABEL: garde-rouge
-      # Fenêtre plus large que le cron À DESSEIN : deux passages se recouvrent,
-      # donc aucun échec ne peut se glisser entre deux fenêtres. Le recouvrement
-      # ne produit pas de doublon — une seule issue est réutilisée.
-      WINDOW_HOURS: "8"
     steps:
       - name: Checkout (la décision vit dans `scripts/ci/guard-watch.mjs`)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -83,80 +73,10 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      - name: Relever les runs rouges de la fenêtre
-        id: scan
-        run: |
-          set -euo pipefail
-
-          # Borne basse calculée par `date` : pas d'arithmétique de dates en shell.
-          since="$(date -u -d "-${WINDOW_HOURS} hours" +%Y-%m-%dT%H:%M:%SZ)"
-          echo "Fenêtre : depuis $since (UTC)."
-
-          # Le filtrage est fait par le SERVEUR (`--created`, `--status`), pas en local après
-          # un `--limit`. Correction, pas raffinement : mesuré le 2026-08-24, les 100 runs les
-          # plus récents de ce dépôt ne couvraient qu'1 h 13 (08:48 → 10:01). Une fenêtre de
-          # 8 h filtrée en local n'aurait donc rien vu de ses 7 dernières heures — et aurait
-          # rendu « 0 rouge » d'un air parfaitement vert.
-          #
-          # Ce workflow ne s'exclut PAS de son propre scan, et c'est délibéré : un run qui meurt
-          # ne rapporte rien, donc l'exclure ne protégerait de rien et rendrait seulement la
-          # garde aveugle à ses propres pannes. Pas de boucle possible — un run en cours n'a pas
-          # encore de conclusion, il ne peut jamais se voir lui-même.
-          fields=databaseId,workflowName,conclusion,createdAt,event,url
-          # Un appel par conclusion rouge : `--status failure` ne rend NI `timed_out` NI
-          # `startup_failure`. Faute de ce dernier, la garde est passée six fois au vert pendant
-          # que le nightly mourait au démarrage (2026-12-07 → 09, R1d). La liste vient du module
-          # (`LISTED_STATUSES`) : ajouter une conclusion rouge là-bas l'ajoute ici.
-          # Affectation seule : sous `set -e`, un `node` qui échoue arrête l'étape (dans la liste
-          # d'un `for`, il rendrait une boucle vide — donc « 0 rouge », le silence à proscrire).
-          statuts="$(node -e 'import("./scripts/ci/guard-watch.mjs").then(m => console.log(m.LISTED_STATUSES.join(" ")))')"
-          [ -n "$statuts" ] || { echo "::error::Liste des conclusions rouges vide."; exit 1; }
-          : > runs.ndjson
-          for st in $statuts; do
-            gh run list --created ">=$since" --status "$st" --limit 200 --json "$fields" >> runs.ndjson
-          done
-          jq -s 'add' runs.ndjson > runs.json
-
-          # QUI compte comme un rouge, et COMMENT il se raconte : `scripts/ci/guard-watch.mjs`,
-          # partagé avec le dépôt de corpus (étude 32, L3b) et couvert par 18 tests. Ce dépôt
-          # EXCLUT les échecs de `pull_request` — ils ont déjà un propriétaire (DoD §8) et les
-          # checks requis les bloquent d'eux-mêmes ; le corpus, lui, les garde. C'est l'unique
-          # divergence, et elle est désormais un drapeau, plus une seconde copie du fichier.
-          count="$(node scripts/ci/guard-watch.mjs \
-            --runs runs.json --out corps.md \
-            --since "$since" --window-hours "$WINDOW_HOURS")"
-
-          echo "count=$count" >> "$GITHUB_OUTPUT"
-          echo "Rouges dans la fenêtre : $count"
-
-      - name: Ouvrir ou mettre à jour l'issue
-        if: steps.scan.outputs.count != '0'
-        run: |
-          set -euo pipefail
-          gh label create "$LABEL" --color b60205 \
-            --description "Une garde programmée est en échec" 2>/dev/null || true
-
-          titre="🚨 Gardes en échec (${{ steps.scan.outputs.count }} run(s) rouge(s))"
-          existing="$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')"
-          if [ -n "$existing" ]; then
-            gh issue edit "$existing" --title "$titre" --body-file corps.md >/dev/null
-            echo "Issue #$existing mise à jour."
-          else
-            gh issue create --title "$titre" --label "$LABEL" --body-file corps.md
-          fi
-
-      - name: Refermer l'issue quand la fenêtre est redevenue verte
-        if: steps.scan.outputs.count == '0'
-        run: |
-          set -euo pipefail
-          existing="$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')"
-          if [ -n "$existing" ]; then
-            gh issue close "$existing" \
-              --comment "✅ Plus aucun run rouge sur les ${WINDOW_HOURS} dernières heures — fermeture automatique." >/dev/null
-            echo "Issue #$existing refermée."
-          else
-            echo "Rien à refermer : aucune garde en échec."
-          fi
+      # Les PR rouges ne comptent pas ici : elles ont un propriétaire (DoD §8) et les checks
+      # requis les bloquent. Le corpus, sans check requis, ajoute `--sleeping-prs`.
+      - name: Gardes en panne → issue tenue à jour
+        run: node scripts/ci/guard-watch.mjs --repo "$GITHUB_REPOSITORY" --sync-issue
 
   # UN LOT DE DÉPENDANCES FIGÉ SE VOIT (R1b, 2026-12-06). Un lot `upgrade-guard` porte
   # `no-automerge` : seul le job d'auto-merge du guard le merge, après E2E + pgTAP. Si ce job
