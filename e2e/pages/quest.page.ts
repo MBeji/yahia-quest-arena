@@ -1,4 +1,5 @@
 import { type Page, type Locator, expect } from "@playwright/test";
+import type { AnswerKeyEntry } from "../helpers/parcours-matrix";
 
 /**
  * Quest page (`/quest/$id`): the QCM runner and the chapter quiz lock.
@@ -36,9 +37,15 @@ export class QuestPage {
   get submit(): Locator {
     return this.page.getByTestId("quest-submit");
   }
-  /** The current question's option group; its aria-label is the exact prompt. */
-  get radioGroup(): Locator {
-    return this.page.getByRole("radiogroup");
+  /**
+   * The id of the question on screen, carried by its animated card. This is how a question is
+   * RECOGNISED, never by its text: the group's accessible name drops an embedded figure
+   * (« Quel est ce caractère ? » can be asked three times in a row with three drawings), so
+   * matching prompts turned the nightly red the day #1497 fixed that name for screen readers.
+   */
+  private async questionId(): Promise<string | null> {
+    const card = this.page.locator("[data-question-id]").first();
+    return card.getAttribute("data-question-id", { timeout: 5_000 }).catch(() => null);
   }
   /** Score line on the results screen (e.g. "4 / 5 … 80%"). */
   get score(): Locator {
@@ -106,7 +113,7 @@ export class QuestPage {
    * the server's "too fast" anti-farm floor (≥4s/question).
    */
   private async answerCurrent(option: Locator, preSelectPauseMs = 0): Promise<void> {
-    const before = (await this.radioGroup.getAttribute("aria-label").catch(() => null)) ?? "";
+    const before = (await this.questionId()) ?? "";
     if (preSelectPauseMs > 0) await this.page.waitForTimeout(preSelectPauseMs);
     await expect(async () => {
       await option.click();
@@ -120,7 +127,7 @@ export class QuestPage {
     // the verdict instead of advancing — the SAME button then reads "Continuer".
     // Quiz and recall runs have no verdict, so this is a no-op there.
     await this.continuePastFeedback(before);
-    // Wait for the advance: the prompt changes, or the results screen appears.
+    // Wait for the advance: another question's card, or the results screen.
     await expect
       .poll(async () => ((await this.hasAdvanced(before)) ? "moved" : "wait"), { timeout: 12_000 })
       .not.toBe("wait");
@@ -129,7 +136,7 @@ export class QuestPage {
   /** True once the run left `before` — next question mounted, or score screen up. */
   private async hasAdvanced(before: string): Promise<boolean> {
     if (await this.score.isVisible().catch(() => false)) return true;
-    const now = await this.radioGroup.getAttribute("aria-label").catch(() => null);
+    const now = await this.questionId();
     return Boolean(now && now !== before);
   }
 
@@ -186,13 +193,13 @@ export class QuestPage {
   }
 
   /**
-   * Play the whole quest answering CORRECTLY, by matching each question's prompt
-   * (the radiogroup's aria-label) to its correct option text from the answer key
-   * (the UI shuffles options, so matching by text is the only stable way). Paces
+   * Play the whole quest answering CORRECTLY: each question is found in the answer key by its
+   * id, then its correct option by text (the UI shuffles options, so matching their text is
+   * the only stable way). Paces
    * each answer to clear the server's "too fast" anti-farm gate (≥4s/question),
    * so a passing attempt actually awards XP/coins.
    *
-   * This helper NEVER guesses. If a rendered prompt is missing from the key, its
+   * This helper NEVER guesses. If the question on screen is missing from the key, its
    * correct text is empty, or the correct option can't be uniquely identified, it
    * THROWS with the offending prompt + the rendered options. It used to fall back
    * to clicking `this.options.first()` — a blind guess that turned a broken answer
@@ -200,27 +207,26 @@ export class QuestPage {
    * because the UI reshuffles options every render) instead of a self-diagnosing
    * failure. See issue #363.
    */
-  async answerAllCorrectly(
-    answerKey: { prompt: string; correctText: string }[],
-    preSelectPauseMs = 4500,
-  ): Promise<void> {
-    const byPrompt = new Map(answerKey.map((k) => [k.prompt, k.correctText]));
+  async answerAllCorrectly(answerKey: AnswerKeyEntry[], preSelectPauseMs = 4500): Promise<void> {
+    const byId = new Map(answerKey.map((k) => [k.id, k]));
     const maxQuestions = answerKey.length + 5; // safety cap
     for (let i = 0; i < maxQuestions; i += 1) {
       if (!(await this.questionReady())) return;
-      const prompt = (await this.radioGroup.getAttribute("aria-label")) ?? "";
-      if (!byPrompt.has(prompt)) {
+      const id = await this.questionId();
+      const entry = byId.get(id ?? "");
+      if (!entry) {
         throw new Error(
           [
             "answerAllCorrectly: the rendered question is not in the answer key, so it",
             "cannot be answered correctly (the classic run must reach 100%).",
-            `  rendered prompt: ${JSON.stringify(prompt)}`,
-            "  answer-key prompts:",
-            ...answerKey.map((k) => `    ${JSON.stringify(k.prompt)}`),
+            `  rendered question: ${id} — ${JSON.stringify(await this.prompt.innerText())}`,
+            "  answer key:",
+            ...answerKey.map((k) => `    ${k.id} — ${JSON.stringify(k.prompt)}`),
           ].join("\n"),
         );
       }
-      const correctText = (byPrompt.get(prompt) ?? "").trim();
+      const { prompt } = entry;
+      const correctText = entry.correctText.trim();
       if (correctText.length === 0) {
         throw new Error(
           [
@@ -298,43 +304,27 @@ export class QuestPage {
   }
 
   /**
-   * Play a whole RECALL run (étude 17): for each question, read the prompt, look
-   * up its correct answer text in the key, type it into the free-text field, and
-   * submit. Matches by prompt because the recall set is a subset (only eligible
-   * questions) served in its own order. Paces each answer past the server's "too
+   * Play a whole RECALL run (étude 17): for each question, look up its correct answer
+   * text in the key, type it into the free-text field, and submit. Matches by id because
+   * the recall set is a subset (only eligible questions) served in its own order. Paces each answer past the server's "too
    * fast" anti-farm floor (≥4s/question) so the pass actually awards (boosted) XP.
    */
-  async answerRecallAll(
-    answerKey: { prompt: string; correctText: string }[],
-    preSelectPauseMs = 4500,
-  ): Promise<void> {
-    // Directional isolates (U+2066…U+2069) wrap inline LTR runs in Arabic prompts;
-    // strip them so a rendered prompt matches its raw answer-key string.
-    const strip = (s: string): string =>
-      [...s]
-        .filter((c) => (c.codePointAt(0) ?? 0) < 0x2066 || (c.codePointAt(0) ?? 0) > 0x2069)
-        .join("")
-        .trim();
-    const byPrompt = new Map(answerKey.map((k) => [strip(k.prompt), k.correctText]));
+  async answerRecallAll(answerKey: AnswerKeyEntry[], preSelectPauseMs = 4500): Promise<void> {
+    const byId = new Map(answerKey.map((k) => [k.id, k.correctText]));
     const maxQuestions = answerKey.length + 5; // safety cap
     for (let i = 0; i < maxQuestions; i += 1) {
       await expect(this.recallInput.or(this.score)).toBeVisible({ timeout: 20_000 });
       if (await this.score.isVisible().catch(() => false)) return;
-      const before = strip((await this.prompt.innerText().catch(() => "")) ?? "");
-      const answer = byPrompt.get(before) ?? "";
+      const before = (await this.questionId()) ?? "";
+      const answer = byId.get(before) ?? "";
       if (preSelectPauseMs > 0) await this.page.waitForTimeout(preSelectPauseMs);
       await this.recallInput.fill(answer);
       await expect(this.submit).toBeEnabled({ timeout: 5000 });
       await this.submit.click();
       await expect
-        .poll(
-          async () => {
-            if (await this.score.isVisible().catch(() => false)) return "done";
-            const now = strip((await this.prompt.innerText().catch(() => "")) ?? "");
-            return now && now !== before ? "next" : "wait";
-          },
-          { timeout: 12_000 },
-        )
+        .poll(async () => ((await this.hasAdvanced(before)) ? "moved" : "wait"), {
+          timeout: 12_000,
+        })
         .not.toBe("wait");
     }
   }

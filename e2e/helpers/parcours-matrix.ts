@@ -14,6 +14,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  * alors au seul niveau de sa page (`/niveau/<id>`), et le rapport le dit.
  */
 export interface AnswerKeyEntry {
+  /** L'identifiant de la question : ce que porte sa carte à l'écran (`data-question-id`). */
+  id: string;
   prompt: string;
   correctText: string;
 }
@@ -32,6 +34,7 @@ export interface MatrixParcours {
 }
 
 interface QuestionRow {
+  id: string;
   prompt: string;
   question_type: string;
   options: { id: string; text?: string }[] | null;
@@ -63,10 +66,8 @@ export function playableKey(questions: QuestionRow[]): AnswerKeyEntry[] | null {
     const correct = options.find((o) => o.id === q.correct_option);
     const text = correct?.text?.trim() ?? "";
     if (!text) return null;
-    key.push({ prompt: q.prompt, correctText: text });
+    key.push({ id: q.id, prompt: q.prompt, correctText: text });
   }
-  // Deux énoncés identiques rendraient la clé ambiguë (le lecteur répond par l'énoncé).
-  if (new Set(key.map((k) => k.prompt)).size !== key.length) return null;
   return key;
 }
 
@@ -130,7 +131,7 @@ export async function loadParcoursMatrix(client: SupabaseClient): Promise<Matrix
       const { data: exercises, error: eErr } = await client
         .from("exercises")
         .select(
-          "id, chapter_id, mode, source, difficulty, display_order, questions(prompt, question_type, options, correct_option, display_order)",
+          "id, chapter_id, mode, source, difficulty, display_order, questions(id, prompt, question_type, options, correct_option, display_order)",
         )
         .eq("subject_id", s.id);
       if (eErr) throw new Error(`loadParcoursMatrix.exercises(${s.id}): ${eErr.message}`);

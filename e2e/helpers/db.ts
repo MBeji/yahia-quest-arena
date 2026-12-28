@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { requireAdminEnv } from "./env";
+import type { AnswerKeyEntry } from "./parcours-matrix";
 
 /**
  * Test-only DB access via the service-role key (bypasses RLS). Use to pick
@@ -111,7 +112,7 @@ export interface AdminDb {
    * Ordered answer key for an exercise: the correct option's TEXT per question
    * (the quest UI shuffles options, so a test must match by text, not position).
    */
-  answerKey(exerciseId: string): Promise<{ prompt: string; correctText: string }[]>;
+  answerKey(exerciseId: string): Promise<AnswerKeyEntry[]>;
   /** Delete an auth user by email if it exists — cleanup for the signup test. */
   deleteUserByEmail(email: string): Promise<void>;
   /**
@@ -162,7 +163,7 @@ export interface AdminDb {
     subjectId: string;
     chapterId: string;
     exerciseId: string;
-    answerKey: { prompt: string; correctText: string }[];
+    answerKey: AnswerKeyEntry[];
   } | null>;
   /**
    * Fait franchir à un compte le verrou de progression du Donjon (`get_dungeon_access`,
@@ -479,14 +480,14 @@ export function createAdminDb(): AdminDb {
     async answerKey(exerciseId: string) {
       const { data, error } = await client
         .from("questions")
-        .select("prompt, options, correct_option, display_order")
+        .select("id, prompt, options, correct_option, display_order")
         .eq("exercise_id", exerciseId)
         .order("display_order");
       if (error) throw new Error(`answerKey: ${error.message}`);
       return (data ?? []).map((q) => {
         const opts = (q.options as { id: string; text: string }[]) ?? [];
         const correct = opts.find((o) => o.id === q.correct_option);
-        return { prompt: q.prompt as string, correctText: correct?.text ?? "" };
+        return { id: q.id as string, prompt: q.prompt as string, correctText: correct?.text ?? "" };
       });
     },
     async deleteUserByEmail(email: string) {
@@ -631,17 +632,17 @@ export function createAdminDb(): AdminDb {
         for (const ex of exercises ?? []) {
           const { data: questions, error: qErr } = await client
             .from("questions")
-            .select("prompt, options, correct_option, question_type, display_order")
+            .select("id, prompt, options, correct_option, question_type, display_order")
             .eq("exercise_id", ex.id)
             .order("display_order");
           if (qErr) throw new Error(`recallReadyExercise/questions: ${qErr.message}`);
-          const answerKey: { prompt: string; correctText: string }[] = [];
+          const answerKey: AnswerKeyEntry[] = [];
           let eligible = 0;
           for (const q of questions ?? []) {
             const opts = (q.options as { id: string; text: string }[] | null) ?? [];
             const correct = opts.find((o) => o.id === q.correct_option);
             const correctText = correct?.text ?? "";
-            answerKey.push({ prompt: q.prompt as string, correctText });
+            answerKey.push({ id: q.id as string, prompt: q.prompt as string, correctText });
             // A JS-expressible subset of is_question_recall_eligible (R-2): a real
             // MCQ with a keyed, short (1..60 char) free-text answer. Enough to seed
             // the spec; the exact server rule stays authoritative (pgTAP lot 1).
