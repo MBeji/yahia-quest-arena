@@ -358,6 +358,10 @@ describe("cell", () => {
   it("tronque, aplatit et désamorce les mentions d'un texte venu d'un log", () => {
     expect(cell("x".repeat(200))).toHaveLength(160);
     expect(cell("ping @someone")).not.toContain("@someone");
+    // Un `\` déjà présent dans le log ne doit pas neutraliser l'échappement du `|`.
+    expect(cell("a \\| b")).toBe("a \\\\\\| b");
+    // La coupe se fait avant l'échappement : aucun `\` orphelin en fin de cellule.
+    expect(cell(`${"x".repeat(158)}|yyy`)).toBe(`${"x".repeat(158)}\\|…`);
   });
 });
 

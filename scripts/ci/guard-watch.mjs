@@ -362,14 +362,16 @@ export async function collectSleepingPrs({
   return read.filter((p) => p.checks.length > 0).sort((a, b) => a.number - b.number);
 }
 
-/** Une cellule de tableau tient sur une ligne et ne casse pas la colonne. */
+/**
+ * Une cellule de tableau tient sur une ligne et ne casse pas la colonne. On coupe AVANT
+ * d'échapper : couper après pouvait séparer un `\` du `|` qu'il protège.
+ */
 export function cell(text, max = 160) {
   const flat = String(text ?? "")
     .replace(/\s+/g, " ")
-    .replace(/\|/g, "\\|")
-    .replace(/@(?=\w)/g, "@\u200b")
     .trim();
-  return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
+  const short = flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
+  return short.replace(/[\\|]/g, "\\$&").replace(/@(?=\w)/g, "@\u200b");
 }
 
 const row = (b, withCause) => {
