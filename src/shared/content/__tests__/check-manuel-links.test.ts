@@ -3,8 +3,10 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  MAX_SILENCES,
   collectManuelCodes,
   probe,
+  probeAll,
   sizeFromHeaders,
   sizeIndex,
   verdictFor,
@@ -160,6 +162,42 @@ describe("probe", () => {
     expect(v.verdict).toBe("unknown");
     expect(v.reason).toContain("fetch failed");
     expect(v.reason).toContain("SELF_SIGNED_CERT_IN_CHAIN");
+  });
+});
+
+describe("probeAll — le disjoncteur", () => {
+  const targets = Array.from({ length: 82 }, (_, i) => ({ url: `u${i}`, expected: 1 }));
+  const silent = { verdict: "unknown", reason: "délai", silent: true } as const;
+
+  it("s'arrête quand la source ne répond plus, au lieu d'attendre 82 délais", async () => {
+    // 2026-10-25 → 12-27 : dix passages tués à 15 minutes sans avoir rien dit.
+    const probeImpl = vi.fn(async () => silent);
+    const { verdicts, tripped } = await probeAll(targets, { probeImpl });
+    expect(probeImpl).toHaveBeenCalledTimes(MAX_SILENCES);
+    expect(tripped).toBe(true);
+    // Chaque code garde un verdict : le rapport reste complet, et `blind` se calcule juste.
+    expect(verdicts).toHaveLength(82);
+    expect(verdicts.every((v) => v.verdict === "unknown")).toBe(true);
+    expect(verdicts.at(-1)?.reason).toContain("non sondé");
+  });
+
+  it("une réponse, même mauvaise, prouve que la source est là et remet le compteur à zéro", async () => {
+    let n = 0;
+    const probeImpl = vi.fn(async () => {
+      n += 1;
+      return n % MAX_SILENCES === 0
+        ? ({ verdict: "broken", reason: "document absent (HTTP 404)" } as const)
+        : silent;
+    });
+    const { tripped } = await probeAll(targets.slice(0, 40), { probeImpl });
+    expect(probeImpl).toHaveBeenCalledTimes(40);
+    expect(tripped).toBe(false);
+  });
+
+  it("un refus HTTP n'est pas un silence", async () => {
+    const fetchImpl = vi.fn(async () => res(403));
+    const v = await probe("https://example.test/x.pdf", OCTETS, { fetchImpl: fetchImpl as never });
+    expect(v.silent).toBeUndefined();
   });
 });
 

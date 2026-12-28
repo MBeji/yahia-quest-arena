@@ -16,8 +16,7 @@
  *     (`suivi/corpus-cnp.json`, champ `octets`, relevé au téléchargement du
  *     corpus). Même taille ⇒ c'est le même document ; taille différente ⇒ il a
  *     bougé à la source, et il faut aller voir.
- * Coût : une requête par code DISTINCT (une douzaine aujourd'hui), zéro octet
- * de corps téléchargé, quelques secondes.
+ * Coût : une requête par code DISTINCT, zéro octet de corps téléchargé.
  *
  * Quand un serveur refuse `HEAD` (405) ou tait sa taille, on retombe sur un GET
  * d'UN SEUL octet (`Range: bytes=0-0`) : la taille totale arrive alors dans
@@ -36,6 +35,11 @@
  * Elle n'a donc rien à faire dans `verify` / les checks requis d'une PR : la
  * disponibilité d'un site tiers ne doit pas bloquer la file (leçon `audit:deps`,
  * AGENTS.md). Sa place est la non-régression périodique.
+ *
+ * **Disjoncteur** : après {@link MAX_SILENCES} pannes réseau d'affilée, la source ne répond
+ * pas — inutile d'attendre dix secondes par code restant. Sans lui, 82 codes muets prenaient
+ * plus de 15 minutes, le job était tué par son délai et le passage ne disait rien du tout
+ * (dix dimanches de suite, 2026-10-25 → 12-27). Les codes restants sortent en `unknown`.
  *
  * Usage :
  *   node --experimental-strip-types scripts/content/check-manuel-links.ts \
@@ -80,7 +84,12 @@ export function sizeFromHeaders(status: number, headers: Record<string, string>)
  * Le verdict, à partir de ce que la réponse a dit et de ce que le registre
  * attendait. Fonction PURE : c'est elle que les tests exercent, sans réseau.
  */
-export type Verdict = { verdict: "ok" | "changed" | "broken" | "unknown"; reason: string };
+export type Verdict = {
+  verdict: "ok" | "changed" | "broken" | "unknown";
+  reason: string;
+  /** Personne n'a répondu (DNS, connexion, délai) — ce que compte le disjoncteur. */
+  silent?: true;
+};
 
 export function verdictFor(
   { status, size, contentType }: { status: number; size: number | null; contentType?: string },
@@ -173,8 +182,46 @@ export async function probe(
       cause instanceof Error
         ? `${(cause as NodeJS.ErrnoException).code ?? cause.name}: ${cause.message}`
         : undefined;
-    return { verdict: "unknown", reason: `échec réseau: ${msg}${detail ? ` — ${detail}` : ""}` };
+    return {
+      verdict: "unknown",
+      reason: `échec réseau: ${msg}${detail ? ` — ${detail}` : ""}`,
+      silent: true,
+    };
   }
+}
+
+export type ProbeTarget = { url: string; expected: number };
+
+/** Pannes réseau d'affilée au bout desquelles la source est tenue pour muette. */
+export const MAX_SILENCES = 5;
+
+/**
+ * Sonde une liste d'URL l'une après l'autre, et s'arrête quand la source ne répond plus.
+ * Une seule réponse, quelle qu'elle soit, remet le compteur à zéro.
+ */
+export async function probeAll(
+  targets: ProbeTarget[],
+  {
+    probeImpl = probe,
+    throttleMs = 0,
+  }: { probeImpl?: (url: string, expected: number) => Promise<Verdict>; throttleMs?: number } = {},
+): Promise<{ verdicts: Verdict[]; tripped: boolean }> {
+  const verdicts: Verdict[] = [];
+  let silences = 0;
+  for (const { url, expected } of targets) {
+    if (silences >= MAX_SILENCES) {
+      verdicts.push({
+        verdict: "unknown",
+        reason: `non sondé : ${MAX_SILENCES} pannes réseau d'affilée`,
+      });
+      continue;
+    }
+    const verdict = await probeImpl(url, expected);
+    silences = verdict.silent ? silences + 1 : 0;
+    verdicts.push(verdict);
+    if (throttleMs > 0) await new Promise((r) => setTimeout(r, throttleMs));
+  }
+  return { verdicts, tripped: silences >= MAX_SILENCES };
 }
 
 /**
@@ -228,20 +275,25 @@ async function main() {
   }
   const sizes = sizeIndex(JSON.parse(readFileSync(corpusPath, "utf8")));
 
-  const results: Array<{ code: string; subjects: string[]; file?: string } & Verdict> = [];
+  type Row = { code: string; subjects: string[]; file?: string } & Verdict;
+  const results: Row[] = [];
+  const targets: Array<{ code: string; subjects: string[]; file: string } & ProbeTarget> = [];
   for (const { code, subjects } of collectManuelCodes(contentDir)) {
     const file = cnpManuelFileName(code);
     const url = cnpManuelUrl(code);
     const expected = file ? sizes.get(file) : undefined;
-    if (!url || expected === undefined) {
+    if (!file || !url || expected === undefined) {
       // Impossible ici en pratique : `content:qa` refuse déjà un code absent du
       // registre. Filet de sécurité, pour ne jamais sonder dans le vide.
       results.push({ code, subjects, verdict: "broken", reason: "code absent du registre CNP" });
       continue;
     }
-    results.push({ code, subjects, file: file ?? undefined, ...(await probe(url, expected)) });
-    if (throttleMs > 0) await new Promise((r) => setTimeout(r, throttleMs));
+    targets.push({ code, subjects, file, url, expected });
   }
+  const { verdicts, tripped } = await probeAll(targets, { throttleMs });
+  targets.forEach(({ code, subjects, file }, i) =>
+    results.push({ code, subjects, file, ...verdicts[i] }),
+  );
 
   const by = (v: Verdict["verdict"]) => results.filter((r) => r.verdict === v);
   const report = {
@@ -254,6 +306,8 @@ async function main() {
     // Sans ce drapeau, un tel passage se lirait « 0 broken » — donc « tout va
     // bien » — alors qu'il n'a rien prouvé du tout.
     blind: results.length > 0 && by("unknown").length === results.length,
+    // Le disjoncteur a sauté : la source s'est tue en cours de route.
+    tripped,
   };
   stdout.write(JSON.stringify(report, null, 2) + "\n");
   exit(report.broken.length + report.changed.length > 0 ? 1 : 0);
