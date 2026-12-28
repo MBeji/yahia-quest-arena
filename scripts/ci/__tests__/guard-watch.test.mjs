@@ -81,7 +81,12 @@ function fakeGitHub({ workflows = [], issues = [], prs = [], checks = {}, broken
     if (m) return { workflow_runs: all.filter((r) => r.workflow_id === Number(m[1])) };
     if (p === "/actions/runs") {
       const wanted = url.searchParams.get("status");
-      return { workflow_runs: all.filter((r) => r.conclusion === wanted) };
+      const from = Date.parse((url.searchParams.get("created") ?? ">=2000-01-01").slice(2));
+      return {
+        workflow_runs: all.filter(
+          (r) => r.conclusion === wanted && Date.parse(r.created_at) >= from,
+        ),
+      };
     }
     m = /^\/actions\/runs\/(\d+)\/jobs$/.exec(p);
     if (m) return { jobs: all.find((r) => r.id === Number(m[1])).jobs };
@@ -166,6 +171,37 @@ describe("collectBroken — juger un état, pas une fenêtre", () => {
     ]);
     expect(out[0]).toMatchObject({ step: "Sonder", count: 3 });
     expect(out[0].cause.wall.id).toBe("delai");
+  });
+
+  it("remonte la série au-delà de la fenêtre, sans y déterrer une panne ancienne", async () => {
+    // Le 2026-12-28, `manuel-health` s'annonçait « 3 rouges depuis le 13 » pour dix depuis octobre.
+    const red = (day, name) => run(day, "failure", [job([step(name, "failure")])]);
+    const out = await collectBroken({
+      api: fakeGitHub({
+        workflows: [
+          {
+            name: "Manuel health",
+            runs: [
+              red(2, "Ancienne étape"),
+              red(3, "Sonder"),
+              red(10, "Sonder"),
+              red(27, "Sonder"),
+            ],
+          },
+        ],
+      }).api,
+      repo: REPO,
+      now: NOW,
+      windowDays: 7,
+    });
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ step: "Sonder", count: 3, since: "2026-12-03T01:00:00Z" });
+  });
+
+  it("ne réveille rien pour des rouges tous hors fenêtre", async () => {
+    const old = [run(3, "failure", [job([step("Sonder", "failure")])])];
+    const { api } = fakeGitHub({ workflows: [{ name: "Vieille garde", runs: old }] });
+    expect(await collectBroken({ api, repo: REPO, now: NOW, windowDays: 7 })).toEqual([]);
   });
 
   it("ignore une annulation voulue, courte ou longue", async () => {
@@ -330,6 +366,11 @@ describe("formatIssue", () => {
     expect(body).toContain(
       "| Content audit | Audit › Agent | 5 | 2026-12-13 | [2026-12-27T01:23](https://x/1) |",
     );
+  });
+
+  it("ne date pas le début d'une série plus longue que ce qui a été relu", () => {
+    const { body } = formatIssue({ broken: [sample({ count: 12, capped: true })] });
+    expect(body).toContain("| 12+ | avant le 2026-12-13 |");
   });
 
   it("montre la cause annotée quand aucun mur ne la reconnaît, ou dit qu'elle manque", () => {
