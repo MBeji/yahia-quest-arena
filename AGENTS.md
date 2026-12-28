@@ -22,7 +22,7 @@ paywall machinery stays in code but **dormant** (étude 01). No user-facing surf
 
 **Stack**: Vite 8 · TanStack Start (SSR + file routing + server fns) · React 19 · TanStack
 Query 5 · Supabase (Postgres + Auth + RLS) · Tailwind 4 / Radix-shadcn · **Vercel** (push to
-`main` = prod) · npm on **Node 24** (`.nvmrc`) · Vitest 4 + Testing Library · Playwright (e2e).
+`main` = prod) · npm on **Node 24** (`.nvmrc`) · Vitest 5 + Testing Library · Playwright (e2e).
 
 ## Essential commands
 
@@ -37,7 +37,11 @@ npm run db:gen-types  # regenerate src/shared/integrations/supabase/types.ts fro
 `lint` is zero-warning; `typecheck` covers the app AND the scripts (`tsconfig.scripts.json`).
 The `content:*` / `programme:*` commands are the engine — their data lives in the private repo.
 E2E targets a dedicated Supabase TEST project ([`e2e/README.md`](./e2e/README.md)), never prod.
-Husky: `pre-commit` = lint-staged, `pre-push` = `verify` — never `--no-verify`.
+Husky: `pre-commit` = lint-staged + `precommit-checks` (secrets, `@ts-ignore`, `--no-verify`,
+lowered coverage, destructive migration + `src/**` in one commit), `pre-push` = `verify` —
+never `--no-verify`.
+**Session opened on several repos**: Claude Code runs no project hook there — bootstrap once with
+`node .claude/hooks/session-start.mjs`, then source the file it names before each command.
 
 ## Data model & access
 
@@ -56,7 +60,7 @@ The corpus, its 43 pedagogical skills, `FableEtudes/` (études; the roadmap itse
 workflows live in the **private** repo
 [`MBeji/yahia-quest-content`](https://github.com/MBeji/yahia-quest-content). To write content:
 open the session there and `add_repo` this one. Only the generic, tested **engine** stays here
-(`scripts/content/**`, `src/shared/content/**`), with `STATUS.md` and the <!--count:engine-skills-->5<!--/count--> technical skills.
+(`scripts/content/**`, `src/shared/content/**`), with `STATUS.md` and the <!--count:engine-skills-->6<!--/count--> technical skills.
 
 ⚠️ **Never re-commit corpus here.** `npm run leak:check` fails on `content/**`,
 `sql/content/**`, a `content-*`/`prof-*` skill or a generated content migration. Content
@@ -119,9 +123,11 @@ Source of truth: [`harness/policy.json`](./harness/policy.json) (rules by family
 reason), compiled by `npm run harness:sync` into the per-tool views; `harness:check` fails CI
 on drift. Since 2026-09-05 everything is allowed (family `cloud-autonomy`); denials always win.
 **Never**: `supabase db push`/`db reset`, `node scripts/db/push-prod.mjs`, `gh secret delete`,
-nor dispatching `db-migrate-prod.yml` or `release.yml` — in cloud the MCP dispatch tool does
-not know the names, so this written rule is what holds. The hard safety net stays the husky
-hooks, the required checks and the absence of prod credentials locally.
+nor dispatching `db-migrate-prod.yml` or `release.yml`, by any route (`gh workflow run`,
+`gh api …/dispatches`, MCP tool). The `guard-prod` hook enforces this on what a command actually
+runs; where no hook runs, this written rule is what holds. The hard safety net stays the husky
+hooks, the required checks and the absence of prod credentials locally. The private repo's
+settings are compiled from the same file (`npm run harness:sync -- --corpus <dir>`).
 
 ## Multi-agent collaboration
 

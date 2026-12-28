@@ -1,6 +1,13 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
-import { flattenAllow, buildClaudeSettings, serialise } from "../sync.mjs";
+import {
+  buildClaudeSettings,
+  buildCorpusSettings,
+  buildCorpusViews,
+  flattenAllow,
+  readSources,
+  serialise,
+} from "../sync.mjs";
 
 const POLICY = {
   allow: {
@@ -61,11 +68,17 @@ describe("buildClaudeSettings", () => {
     expect(settings.$comment).toMatch(/harness:sync/);
   });
 
-  it("wires the three deterministic command hooks, including the pre-commit guard", () => {
+  it("wires the deterministic command hooks, including the production guard", () => {
     expect(settings.hooks.PreToolUse[0].hooks[0].command).toContain("guard-generated.mjs");
-    const preCommit = settings.hooks.PreToolUse[1].hooks[0];
-    expect(preCommit).toMatchObject({ type: "command", if: "Bash(git commit*)" });
-    expect(preCommit.command).toContain("precommit-checks.mjs");
+    const [, prod] = settings.hooks.PreToolUse;
+    expect(prod.hooks[0].command).toContain("guard-prod.mjs");
+    for (const tool of [
+      "Bash",
+      "mcp__github__actions_run_trigger",
+      "mcp__plugin_github_github__x",
+    ]) {
+      expect(tool).toMatch(new RegExp(`^(?:${prod.matcher})$`));
+    }
     expect(settings.hooks.PostToolUse[0].hooks[0].command).toContain("format-changed.mjs");
   });
 
@@ -86,6 +99,36 @@ describe("buildClaudeSettings", () => {
   it("is deterministic — same sources produce a byte-identical object", () => {
     const again = buildClaudeSettings({ policy: POLICY });
     expect(serialise(again)).toBe(serialise(settings));
+  });
+});
+
+describe("la vue du corpus — une seule politique pour les deux dépôts", () => {
+  const policy = {
+    ...POLICY,
+    corpus: { $comment: "…", families: ["gates"], allow: ["Bash(gh workflow run x.yml:*)"] },
+  };
+
+  it("reprend les familles choisies, ses règles propres et TOUS les dénis", () => {
+    const { permissions, hooks } = buildCorpusSettings({ policy });
+    expect(permissions).toEqual({
+      allow: ["Bash(npm run verify)", "Bash(npm test)", "Bash(gh workflow run x.yml:*)"],
+      deny: ["Bash(supabase db push:*)", "Bash(supabase db reset:*)"],
+    });
+    expect(hooks.PreToolUse[0].hooks[0].command).toContain("guard-prod.mjs");
+  });
+
+  it("refuse une famille qui n'existe pas, au lieu de compiler une vue vide", () => {
+    const bad = { ...policy, corpus: { families: ["gate"] } };
+    expect(() => buildCorpusSettings({ policy: bad })).toThrow("gate");
+  });
+
+  it("chaque commande de hook compilée pour le corpus y est aussi livrée", () => {
+    const views = new Map(buildCorpusViews());
+    const { hooks } = buildCorpusSettings(readSources());
+    for (const { command } of hooks.PreToolUse.flatMap((h) => h.hooks)) {
+      expect(command).toMatch(/^node "\$CLAUDE_PROJECT_DIR\/.+"$/);
+      expect(views.has(command.slice('node "$CLAUDE_PROJECT_DIR/'.length, -1))).toBe(true);
+    }
   });
 });
 

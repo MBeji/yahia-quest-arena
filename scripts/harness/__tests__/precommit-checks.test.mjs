@@ -8,7 +8,7 @@ import {
   isPatternScanExempt,
   isSecretExemptPath,
   parseStagedDiff,
-} from "../../../.claude/hooks/precommit-checks.mjs";
+} from "../precommit-checks.mjs";
 
 /** Build a one-file `files` entry from a list of added-line strings. */
 function added(path, lines) {
@@ -35,7 +35,7 @@ describe("isPatternScanExempt", () => {
       ".env.example",
       "src/features/a/__tests__/a.test.ts",
       "scripts/harness/__tests__/precommit-checks.test.mjs",
-      ".claude/hooks/precommit-checks.mjs",
+      "scripts/harness/precommit-checks.mjs",
     ]) {
       expect(isPatternScanExempt(p)).toBe(true);
     }
@@ -88,10 +88,10 @@ describe("findViolations — secrets", () => {
     expect(
       findViolations(added("src/a/__tests__/a.test.ts", [`const t = "${jwt}";`, "// @ts-ignore"])),
     ).toHaveLength(0);
-    // A scanner must not match its own source under .claude/hooks/.
+    // A scanner must not match its own source.
     expect(
       findViolations(
-        added(".claude/hooks/precommit-checks.mjs", ["-- --no-verify --", "@ts-ignore"]),
+        added("scripts/harness/precommit-checks.mjs", ["-- --no-verify --", "@ts-ignore"]),
       ),
     ).toHaveLength(0);
   });

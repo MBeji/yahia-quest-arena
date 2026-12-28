@@ -242,7 +242,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add package.json package-lock.json
+          # Un lot qui monte le formateur a réécrit des retours à la ligne sous `src/` ; le
+          # script en a laissé la liste dans le plan (`reformatForLot`).
+          jq -r '["package.json", "package-lock.json"] + (.reformatted // []) | .[]' \
+            "$RUNNER_TEMP/upgrade-plan.json" | xargs -d '\n' git add --
           git commit -m "chore(deps): patch & minor upgrades $date" \
             -m "Lot déterministe monté dans les ranges par scripts/deps/apply-patch-minor.mjs (étude IA → déterministe, L4)." \
             -m "Co-Authored-By: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
@@ -323,7 +326,7 @@ jobs:
       - name: Run the upgrade-guard agent (majors + repair only)
         id: agent
         if: steps.token.outputs.configured == 'true' && steps.agentwork.outputs.needed == 'true'
-        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8 # v1.0.291
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         env:
           # The skill writes its machine-readable verdict here; the next step merges it
           # with the deterministic outputs.

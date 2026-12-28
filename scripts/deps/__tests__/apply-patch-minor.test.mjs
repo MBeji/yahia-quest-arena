@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   assertLockfileSafeNpm,
@@ -24,6 +24,7 @@ import {
   parseHeldBack,
   prereleaseCarriers,
   readOutdated,
+  reformatForLot,
   renderPrBody,
   semverParts,
   settleLot,
@@ -777,6 +778,46 @@ describe("settleLot — a lot the PR gate will accept, or none", () => {
     };
     expect(() => settleLot(lotOf(...names), io, () => {})).toThrow(/still enters the lockfile/);
     expect(installs).toBe(MAX_CONFLICT_RETRIES + 1);
+  });
+});
+
+describe("reformatForLot — a formatter that moves must not hand over a red lot", () => {
+  const lot = (...names) => ({ patchMinor: names.map((name) => ({ name })), excluded: [] });
+  const quiet = () => {};
+
+  it("does nothing when no formatter is in the lot", () => {
+    const lint = vi.fn();
+    expect(reformatForLot(lot("motion", "vitest"), { lint, changed: () => ["x"] }, quiet)).toEqual(
+      [],
+    );
+    expect(lint).not.toHaveBeenCalled();
+  });
+
+  it("reformats and names the files when prettier moves (3.9 → 3.10, 2026-12-25)", () => {
+    const lint = vi.fn();
+    const changed = () => ["src/lib/i18n/ar.ts"];
+    expect(reformatForLot(lot("motion", "prettier"), { lint, changed }, quiet)).toEqual([
+      "src/lib/i18n/ar.ts",
+    ]);
+    expect(lint).toHaveBeenCalledOnce();
+  });
+
+  it("leaves what ESLint could not fix to the gate, but never hides a crash", () => {
+    const exit = (extra) => () => {
+      throw Object.assign(new Error("eslint"), extra);
+    };
+    const changed = () => [];
+    expect(reformatForLot(lot("prettier"), { lint: exit({ status: 1 }), changed }, quiet)).toEqual(
+      [],
+    );
+    expect(() =>
+      reformatForLot(lot("prettier"), { lint: exit({ code: "ENOENT" }), changed }, quiet),
+    ).toThrow("eslint");
+  });
+
+  it("says so in the PR body", () => {
+    const plan = { ...buildPlan({}), reformatted: ["src/lib/i18n/ar.ts"] };
+    expect(renderPrBody(plan, "2026-12-29")).toContain("Reformaté par le lot (1 fichier(s))");
   });
 });
 

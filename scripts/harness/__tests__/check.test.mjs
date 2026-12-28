@@ -34,6 +34,7 @@ import {
   checkScriptsTypecheck,
   stripJsonComments,
 } from "../check.mjs";
+import { buildCorpusViews } from "../sync.mjs";
 
 describe("checkPointer", () => {
   it("passes a CLAUDE.md that imports @AGENTS.md", () => {
@@ -931,6 +932,7 @@ describe("collectCorpusProblems — les invariants appliqués au dépôt privé"
   }
 
   const BASE = {
+    ...Object.fromEntries(buildCorpusViews()),
     "CLAUDE.md": "# CLAUDE.md du corpus\n",
     ".claude/skills/content-x/SKILL.md": skill("content-x", "Un skill correct."),
     ".github/workflows/ci.yml":
@@ -988,6 +990,15 @@ describe("collectCorpusProblems — les invariants appliqués au dépôt privé"
     expect(collectCorpusProblems(root).join("\n")).toContain("hors budget");
   });
 
+  it("attrape des réglages qui ne suivent plus la politique du moteur, et dit quoi lancer", () => {
+    // Recopiés à la main jusqu'au 2026-12-28 : un déni ajouté ici n'arrivait jamais là-bas.
+    const root = corpus({ ".claude/settings.json": '{ "permissions": { "allow": ["Bash"] } }\n' });
+    const [problem, ...rest] = collectCorpusProblems(root);
+    expect(rest).toEqual([]);
+    expect(problem).toContain(".claude/settings.json");
+    expect(problem).toContain("harness:sync -- --corpus");
+  });
+
   it("attrape un YAML à clé dupliquée — le run à zéro job du 2026-08-24", () => {
     const root = corpus({
       ".github/workflows/dup.yml": "name: X\non: push\nname: Y\n",
@@ -1009,6 +1020,7 @@ describe("le CLI en mode corpus — les deux jeux d'invariants ne cohabitent pas
     mkdirSync(join(root, rel, ".."), { recursive: true });
     writeFileSync(join(root, rel), body);
   };
+  for (const [rel, body] of buildCorpusViews()) write(rel, body);
   write("CLAUDE.md", "# corpus\n");
   write(
     ".claude/skills/content-x/SKILL.md",

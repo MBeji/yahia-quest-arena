@@ -23,6 +23,8 @@ describe("harness/policy.json — la famille cloud-autonomy (étude cloud-first,
     expect(policy.allow["cloud-autonomy"]).toEqual([
       "Bash",
       "mcp__github",
+      // Le nom actuel du serveur, puis l'ancien.
+      "mcp__claude-code-remote",
       "mcp__Claude_Code_Remote",
       "mcp__Google_Drive",
     ]);

@@ -52,6 +52,11 @@
  *     held `react` 19.3 and `lucide-react` back for the bundle budget three times (09-25,
  *     09-29, 10-02), with the same measurements each time — and the five lots that followed
  *     (10-06 → 10-23) carried both again and stayed red.
+ *
+ * And one on 2026-12-28: **a lot that moves the formatter reformats `src/` itself**
+ * (`reformatForLot`). Prettier 3.10 measures Arabic text differently, so its lot failed
+ * `ci:verify` at lint on 18 line breaks — a red with nothing to judge, handed twice a week to an
+ * agent whose token was dead.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, appendFileSync, rmSync } from "node:fs";
@@ -324,6 +329,16 @@ export function renderPrBody(plan, date) {
     for (const e of plan.excluded)
       lines.push(`- \`${e.name}\` (${e.current ?? "absent"} → ${e.wanted}) — ${e.reason}`);
     lines.push("");
+  }
+
+  if (plan.reformatted?.length > 0) {
+    lines.push(
+      `### Reformaté par le lot (${plan.reformatted.length} fichier(s))`,
+      "",
+      "Le lot monte le formateur : les retours à la ligne qu'il déplace sont réécrits ici",
+      "(`eslint src --fix --fix-type layout`), aucune règle qui touche à la logique.",
+      "",
+    );
   }
 
   if (plan.mootHolds?.length > 0) {
@@ -720,6 +735,31 @@ export function settleLot(plan, io, log = console.log) {
   }
 }
 
+/** The packages whose release can move line breaks without anybody touching a line. */
+const FORMATTERS = /^(?:prettier|eslint-plugin-prettier|eslint-config-prettier)$/;
+
+/**
+ * Reformat what the gate's lint reads, when the lot moves the formatter. `lint()` runs ESLint's
+ * own fixer restricted to LAYOUT rules — the exact scope and ignores of `npm run lint`, and no
+ * rule that could rewrite logic. Returns the files it changed, for the commit and the PR body.
+ *
+ * ESLint exits non-zero when something is left to fix: not an error here, the gate that follows
+ * is what judges. `changed()` lists the modified files under `src/`.
+ */
+export function reformatForLot(plan, { lint, changed }, log = console.log) {
+  const movers = plan.patchMinor.map((p) => p.name).filter((n) => FORMATTERS.test(n));
+  if (movers.length === 0) return [];
+  log(`[deps] ${movers.join(", ")} moved — reformatting src/ (layout rules only)`);
+  try {
+    lint();
+  } catch (err) {
+    if (typeof err?.status !== "number") throw err;
+  }
+  const files = changed();
+  log(`[deps]   ${files.length} file(s) reformatted`);
+  return files;
+}
+
 function emitOutput(key, value) {
   const file = process.env.GITHUB_OUTPUT;
   if (file) appendFileSync(file, `${key}=${value}\n`);
@@ -895,7 +935,19 @@ function apply() {
     readLock: () => readFileSync("package-lock.json", "utf8"),
     baseLock: manifests[1][1],
   });
-  if (applied.patchMinor.length !== plan.patchMinor.length) {
+  const reformatted = reformatForLot(applied, {
+    lint: () =>
+      execFileSync("npx", ["eslint", "src", "--fix", "--fix-type", "layout", "--quiet"], {
+        stdio: "ignore",
+        shell: process.platform === "win32",
+      }),
+    changed: () =>
+      execFileSync("git", ["diff", "--name-only", "--", "src"], { encoding: "utf8" })
+        .split("\n")
+        .filter(Boolean),
+  });
+  if (reformatted.length > 0) applied.reformatted = reformatted;
+  if (applied.patchMinor.length !== plan.patchMinor.length || reformatted.length > 0) {
     // The plan and the PR body are what the workflow commits and posts: they must say what
     // was really applied, and what was dropped and why.
     writeFileSync(planPath, `${JSON.stringify(applied, null, 2)}\n`, "utf8");

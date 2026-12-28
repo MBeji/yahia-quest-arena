@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Claude Code PreToolUse hook (Bash — `if: Bash(git commit*)`).
-// Replaces the pre-commit AGENT guard with a deterministic pass (étude "IA → déterministe",
-// lot L1). Same intent — a fast, targeted look at the staged diff, NOT an architecture
-// review — but as a script it runs in < 1 s, spends zero tokens, and gives the same verdict
-// every time. The semantic checks the agent also did (does this cast/disable hide a real
-// problem? does this bypass an anti-cheat/premium/RLS gate?) are NOT mechanical, so they move
-// to /code-review at the PR — exactly where the old prompt said they belonged.
+// The pre-commit checks, run by `.husky/pre-commit` after lint-staged (étude "IA →
+// déterministe", lot L1) — a fast, targeted look at the staged diff, NOT an architecture
+// review: < 1 s, no tokens, the same verdict every time. The semantic checks (does this cast
+// hide a real problem? does this bypass an anti-cheat/RLS gate?) belong to /code-review.
+//
+// Until 2026-12-28 this ran as a Claude Code hook on `git commit`. It read the index BEFORE the
+// command ran, so `git add … && git commit …` in one call was never checked; and no project hook
+// runs in a session opened on several repos, nor in any other tool. Git runs it for everybody.
 //
 // What it BLOCKS (added lines of the staged diff — `git diff --cached -U0`):
 //   1. a hardcoded secret/key/token (high-precision patterns), outside docs/.env.example;
@@ -22,10 +23,8 @@
 // dodge is a semantic call left to /code-review. Generated-file edits stay covered by
 // `guard-generated.mjs`.
 //
-// To block, the hook writes the findings to stderr and exits 2 — Claude Code feeds a
-// PreToolUse exit-2 stderr back to the model and denies the `git commit`. Any other situation
-// (not a commit, empty diff, git/parse error) exits 0 and never blocks: the real gates stay
-// the husky pre-push `verify`, the required CI checks, and GitHub push-protection.
+// Findings go to stderr and the process exits 1: git aborts the commit. The other gates stay
+// the pre-push `verify`, the required CI checks, and GitHub push-protection.
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
@@ -42,8 +41,8 @@ export function isSecretExemptPath(path) {
 /**
  * Files where the string-pattern scans (secrets, `@ts-ignore`, `--no-verify`) don't apply:
  * docs & example envs, test fixtures (which carry sample tokens and pattern literals on
- * purpose), and the hook tooling itself under `.claude/hooks/` (a scanner that references
- * the very patterns it detects must not match its own source). App code and real config
+ * purpose), the hooks under `.claude/hooks/` and this file (a scanner that references the very
+ * patterns it detects must not match its own source). App code and real config
  * are always scanned. The path-scoped checks (migration, coverage) are not gated on this —
  * they only ever look at `supabase/migrations/**` and `vitest.config.*`.
  */
@@ -52,7 +51,8 @@ export function isPatternScanExempt(path) {
     isSecretExemptPath(path) ||
     /(^|\/)__tests__\//.test(path) ||
     /\.(test|spec)\.[cm]?[jt]sx?$/.test(path) ||
-    path.startsWith(".claude/hooks/")
+    path.startsWith(".claude/hooks/") ||
+    path === "scripts/harness/precommit-checks.mjs"
   );
 }
 
@@ -208,39 +208,11 @@ export function analyzeStaged(run = (args) => execFileSync("git", args, { encodi
   return findViolations(parseStagedDiff(diff));
 }
 
-function readStdin() {
-  return new Promise((resolve) => {
-    let raw = "";
-    process.stdin.setEncoding("utf8");
-    process.stdin.on("data", (c) => (raw += c));
-    process.stdin.on("end", () => resolve(raw));
-    process.stdin.on("error", () => resolve(""));
-  });
-}
-
-async function main() {
-  const raw = await readStdin();
-  let command = "";
-  try {
-    command = JSON.parse(raw || "{}")?.tool_input?.command ?? "";
-  } catch {
-    process.exit(0); // never block on a parse hiccup
-  }
-  // Belt-and-suspenders with the `if: Bash(git commit*)` matcher: only act on a real commit.
-  if (!/\bgit\b[^\n]*\bcommit\b/.test(command)) process.exit(0);
-
-  let findings;
-  try {
-    findings = analyzeStaged();
-  } catch {
-    process.exit(0); // git failed → fail open; the pre-push gate + CI still run
-  }
-
-  if (findings.length > 0) {
-    process.stderr.write(`${formatFindings(findings)}\n`);
-    process.exit(2);
-  }
-  process.exit(0);
+function main() {
+  const findings = analyzeStaged();
+  if (findings.length === 0) return;
+  process.stderr.write(`${formatFindings(findings)}\n`);
+  process.exit(1);
 }
 
 // CLI only — the pure helpers above stay importable from tests.
