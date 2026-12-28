@@ -30,7 +30,7 @@ export const PRODUCT_EVENT_CATALOGUE: readonly ProductEventEntry[] = [
   { name: "signup", fires: "Création de compte réussie (formulaire d'inscription)", live: true },
   {
     name: "onboarding_completed",
-    fires: "Fin du parcours d'accueil (choix de parcours enregistré)",
+    fires: "Fin du parcours d'accueil (parcours enregistré, ou compte déclaré parent)",
     live: true,
   },
   { name: "quest_completed", fires: "Écran de résultat d'une quête terminée", live: true },

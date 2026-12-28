@@ -25,6 +25,7 @@ import {
   Sparkles,
   Rocket,
   ArrowRight,
+  Users,
 } from "lucide-react";
 import {
   getParcours,
@@ -34,7 +35,14 @@ import {
   isParcoursOpen,
 } from "@/features/dashboard";
 import type { LyceeYearGroup, ParcoursInterestState } from "@/features/dashboard";
-import { claimWelcomePack, setCurrentParcours, type WelcomePack } from "@/features/auth";
+import {
+  claimWelcomePack,
+  declareParentRole,
+  hubRouteForRole,
+  setCurrentParcours,
+  useMyRole,
+  type WelcomePack,
+} from "@/features/auth";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { useEntrance } from "@/shared/lib/motion";
 import { parcoursName } from "@/shared/lib/parcours-locale";
@@ -109,17 +117,27 @@ const ICONS: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> 
 const colorVar = (token: string) => `var(--subject-${token.replace(/^subject-/, "")})`;
 
 // ---------------------------------------------------------------------------
-// Step 0 — "Que veux-tu faire ?": pick an intent.
+// Step 0 — "Que veux-tu faire ?": pick an intent, or say this is a parent.
 // ---------------------------------------------------------------------------
-function IntentStep({ onSelect }: { onSelect: (intent: Intent) => void }) {
+function IntentStep({
+  onSelect,
+  onParent,
+  isSaving,
+}: {
+  onSelect: (intent: Intent) => void;
+  /** Absent when the account may not become a parent's (admin, or a class already chosen). */
+  onParent?: () => void;
+  isSaving: boolean;
+}) {
   const t = useT();
   const stepSlide = useStepSlide();
   const choices: {
-    id: Intent;
+    id: Intent | "parent";
     title: string;
     description: string;
     icon: React.ReactNode;
     color: string;
+    onPick: () => void;
   }[] = [
     {
       id: "concours",
@@ -127,6 +145,7 @@ function IntentStep({ onSelect }: { onSelect: (intent: Intent) => void }) {
       description: t.onboarding.concoursDesc,
       icon: <Trophy className="h-8 w-8" />,
       color: "var(--gold)",
+      onPick: () => onSelect("concours"),
     },
     {
       id: "explorer",
@@ -134,8 +153,22 @@ function IntentStep({ onSelect }: { onSelect: (intent: Intent) => void }) {
       description: t.onboarding.exploreDesc,
       icon: <Compass className="h-8 w-8" />,
       color: "var(--gold)",
+      onPick: () => onSelect("explorer"),
     },
   ];
+  // Un compte Google naît « élève » : c'est ici qu'un parent le dit, au lieu d'être sommé de choisir
+  // une classe. Mêmes mots que la porte « Je suis parent » de l'accueil public. Les cartes sont
+  // serrées sur téléphone pour que cette troisième se voie sans défiler.
+  if (onParent) {
+    choices.push({
+      id: "parent",
+      title: t.public.landing.personaParentTitle,
+      description: t.public.landing.personaParentDesc,
+      icon: <Users className="h-8 w-8" />,
+      color: "var(--gold)",
+      onPick: onParent,
+    });
+  }
 
   return (
     <motion.div {...stepSlide} className="space-y-6">
@@ -148,10 +181,12 @@ function IntentStep({ onSelect }: { onSelect: (intent: Intent) => void }) {
         {choices.map((choice) => (
           <motion.button
             key={choice.id}
-            onClick={() => onSelect(choice.id)}
+            data-testid={`onboarding-intent-${choice.id}`}
+            disabled={isSaving}
+            onClick={choice.onPick}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="rounded-2xl border-2 border-[color:var(--gold)]/30 bg-surface-2 p-6 text-start transition-all hover:border-[color:var(--gold)]/60"
+            className="rounded-2xl border-2 border-[color:var(--gold)]/30 bg-surface-2 p-4 text-start transition-all hover:border-[color:var(--gold)]/60 disabled:opacity-60 sm:p-6"
           >
             <div className="flex items-center gap-4">
               <div
@@ -161,7 +196,7 @@ function IntentStep({ onSelect }: { onSelect: (intent: Intent) => void }) {
                 <span style={{ color: choice.color }}>{choice.icon}</span>
               </div>
               <div className="flex-1">
-                <h3 className="font-display text-xl font-bold">{choice.title}</h3>
+                <h3 className="font-display text-lg font-bold sm:text-xl">{choice.title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{choice.description}</p>
               </div>
               <ChevronRight className="h-5 w-5 text-[color:var(--gold)] rtl:-scale-x-100" />
@@ -612,6 +647,8 @@ function OnboardingComponent() {
   const fetchParcours = useServerFn(getParcours);
   const saveParcours = useServerFn(setCurrentParcours);
   const claimWelcome = useServerFn(claimWelcomePack);
+  const declareParent = useServerFn(declareParentRole);
+  const { role, currentParcoursId } = useMyRole();
 
   const {
     data: parcoursData,
@@ -652,6 +689,21 @@ function OnboardingComponent() {
     onError: () => {
       // Graceful: never trap the aspirant in onboarding.
       toast.error(t.onboarding.saveError);
+    },
+  });
+
+  const parentMutation = useMutation({
+    mutationFn: () => declareParent(),
+    onSuccess: async (res) => {
+      // Le rôle relu AVANT de partir : la coquille, qui en garde l'ancien, ramènerait ici.
+      await queryClient.invalidateQueries({ queryKey: ["me-role"] });
+      if (res.role === "parent") {
+        trackProductEvent("onboarding_completed", { intent: "parent", source: "wizard" });
+      }
+      navigate({ to: hubRouteForRole(res.role), replace: true });
+    },
+    onError: () => {
+      toast.error(t.auth.errorGeneric);
     },
   });
 
@@ -703,7 +755,18 @@ function OnboardingComponent() {
 
         {/* Content */}
         <AnimatePresence mode="wait">
-          {step === 0 && <IntentStep key="intent" onSelect={handleIntent} />}
+          {step === 0 && (
+            <IntentStep
+              key="intent"
+              onSelect={handleIntent}
+              onParent={
+                role === "student" && currentParcoursId === null
+                  ? () => parentMutation.mutate()
+                  : undefined
+              }
+              isSaving={parentMutation.isPending}
+            />
+          )}
           {step === 1 && intent && (
             <ParcoursStep
               key="parcours"

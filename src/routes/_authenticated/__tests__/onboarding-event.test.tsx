@@ -15,9 +15,10 @@ vi.mock("@/shared/lib/product-events", () => ({
   trackProductEvent: (...a: unknown[]) => trackProductEvent(...a),
 }));
 
+const navigate = vi.fn();
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (opts: Record<string, unknown>) => ({ ...opts, useSearch: () => ({}) }),
-  useNavigate: () => vi.fn(),
+  useNavigate: () => navigate,
   Link: ({ children, to }: { children: React.ReactNode; to: string }) =>
     React.createElement("a", { href: to }, children),
 }));
@@ -41,7 +42,10 @@ vi.mock("motion/react", () => {
 vi.mock("@/shared/lib/motion", () => ({ useEntrance: () => ({}) }));
 vi.mock("@/components/ui/language-switcher", () => ({ LanguageSwitcher: () => null }));
 vi.mock("@/components/guide/guide-rule", () => ({ GuideRule: () => null }));
-vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
+const toastError = vi.fn();
+vi.mock("sonner", () => ({
+  toast: { error: (...a: unknown[]) => toastError(...a), success: vi.fn() },
+}));
 
 const getParcours = vi.fn();
 vi.mock("@/features/dashboard", async () => ({
@@ -62,12 +66,23 @@ vi.mock("@/features/dashboard", async () => ({
 }));
 const setCurrentParcours = vi.fn();
 const claimWelcomePack = vi.fn();
-vi.mock("@/features/auth", () => ({
+const declareParentRole = vi.fn();
+let me: { role: string | null; currentParcoursId: string | null };
+vi.mock("@/features/auth", async () => ({
+  hubRouteForRole: (
+    await vi.importActual<typeof import("@/features/auth/hub-route")>("@/features/auth/hub-route")
+  ).hubRouteForRole,
+  useMyRole: () => me,
+  declareParentRole: (...a: unknown[]) => declareParentRole(...a),
   setCurrentParcours: (...a: unknown[]) => setCurrentParcours(...a),
   claimWelcomePack: (...a: unknown[]) => claimWelcomePack(...a),
 }));
 
 import { Route } from "../onboarding";
+
+beforeEach(() => {
+  me = { role: "student", currentParcoursId: null };
+});
 
 const OnboardingPage = (Route as unknown as { component: React.ComponentType }).component;
 
@@ -157,5 +172,63 @@ describe("OnboardingPage — un thème publié sans matière n'est pas proposé 
     fireEvent.click(await screen.findByRole("button", { name: /J'explore librement/ }));
     expect(await screen.findByRole("button", { name: /Anglais/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Améliore ton arabe/ })).not.toBeInTheDocument();
+  });
+});
+
+// 2026-12-28 — un compte créé par Google naît « élève » : un parent n'avait aucune porte de sortie, il
+// devait choisir une classe pour avancer.
+describe("OnboardingPage — « Je suis parent »", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    getParcours.mockResolvedValue({ parcours: [libre] });
+  });
+  const parentCard = () => screen.queryByRole("button", { name: /Je suis parent/ });
+
+  it("fait du compte un compte parent, relit le rôle, puis mène au Suivi", async () => {
+    declareParentRole.mockResolvedValue({ role: "parent" });
+    const client = new QueryClient();
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    render(
+      <QueryClientProvider client={client}>
+        <OnboardingPage />
+      </QueryClientProvider>,
+    );
+    fireEvent.click(parentCard()!);
+
+    await waitFor(() =>
+      expect(navigate).toHaveBeenCalledWith({ to: "/parent-report", replace: true }),
+    );
+    // Dans cet ordre : la coquille garde l'ancien rôle et ramènerait le parent à l'assistant.
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["me-role"] });
+    expect(invalidate.mock.invocationCallOrder[0]).toBeLessThan(
+      navigate.mock.invocationCallOrder[0],
+    );
+    expect(trackProductEvent).toHaveBeenCalledWith("onboarding_completed", {
+      intent: "parent",
+      source: "wizard",
+    });
+    expect(setCurrentParcours).not.toHaveBeenCalled();
+  });
+
+  it("un échec le dit et laisse réessayer", async () => {
+    declareParentRole.mockRejectedValue(new Error("réseau"));
+    renderPage();
+    fireEvent.click(parentCard()!);
+
+    await waitFor(() => expect(toastError).toHaveBeenCalled());
+    expect(navigate).not.toHaveBeenCalled();
+    expect(trackProductEvent).not.toHaveBeenCalled();
+    expect(parentCard()).toBeEnabled();
+  });
+
+  it.each([
+    ["un élève qui a déjà une classe", { role: "student", currentParcoursId: "ecole-9eme-base" }],
+    ["un administrateur", { role: "admin", currentParcoursId: null }],
+    ["un rôle encore inconnu", { role: null, currentParcoursId: null }],
+  ])("n'est pas proposé à %s", (_cas, profile) => {
+    me = profile;
+    renderPage();
+    expect(parentCard()).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /J'explore librement/ })).toBeInTheDocument();
   });
 });

@@ -17,7 +17,7 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: () => vi.fn() }));
 vi.mock("@/features/parent-report", () => ({ linkStudentByCode: vi.fn() }));
-vi.mock("@/features/auth", () => ({ bootstrapProfile: vi.fn() }));
+vi.mock("@/features/auth", () => ({ bootstrapProfile: vi.fn(), declareParentRole: vi.fn() }));
 vi.mock("motion/react", () => ({
   motion: {
     div: ({ children, ...p }: { children?: React.ReactNode }) =>
