@@ -121,7 +121,7 @@ jobs:
 
       - name: Cross-family review
         if: steps.guard.outputs.armed == 'true' && steps.scope.outputs.run == 'true'
-        uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec # v1.14
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
         with:
           openai_api_key: ${{ secrets.OPENAI_API_KEY }}
           model: ${{ steps.guard.outputs.model }}
