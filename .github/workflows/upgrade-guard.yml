@@ -545,9 +545,16 @@ jobs:
       contents: write
       pull-requests: write
     steps:
+      # Les suites durent 40 minutes ; si `main` avance entre-temps, GitHub refuse la fusion
+      # directe (« head branch is not up to date »). Abandonner là laissait un lot VERT ouvert
+      # sous `no-automerge`, que plus rien ne reprenait (#1513, le 2026-12-28). On passe la
+      # main à automerge.yml : l'étiquette retirée, il arme, met la branche à jour, et les
+      # checks requis rejouent sur la tête neuve. Il faut le PAT : un événement né du
+      # GITHUB_TOKEN ne déclenche aucun workflow.
       - name: Squash-merge the patch/minor PR
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LABEL_TOKEN: ${{ secrets.GH_AUTOMATION_PAT }}
           PR: ${{ needs.apply.outputs.patch_minor_pr }}
           REPO: ${{ github.repository }}
         run: |
@@ -559,6 +566,11 @@ jobs:
           echo "Full gate + E2E (public + authed) + pgTAP green — squash-merging PR #$PR."
           gh pr comment "$PR" --repo "$REPO" --body \
             "🤖 Guard nocturne : gate complet + E2E (public + authentifié) + pgTAP verts sur la branche. Auto-merge (squash) en cours." || true
-          if ! gh pr merge "$PR" --repo "$REPO" --squash --delete-branch; then
-            echo "::warning title=Auto-merge bloqué::Impossible d'auto-merger la PR #$PR (protection de branche ou conflit ?). Laissée ouverte pour merge manuel."
+          if gh pr merge "$PR" --repo "$REPO" --squash --delete-branch; then
+            exit 0
+          fi
+          if [ -n "$LABEL_TOKEN" ] && GH_TOKEN="$LABEL_TOKEN" gh pr edit "$PR" --repo "$REPO" --remove-label no-automerge; then
+            echo "::notice title=Lot remis à la fusion automatique::PR #$PR : fusion directe refusée, automerge.yml prend le relais."
+          else
+            echo "::warning title=Auto-merge bloqué::PR #$PR : fusion directe refusée et relais impossible (GH_AUTOMATION_PAT absent ou refusé)."
           fi
