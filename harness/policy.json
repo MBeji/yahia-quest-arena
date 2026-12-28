@@ -18,10 +18,16 @@
       "shell-readonly": "Lire des fichiers et chercher dedans. Liste CLOSE de binaires qui ne savent pas écrire : ni `find` (`-delete`, `-exec`), ni `sed`/`awk` (redirection, `-i`), ni `xargs`. Une invite sur `cat` est une validation manuelle sur une commande qui ne change rien.",
       "gh-readonly": "Lire l'état de GitHub — PR, issues, runs, workflows.",
       "ops-dispatch": "Les workflows déclenchables, nommés UN PAR UN et jamais `gh workflow run:*` — le joker donnerait aussi `db-migrate-prod.yml`. Hors liste par choix : `tutor-digests.yml` et `report-apply.yml`, qui atteignent de vrais élèves ou écrivent la prod hors du chemin relu.",
-      "cloud-autonomy": "Arbitrage du propriétaire, 2026-09-05 (option C de l'étude cloud-first) : « tout est autorisé, je prends le risque ». Tout Bash ; tout le serveur MCP `github` — dispatch compris, l'outil ne connaît pas les noms de workflows ; le serveur de sessions cloud (réveils différés, abonnements de PR) ; Google Drive (les documents de classe B de l'étude). Les dénis ci-dessous restent et gagnent toujours. Ce que cette famille rend possible sans les contredire — merger à la main, écrire par l'API sans les hooks, dispatcher les deux workflows de prod depuis le cloud — n'est plus interdit que par la NORME, écrite dans zero-intervention.md § 2026-09-05."
+      "cloud-autonomy": "Arbitrage du propriétaire, 2026-09-05 (option C de l'étude cloud-first) : « tout est autorisé, je prends le risque ». Tout Bash ; tout le serveur MCP `github` — dispatch compris, l'outil ne connaît pas les noms de workflows ; le serveur de sessions cloud (réveils différés, abonnements de PR), sous ses deux noms — `mcp__claude-code-remote` est l'actuel, constaté le 2026-12-28 ; Google Drive (les documents de classe B de l'étude). Les dénis ci-dessous restent et gagnent toujours. Ce que cette famille rend possible sans les contredire — merger à la main, écrire par l'API sans les hooks — n'est plus interdit que par la NORME, écrite dans zero-intervention.md § 2026-09-05. Les interdits de production, eux, sont tenus aussi par le hook `guard-prod.mjs`, qui lit la commande au lieu de son début."
     },
     "gates": ["Bash(npm run:*)", "Bash(npm test)"],
-    "cloud-autonomy": ["Bash", "mcp__github", "mcp__Claude_Code_Remote", "mcp__Google_Drive"],
+    "cloud-autonomy": [
+      "Bash",
+      "mcp__github",
+      "mcp__claude-code-remote",
+      "mcp__Claude_Code_Remote",
+      "mcp__Google_Drive"
+    ],
     "tooling": [
       "Bash(npm outdated:*)",
       "Bash(npx vitest:*)",
@@ -127,6 +133,14 @@
       "Bash(gh workflow run vercel-diagnose.yml:*)"
     ]
   },
+  "corpus": {
+    "$comment": "La vue du dépôt PRIVÉ (yahia-quest-content), compilée d'ici par `npm run harness:sync -- --corpus <dir>` et vérifiée par sa Content CI (`harness:check --corpus`). Ses règles étaient recopiées à la main : elles avaient déjà pris du retard. `families` reprend des familles de `allow` ci-dessus ; `allow` ajoute ce qui n'a de sens que là-bas ; les dénis sont TOUS repris. Aucun `mode` : ce dépôt n'en fixait pas.",
+    "families": ["cloud-autonomy"],
+    "allow": [
+      "Bash(gh workflow run apply-content.yml:*)",
+      "Bash(gh api -X POST repos/MBeji/yahia-quest-content/actions/workflows/apply-content.yml/dispatches:*)"
+    ]
+  },
   "deny": [
     {
       "rule": "Bash(npx supabase db push:*)",
@@ -151,6 +165,14 @@
     {
       "rule": "Bash(gh workflow run release.yml:*)",
       "reason": "Publishes a release/tag — outward-facing and hard to walk back. Tagging policy is a human call (docs/release-tagging-policy.md)."
+    },
+    {
+      "rule": "Bash(gh api *workflows/db-migrate-prod.yml/dispatches*)",
+      "reason": "La même porte par l'API REST — la seule forme qui marche en session cloud, et que la règle `gh workflow run` ci-dessus ne voit pas."
+    },
+    {
+      "rule": "Bash(gh api *workflows/release.yml/dispatches*)",
+      "reason": "Idem pour la publication d'une release."
     },
     {
       "rule": "Bash(node scripts/db/push-prod.mjs:*)",

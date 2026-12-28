@@ -6,10 +6,12 @@
  *   harness/policy.json              →  .claude/settings.json (permissions + hooks)
  *   .claude/skills/**                →  .agents/skills/** (portable mirror)
  *
+ *   harness/policy.json (`corpus`)   →  <corpus>/.claude/settings.json      (`--corpus <dir>`)
+ *   .claude/hooks/guard-prod.mjs     →  <corpus>/.claude/hooks/guard-prod.mjs     (idem)
+ *
  * The hooks are deterministic command scripts (`session-start.mjs`, `guard-generated.mjs`,
- * `precommit-checks.mjs`, `format-changed.mjs`) wired directly below — since the
- * étude "IA → déterministe" lot L1, the pre-commit guard is a script too, so no
- * model or prompt feeds this view any more. `session-start.mjs` (étude cloud-first, lot 1)
+ * `guard-prod.mjs`, `format-changed.mjs`) wired directly below: no model, no prompt. The
+ * pre-commit checks are NOT one of them — git runs those (`.husky/pre-commit`). `session-start.mjs` (étude cloud-first, lot 1)
  * only acts in a cloud session: Node from .nvmrc, npm install, and the network probe whose
  * report lands in the session context. Its 300 s timeout covers a cold `npm install`.
  *
@@ -26,6 +28,7 @@
  *
  *   node scripts/harness/sync.mjs            # write the views
  *   node scripts/harness/sync.mjs --check    # report drift, write nothing
+ *   node scripts/harness/sync.mjs --corpus ../yahia-quest-content   # the private repo's views
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -44,6 +47,19 @@ export function flattenAllow(allow) {
     .filter(([key]) => !key.startsWith("$"))
     .flatMap(([, rules]) => (Array.isArray(rules) ? rules : []));
 }
+
+/**
+ * Anchored on the project root: a hook starts in the session's CURRENT directory, so a relative
+ * path stopped resolving as soon as the session had moved with `cd` — silently, since only
+ * exit code 2 blocks.
+ */
+const hook = (name) => `node "$CLAUDE_PROJECT_DIR/.claude/hooks/${name}.mjs"`;
+
+/** The production bans of AGENTS.md, enforced on what a command RUNS — wired in both repos. */
+const GUARD_PROD = {
+  matcher: "Bash|mcp__.*[gG]it[hH]ub.*",
+  hooks: [{ type: "command", command: hook("guard-prod") }],
+};
 
 /** Builds the full .claude/settings.json object from the harness sources. */
 export function buildClaudeSettings({ policy }) {
@@ -64,7 +80,7 @@ export function buildClaudeSettings({ policy }) {
           hooks: [
             {
               type: "command",
-              command: "node .claude/hooks/session-start.mjs",
+              command: hook("session-start"),
               timeout: 300,
             },
           ],
@@ -73,27 +89,53 @@ export function buildClaudeSettings({ policy }) {
       PreToolUse: [
         {
           matcher: "Edit|Write|MultiEdit",
-          hooks: [{ type: "command", command: "node .claude/hooks/guard-generated.mjs" }],
+          hooks: [{ type: "command", command: hook("guard-generated") }],
         },
-        {
-          matcher: "Bash",
-          hooks: [
-            {
-              type: "command",
-              if: "Bash(git commit*)",
-              command: "node .claude/hooks/precommit-checks.mjs",
-            },
-          ],
-        },
+        GUARD_PROD,
       ],
       PostToolUse: [
         {
           matcher: "Edit|Write|MultiEdit",
-          hooks: [{ type: "command", command: "node .claude/hooks/format-changed.mjs" }],
+          hooks: [{ type: "command", command: hook("format-changed") }],
         },
       ],
     },
   };
+}
+
+/**
+ * The private corpus repo's settings, from the same policy: chosen allow families, its own few
+ * rules, EVERY deny, and the one hook that means something there (no code to format, no
+ * generated view to protect, no Node project to bootstrap).
+ */
+export function buildCorpusSettings({ policy }) {
+  const { families = [], allow = [] } = policy.corpus ?? {};
+  const unknown = families.filter((f) => !Array.isArray(policy.allow?.[f]));
+  if (unknown.length > 0) {
+    throw new Error(`policy.corpus.families: unknown allow family ${unknown.join(", ")}.`);
+  }
+  return {
+    $schema: "https://json.schemastore.org/claude-code-settings.json",
+    $comment:
+      "GENERATED from harness/policy.json (`corpus`) of MBeji/yahia-quest-arena. DO NOT EDIT BY " +
+      "HAND — edit the source there and run `npm run harness:sync -- --corpus <this repo>`.",
+    permissions: {
+      allow: [...families.flatMap((f) => policy.allow[f]), ...allow],
+      deny: (policy.deny ?? []).map((entry) => entry.rule),
+    },
+    hooks: { PreToolUse: [GUARD_PROD] },
+  };
+}
+
+/** The views written into the corpus repo: [relative path, expected content]. */
+export function buildCorpusViews(root = ROOT) {
+  return [
+    [".claude/settings.json", serialise(buildCorpusSettings(readSources(root)))],
+    [
+      ".claude/hooks/guard-prod.mjs",
+      readFileSync(join(root, ".claude", "hooks", "guard-prod.mjs"), "utf8"),
+    ],
+  ];
 }
 
 /** Prettier-compatible JSON serialisation (2-space indent, trailing newline). */
@@ -159,10 +201,16 @@ export function buildViews(root = ROOT) {
 
 function main() {
   const checkOnly = process.argv.includes("--check");
+  const corpusFlag = process.argv.indexOf("--corpus");
+  const corpus = corpusFlag === -1 ? null : process.argv[corpusFlag + 1];
+  if (corpusFlag !== -1 && !(corpus && existsSync(join(corpus, "content")))) {
+    throw new Error("--corpus <dir>: expected the root of the yahia-quest-content checkout.");
+  }
+  const target = corpus ?? ROOT;
   const drifted = [];
 
-  for (const [relPath, expected] of buildViews()) {
-    const absPath = join(ROOT, relPath);
+  for (const [relPath, expected] of corpus ? buildCorpusViews() : buildViews()) {
+    const absPath = join(target, relPath);
     let actual = null;
     try {
       actual = readFileSync(absPath, "utf8");

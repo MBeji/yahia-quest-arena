@@ -12,7 +12,7 @@
  * Why that is not cosmetic: Vite's SSR transform chokes on a CRLF module that
  * needs CJS interop — it injects the interop imports ahead of the shebang and
  * then fails to re-parse its own output. On 2026-07-25 that made
- * `.claude/hooks/precommit-checks.mjs` fail `npm test` on the Windows
+ * `scripts/harness/precommit-checks.mjs` fail `npm test` on the Windows
  * workstation with a rolldown parse error pointing deep into node_modules, while
  * CI (a fresh LF checkout) stayed green. `npm run verify` is the pre-push hook,
  * so the whole local gate was red for a reason no git command would reveal —

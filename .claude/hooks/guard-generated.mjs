@@ -71,7 +71,7 @@ process.stdin.on("end", () => {
         `Edit the source instead, then run \`npm run harness:sync\`:\n` +
         `  - permissions (allow/deny) → harness/policy.json\n` +
         `  - the hooks wiring → scripts/harness/sync.mjs (buildClaudeSettings)\n` +
-        `  - the pre-commit checks themselves → .claude/hooks/precommit-checks.mjs\n`,
+        `  - the pre-commit checks themselves → scripts/harness/precommit-checks.mjs\n`,
     );
     process.exit(2);
   }

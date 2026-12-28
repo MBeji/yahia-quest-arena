@@ -35,7 +35,7 @@ import {
   findCalledPermissionExcess,
   formatCalledPermissionExcess,
 } from "../ci/check-called-permissions.mjs";
-import { buildViews } from "./sync.mjs";
+import { buildCorpusViews, buildViews } from "./sync.mjs";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -918,8 +918,8 @@ export function findGhWithoutRepo(text) {
  *
  * Ce qui N'EST PAS vérifié là-bas, et pourquoi : le pointeur `@AGENTS.md` (le corpus n'a pas
  * d'AGENTS.md — son CLAUDE.md est canonique chez lui), l'inventaire des features (pas de code),
- * les vues générées et `harness/*.json` (le corpus n'en a pas). Chaque absence est un choix,
- * pas un oubli.
+ * `harness/*.json` (le corpus n'en a pas). Chaque absence est un choix, pas un oubli. Ses
+ * réglages de session, eux, sont une vue de NOTRE politique depuis le 2026-12-28.
  *
  * Le scan d'identifiants de modèle se limite aux workflows et aux frontmatters : appliqué à
  * `references/`, il sortait « O2 » — le dioxygène, dans le programme de SVT de 1ʳᵉ année
@@ -1002,6 +1002,16 @@ export function collectCorpusProblems(root) {
   }
 
   problems.push(...checkYamlFiles(collectGithubYaml(root)).map((p) => `corpus: ${p}`));
+
+  // Une seule politique pour les deux dépôts : celle du moteur, compilée là-bas.
+  for (const [relPath, expected] of buildCorpusViews(ROOT)) {
+    if (readIfExists(at(relPath)) !== expected) {
+      problems.push(
+        `corpus: ${relPath} ne correspond plus à harness/policy.json du moteur — depuis le ` +
+          "moteur : `npm run harness:sync -- --corpus <ce dépôt>`, puis committer ici.",
+      );
+    }
+  }
   return problems;
 }
 

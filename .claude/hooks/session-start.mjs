@@ -19,19 +19,35 @@
 //      HEAD via le proxy, avec cette chaîne. Un « CONNECT 403 » est une politique réseau, pas
 //      une panne du site — la distinction que check-manuel-links a dû apprendre sur le poste ;
 //      un « curl 60 » est un certificat que la session ne sait pas vérifier, pas un refus.
+// Une session ouverte sur PLUSIEURS dépôts ne lance pas les hooks de projet : elle démarre sous
+// le Node de la VM, sans node_modules. Lancer alors ce fichier À LA MAIN, une fois :
+//     node .claude/hooks/session-start.mjs
+// Sans $CLAUDE_ENV_FILE, les exports partent dans un fichier que le rapport nomme, à charger en
+// tête de chaque commande (`. <fichier> && npm run verify`).
+//
 // Le rapport part sur stdout : Claude Code l'ajoute au CONTEXTE de la session, qui sait donc ce
 // qui lui manque avant de commencer, au lieu de le découvrir sur un 403 en pleine campagne.
 //
 // Sécurité : aucune interpolation dans un shell — execFile/spawn avec des tableaux d'arguments.
 // Le seul `bash -c` porte un script FIXE et reçoit ses valeurs en arguments positionnels.
 import { execFileSync, spawn } from "node:child_process";
-import { appendFileSync, existsSync, readFileSync, statSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { ALLOWED_DOMAINS } from "../../scripts/cloud/allowed-domains.mjs";
 import { buildCaBundle, caEnvExports, pemLabel } from "../../scripts/cloud/ca-bundle.mjs";
 
-const ROOT = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+// La racine de CE dépôt, d'où qu'on lance le fichier : dans une session à plusieurs dépôts,
+// CLAUDE_PROJECT_DIR et le dossier courant peuvent être leur parent commun.
+const ROOT = join(import.meta.dirname, "..", "..");
 const PGTAP_CONTROL = "/usr/share/postgresql/16/extension/pgtap.control";
 export const PROBE_TIMEOUT_S = 8;
 const PROBE_UA = "yahia-quest-arena-session-start";
@@ -116,6 +132,18 @@ function describeCa(ca) {
   return [`chaîne CA : ${what}${ca.exported ? "" : ", non exportée (CLAUDE_ENV_FILE absent)"}`];
 }
 
+/**
+ * L'environnement de travail du hook. Lancé par Claude Code, il reçoit $CLAUDE_ENV_FILE ; lancé
+ * à la main, il s'en donne un, vidé d'abord pour qu'un second passage n'empile rien.
+ */
+export function withEnvFile(env, dir = join(homedir(), ".cache", "yahia-quest-arena")) {
+  if (env.CLAUDE_ENV_FILE) return { env, manualFile: null };
+  const manualFile = join(dir, "session-env.sh");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(manualFile, "", "utf8");
+  return { env: { ...env, CLAUDE_ENV_FILE: manualFile }, manualFile };
+}
+
 /** Deux lignes, lues par la session : l'amorçage, puis le réseau — et ce que chaque refus interdit. */
 export function buildReport({
   node,
@@ -125,6 +153,7 @@ export function buildReport({
   ca = null,
   probes,
   durationMs,
+  manualFile = null,
 }) {
   const head = [
     node.ok ? `Node ${node.version} (${node.how})` : `Node : ${node.error}`,
@@ -153,7 +182,10 @@ export function buildReport({
         " — le lot 0 de l'étude cloud-first (docs/agents/etude-cloud-first.md §7) n'est pas appliqué";
     }
   }
-  return `[session-start · cloud] ${head.join(" · ")}\n[session-start · réseau] ${net}\n`;
+  const manual = manualFile
+    ? `[session-start · à la main] charger l'environnement en tête de chaque commande : . ${manualFile}\n`
+    : "";
+  return `[session-start · cloud] ${head.join(" · ")}\n[session-start · réseau] ${net}\n${manual}`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -307,7 +339,7 @@ function attempt(step, run) {
 async function main() {
   if (!isCloud()) return;
   const t0 = Date.now();
-  const env = process.env;
+  const { env, manualFile } = withEnvFile(process.env);
   const node = attempt("nvm", () => ensureNode(ROOT, env));
   const nodeProxy = attempt("proxy", () => exportNodeProxy(env)) === true;
   const deps = attempt("npm install", () => ensureDeps(ROOT, env, node.binDir ?? null));
@@ -315,7 +347,16 @@ async function main() {
   const ca = attempt("chaîne CA", () => ensureCaChain(env));
   const probes = await Promise.all(ALLOWED_DOMAINS.map((d) => probeDomain(d, ca.file ?? null)));
   process.stdout.write(
-    buildReport({ node, nodeProxy, deps, pgtap, ca, probes, durationMs: Date.now() - t0 }),
+    buildReport({
+      node,
+      nodeProxy,
+      deps,
+      pgtap,
+      ca,
+      probes,
+      durationMs: Date.now() - t0,
+      manualFile,
+    }),
   );
 }
 

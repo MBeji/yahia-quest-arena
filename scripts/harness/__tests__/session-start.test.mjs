@@ -16,6 +16,7 @@ import {
   majorOf,
   needsInstall,
   parseWantedMajor,
+  withEnvFile,
 } from "../../../.claude/hooks/session-start.mjs";
 import {
   ALLOWED_DOMAINS,
@@ -300,6 +301,35 @@ describe("exportNodeProxy — le fetch de Node emprunte le proxy de la session",
         NODE_USE_ENV_PROXY: "1",
       }),
     ).toBe(false);
+  });
+});
+
+describe("withEnvFile — l'amorçage à la main d'une session à plusieurs dépôts", () => {
+  it("garde le fichier de Claude Code quand il existe", () => {
+    const env = { CLAUDE_ENV_FILE: "/x/env" };
+    expect(withEnvFile(env, "/nonexistent")).toEqual({ env, manualFile: null });
+  });
+
+  it("s'en donne un sinon, vidé à chaque passage, et le rapport dit de le charger", () => {
+    const dir = mkdtempSync(join(tmpdir(), "session-env-"));
+    try {
+      const { env, manualFile } = withEnvFile({ HTTPS_PROXY: "http://127.0.0.1:1" }, dir);
+      exportNodeProxy(env);
+      expect(readFileSync(manualFile, "utf8")).toBe("export NODE_USE_ENV_PROXY=1\n");
+      withEnvFile({}, dir);
+      expect(readFileSync(manualFile, "utf8")).toBe("");
+      const report = buildReport({
+        node: { ok: true, version: "v24.0.0", how: "nvm" },
+        deps: { ok: true, ran: false },
+        pgtap: true,
+        probes: [],
+        durationMs: 0,
+        manualFile,
+      });
+      expect(report).toContain(`. ${manualFile}`);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

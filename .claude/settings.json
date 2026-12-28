@@ -8,6 +8,7 @@
       "Bash(npm test)",
       "Bash",
       "mcp__github",
+      "mcp__claude-code-remote",
       "mcp__Claude_Code_Remote",
       "mcp__Google_Drive",
       "Bash(npm outdated:*)",
@@ -105,6 +106,8 @@
       "Bash(supabase db reset:*)",
       "Bash(gh workflow run db-migrate-prod.yml:*)",
       "Bash(gh workflow run release.yml:*)",
+      "Bash(gh api *workflows/db-migrate-prod.yml/dispatches*)",
+      "Bash(gh api *workflows/release.yml/dispatches*)",
       "Bash(node scripts/db/push-prod.mjs:*)",
       "Bash(gh secret delete:*)"
     ]
@@ -116,7 +119,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/session-start.mjs",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.mjs\"",
             "timeout": 300
           }
         ]
@@ -128,17 +131,16 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/guard-generated.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-generated.mjs\""
           }
         ]
       },
       {
-        "matcher": "Bash",
+        "matcher": "Bash|mcp__.*[gG]it[hH]ub.*",
         "hooks": [
           {
             "type": "command",
-            "if": "Bash(git commit*)",
-            "command": "node .claude/hooks/precommit-checks.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-prod.mjs\""
           }
         ]
       }
@@ -149,7 +151,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/format-changed.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-changed.mjs\""
           }
         ]
       }
