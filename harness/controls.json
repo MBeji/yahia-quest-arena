@@ -63,7 +63,7 @@
     },
     "content:manuel:check": {
       "where": "privé:manuel-health.yml",
-      "why": "sonde hebdomadaire des PDF du CNP, branchée depuis MBeji/yahia-quest-content#206 ; la disponibilité d'un site tiers ne doit jamais bloquer la file (leçon audit:deps)."
+      "why": "sonde des PDF du CNP, sans horaire depuis le 2026-12-28 : le site ne répond plus hors de Tunisie, elle se joue depuis un poste sur place ; la disponibilité d'un site tiers ne doit jamais bloquer la file (leçon audit:deps)."
     },
     "content:qa": {
       "where": "manuel",

@@ -272,7 +272,7 @@ Rien ici n'est faisable par une session : ce sont des décisions, ou des gestes 
 
 **Routine hebdomadaire de re-sonde de `STATUS.md`** (relevé du 2026-12-28) : ajouter `MBeji/yahia-quest-arena` à ses sources dans claude.ai (Routines). Sans cela elle lit tout, ne peut pas pousser et se déclare réussie. Au même endroit, son prompt peut se réduire à « joue le skill `status-resonde` ».
 
-**Site du CNP** (relevé du 2026-12-28) : il ne répond plus aux sondes lancées depuis GitHub depuis le 2026-10-25, après neuf semaines sans faute. Aucune session cloud ne le joint non plus. Ouvrir une fois <https://www.cnp.com.tn/arabic/PDF/101110P00.pdf> depuis la Tunisie : si la page s'ouvre, le site filtre l'étranger et la sonde est à déplacer ou à retirer ; sinon, les liens « Manuel officiel » de toutes les pages matière sont morts pour les élèves (privé#1539).
+**Site du CNP — réglé le 2026-12-28.** Il ne répond plus à GitHub ni au cloud depuis le 2026-10-25, mais le propriétaire ouvre le PDF depuis la Tunisie : les liens « Manuel officiel » marchent pour les élèves sur place. La sonde hebdomadaire `manuel-health` ne voyait plus rien, son horaire est retiré. Plus personne ne surveille donc ces liens automatiquement : `npm run content:manuel:check` les vérifie depuis un poste en Tunisie.
 
 ### C. Contenu — arbitrages pédagogiques
 

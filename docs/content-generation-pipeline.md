@@ -267,8 +267,10 @@ Trois propriétés à ne pas perdre en y touchant :
 
 **Et si l'éditeur bouge quand même ?** `content:qa` prouve qu'un code EXISTE au registre, pas que
 le document répond encore aujourd'hui. C'est le rôle de `npm run content:manuel:check`
-([`scripts/content/check-manuel-links.ts`](../scripts/content/check-manuel-links.ts)), sonde
-hebdomadaire branchée en non-régression par le workflow privé `manuel-health.yml` :
+([`scripts/content/check-manuel-links.ts`](../scripts/content/check-manuel-links.ts)), à jouer
+**depuis un poste en Tunisie** : le site ne répond plus à GitHub ni au cloud depuis le 2026-10-25.
+Le workflow privé `manuel-health.yml`, hebdomadaire jusqu'au 2026-12-28, ne se lance plus qu'à la
+main, pour savoir si le site s'est rouvert :
 
 - **elle ne télécharge aucun manuel** — un `HEAD` par code DISTINCT (14 aujourd'hui), quelques
   secondes. Le statut dit si le document est là ; `Content-Length` dit sa taille, que le registre
