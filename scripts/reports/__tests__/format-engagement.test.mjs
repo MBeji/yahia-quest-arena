@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   formatEngagementReport,
+  internalLine,
   num,
   latestMeasurable,
   maxActive,
@@ -240,5 +241,25 @@ describe("le retour (étude 40 lot 0)", () => {
   it("le reste du relevé n'a pas bougé : la CURR et la métrique de garde sont toujours là", () => {
     expect(md).toContain("**CURR = 60 %**");
     expect(md).toContain("Métrique de garde (R-1)");
+  });
+});
+
+describe("les comptes internes", () => {
+  it("⭐ le relevé dit combien sont écartés — la règle est déduite, son effet se voit", () => {
+    const md = formatEngagementReport(
+      { ...RELEVE_REEL, notes: { internal_excluded: 11 } },
+      LE_3_SEPTEMBRE,
+    );
+    expect(md).toContain("écartés de tous ces chiffres : 11._");
+    expect(md).not.toContain("NON écartés");
+  });
+
+  it("⭐ nombre absent ⇒ le relevé ne prétend pas que ses chiffres sont propres", () => {
+    expect(formatEngagementReport(RELEVE_REEL, LE_3_SEPTEMBRE)).toContain("NON écartés");
+    expect(internalLine(null)).toContain("NON écartés");
+  });
+
+  it("zéro est un nombre, pas une absence", () => {
+    expect(internalLine({ internal_excluded: 0 })).toContain(": 0._");
   });
 });

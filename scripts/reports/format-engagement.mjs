@@ -137,6 +137,19 @@ export function returnLines(ret) {
   ];
 }
 
+/**
+ * Les comptes INTERNES (administration et proches) sont écartés EN BASE, par une règle déduite
+ * (`eng_internal_accounts`). Leur nombre est publié : s'il tombe à 1 ou s'envole, la règle ne
+ * reconnaît plus les bons comptes, et c'est ici que ça se lit. Absent ⇒ on ne prétend pas que
+ * les chiffres sont propres.
+ */
+export function internalLine(notes) {
+  const n = notes?.internal_excluded;
+  return n === null || n === undefined
+    ? "⚠️ _Comptes internes NON écartés : la base n'en a pas rendu le nombre._"
+    : `_Comptes internes (administration et proches) écartés de tous ces chiffres : ${n}._`;
+}
+
 /** Le relevé complet, en Markdown. `today` est injectable pour les tests. */
 export function formatEngagementReport(overview, today = new Date()) {
   const curr = overview?.curr ?? [];
@@ -199,6 +212,8 @@ export function formatEngagementReport(overview, today = new Date()) {
       "jour où la ligne 1 de la scorecard amènera un `n` qui supporte une lecture.",
     );
   }
+  lines.push("");
+  lines.push(internalLine(overview?.notes));
   lines.push("");
   lines.push("_Relevé automatique, lecture seule. La console humaine reste `/admin/engagement`._");
   return lines.join("\n");
