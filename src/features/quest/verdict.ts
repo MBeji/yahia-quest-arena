@@ -8,8 +8,8 @@ import type { McqOptionRender } from "@/components/game/question-input";
 
 /**
  * Verdict d'UNE question rendu par la stratégie. `null` chez l'appelant signifie
- * « pas corrigible ici » (quiz, exercice hors catalogue admin) : le lecteur
- * enchaîne alors sans verdict, il n'échoue pas.
+ * « pas corrigible ici » (exercice hors catalogue admin) : le lecteur enchaîne
+ * alors sans verdict, il n'échoue pas.
  */
 export type QuestionVerdict = {
   questionId: string;
@@ -21,10 +21,24 @@ export type QuestionVerdict = {
    */
   choice?: string;
   isCorrect: boolean;
-  /** Pour un QCM : l'ID de la bonne option. Sinon : la valeur attendue brute. */
+  /**
+   * Pour un QCM : l'ID de la bonne option. Sinon : la valeur attendue brute. `null` au quiz
+   * de compréhension, qui dit juste ou faux sans jamais donner la clé (20261229120000).
+   */
   correctChoice: string | null;
   explanation: string | null;
 };
+
+/**
+ * L'option que ce verdict donne pour bonne : celle de la clé — ou, quand la clé n'est pas
+ * rendue (quiz), celle que l'élève a choisie s'il a juste. Fausse, le quiz n'en désigne aucune.
+ */
+export function isRightOption(
+  feedback: QuestionVerdict,
+  { option, isSelected }: McqOptionRender,
+): boolean {
+  return option.id === feedback.correctChoice || (feedback.isCorrect && isSelected);
+}
 
 /**
  * Apparence d'une option. Verdict affiché : la bonne passe au vert, la mauvaise
@@ -34,10 +48,11 @@ export type QuestionVerdict = {
 export function optionClassNameFor(
   feedback: QuestionVerdict | null,
   bossMode: boolean,
-  { option, isSelected }: McqOptionRender,
+  state: McqOptionRender,
 ): string {
+  const { isSelected } = state;
   if (feedback) {
-    if (option.id === feedback.correctChoice) return "border-success bg-success/15 text-success";
+    if (isRightOption(feedback, state)) return "border-success bg-success/15 text-success";
     return isSelected
       ? "border-destructive bg-destructive/15 text-destructive"
       : "border-border/40 bg-surface-1 opacity-60";

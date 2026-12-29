@@ -359,6 +359,7 @@ export type TranslationKeys = {
     resultScore: string;
     serverValidatedTime: string;
     timeSpent: string;
+    /** `{needed}` bonnes réponses sur `{total}` : des nombres, qu'un enfant compte. */
     quizContract: string;
     questionN: string;
     potionXpApplied: string;

@@ -232,8 +232,15 @@ function ExercicePage() {
       // publique déjà en place (`check_answers`) : une seule réponse à la fois.
       // Elle rend `null` sur un exercice non corrigible — le lecteur enchaîne alors
       // sans verdict.
-      checkAnswer: async ({ exerciseId: exId, questionId, choice }) => {
-        const res = await check({ data: { exerciseId: exId, answers: [{ questionId, choice }] } });
+      checkAnswer: async ({ exerciseId: exId, questionId, choice, isQuiz }) => {
+        const answers = [{ questionId, choice }];
+        if (isQuiz) {
+          // Le quiz : la note d'UNE réponse dit juste ou faux, et la clé reste au serveur.
+          const { correct, total } = await score({ data: { exerciseId: exId, answers } });
+          if (total === 0) return null;
+          return { questionId, isCorrect: correct === 1, correctChoice: null, explanation: null };
+        }
+        const res = await check({ data: { exerciseId: exId, answers } });
         const item = res.review.find((entry) => entry.questionId === questionId);
         if (!item) return null;
         return {

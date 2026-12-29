@@ -157,8 +157,32 @@ describe("quest.checkQuestion (retour immédiat, levier 01)", () => {
     expect(mockRpc).not.toHaveBeenCalled();
   });
 
-  it("rend null quand la RPC ne corrige pas (quiz, catalogue non-admin, Rappel) — le lecteur enchaîne", async () => {
-    // La RPC sort sans ligne (et sans rien figer) hors du périmètre de `check_answers`.
+  it("au quiz, dit juste ou faux et ne transmet ni bonne réponse ni explication", async () => {
+    mockRpc.mockResolvedValue({
+      data: [
+        {
+          question_id: Q1,
+          choice: "b",
+          is_correct: false,
+          correct_option: null,
+          explanation: null,
+        },
+      ],
+      error: null,
+    });
+    await expect(
+      call({ exerciseId: EX, sessionId: SESSION, questionId: Q1, choice: "b" }),
+    ).resolves.toEqual({
+      questionId: Q1,
+      choice: "b",
+      isCorrect: false,
+      correctChoice: null,
+      explanation: null,
+    });
+  });
+
+  it("rend null quand la RPC ne corrige pas (catalogue non-admin, Rappel) — le lecteur enchaîne", async () => {
+    // La RPC sort sans ligne (et sans rien figer) hors du catalogue admin et en Rappel.
     mockRpc.mockResolvedValue({ data: [], error: null });
     await expect(
       call({ exerciseId: EX, sessionId: SESSION, questionId: Q1, choice: "a" }),

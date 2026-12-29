@@ -114,7 +114,7 @@ Cinq réponses données, « 2 / 5 · 40 % », et aucune indication de ce qui ét
 corrige ni en cours de route ni à la fin (la clé reste secrète, c'est voulu). Le visiteur repart
 avec une note et un renvoi au cours de 6 800 px. C'est le seul parcours où répondre n'apprend rien
 — et c'est la porte d'entrée obligée de 85 % des missions. Changer cela change une règle : voir
-§6, D-2.
+§6, D-2 (tranchée le 2026-12-29 : le quiz dit désormais juste ou faux à chaque question).
 
 ### C-3 — Après une réussite, rien ne propose la suite
 
@@ -235,7 +235,7 @@ ces lots, non observé comme défaut visible.
 
 ## 6. Décisions préparées — elles changent une règle, elles reviennent au propriétaire
 
-Aucune n'est prise ici. Pour chacune : le fait mesuré, les options, ce que chacune coûte, une
+**D-2 est tranchée le 2026-12-29** (voir sa fiche) ; les autres restent ouvertes. Pour chacune : le fait mesuré, les options, ce que chacune coûte, une
 recommandation.
 
 ### D-1 — Laisser un visiteur essayer une mission scolaire avant le quiz ?
@@ -271,6 +271,11 @@ rien. `scoreQuizPublic` ne renvoie qu'un agrégat, par choix (la clé reste secr
 
 **Recommandation : B, pour les deux registres**, et C en complément : c'est le premier retour
 qu'un visiteur reçoit du produit, et aujourd'hui c'est un chiffre.
+
+**Tranchée le 2026-12-29 : B, question par question.** Le verdict tombe à chaque réponse au lieu
+d'attendre la note, dans les deux registres ; la bonne réponse n'est jamais donnée, une réponse
+fausse renvoie au cours. Décision et mesure : [`journal-decisions.md`](./journal-decisions.md),
+ligne du 2026-12-29. C n'est pas faite.
 
 ### D-3 — La langue du premier affichage
 

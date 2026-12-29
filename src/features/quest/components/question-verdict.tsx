@@ -5,7 +5,7 @@ import { RichField } from "@/components/ui/svg-figure";
 import type { McqOptionRender } from "@/components/game/question-input";
 import type { QuestLabels } from "@/shared/lib/quest-labels";
 import type { Encouragement } from "@/lib/sound";
-import type { QuestionVerdict } from "@/features/quest/verdict";
+import { isRightOption, type QuestionVerdict } from "@/features/quest/verdict";
 
 // =============================================================================
 // Le retour immédiat par question (levier 01), côté présentation. Extrait du
@@ -16,7 +16,7 @@ import type { QuestionVerdict } from "@/features/quest/verdict";
 /** Marque de fin de ligne d'une option : sélection, ou verdict une fois corrigé. */
 export function OptionVerdictMark({
   feedback,
-  state: { option, isSelected },
+  state,
   labels,
 }: {
   feedback: QuestionVerdict | null;
@@ -24,8 +24,9 @@ export function OptionVerdictMark({
   /** Le sac de libellés d'UI de la quête — pas un objet reconstruit à chaque option. */
   labels: { selectedAnswer: string; correctAnswer: string; yourAnswer: string };
 }): ReactNode {
+  const { isSelected } = state;
   if (feedback) {
-    if (option.id === feedback.correctChoice) {
+    if (isRightOption(feedback, state)) {
       return (
         <span className="flex shrink-0 items-center gap-1 text-success">
           <Check className="h-5 w-5" aria-hidden="true" />
@@ -92,6 +93,7 @@ export function QuestionVerdictPanel({
   labels,
   showAnswerInText,
   answerText,
+  isQuiz,
   rtl,
 }: {
   feedback: QuestionVerdict;
@@ -103,6 +105,8 @@ export function QuestionVerdictPanel({
    */
   showAnswerInText: boolean;
   answerText: string | null;
+  /** Le quiz ne donne pas la bonne réponse : une réponse fausse dit où la trouver. */
+  isQuiz: boolean;
   rtl: boolean;
 }) {
   return (
@@ -133,6 +137,9 @@ export function QuestionVerdictPanel({
         <p className="mt-2 text-sm font-semibold">
           {labels.feedbackAnswerIs.replace("{answer}", answerText)}
         </p>
+      )}
+      {isQuiz && !feedback.isCorrect && (
+        <p className="mt-2 text-sm text-muted-foreground">{labels.feedbackQuizWrong}</p>
       )}
       {feedback.explanation && (
         <RichField

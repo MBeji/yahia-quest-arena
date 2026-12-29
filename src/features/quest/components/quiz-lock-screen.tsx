@@ -7,14 +7,26 @@ import { QUIZ_PASS_THRESHOLD_PCT } from "@/shared/constants/gamification";
  * The quiz's pedagogical contract, said ON the quiz itself (étude 15 lot 7,
  * R-4 — audit §B-5: the central gate used to be invisible on the very screen
  * that runs it). Rendered by the player under the quiz header.
+ *
+ * Le seuil s'y dit en NOMBRE de bonnes réponses (« 4 sur 5 »), qu'un enfant compte, et non
+ * en pourcentage.
  */
-export function QuizContractHint({ className = "" }: { className?: string }) {
+export function QuizContractHint({
+  total,
+  className = "",
+}: {
+  /** Nombre de questions du quiz. */
+  total: number;
+  className?: string;
+}) {
   const t = useT();
+  const needed = Math.ceil((total * QUIZ_PASS_THRESHOLD_PCT) / 100);
   return (
     // `bidi-label` : sous une matière en arabe l'écran est posé de droite à gauche, et cette
     // phrase d'interface, en français, y commençait par son point final.
     <p className={`bidi-label text-xs text-muted-foreground ${className}`}>
-      🧠 {t.quest.quizContract.replace("{pct}", String(QUIZ_PASS_THRESHOLD_PCT))}
+      🧠{" "}
+      {t.quest.quizContract.replace("{needed}", String(needed)).replace("{total}", String(total))}
     </p>
   );
 }

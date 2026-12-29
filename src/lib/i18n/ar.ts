@@ -340,7 +340,7 @@ export const ar: TranslationKeys = {
     resultScore: "الإجابات الصحيحة: {correct} / {total} · {pct}٪",
     serverValidatedTime: "وقت مُتحقَّق منه على الخادم · {n}ث",
     timeSpent: "الوقت · {n}ث",
-    quizContract: "انجح بنسبة {pct}٪ على الأقل لفتح مهمّات الفصل.",
+    quizContract: "{needed} إجابات صحيحة من {total} تفتح لك مهمّات الفصل. يمكنك إعادة المحاولة.",
     questionN: "السؤال {n}",
     potionXpApplied: "جرعة الخبرة ×{x} مُطبّقة!",
     potionCoinsApplied: "جرعة العملات ×{x} مُطبّقة!",

@@ -125,7 +125,7 @@ export class QuestPage {
     await this.submit.click();
     // Instant feedback (levier 01): on a corrigible exercise, validating reveals
     // the verdict instead of advancing — the SAME button then reads "Continuer".
-    // Quiz and recall runs have no verdict, so this is a no-op there.
+    // Recall runs have no verdict, so this is a no-op there.
     await this.continuePastFeedback(before);
     // Wait for the advance: another question's card, or the results screen.
     await expect
@@ -144,7 +144,7 @@ export class QuestPage {
    * After validating, the run goes one of two ways: the per-question verdict
    * appears (corrigible exercise — the SAME `quest-submit` hook then reads
    * « Continuer », so advancing is a second click), or it advances straight away
-   * (comprehension quiz and recall have no verdict). Wait for whichever comes.
+   * (recall has no verdict). Wait for whichever comes.
    *
    * ⚠️ This POLLS on purpose. The first version asked
    * `feedback.isVisible({ timeout: 3_000 })` — and Playwright's own typings mark
