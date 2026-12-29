@@ -146,7 +146,7 @@ export const PRODUCT_EVENT_CATALOGUE: readonly ProductEventEntry[] = [
   {
     name: "content_shared",
     fires:
-      "Partage d'un contenu par la personne : intention (reprise, réussite, parent), surface et méthode (étude 40)",
+      "Partage d'un contenu par la personne : intention (reprise, réussite, parent, enfant), surface et méthode (étude 40)",
     live: true,
   },
   {

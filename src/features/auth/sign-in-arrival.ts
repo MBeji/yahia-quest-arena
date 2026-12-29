@@ -7,6 +7,7 @@ import { peekReturnReason, peekReturnTo } from "@/shared/lib/return-to";
 /** Ce que `isFreshGoogleSignIn` lit d'une session — le type de Supabase s'y range tel quel. */
 export type SignInProbe = {
   user: {
+    email?: string;
     app_metadata?: { provider?: string };
     identities?: { provider: string; last_sign_in_at?: string }[] | null;
     last_sign_in_at?: string;

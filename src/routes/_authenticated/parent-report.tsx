@@ -24,8 +24,10 @@ import {
   getStudentReport,
   getStudentWeeklyGoal,
   getTutorParentCounters,
+  LinkChildCard,
   linkStudentByCode,
   parentCodeErrorLabel,
+  readRememberedCode,
   ReportContent,
   StudyReportSection,
   setStudentDailyGoal,
@@ -141,6 +143,13 @@ function ParentReport() {
     },
   });
 
+  // Aucun enfant relié : l'accueil devient la marche à suivre, et le code que cet appareil retient déjà
+  // (un bilan lu sans compte, sur `/suivi`) attend dans la case au lieu d'être redemandé.
+  const hasNoChild = isParentView && students.length === 0;
+  useEffect(() => {
+    if (hasNoChild) setStudentCode((typed) => typed || (readRememberedCode() ?? ""));
+  }, [hasNoChild]);
+
   // Auto-select first student
   useEffect(() => {
     if (!selectedStudent && students.length > 0) {
@@ -215,7 +224,11 @@ function ParentReport() {
         </div>
       </motion.div>
 
-      {!isAdmin && <GuideIntroCard screen="parent" className="mb-6 print:hidden" />}
+      {hasNoChild ? (
+        <LinkChildCard className="mb-6 print:hidden" />
+      ) : (
+        !isAdmin && <GuideIntroCard screen="parent" className="mb-6 print:hidden" />
+      )}
 
       {!isAdmin && (
         <div className="mb-6 rounded-xl border border-gold/40 bg-surface-1 p-4 print:hidden">

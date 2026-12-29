@@ -305,7 +305,7 @@ Les points 16 à 19 sont détaillés dans [`langue-interface.md`](./stabilisatio
 26. **#937** — recommandation : fermer ; il n'en reste que le point suivant.
 27. **Prix du rachat de série (A16)** : il couvre 53 % des jours manqués pour une cible de 20 %. Desserrer le seuil ou renchérir (`STATUS.md` § 6.2).
 28. **Un déclencheur externe pour les gardes** (au lieu du planificateur de GitHub) — recommandation : pas maintenant ; le relais interne suffit tant que le dépôt bouge chaque jour.
-29. **Restes de `STATUS.md` § 6.2** : l'exercice de portabilité (étude 25, lot 7), les trois gabarits d'e-mail français à coller dans la console Supabase, les démarches externes (études 23 et 24).
+29. **Restes de `STATUS.md` § 6.2** : l'exercice de portabilité (étude 25, lot 7), les démarches externes (études 23 et 24).
 
 ### F. La décision qui clôt le chantier
 

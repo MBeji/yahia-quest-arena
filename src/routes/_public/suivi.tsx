@@ -10,6 +10,7 @@ import {
   DailyDashboard,
   forgetRememberedCode,
   getStudentReportByCode,
+  KeepStudentCard,
   parentCodeErrorLabel,
   PlacementPanel,
   readRememberedCode,
@@ -19,7 +20,7 @@ import {
 import { useParentT } from "@/lib/i18n/parent";
 import { GuideIntroCard } from "@/components/guide/guide-intro-card";
 import { InstallNudge } from "@/components/public/install-nudge";
-import { useRedirectConnectedParent } from "@/features/auth";
+import { useMyRole, useRedirectConnectedParent } from "@/features/auth";
 import { pageTitle } from "@/lib/i18n/head";
 
 /**
@@ -53,6 +54,7 @@ function SuiviPublicPage() {
   const { code: codeParam } = Route.useSearch();
   // é38 R-14 : un parent connecté a son espace. Un lien partagé avec un code garde cette page.
   useRedirectConnectedParent({ enabled: codeParam === undefined });
+  const isParent = useMyRole().role === "parent";
   const navigate = Route.useNavigate();
   const fetchReport = useServerFn(getStudentReportByCode);
   const [code, setCode] = useState(codeParam ?? "");
@@ -149,6 +151,15 @@ function SuiviPublicPage() {
         </h1>
         <p className="mt-1 text-muted-foreground">{t.parentReport.subtitle}</p>
       </div>
+
+      {/* Le parent connecté qui ouvre le lien de son enfant le range dans son espace en un clic. En TÊTE :
+          sous le formulaire, le bouton annoncé par la marche à suivre tombait hors de l'écran. */}
+      {isParent && report && submittedCode ? (
+        <KeepStudentCard
+          studentCode={submittedCode}
+          onKept={() => void navigate({ to: "/parent-report" })}
+        />
+      ) : null}
 
       <GuideIntroCard screen="suivi" className="mb-6 print:hidden" />
 

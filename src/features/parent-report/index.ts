@@ -33,6 +33,8 @@ export { ReportContent } from "./components/report-content";
 // Bilan et programme du jour de l'enfant (commande du 2026-11-22) : la section porte sa
 // lecture et son écriture ; la route authentifiée la place dans `ReportContent` par un slot.
 export { StudyReportSection } from "./components/study-report-section";
+export { LinkChildCard } from "./components/link-child-card";
+export { KeepStudentCard } from "./components/keep-student-card";
 export { DailyDashboard } from "./components/daily-dashboard";
 export { PlacementPanel } from "./components/placement-panel";
 export { reportSourceKey, type ReportSource } from "./report-source";

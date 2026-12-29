@@ -23,7 +23,10 @@ vi.mock("@tanstack/react-router", () => ({
     React.createElement("a", { href: to }, children),
 }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
-vi.mock("@/features/parent-report", () => ({ linkStudentByCode: vi.fn() }));
+const linkStudentByCode = vi.fn();
+vi.mock("@/features/parent-report", () => ({
+  linkStudentByCode: (input: unknown) => linkStudentByCode(input),
+}));
 const declareParentRole = vi.fn();
 vi.mock("@/features/auth", () => ({
   bootstrapProfile: vi.fn(),
@@ -37,15 +40,21 @@ vi.mock("motion/react", () => ({
 }));
 vi.mock("@/shared/lib/motion", () => ({ useEntrance: () => ({}) }));
 vi.mock("@/components/ui/language-switcher", () => ({ LanguageSwitcher: () => null }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+const toastSuccess = vi.fn();
+const toastError = vi.fn();
+vi.mock("sonner", () => ({
+  toast: { success: (m: string) => toastSuccess(m), error: (m: string) => toastError(m) },
+}));
 vi.mock("@/shared/lib/product-events", () => ({ trackProductEvent: vi.fn() }));
 
 const signInWithOAuth = vi.fn();
+const signUp = vi.fn();
 const mockOnAuthStateChange = vi.fn();
 vi.mock("@/shared/integrations/supabase/client", () => ({
   supabase: {
     auth: {
       signInWithOAuth: (...a: unknown[]) => signInWithOAuth(...a),
+      signUp: (...a: unknown[]) => signUp(...a),
       getSession: () => Promise.resolve({ data: { session: null } }),
       onAuthStateChange: (...a: unknown[]) => mockOnAuthStateChange(...a),
     },
@@ -61,13 +70,19 @@ const sessionOf = (provider: string, at = new Date().toISOString()) => ({
   user: { id: "u1", identities: [{ provider, last_sign_in_at: at }] },
 });
 
+const CODE = "1111-1111-1111-4111-8111-1111-1111-1111";
+const LINK_CALL = { data: { studentCode: CODE, relationLabel: "parent" } };
+const typeCode = (value: string) =>
+  fireEvent.change(screen.getByLabelText(/Code alliance de l'élève/), { target: { value } });
+
 const googleButton = () => screen.getByRole("button", { name: /Google/ });
 
 /** Ouvre l'inscription, choisit un rôle au besoin, part chez Google : la page disparaît. */
-async function leaveForGoogle(role?: "Parent" | "Élève") {
+async function leaveForGoogle(role?: "Parent" | "Élève", code?: string) {
   signInWithOAuth.mockClear();
   const { unmount } = render(<AuthPage />);
   if (role) fireEvent.click(screen.getByRole("button", { name: role }));
+  if (code) typeCode(code);
   fireEvent.click(googleButton());
   await waitFor(() => expect(signInWithOAuth).toHaveBeenCalledTimes(1));
   unmount();
@@ -93,6 +108,10 @@ describe("AuthPage — s'inscrire en parent par Google", () => {
     delete mockSearch.role;
     signInWithOAuth.mockResolvedValue({ error: null });
     declareParentRole.mockResolvedValue({ role: "parent" });
+    linkStudentByCode.mockResolvedValue({
+      linked: true,
+      student: { id: "s", displayName: "Lina" },
+    });
     mockOnAuthStateChange.mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } });
   });
 
@@ -171,5 +190,94 @@ describe("AuthPage — s'inscrire en parent par Google", () => {
     comeBack(session);
     expect(declareParentRole).not.toHaveBeenCalled();
     expect(mockNavigate).toHaveBeenCalledWith({ to: "/dashboard", replace: true });
+  });
+});
+
+/**
+ * LE CODE TAPÉ À L'INSCRIPTION (2026-12-29) — « Entrez le code de votre enfant pour lier les comptes
+ * maintenant » : la session n'existe qu'après Google, ou après le lien de confirmation. Il se perdait.
+ */
+describe("AuthPage — le code de l'enfant survit jusqu'à la session", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+    window.history.replaceState({}, "", "/auth");
+    mockSearch.mode = "signup";
+    mockSearch.role = "parent";
+    signInWithOAuth.mockResolvedValue({ error: null });
+    signUp.mockResolvedValue({
+      data: { user: { id: "u1", identities: [{ identity_id: "i" }] }, session: null },
+      error: null,
+    });
+    declareParentRole.mockResolvedValue({ role: "parent" });
+    linkStudentByCode.mockResolvedValue({
+      linked: true,
+      student: { id: "s", displayName: "Lina" },
+    });
+    mockOnAuthStateChange.mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } });
+  });
+
+  /** Remplit et envoie le formulaire e-mail, puis quitte la page : le lien ouvre un autre onglet. */
+  async function signUpByMail(email: string) {
+    const { unmount } = render(<AuthPage />);
+    fireEvent.change(screen.getByLabelText(/Prénom ou pseudo/), { target: { value: "Salma" } });
+    typeCode(CODE);
+    fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: email } });
+    fireEvent.change(screen.getByLabelText(/Mot de passe/), { target: { value: "motdepasse123" } });
+    fireEvent.click(screen.getByRole("button", { name: /Créer mon compte/ }));
+    expect(await screen.findByText(/Confirme ton e-mail/)).toBeInTheDocument();
+    expect(linkStudentByCode).not.toHaveBeenCalled();
+    unmount();
+  }
+  const confirmed = (email: string) => ({
+    user: { ...sessionOf("email").user, email },
+  });
+
+  it("⭐ par Google : le rôle d'abord, puis l'enfant relié, puis on part", async () => {
+    const order: string[] = [];
+    declareParentRole.mockImplementation(async () => void order.push("rôle"));
+    linkStudentByCode.mockImplementation(async () => {
+      order.push("lien");
+      return { linked: true, student: { id: "s", displayName: "Lina" } };
+    });
+    await leaveForGoogle(undefined, CODE);
+    comeBack(sessionOf("google"));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1));
+    expect(order).toEqual(["rôle", "lien"]);
+    expect(linkStudentByCode).toHaveBeenCalledWith(LINK_CALL);
+    expect(toastSuccess).toHaveBeenCalledWith("Compte lié à celui de Lina.");
+  });
+
+  it("⭐ par e-mail : relié au retour du lien de confirmation, avant de quitter la page", async () => {
+    await signUpByMail("Parent@example.com");
+    comeBack(confirmed("parent@example.com"));
+    await waitFor(() => expect(linkStudentByCode).toHaveBeenCalledWith(LINK_CALL));
+    await waitFor(() =>
+      expect(mockNavigate).toHaveBeenCalledWith({ to: "/dashboard", replace: true }),
+    );
+    expect(declareParentRole).not.toHaveBeenCalled();
+  });
+
+  it("⭐ un autre compte ouvert sur le même poste n'est relié à personne", async () => {
+    await signUpByMail("parent@example.com");
+    comeBack(confirmed("autre@example.com"));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1));
+    expect(linkStudentByCode).not.toHaveBeenCalled();
+  });
+
+  it("un code faux se dit, et ne retient pas le parent", async () => {
+    linkStudentByCode.mockRejectedValue(new Error("PARENT_LINK_ERROR:not_found"));
+    await signUpByMail("parent@example.com");
+    comeBack(confirmed("parent@example.com"));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1));
+    expect(toastError).toHaveBeenCalledTimes(1);
+  });
+
+  it("sans code tapé, rien ne part", async () => {
+    await leaveForGoogle();
+    comeBack(sessionOf("google"));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledTimes(1));
+    expect(linkStudentByCode).not.toHaveBeenCalled();
   });
 });

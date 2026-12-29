@@ -15,8 +15,8 @@ import type { PlacementBilan, PlacementReviewItem } from "../placement.server";
 import { bandCopy, buildShareText, sharePlacementText, splitChapters } from "../placement-bilan";
 
 /**
- * LE BILAN (étude 39 US-2, US-3, R-5 à R-12) — la note, la bande, ce qui tient PUIS ce qui est à
- * revoir (R-7), par où commencer (R-8), le partage, ce que le compte ouvre (D-5), la correction.
+ * LE BILAN (étude 39 US-2, US-3, R-5 à R-12) — la note, la bande, ce que le compte ouvre (D-5), ce
+ * qui tient PUIS ce qui est à revoir (R-7), par où commencer (R-8), le partage, la correction.
  *
  * Rien ici ne juge : tout vient du serveur, figé (R-13). Ce composant met en mots et en liens.
  * Auth-aware par PROPS (`isAuthenticated`, `authLoading`) — la route lit `useAuth`, la feature
@@ -133,6 +133,53 @@ export function PlacementSummary({
             : s.percentile.replace("{pct}", String(percentile))}
         </p>
       </section>
+
+      {/* --- Ce que le compte ouvre (D-5), juste sous la note : c'est là que la personne tient ce
+          qu'elle a à garder. En bas de page, 34 tests finis sur 51 restaient sans compte (relevé du
+          2026-12-29). Jamais rendu tant que la session n'est pas lue (é38 R-6). --- */}
+      {!authLoading &&
+        !isAuthenticated &&
+        (bilan.audience === "parent" ? (
+          <section
+            className="rounded-2xl border border-primary/30 bg-primary/[0.04] p-5 text-center"
+            data-testid="placement-invite-parent"
+          >
+            <Sparkles className="mx-auto h-6 w-6 text-primary" aria-hidden />
+            <h2 className="mt-2 font-display text-lg font-bold">{s.parentTitle}</h2>
+            <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{s.parentBody}</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
+              <Link
+                to="/signup"
+                onClick={onInviteClick}
+                className="inline-flex min-h-11 items-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+              >
+                {s.parentCreate}
+              </Link>
+              <Link
+                to="/suivi"
+                className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-primary/60"
+              >
+                {s.parentTracking}
+              </Link>
+            </div>
+          </section>
+        ) : (
+          <section
+            className="rounded-2xl border border-primary/30 bg-primary/[0.04] p-5 text-center"
+            data-testid="placement-invite"
+          >
+            <Sparkles className="mx-auto h-6 w-6 text-primary" aria-hidden />
+            <h2 className="mt-2 font-display text-lg font-bold">{s.lockedTitle}</h2>
+            <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{s.lockedBody}</p>
+            <Link
+              to="/signup"
+              onClick={onInviteClick}
+              className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+            >
+              {s.lockedCta}
+            </Link>
+          </section>
+        ))}
 
       {/* --- Ce qui tient d'abord, puis à revoir (R-7) --- */}
       <section className="grid gap-4 sm:grid-cols-2">
@@ -253,57 +300,15 @@ export function PlacementSummary({
         </div>
       </section>
 
-      {/* --- Ce que le compte ouvre (D-5) — jamais rendu tant que la session n'est pas lue (é38 R-6) --- */}
-      {!authLoading &&
-        (isAuthenticated ? (
-          <Link
-            to="/dashboard"
-            className="flex items-center justify-center gap-2 rounded-2xl border border-primary/30 bg-primary/[0.04] p-4 text-sm font-semibold text-primary transition hover:bg-primary/10"
-            data-testid="placement-see-hall"
-          >
-            <Sparkles className="h-4 w-4" aria-hidden /> {s.seeInHall}
-          </Link>
-        ) : bilan.audience === "parent" ? (
-          <section
-            className="rounded-2xl border border-primary/30 bg-primary/[0.04] p-5 text-center"
-            data-testid="placement-invite-parent"
-          >
-            <Sparkles className="mx-auto h-6 w-6 text-primary" aria-hidden />
-            <h2 className="mt-2 font-display text-lg font-bold">{s.parentTitle}</h2>
-            <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{s.parentBody}</p>
-            <div className="mt-4 flex flex-wrap justify-center gap-3">
-              <Link
-                to="/signup"
-                onClick={onInviteClick}
-                className="inline-flex min-h-11 items-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
-              >
-                {s.parentCreate}
-              </Link>
-              <Link
-                to="/suivi"
-                className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-5 py-2.5 text-sm font-semibold transition hover:border-primary/60"
-              >
-                {s.parentTracking}
-              </Link>
-            </div>
-          </section>
-        ) : (
-          <section
-            className="rounded-2xl border border-primary/30 bg-primary/[0.04] p-5 text-center"
-            data-testid="placement-invite"
-          >
-            <Sparkles className="mx-auto h-6 w-6 text-primary" aria-hidden />
-            <h2 className="mt-2 font-display text-lg font-bold">{s.lockedTitle}</h2>
-            <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">{s.lockedBody}</p>
-            <Link
-              to="/signup"
-              onClick={onInviteClick}
-              className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
-            >
-              {s.lockedCta}
-            </Link>
-          </section>
-        ))}
+      {!authLoading && isAuthenticated && (
+        <Link
+          to="/dashboard"
+          className="flex items-center justify-center gap-2 rounded-2xl border border-primary/30 bg-primary/[0.04] p-4 text-sm font-semibold text-primary transition hover:bg-primary/10"
+          data-testid="placement-see-hall"
+        >
+          <Sparkles className="h-4 w-4" aria-hidden /> {s.seeInHall}
+        </Link>
+      )}
 
       {/* --- La correction (R-11, R-12) --- */}
       <section className="space-y-3">
