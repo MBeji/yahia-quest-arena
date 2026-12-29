@@ -1,0 +1,125 @@
+name: db-size-watch
+
+# Garde « la base approche-t-elle du plafond de l'offre gratuite ? » (2026-12-29). La décision vit
+# dans `scripts/ci/db-size.mjs` (testée) ; ce workflow lit, décide, ouvre ou referme l'issue.
+#
+# POURQUOI. La base est passée de 178 à 240 Mo en huit jours (campagne de contenu du Bac), et le
+# seul relevé était mensuel, à la main. Il ne comptait que la base de production, alors que le
+# plafond peut se lire sur la somme des projets du compte : les deux bases faisaient déjà 352 Mo.
+#
+# ISSUE OUVERTE, RUN VERT. Un dépassement dure des jours : un run rouge par jour ferait crier
+# `guard-watch` pour une garde qui marche. Le rouge est réservé à ce qu'il doit dire — la garde n'a
+# pas pu lire l'une des deux bases.
+#
+# LECTURE SEULE. Une transaction `READ ONLY` par base, avec les secrets déjà utilisés par
+# `db-migrate-prod` et `e2e-auth` ; aucun nouvel identifiant. La garde ne nettoie rien.
+#
+# EXERCICE. `workflow_dispatch` avec `seuil_mo` ≠ 400 : l'issue est titrée [EXERCICE], et la garde
+# ne referme jamais une issue d'exercice.
+
+on:
+  schedule:
+    - cron: "52 5 * * *"
+  workflow_dispatch:
+    inputs:
+      seuil_mo:
+        description: "Seuil d'alerte (Mo, PROD + TEST). Autre valeur que 400 = exercice : issue [EXERCICE]"
+        type: string
+        default: "400"
+
+concurrency:
+  group: db-size-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  # Ouvrir, mettre à jour et refermer l'issue `base-presque-pleine`.
+  issues: write
+
+jobs:
+  watch:
+    name: les deux bases tiennent-elles sous 400 Mo ?
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      SEUIL_MO: ${{ github.event.inputs.seuil_mo || '400' }}
+      LABEL: base-presque-pleine
+    steps:
+      # Une garde qui ne peut pas lire est ROUGE (gardes.md, R1b) : pas de vert sans les secrets.
+      - name: Prérequis — secrets de lecture des deux bases
+        env:
+          PROD_SUPABASE_DB_URL: ${{ secrets.PROD_SUPABASE_DB_URL }}
+          TEST_SUPABASE_DB_URL: ${{ secrets.TEST_SUPABASE_DB_URL }}
+        run: |
+          for v in PROD_SUPABASE_DB_URL TEST_SUPABASE_DB_URL; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Secret $v absent : la garde ne peut pas mesurer cette base."
+              exit 1
+            fi
+          done
+
+      - name: Checkout (main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Mesurer la base PROD (transaction READ ONLY)
+        env:
+          DB_URL_BRUTE: ${{ secrets.PROD_SUPABASE_DB_URL }}
+        run: bash scripts/ci/db-size-read.sh prod.txt
+
+      - name: Mesurer la base TEST (transaction READ ONLY)
+        env:
+          DB_URL_BRUTE: ${{ secrets.TEST_SUPABASE_DB_URL }}
+        run: bash scripts/ci/db-size-read.sh test.txt
+
+      - name: Décider
+        id: d
+        run: |
+          set -euo pipefail
+          node scripts/ci/db-size.mjs --prod prod.txt --test test.txt \
+            --threshold-mb "${SEUIL_MO}" --out issue.md \
+            --run-url "${GITHUB_SERVER_URL}/${GH_REPO}/actions/runs/${GITHUB_RUN_ID}" > decision.txt
+          cat decision.txt >> "$GITHUB_OUTPUT"
+          total="$(sed -n 's/^total=//p' decision.txt)"
+          detail="$(sed -n 's/^detail=//p' decision.txt)"
+          echo "::notice title=Taille des bases::${total} Mo (${detail}), seuil ${SEUIL_MO} Mo, plafond 500 Mo"
+          echo "### Bases Supabase : ${total} Mo (${detail}) — seuil ${SEUIL_MO} Mo" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ouvrir ou mettre à jour l'issue
+        if: steps.d.outputs.over == 'true'
+        env:
+          EXERCICE: ${{ steps.d.outputs.exercice }}
+        run: |
+          set -euo pipefail
+          # Créer le label AVANT de lire par ce label (gardes.md, piège du 2026-09-22).
+          gh label create "$LABEL" --color d93f0b --description "Les bases Supabase approchent du plafond" 2>/dev/null || true
+          titre="$(head -1 issue.md)"; tail -n +2 issue.md > corps.md
+          existing="$(gh issue list --label "$LABEL" --state open --json number,title \
+            --jq "[.[] | select((.title | startswith(\"[EXERCICE]\")) == ${EXERCICE})][0].number // empty")"
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --title "$titre" --body-file corps.md >/dev/null
+            echo "Issue #$existing mise à jour."
+          else
+            gh issue create --title "$titre" --label "$LABEL" --body-file corps.md
+          fi
+          echo "::warning title=Bases presque pleines::${titre}"
+
+      - name: Refermer l'issue quand on repasse sous le seuil
+        if: steps.d.outputs.over == 'false' && steps.d.outputs.exercice == 'false'
+        env:
+          TOTAL: ${{ steps.d.outputs.total }}
+        run: |
+          set -euo pipefail
+          for n in $(gh issue list --label "$LABEL" --state open --json number,title \
+            --jq '.[] | select(.title | startswith("[EXERCICE]") | not) | .number'); do
+            gh issue close "$n" --comment "✅ Les deux bases font ${TOTAL} Mo, sous le seuil de ${SEUIL_MO} Mo — fermeture automatique." >/dev/null
+            echo "Issue #$n refermée."
+          done

@@ -123,7 +123,7 @@ Dossier [`na9ra-marketing/`](https://github.com/MBeji/yahia-quest-content/tree/m
 | `main` du dépôt de contenu | privé#1095 (`406c15f`) le 2026-12-19, publié le jour même ; `content-drift` privé#1096 refermée | `git`, API GitHub |
 | Catalogue en production | 36 parcours, dont 32 disponibles et 4 annoncés, aucun payant (relevé du 2026-12-19) ; le 2026-12-27 : 165 matières · 2 121 chapitres · 14 052 exercices · 87 952 questions (137, 1 549, 9 100 et 56 036 le 2026-12-19) | lectures SQL de la prod, 2026-12-19 et 2026-12-27 |
 | Comptes | 131 profils ; 110 tentatives d'exercice en 30 jours, venues de moins de dix élèves | même lecture |
-| Base | 240 Mo sur 500 (plafond de l'offre gratuite) le 2026-12-27, 178 le 2026-12-19 : la hausse vient du contenu neuf ; 256 migrations appliquées, les mêmes que `main` | même lecture |
+| Base | 301 Mo sur 500 (plafond de l'offre gratuite) le 2026-12-29, PROD et TEST additionnées, après un nettoyage de 51 Mo ([`mode-run.md`](./mode-run.md) § 5) ; la hausse de décembre vient du contenu neuf ; 256 migrations appliquées, les mêmes que `main` | même lecture |
 | Erreurs d'exécution en prod | aucune sur la période lue | erreurs d'exécution Vercel, 2026-12-19 |
 | Push | dernière passe du cron le 2026-12-18 à 18:31 UTC : réponse 200, audience 35, 1 envoi ; nightly vert chaque nuit du 2026-12-13 au 2026-12-19, #1468 refermée le 2026-12-12 | `cron_heartbeats`, runs du nightly |
 | Sauvegarde de la base | 24 runs `db-backup` verts du 2026-12-12 au 2026-12-19, jamais plus de 15 h 20 entre deux ; aucune issue `sauvegarde-perimee` depuis le 2026-12-10 | runs `db-backup` du dépôt privé |
@@ -191,6 +191,7 @@ Le texte de référence est [`mode-run.md`](./mode-run.md). Ce qu'il faut avoir 
 | `garde-rouge`, `nightly-failure` | un workflow planifié est rouge | le run cité ; `gardes.md` |
 | `sauvegarde-perimee` (privé) | plus de 26 h sans sauvegarde réussie | `backup-restore-runbook.md` ; `exploitation-run.md`, R1e |
 | `content-drift` (privé) | du contenu fusionné n'est pas publié | publier par `apply-content.yml`, `subjects` renseigné |
+| `base-presque-pleine` | les bases PROD et TEST dépassent 400 Mo sur 500 | `mode-run.md` § 5 : l'espace vide d'abord, l'offre payante ensuite |
 | `status-perime`, `lot-fige`, `pat-expiry`, `auto-pr-hs` | le topo, un lot de dépendances ou la chaîne d'automatisation décroche | `STATUS.md` ; `dependency-maintenance.md` ; `passation.md` § 2 |
 
 ## 6. La qualité du contenu — méthode et état
