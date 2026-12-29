@@ -159,6 +159,16 @@ describe("PlacementSummary", () => {
     expect(onInviteClick).toHaveBeenCalledTimes(1);
   });
 
+  it("⭐ l'invitation suit la note : elle passe avant les chapitres et la correction (2026-12-29)", () => {
+    mount();
+    const invite = screen.getByTestId("placement-invite");
+    const after = (other: HTMLElement) =>
+      Boolean(invite.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(after(screen.getByTestId("placement-score"))).toBe(false);
+    expect(after(screen.getByText("Fractions"))).toBe(true);
+    expect(after(screen.getByTestId("placement-review-item"))).toBe(true);
+  });
+
   it("le propriétaire lit l'explication et l'erreur nommée, et va voir son Hall", () => {
     mount({
       isAuthenticated: true,

@@ -21,6 +21,7 @@ const SPLIT_DIRS = [
   "keep",
   "exam",
   "invite",
+  "link-child",
   "study",
 ];
 

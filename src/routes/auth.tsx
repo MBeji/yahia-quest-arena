@@ -31,6 +31,10 @@ import {
   consumeGoogleParentChoice,
   rememberGoogleParentChoice,
 } from "@/features/auth/google-signup-role";
+import {
+  keepSignupAllianceCode,
+  takeSignupAllianceCode,
+} from "@/features/auth/signup-alliance-code";
 import { useEntrance } from "@/shared/lib/motion";
 import { trackProductEvent } from "@/shared/lib/product-events";
 import { consumeReturnTo, rememberReturnTo } from "@/shared/lib/return-to";
@@ -71,6 +75,24 @@ function AuthPage() {
   const left = useRef(false);
   const [busy, setBusy] = useState(false);
   const runDeclareParent = useServerFn(declareParentRole);
+  const linkByCode = useServerFn(linkStudentByCode);
+  // Relier l'enfant est facultatif : un code faux se dit, mais ne retient jamais le parent ici — son
+  // suivi lui redemande le code.
+  const linkTypedCode = useCallback(
+    async (studentCode: string) => {
+      try {
+        const res = await boundedAuthCall(
+          linkByCode({ data: { studentCode, relationLabel: "parent" } }),
+        );
+        if (res.linked) {
+          toast.success(t.auth.toastLinked.replace("{name}", res.student.displayName ?? "élève"));
+        }
+      } catch {
+        toast.error(t.auth.allianceLinkFailed);
+      }
+    },
+    [linkByCode, t],
+  );
   const leave = useCallback(
     async (session?: SignInProbe) => {
       if (left.current) return;
@@ -78,9 +100,19 @@ function AuthPage() {
       // Le choix « Parent » fait avant de partir chez Google se pose ICI, avant toute navigation : la
       // coquille connectée lit le rôle une fois et enverrait un « élève » choisir sa classe. Seulement
       // pour un vrai retour de Google ; un échec ne retient personne — l'assistant repose la question.
-      if (consumeGoogleParentChoice() && session && isFreshGoogleSignIn(session, Date.now())) {
+      const googleParent = consumeGoogleParentChoice();
+      let typedCode: string | null = null;
+      if (googleParent && session && isFreshGoogleSignIn(session, Date.now())) {
         setBusy(true);
         await boundedAuthCall(runDeclareParent()).catch(() => undefined);
+        typedCode = googleParent.allianceCode;
+      } else if (session) {
+        // Le retour du lien de confirmation : le code tapé avant que la session existe sert ici.
+        typedCode = takeSignupAllianceCode(session.user.email, Date.now());
+      }
+      if (typedCode) {
+        setBusy(true);
+        await linkTypedCode(typedCode);
       }
       const back = consumeReturnTo();
       // REMPLACER, pas empiler : `/auth` renvoie aussitôt quiconque a une session. Resté dans
@@ -89,7 +121,7 @@ function AuthPage() {
       if (back) router.history.replace(back);
       else navigate({ to: "/dashboard", replace: true });
     },
-    [navigate, router, runDeclareParent],
+    [linkTypedCode, navigate, router, runDeclareParent],
   );
   const isSignup = mode === "signup";
   const isForgot = mode === "forgot";
@@ -113,7 +145,6 @@ function AuthPage() {
   const [formError, setFormError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const entrance = useEntrance("scale");
-  const linkByCode = useServerFn(linkStudentByCode);
   const runBootstrapProfile = useServerFn(bootstrapProfile);
 
   // R-2 : l'adresse peut porter le retour (un lien d'invitation partagé). Elle ne fait qu'ÉCRIRE dans la
@@ -319,26 +350,12 @@ function AuthPage() {
         if (data.user && data.session) {
           await runBootstrapProfile({ data: { displayName, role } });
 
-          if (role === "parent" && allianceCode.trim().length > 0) {
-            try {
-              const linkRes = await linkByCode({
-                data: { studentCode: allianceCode.trim(), relationLabel: "parent" },
-              });
-              if (linkRes.linked) {
-                toast.success(
-                  t.auth.toastLinked.replace("{name}", linkRes.student.displayName ?? "élève"),
-                );
-              }
-            } catch {
-              // The alliance-code step is optional: an invalid or unknown code must not
-              // block account creation; the parent can link from /parent-report later.
-              toast.error(t.auth.allianceLinkFailed);
-            }
-          }
+          if (role === "parent" && allianceCode.trim()) await linkTypedCode(allianceCode.trim());
         }
 
         // If session is null, Supabase requires email confirmation before login
         if (!data.session) {
+          keepSignupAllianceCode(email, role === "parent" ? allianceCode : "", Date.now());
           setSentTo(email);
           setEmailSent(true);
           return;
@@ -370,7 +387,7 @@ function AuthPage() {
   async function handleGoogle() {
     setFormError("");
     setBusy(true);
-    rememberGoogleParentChoice(isSignup && role === "parent");
+    rememberGoogleParentChoice(isSignup && role === "parent", allianceCode);
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {

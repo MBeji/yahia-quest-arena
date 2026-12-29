@@ -23,6 +23,16 @@ export function parentInviteUrl(allianceCode: string): string {
   return `${SITE_URL}/suivi?code=${encodeURIComponent(allianceCode)}&src=${INVITE_SOURCE}`;
 }
 
+/**
+ * Le chemin inverse (2026-12-29) : le message d'un PARENT à son enfant. Le lien mène au paramétrage de
+ * l'élève, où vit le bouton « Inviter mon parent » ; la garde de connexion garde l'adresse, donc un
+ * enfant sans session — ou sans compte — y arrive après s'être connecté. Aucun code dedans : le parent
+ * n'en a pas, c'est tout le sujet.
+ */
+export function childInviteText(template: string): string {
+  return template.replace("{url}", () => `${SITE_URL}/parametrage`);
+}
+
 /** R-19 — met le gabarit en mots : `{url}` seul. Du texte brut ; ni prénom ni pseudo. */
 export function parentInviteText(template: string, allianceCode: string): string {
   return template.replace("{url}", () => parentInviteUrl(allianceCode));

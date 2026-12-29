@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type React from "react";
 
@@ -12,14 +12,16 @@ import type React from "react";
 const hold = vi.hoisted(() => ({
   search: {} as { code?: string },
   report: undefined as object | undefined,
+  role: null as string | null,
 }));
+const navigate = vi.hoisted(() => vi.fn());
 const redirect = vi.hoisted(() => vi.fn());
 
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (opts: Record<string, unknown>) => ({
     ...opts,
     useSearch: () => hold.search,
-    useNavigate: () => vi.fn(),
+    useNavigate: () => navigate,
   }),
 }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
@@ -36,6 +38,7 @@ vi.mock("@tanstack/react-query", () => ({
   }),
 }));
 vi.mock("@/features/auth", () => ({
+  useMyRole: () => ({ role: hold.role }),
   useRedirectConnectedParent: (options: { enabled: boolean }) => redirect(options),
 }));
 vi.mock("@/features/parent-report", () => ({
@@ -43,6 +46,9 @@ vi.mock("@/features/parent-report", () => ({
   DailyDashboard: () => null,
   forgetRememberedCode: vi.fn(),
   getStudentReportByCode: vi.fn(),
+  KeepStudentCard: ({ studentCode, onKept }: { studentCode: string; onKept: () => void }) => (
+    <button type="button" data-testid="keep-student" data-code={studentCode} onClick={onKept} />
+  ),
   parentCodeErrorLabel: vi.fn(),
   PlacementPanel: ({ source }: { source: { kind: string; studentCode?: string } }) => (
     <div data-testid="placement-panel" data-kind={source.kind} data-code={source.studentCode} />
@@ -120,5 +126,39 @@ describe("/suivi — l'invitation à installer (é40 lot 3, US-10)", () => {
     const panel = screen.getByTestId("placement-panel");
     expect(panel).toHaveAttribute("data-kind", "code");
     expect(panel).toHaveAttribute("data-code", "ABCD1234");
+  });
+});
+
+describe("/suivi — le parent connecté garde le bilan reçu (2026-12-29)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    hold.search = { code: "ABCD1234" };
+    hold.report = {};
+    hold.role = null;
+  });
+
+  it("⭐ parent connecté, bilan affiché ⇒ le bouton, pour CE code, et il mène à son espace", () => {
+    hold.role = "parent";
+    render(<Page />);
+
+    const keep = screen.getByTestId("keep-student");
+    expect(keep).toHaveAttribute("data-code", "ABCD1234");
+    fireEvent.click(keep);
+    expect(navigate).toHaveBeenCalledWith({ to: "/parent-report" });
+  });
+
+  it.each([null, "student", "admin"])("rôle %s ⇒ rien de plus que le bilan", (role) => {
+    hold.role = role;
+    render(<Page />);
+
+    expect(screen.queryByTestId("keep-student")).toBeNull();
+  });
+
+  it("parent connecté sans bilan affiché ⇒ rien à garder", () => {
+    hold.role = "parent";
+    hold.report = undefined;
+    render(<Page />);
+
+    expect(screen.queryByTestId("keep-student")).toBeNull();
   });
 });
