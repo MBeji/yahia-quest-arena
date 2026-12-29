@@ -144,6 +144,8 @@ const overviewSchema = z.object({
     retention_rule: z.string(),
     activity_rule: z.string(),
     current_week: z.string(),
+    /** Comptes internes écartés de tous les chiffres ; `null` = la base ne le dit pas encore. */
+    internal_excluded: z.number().nullable().catch(null),
     /** Étude 34 : ce qui a changé SOUS `chapters_completed`, daté. */
     chapters_source: z.string().catch(""),
   }),

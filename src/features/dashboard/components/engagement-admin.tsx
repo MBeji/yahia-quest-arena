@@ -330,6 +330,8 @@ export function EngagementAdmin({
       <p className="text-xs text-muted-foreground" data-testid="eng-notes">
         Semaines et jours : {notes.week_timezone}. Séries : {notes.streak_clock}. Activité :{" "}
         {notes.activity_rule}. Calcul du {new Date(notes.generated_at).toLocaleString("fr-FR")}.
+        {notes.internal_excluded !== null &&
+          ` Comptes internes écartés de tous les chiffres : ${notes.internal_excluded}.`}
       </p>
     </div>
   );

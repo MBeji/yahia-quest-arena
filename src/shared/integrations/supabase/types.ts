@@ -3296,6 +3296,12 @@ export type Database = {
         };
         Relationships: [];
       };
+      eng_internal_accounts: {
+        Row: {
+          user_id: string | null;
+        };
+        Relationships: [];
+      };
       global_leaderboard_ranked: {
         Row: {
           rank: number | null;

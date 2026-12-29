@@ -90,6 +90,7 @@ function overview(over: Partial<EngagementOverview> = {}): EngagementOverview {
       retention_rule: "window",
       activity_rule: "attempts + learning_pulses hors browse",
       current_week: "2026-08-31",
+      internal_excluded: 11,
       chapters_source:
         "2026-09-14 (étude 34) : chapters_completed garde sa définition et change de SOURCE — il se lit au grand livre.",
     },
@@ -188,6 +189,13 @@ describe("EngagementAdmin — l'engagement ne se lit jamais seul", () => {
     expect(note).toContain("garde sa définition");
   });
 
+  it("dit combien de comptes internes sont écartés — la règle est déduite, son effet se voit", () => {
+    render(<EngagementAdmin data={overview()} />);
+    expect(screen.getByTestId("eng-notes").textContent).toContain(
+      "Comptes internes écartés de tous les chiffres : 11.",
+    );
+  });
+
   it("répond quand même sur un rapport ANTÉRIEUR à l'étude 34", () => {
     // Le déploiement n'est pas atomique : la console peut être lue entre la mise
     // en ligne du code et l'application de la migration. Elle doit rendre la page,
@@ -197,9 +205,10 @@ describe("EngagementAdmin — l'engagement ne se lit jamais seul", () => {
     const legacy = {
       ...data,
       learning: { ...data.learning, stars_preserved: 0, stars_median: null },
-      notes: { ...data.notes, chapters_source: "" },
+      notes: { ...data.notes, chapters_source: "", internal_excluded: null },
     };
     render(<EngagementAdmin data={legacy} />);
+    expect(screen.getByTestId("eng-notes").textContent).not.toContain("Comptes internes");
     expect(screen.getByTestId("eng-stars").textContent).toContain("—");
     expect(screen.queryByTestId("eng-kpie-note")).not.toBeInTheDocument();
   });
