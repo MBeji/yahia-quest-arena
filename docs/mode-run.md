@@ -58,7 +58,7 @@ Ce qui tourne seul (heures UTC). Une garde rouge ouvre ou nourrit une issue ; **
 | **Chaque nuit** | le cron d'envoi des push a-t-il répondu **200** ? (enregistrements de requêtes Vercel, lisibles 12 h) — six créneaux de 19:13 à 05:13 et le nightly | `push-cron-watch.yml` → issue `push-en-panne` |
 |  | tests de bout en bout + envoi push **réel** prouvé | `nightly.yml`, 01:00 |
 |  | montées patch/mineures (mardi, vendredi), balayage de non-régression (lundi, jeudi) | `upgrade-guard.yml`, `regression-guard.yml` |
-| **Chaque jour** | PAT d'automatisation proche de l'expiration ; `STATUS.md` décroché de `main` ; contenu en base ≠ `main` | `pat-expiry-watch`, `status-freshness-watch`, `content-drift` (privé) |
+| **Chaque jour** | PAT d'automatisation proche de l'expiration ; `STATUS.md` décroché de `main` ; contenu en base ≠ `main` ; les deux bases au-delà de 400 Mo | `pat-expiry-watch`, `status-freshness-watch`, `content-drift` (privé), `db-size-watch` → issue `base-presque-pleine` |
 | **Chaque semaine** | tag de point de reprise (lundi) ; CodeQL ; relevés d'engagement et du pilote IA ; audit de contenu (mercredi, samedi) ; santé des vidéos | `checkpoint-tag`, `codeql`, `engagement-report`, `ai-pilot-report`, `content-audit`, `video-health` |
 | **Chaque mois** (session) | relevé run : disponibilité du mois (issues `prod-down`), erreurs runtime Vercel (`get_runtime_errors` du projet `prj_wxeRqEsB2l8tZdcb3WkTlG0p9nYV`), advisors Supabase, taille de la base, échéances du § 6 | session planifiée ou manuelle ; ses constats vont à `STATUS.md` §6.4 |
 
@@ -120,7 +120,7 @@ alter role postgres in database postgres reset lock_timeout;
 
 | Ressource | Limite (offre) | Usage mesuré | Marge | Surveillé par |
 | --- | --- | --- | --- | --- |
-| Base Supabase prod | 500 Mo (Free) | 240 Mo le 2026-12-27 (178 le 2026-12-19), dont 39 Mo hors métier (`schema_migrations`, `cron.job_run_details`) | 52 % | relevé mensuel (§ 3) — aucune garde automatique |
+| Bases Supabase, PROD + TEST | 500 Mo (Free) ¹ | **301 Mo** le 2026-12-29 : PROD 222, TEST 79 (352 avant le nettoyage du jour ²) | 40 % | `db-size-watch`, chaque jour, alerte à 400 Mo |
 | Connexions Postgres | 60 | 16 (1 active) | 73 % | — |
 | Stockage de fichiers | 1 Go (Free) | 103 Mo | ~90 % | — |
 | Utilisateurs actifs mensuels | 50 000 (Free) | 104 comptes | ~100 % | — |
@@ -131,7 +131,13 @@ alter role postgres in database postgres reset lock_timeout;
 | Actions, dépôt public | minutes gratuites illimitées | — | — | — |
 | Actions, dépôt privé | quota de minutes et de stockage d'artefacts de l'offre GitHub | ~780 Mo d'artefacts (dumps d'avant-publication, 14 j) + sauvegardes ≈ 28 Mo × 1,85/jour × 7 j ≈ 360 Mo (R1e) | à relever | un envoi d'artefact refusé rend `db-backup` rouge → `guard-watch` |
 
-**Ce qui fait basculer vers une offre payante** (décision du propriétaire) : la base au-delà de 400 Mo ; un premier revenu (Vercel Hobby exclut l'usage commercial ; le dégel de l'étude 01 l'impose) ; un RPO inférieur à 24 h exigé (sauvegardes gérées et PITR de Supabase Pro) ; le besoin de garder les journaux d'exécution plus d'une heure (drain ou Vercel Pro).
+¹ La documentation de Supabase se contredit : [`billing-on-supabase`](https://supabase.com/docs/guides/platform/billing-on-supabase) écrit « 500 MB per project », [`database-size`](https://supabase.com/docs/guides/platform/database-size) évalue le quota **par organisation**, sur la moyenne quotidienne du mois. On retient la lecture stricte : la somme. Un dépassement n'est pas une lecture seule immédiate (elle dépend du disque, 2 Go) : Supabase prévient, laisse un délai, puis peut répondre 402.
+
+² `supabase_migrations.schema_migrations` occupait 34 Mo en PROD et 21 Mo en TEST pour 1,4 Mo de données : l'espace des anciennes migrations de contenu, jamais rendu. `VACUUM FULL` l'a rendu le 2026-12-29 (256 lignes, empreinte identique avant et après). L'application ne lit pas cette table. Sur `questions` et `chapters`, l'espace vide (≈ 30 Mo) se réutilise seul à la publication suivante : ne pas y passer de `VACUUM FULL`, il verrouille la table pendant que les élèves la lisent.
+
+Repère de croissance : 573 chapitres publiés du 19 au 27 décembre ont ajouté 62 Mo, soit ≈ 0,1 Mo par chapitre.
+
+**Ce qui fait basculer vers une offre payante** (décision du propriétaire) : les deux bases au-delà de 400 Mo ; un premier revenu (Vercel Hobby exclut l'usage commercial ; le dégel de l'étude 01 l'impose) ; un RPO inférieur à 24 h exigé (sauvegardes gérées et PITR de Supabase Pro) ; le besoin de garder les journaux d'exécution plus d'une heure (drain ou Vercel Pro).
 
 ## 6. Échéances que le propriétaire renouvelle lui-même
 
