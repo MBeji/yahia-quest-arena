@@ -22,7 +22,7 @@ paywall machinery stays in code but **dormant** (étude 01). No user-facing surf
 
 **Stack**: Vite 8 · TanStack Start (SSR + file routing + server fns) · React 19 · TanStack
 Query 5 · Supabase (Postgres + Auth + RLS) · Tailwind 4 / Radix-shadcn · **Vercel** (push to
-`main` = prod) · npm on **Node 24** (`.nvmrc`) · Vitest 5 + Testing Library · Playwright (e2e).
+`main` = prod) · npm on **Node 26** (`.nvmrc`) · Vitest 5 + Testing Library · Playwright (e2e).
 
 ## Essential commands
 

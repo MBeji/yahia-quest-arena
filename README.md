@@ -22,7 +22,7 @@ sans compte. Détails, décisions et état des features : [STATUS.md](./STATUS.m
 
 Vite 8 · TanStack Start (SSR) · React 19 · TanStack Query 5 · Supabase (Postgres + Auth + RLS) ·
 Tailwind 4 / Radix-shadcn · déploiement Vercel (push sur `main` = prod + migrations auto).
-Package manager : **npm** (**Node 24** — `.nvmrc`, et les workflows l'épinglent).
+Package manager : **npm** (**Node 26** — `.nvmrc`, et les workflows l'épinglent).
 
 ```bash
 npm run dev        # serveur de dev (SSR)
