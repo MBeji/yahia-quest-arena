@@ -69,9 +69,10 @@ import { emitQuestResultTelemetry, levelCrossedBy } from "@/features/quest/quest
 //   1. À l'écran, la réponse est figée AVANT l'appel (`answeredQuestionRef` +
 //      `committedChoiceRef`), la liste passe en `disabled`, les raccourcis clavier
 //      de sélection se taisent, et « Continuer » rejoue la réponse figée.
-//   2. Le verdict ne vient jamais du client : c'est la RPC `reveal_session_answer`
-//      (adossée à `check_answers`), fermée au quiz de compréhension et à tout
-//      exercice hors catalogue `admin`.
+//   2. Le verdict ne vient jamais du client : c'est la RPC `reveal_session_answer`,
+//      fermée à tout exercice hors catalogue `admin`. Au quiz de compréhension elle
+//      dit juste ou faux et RIEN d'autre — ni la bonne réponse, ni l'explication
+//      (migration 20261229120000).
 //   3. ⚠️ Le verrou qui COMPTE est au serveur (migration 20260929120000). Les deux
 //      premiers vivent dans l'onglet, et un rechargement les effaçait : un élève
 //      cochait au hasard, lisait la bonne réponse, appuyait sur F5 et la redonnait
@@ -142,6 +143,8 @@ export type ExercisePlayerStrategy = {
     sessionId: string;
     questionId: string;
     choice: string;
+    /** Le quiz se juge sans rendre sa clé : `correctChoice` et `explanation` y sont `null`. */
+    isQuiz: boolean;
   }) => Promise<QuestionVerdict | null>;
   /**
    * La PREMIÈRE réponse validée d'une partie — une fois par partie, rejeu compris. Optionnelle :
@@ -272,15 +275,15 @@ export function ExercisePlayer({
   });
   const { sessionId, startGate, reset: resetSession } = session;
 
-  // Retour immédiat (levier 01). Jamais sur le quiz de compréhension (l'élève
-  // s'y valide seul, la clé n'y est pas rendue) ni en Rappel (réponse libre :
-  // `check_answers` la confronterait à la clé du QCM et rendrait des verdicts
-  // faux). La machine à états vit dans son hook ; ici on décide quand l'appeler.
+  const isQuiz = data?.exercise?.mode === "quiz";
+
+  // Retour immédiat (levier 01). Jamais en Rappel (réponse libre : `check_answers`
+  // la confronterait à la clé du QCM et rendrait des verdicts faux). Le quiz de
+  // compréhension l'a depuis le 2026-12-29, sans sa clé : c'est le premier exercice
+  // de presque tous les inscrits, et 12 sur 30 le quittaient sans l'avoir fini.
+  // La machine à états vit dans son hook ; ici on décide quand l'appeler.
   const feedbackEnabled =
-    capabilities.instantFeedback &&
-    Boolean(strategy.checkAnswer) &&
-    !isRecall &&
-    data?.exercise?.mode !== "quiz";
+    capabilities.instantFeedback && Boolean(strategy.checkAnswer) && !isRecall;
   const {
     verdict: feedback,
     checking: feedbackChecking,
@@ -292,6 +295,7 @@ export function ExercisePlayer({
   } = useInstantFeedback({
     enabled: feedbackEnabled,
     exerciseId,
+    isQuiz,
     sessionId,
     labels: t.encouragement,
     checkAnswer: strategy.checkAnswer,
@@ -406,7 +410,6 @@ export function ExercisePlayer({
   // Accès de test (compte admin) : le navigateur de questions, et rien d'autre —
   // les portes, elles, sont levées côté serveur (quest.access.ts).
   const unrestricted = data?.unrestricted === true;
-  const isQuiz = data?.exercise?.mode === "quiz";
   // Boss chrome + time pressure are a connected perk; an anon visitor plays a
   // boss exercise as a plain question-by-question quest (no timer).
   const bossMode = data?.exercise?.mode === "boss" && capabilities.boss;
@@ -787,6 +790,7 @@ export function ExercisePlayer({
     <PageShell width="narrow" className="py-4 sm:py-8" dir={isRtlSubject ? "rtl" : undefined}>
       <QuestProgressHeader
         subjectId={exSubjectId}
+        chapterId={chapterId}
         homeTo={strategy.homeTo}
         title={data.exercise.title}
         labels={QL}
@@ -840,7 +844,7 @@ export function ExercisePlayer({
               <QuestionPrompt raw={current.prompt} youngReader={data?.youngReader ?? false} />
             </div>
             <p className="mt-1.5 text-xs text-muted-foreground sm:mt-2 sm:text-sm">
-              {bossMode ? t.quest.bossStrike : isQuiz ? QL.quizRecorded : t.quest.feedbackMsg}
+              {bossMode ? t.quest.bossStrike : isQuiz ? QL.quizInstruction : t.quest.feedbackMsg}
             </p>
             <div lang={qlang} className="contents">
               <QuestionInput
@@ -876,6 +880,7 @@ export function ExercisePlayer({
                     ? getDisplayChoice(current.id, feedback.correctChoice)
                     : null
                 }
+                isQuiz={isQuiz}
                 rtl={isRtlSubject}
               />
             )}
@@ -902,6 +907,7 @@ export function ExercisePlayer({
             <div className="mt-4 flex justify-end sm:mt-6">
               <QuestSubmitButton
                 feedbackShown={Boolean(feedback)}
+                bringIntoView={isQuiz}
                 disabled={
                   feedback
                     ? mutation.isPending

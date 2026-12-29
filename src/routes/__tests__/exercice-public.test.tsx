@@ -326,6 +326,44 @@ describe("entraînement public — la première réponse et la porte se mesurent
     expect(trackProductEvent).not.toHaveBeenCalled();
   });
 
+  // Le quiz sans compte dit juste ou faux par la NOTE d'une seule réponse : la correction
+  // publique (qui rend la clé) n'est jamais appelée pour lui.
+  it("quiz : une réponse se juge par sa note, sans clé ni explication", async () => {
+    const one = { sessionId: "anon", exerciseId: "ex-1", questionId: "q1", choice: "b" };
+    const checkAnswer = mountStrategy().checkAnswer!;
+
+    scoreQuizPublic.mockResolvedValue({ correct: 0, total: 5, scorePct: 0 });
+    await expect(checkAnswer({ ...one, isQuiz: true })).resolves.toEqual({
+      questionId: "q1",
+      isCorrect: false,
+      correctChoice: null,
+      explanation: null,
+    });
+    expect(scoreQuizPublic).toHaveBeenCalledWith({
+      data: { exerciseId: "ex-1", answers: [{ questionId: "q1", choice: "b" }] },
+    });
+
+    scoreQuizPublic.mockResolvedValue({ correct: 1, total: 5, scorePct: 20 });
+    await expect(checkAnswer({ ...one, choice: "a", isQuiz: true })).resolves.toMatchObject({
+      isCorrect: true,
+      correctChoice: null,
+    });
+    expect(checkAnswersPublic).not.toHaveBeenCalled();
+  });
+
+  it("quiz que le serveur ne note pas : aucun verdict, le lecteur enchaîne", async () => {
+    scoreQuizPublic.mockResolvedValue({ correct: 0, total: 0, scorePct: 0 });
+    await expect(
+      mountStrategy().checkAnswer!({
+        sessionId: "anon",
+        exerciseId: "ex-1",
+        questionId: "q1",
+        choice: "b",
+        isQuiz: true,
+      }),
+    ).resolves.toBeNull();
+  });
+
   it("un élève connecté qui passe par cette page n'est pas compté comme visiteur", async () => {
     authState.user = { id: "u1" };
     await mountStrategy().startSession({ ...gated, mode: "practice" });

@@ -54,7 +54,7 @@ export type QuestLabels = {
   quizPassedBanner: string;
   quizFailedBanner: string;
   quizTooFast: string;
-  quizRecorded: string;
+  quizInstruction: string;
   eliteLockedTitle: string;
   /** Porte de parcours fermée (dormante en phase gratuite) — jamais « premium ». */
   parcoursLockedBody: string;
@@ -88,6 +88,8 @@ export type QuestLabels = {
   // dans la chrome de l'UI (une matière arabe corrige en arabe, UI française).
   feedbackCorrect: string;
   feedbackWrong: string;
+  /** Sous un « pas tout à fait » du quiz, qui ne donne pas la bonne réponse : où la trouver. */
+  feedbackQuizWrong: string;
   /** « Bonne réponse : {answer} » — {answer} est rendu par `getDisplayChoice`. */
   feedbackAnswerIs: string;
   feedbackContinue: string;
@@ -146,14 +148,13 @@ export function buildQuestLabels(qlang: QuestContentLang): QuestLabels {
       fr: "⏱️ Tu as répondu trop vite. Prends le temps de lire chaque question, puis réessaie.",
       en: "⏱️ You answered too fast. Take your time to read each question, then try again.",
     }[qlang],
-    // Quiz answers are deliberately NOT corrected on screen — the student must
-    // validate on their own. So the in-quiz message must not promise a correction.
-    quizRecorded: {
-      // Affichée SOUS la question, donc avant toute réponse : elle annonce la règle du quiz, elle
-      // ne peut pas dire « réponse enregistrée » (relevé du 2026-11-12, C-6).
-      ar: "تظهر نتيجتك في نهاية الاختبار، دون تصحيح أثناءه.",
-      fr: "Ton résultat s'affiche à la fin du quiz, sans correction en cours de route.",
-      en: "Your result appears at the end of the quiz, with no correction along the way.",
+    // Le quiz dit « juste » ou « faux » à chaque question, JAMAIS la bonne réponse
+    // (20261229120000) : la consigne ne promet donc que le verdict. Affichée SOUS la question,
+    // avant toute réponse, elle ne peut pas dire « réponse enregistrée » (relevé du 2026-11-12, C-6).
+    quizInstruction: {
+      ar: "أجب، وستعرف فورًا إن كانت إجابتك صحيحة.",
+      fr: "Réponds : tu sauras tout de suite si c'est juste.",
+      en: "Answer, and you'll know right away if it's correct.",
     }[qlang],
     eliteLockedTitle: {
       ar: "👑 تحدّي النخبة مقفل",
@@ -295,6 +296,11 @@ export function buildQuestLabels(qlang: QuestContentLang): QuestLabels {
       ar: "❌ ليس تمامًا.",
       fr: "❌ Pas tout à fait.",
       en: "❌ Not quite.",
+    }[qlang],
+    feedbackQuizWrong: {
+      ar: "الجواب موجود في الدرس: يمكنك مراجعته ثم إعادة الاختبار.",
+      fr: "La réponse est dans le cours : tu pourras le relire, puis refaire le quiz.",
+      en: "The answer is in the lesson: you can reread it, then retake the quiz.",
     }[qlang],
     feedbackAnswerIs: {
       ar: "الإجابة الصحيحة : {answer}",

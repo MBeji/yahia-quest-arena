@@ -25,11 +25,12 @@ import type { QuestDraftAnswer } from "@/features/quest/quest-draft";
  * seconde demande avec un autre choix reçoit le verdict du PREMIER, et `choice`
  * dit lequel — le lecteur l'affiche.
  *
- * Le périmètre reste celui de `check_answers`, dont la RPC tire son verdict : un
- * exercice du catalogue `admin`, jamais un `mode = 'quiz'` (le quiz de
- * compréhension reste non corrigé à l'écran), jamais le Rappel. Hors de ces cas
+ * Le périmètre : un exercice du catalogue `admin`, jamais le Rappel. Hors de ces cas
  * elle ne rend aucune ligne et ne fige rien : on renvoie `null` et le lecteur
  * enchaîne sans verdict (dégradation, pas erreur).
+ *
+ * Au quiz de compréhension, la RPC dit juste ou faux et rien d'autre : `correctChoice`
+ * et `explanation` y sont `null` (migration 20261229120000).
  */
 export const checkQuestion = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

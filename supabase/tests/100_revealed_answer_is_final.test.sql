@@ -13,22 +13,24 @@
 --      écrivant l'identifiant de la question autrement ;
 --   4. attendre que la reprise expire ne sert à rien : la partie neuve HÉRITE ;
 --   5. une partie RENDUE remet l'héritage à zéro (le rejeu reste permis) ;
---   6. rien n'est figé là où rien n'est montré (quiz, Rappel, autre exercice) ;
+--   6. rien n'est figé là où rien n'est montré (Rappel, autre exercice) ;
 --   7. les portes : propriétaire seul, session ouverte seule, aucune écriture
 --      client, l'outil du barème hors de portée ;
---   8. le compte de test (rôle admin) n'est pas verrouillé : il rejoue à volonté.
+--   8. le compte de test (rôle admin) n'est pas verrouillé : il rejoue à volonté ;
+--   9. le quiz de compréhension (20261229120000) dit juste ou faux, fige la réponse
+--      comme une mission, et ne rend ni la bonne réponse ni l'explication.
 --
 -- Espace de noms des fixtures : préfixe `7e57a1…`, réservé à cette suite.
 -- =========================================================
 
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap;
-SELECT plan(30);
+SELECT plan(36);
 
 -- ---------------------------------------------------------
 -- Décor : un thème isolé (aucun parcours → accès libre), une matière sans
 -- classe (aucune porte de quiz), une mission de 4 questions (bonne réponse 'a')
--- et un quiz de compréhension d'une question.
+-- et un quiz de compréhension de deux questions (bonne réponse 'a').
 -- ---------------------------------------------------------
 INSERT INTO public.themes (id, name_fr, icon, color_token, has_grades, display_order)
 VALUES ('reveal-theme', 'Reveal Test', 'Brain', 'subject-math', false, 999);
@@ -57,9 +59,13 @@ SELECT
   'Parce que.'
 FROM generate_series(1, 4) AS g;
 
-INSERT INTO public.questions (id, exercise_id, prompt, options, correct_option, display_order)
-VALUES ('7e57a103-0000-0000-0000-000000000009', '7e57a102-0000-0000-0000-000000000002', 'QZ',
-        '[{"id":"a","text":"right"},{"id":"b","text":"wrong"}]'::jsonb, 'a', 1);
+-- Le quiz porte une explication EXPRÈS : il faut qu'elle existe pour prouver qu'elle ne sort pas.
+INSERT INTO public.questions (id, exercise_id, prompt, options, correct_option, display_order, explanation)
+VALUES
+  ('7e57a103-0000-0000-0000-000000000009', '7e57a102-0000-0000-0000-000000000002', 'QZ1',
+   '[{"id":"a","text":"right"},{"id":"b","text":"wrong"}]'::jsonb, 'a', 1, 'Secret du quiz.'),
+  ('7e57a103-0000-0000-0000-000000000010', '7e57a102-0000-0000-0000-000000000002', 'QZ2',
+   '[{"id":"a","text":"right"},{"id":"b","text":"wrong"}]'::jsonb, 'a', 2, 'Secret du quiz.');
 
 INSERT INTO auth.users (id, email) VALUES
   ('7e57a104-0000-0000-0000-000000000001', 'reveal-a@test.local'),
@@ -196,17 +202,75 @@ SELECT set_config('test.s_quiz', (
 ), true);
 
 SELECT is(
-  (SELECT count(*)::int FROM public.reveal_session_answer(
-     current_setting('test.s_quiz')::uuid, '7e57a103-0000-0000-0000-000000000009', 'b')),
+  (SELECT count(*)::int FROM public.exercise_session_reveals
+    WHERE session_id = current_setting('test.s_open')::uuid),
   0,
-  '6. le quiz de compréhension ne rend aucun verdict en cours de partie'
+  '6. et rien n''est figé là où rien n''a été montré'
+);
+
+-- 9. LE QUIZ — « juste » ou « faux », jamais la clé.
+SELECT results_eq(
+  $$ SELECT choice, is_correct, correct_option, explanation
+       FROM public.reveal_session_answer(current_setting('test.s_quiz')::uuid,
+                                         '7e57a103-0000-0000-0000-000000000009', 'b') $$,
+  $$ VALUES ('b'::text, false, NULL::text, NULL::text) $$,
+  '9. une réponse fausse au quiz : « faux », sans la bonne réponse ni l''explication'
+);
+
+SELECT results_eq(
+  $$ SELECT choice, is_correct
+       FROM public.reveal_session_answer(current_setting('test.s_quiz')::uuid,
+                                         '7e57a103-0000-0000-0000-000000000009', 'a') $$,
+  $$ VALUES ('b'::text, false) $$,
+  '9. la réponse jugée est figée : en proposer une autre rend le verdict de la première'
 );
 
 SELECT is(
-  (SELECT count(*)::int FROM public.exercise_session_reveals
-    WHERE session_id IN (current_setting('test.s_open')::uuid, current_setting('test.s_quiz')::uuid)),
+  (SELECT s.session_id::text
+     FROM public.start_exercise_session('7e57a102-0000-0000-0000-000000000002') s),
+  current_setting('test.s_quiz'),
+  '9. recharger la page reprend le même quiz au lieu d''en ouvrir un vierge'
+);
+
+SELECT results_eq(
+  $$ SELECT choice, is_correct, correct_option, explanation
+       FROM public.reveal_session_answer(current_setting('test.s_quiz')::uuid,
+                                         '7e57a103-0000-0000-0000-000000000010', 'a') $$,
+  $$ VALUES ('a'::text, true, NULL::text, NULL::text) $$,
+  '9. une réponse juste au quiz : « juste », et toujours pas de clé'
+);
+
+SELECT is(
+  (SELECT count(*)::int FROM public.check_answers(
+     '7e57a102-0000-0000-0000-000000000002',
+     '[{"questionId":"7e57a103-0000-0000-0000-000000000009","choice":"a"}]'::jsonb)),
   0,
-  '6. et rien n''est figé là où rien n''a été montré'
+  '9. la correction publique ne rend toujours rien pour un quiz'
+);
+
+-- Le client triche : il envoie 'a' partout. La question 1 reste notée sur 'b'.
+SELECT is(
+  (public.submit_exercise_attempt(
+     current_setting('test.s_quiz')::uuid,
+     '7e57a102-0000-0000-0000-000000000002',
+     '[{"questionId":"7e57a103-0000-0000-0000-000000000009","choice":"a"},
+       {"questionId":"7e57a103-0000-0000-0000-000000000010","choice":"a"}]'::jsonb
+   ) ->> 'correct')::int,
+  1,
+  '9. la note du quiz porte sur les réponses figées, quoi que le payload envoie'
+);
+
+SELECT set_config('test.s_quiz2', (
+  SELECT s.session_id::text
+    FROM public.start_exercise_session('7e57a102-0000-0000-0000-000000000002') s
+), true);
+
+SELECT results_eq(
+  $$ SELECT choice, is_correct
+       FROM public.reveal_session_answer(current_setting('test.s_quiz2')::uuid,
+                                         '7e57a103-0000-0000-0000-000000000009', 'a') $$,
+  $$ VALUES ('a'::text, true) $$,
+  '9. un quiz rendu se refait de zéro : la seconde tentative juge la nouvelle réponse'
 );
 
 -- Une partie en Rappel (posée en superuser : sa porte a son propre pgTAP, le 29).

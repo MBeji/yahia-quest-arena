@@ -101,8 +101,8 @@ export class PracticePage {
     const before = await this.questionCard.getAttribute("data-question-id").catch(() => null);
     await this.submitButton.click();
     // Instant feedback (levier 01): the first click reveals the verdict on the
-    // SAME card; the same button then continues. Quiz runs show no verdict, so
-    // wait for WHICHEVER lands — verdict or a swapped card.
+    // SAME card; the same button then continues. An exercise the server does not
+    // correct advances straight away, so wait for WHICHEVER lands — verdict or a swapped card.
     //
     // ⚠️ POLLED on purpose: `isVisible({ timeout })` ignores its timeout (so say
     // Playwright's own typings) and answers immediately, i.e. before the

@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+import { BookOpen } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useT } from "@/lib/i18n";
 import { BackLink } from "@/components/ui/back-link";
@@ -17,6 +19,7 @@ import type { AutosaveStatus } from "@/features/quest/components/use-quest-autos
  */
 export function QuestProgressHeader({
   subjectId,
+  chapterId,
   homeTo,
   title,
   labels,
@@ -32,6 +35,8 @@ export function QuestProgressHeader({
   saveStatus,
 }: {
   subjectId: string | null;
+  /** Le chapitre d'un quiz, dont le cours s'ouvre depuis la première question. */
+  chapterId: string | null;
   /** Où mène « quitter » quand la mission n'a pas de matière. */
   homeTo: "/dashboard" | "/";
   title: string;
@@ -59,15 +64,31 @@ export function QuestProgressHeader({
 
   return (
     <>
-      {subjectId ? (
-        <BackLink to="/matiere/$subjectId" params={{ subjectId }} className="mb-2 sm:mb-6">
-          {t.quest.leaveQuest}
-        </BackLink>
-      ) : (
-        <BackLink to={homeTo} className="mb-2 sm:mb-6">
-          {t.quest.leaveQuest}
-        </BackLink>
-      )}
+      <div className="mb-2 flex items-center justify-between gap-3 sm:mb-6">
+        {subjectId ? (
+          <BackLink to="/matiere/$subjectId" params={{ subjectId }} className="mb-0">
+            {t.quest.leaveQuest}
+          </BackLink>
+        ) : (
+          <BackLink to={homeTo} className="mb-0">
+            {t.quest.leaveQuest}
+          </BackLink>
+        )}
+        {/* 8 des 12 élèves partis de leur premier quiz n'avaient pas ouvert le cours (relevé du
+            2026-12-29). Sur la rangée de sortie : une rangée à lui poussait « Valider » sous
+            l'écran d'un téléphone. À la première question seulement : après, quitter la page
+            coûterait une partie commencée (sans compte, elle n'est pas gardée). */}
+        {isQuiz && idx === 0 && chapterId && (
+          <Link
+            to="/chapitre/$chapterId"
+            params={{ chapterId }}
+            data-testid="quiz-read-lesson"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:underline [@media(pointer:coarse)]:min-h-11"
+          >
+            <BookOpen className="h-4 w-4" aria-hidden="true" /> {t.public.subject.readCourse}
+          </Link>
+        )}
+      </div>
 
       {isRecall && (
         <div
@@ -119,7 +140,7 @@ export function QuestProgressHeader({
         ) : (
           <GoldProgress value={progress} aria-label={position} className="shadow-gold" />
         )}
-        {isQuiz && <QuizContractHint className="mt-2" />}
+        {isQuiz && <QuizContractHint className="mt-2" total={total} />}
       </div>
     </>
   );

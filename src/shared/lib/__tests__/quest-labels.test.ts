@@ -37,10 +37,13 @@ describe("buildQuestLabels", () => {
     expect(buildQuestLabels("en").quizFailedBanner).toContain("80%");
   });
 
-  it("does not promise an on-screen correction during the quiz", () => {
-    // The student must self-validate: the in-quiz message only announces the
-    // final result, never a per-question correction.
-    expect(buildQuestLabels("fr").quizRecorded).toContain("fin du quiz");
-    expect(buildQuestLabels("en").quizRecorded).toContain("end of the quiz");
+  it("promises a right-or-wrong verdict during the quiz, never the right answer", () => {
+    // Le quiz dit juste ou faux tout de suite (20261229120000) ; la bonne réponse, elle, se
+    // cherche dans le cours — la consigne ne doit donc pas promettre une correction.
+    expect(buildQuestLabels("fr").quizInstruction).toContain("tout de suite");
+    expect(buildQuestLabels("fr").quizInstruction).not.toMatch(/correction|bonne réponse/i);
+    expect(buildQuestLabels("en").quizInstruction).toContain("right away");
+    expect(buildQuestLabels("fr").feedbackQuizWrong).toContain("dans le cours");
+    expect(buildQuestLabels("ar").feedbackQuizWrong).toContain("الدرس");
   });
 });

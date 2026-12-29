@@ -5,8 +5,8 @@ import React from "react";
 
 // ---- Mêmes doublures que exercise-player.test.tsx (harnais de rendu du lecteur) ----
 vi.mock("@tanstack/react-router", () => ({
-  Link: ({ children, to }: { children: React.ReactNode; to: string }) =>
-    React.createElement("a", { href: to }, children),
+  Link: ({ children, to, params: _params, ...rest }: Record<string, unknown>) =>
+    React.createElement("a", { ...rest, href: to as string }, children as React.ReactNode),
   useNavigate: () => vi.fn(),
   createLink:
     (Comp: React.ComponentType<Record<string, unknown>>) =>
@@ -73,6 +73,8 @@ import {
 } from "@/features/quest/components/exercise-player";
 
 const EXERCISE_ID = "ex-1";
+/** La marque (lue par les lecteurs d'écran) de l'option donnée pour bonne. */
+const CORRECT_MARK = "Bonne réponse";
 
 function exerciseData(mode = "practice") {
   return {
@@ -184,6 +186,7 @@ describe("ExercisePlayer — retour immédiat par question (levier 01)", () => {
       sessionId: "s-1",
       questionId: "q1",
       choice: "a",
+      isQuiz: false,
     });
   });
 
@@ -286,16 +289,86 @@ describe("ExercisePlayer — retour immédiat par question (levier 01)", () => {
     expect(await screen.findByText("2 + 2 ?")).toBeInTheDocument();
   });
 
-  it("ne corrige JAMAIS le quiz de compréhension : l'élève s'y valide seul", async () => {
+  // Le quiz de compréhension : juste ou faux, jamais la clé (migration 20261229120000).
+  // 12 élèves sur 30 quittaient leur premier exercice — ce quiz, muet — sans le finir.
+  it("quiz, réponse fausse : dit « faux » et renvoie au cours, sans désigner la bonne réponse", async () => {
     mockGetExercise.mockResolvedValue(exerciseData("quiz"));
-    const checkAnswer = vi.fn();
+    const checkAnswer = vi.fn().mockResolvedValue({
+      questionId: "q1",
+      isCorrect: false,
+      correctChoice: null,
+      explanation: null,
+    });
+    renderPlayer(strategyWith({ checkAnswer }));
+
+    fireEvent.click(await screen.findByText("3"));
+    fireEvent.click(screen.getByTestId("quest-submit"));
+
+    const panel = await screen.findByTestId("quest-feedback");
+    expect(panel).toHaveAttribute("data-correct", "false");
+    expect(panel).toHaveTextContent("La réponse est dans le cours");
+    expect(checkAnswer).toHaveBeenCalledWith(expect.objectContaining({ isQuiz: true }));
+    // La bonne option (« 2 ») ne porte aucune marque : ni libellé, ni couleur de réussite.
+    expect(screen.queryByText(CORRECT_MARK)).toBeNull();
+    expect(document.querySelector(".border-success")).toBeNull();
+  });
+
+  it("quiz, réponse juste : la réponse de l'élève passe au vert, puis on continue", async () => {
+    mockGetExercise.mockResolvedValue(exerciseData("quiz"));
+    const checkAnswer = vi.fn().mockResolvedValue({
+      questionId: "q1",
+      isCorrect: true,
+      correctChoice: null,
+      explanation: null,
+    });
     renderPlayer(strategyWith({ checkAnswer }));
 
     fireEvent.click(await screen.findByText("2"));
     fireEvent.click(screen.getByTestId("quest-submit"));
 
+    const panel = await screen.findByTestId("quest-feedback");
+    expect(panel).toHaveAttribute("data-correct", "true");
+    expect(panel).not.toHaveTextContent("dans le cours");
+    expect(screen.getByText(CORRECT_MARK)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("quest-submit"));
     expect(await screen.findByText("2 + 2 ?")).toBeInTheDocument();
-    expect(checkAnswer).not.toHaveBeenCalled();
+  });
+
+  it("quiz : le seuil se lit en nombre de réponses, le cours s'ouvre depuis la première question", async () => {
+    mockGetExercise.mockResolvedValue(exerciseData("quiz"));
+    renderPlayer(strategyWith());
+
+    // 80 % de 2 questions : il en faut 2.
+    expect(await screen.findByText(/2 bonnes réponses sur 2/)).toBeInTheDocument();
+    expect(screen.getByTestId("quiz-read-lesson")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("2"));
+    fireEvent.click(screen.getByTestId("quest-submit"));
+    await screen.findByTestId("quest-feedback");
+    fireEvent.click(screen.getByTestId("quest-submit"));
+    await screen.findByText("2 + 2 ?");
+    expect(screen.queryByTestId("quiz-read-lesson")).toBeNull();
+  });
+
+  it("une mission garde sa correction entière et ne propose pas le lien du quiz", async () => {
+    const checkAnswer = vi.fn().mockResolvedValue({
+      questionId: "q1",
+      isCorrect: false,
+      correctChoice: "a",
+      explanation: "Deux, évidemment.",
+    });
+    renderPlayer(strategyWith({ checkAnswer }));
+
+    fireEvent.click(await screen.findByText("3"));
+    expect(screen.queryByTestId("quiz-read-lesson")).toBeNull();
+    fireEvent.click(screen.getByTestId("quest-submit"));
+
+    const panel = await screen.findByTestId("quest-feedback");
+    expect(panel).toHaveTextContent("Deux, évidemment.");
+    expect(panel).not.toHaveTextContent("dans le cours");
+    expect(screen.getByText(CORRECT_MARK)).toBeInTheDocument();
+    expect(checkAnswer).toHaveBeenCalledWith(expect.objectContaining({ isQuiz: false }));
   });
 
   it("sans capacité `instantFeedback`, la boucle reste celle d'avant", async () => {

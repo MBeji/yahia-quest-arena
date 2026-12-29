@@ -365,7 +365,8 @@ export const fr: TranslationKeys = {
     resultScore: "{correct} / {total} bonnes réponses · {pct}\u00A0%",
     serverValidatedTime: "Temps validé côté serveur · {n} s",
     timeSpent: "Temps · {n}\u00A0s",
-    quizContract: "Réussis ≥ {pct}\u00A0% pour déverrouiller les missions du chapitre.",
+    quizContract:
+      "{needed} bonnes réponses sur {total} ouvrent les missions du chapitre. Tu peux recommencer.",
     questionN: "Question {n}",
     potionXpApplied: "Potion XP ×{x} appliquée\u00A0!",
     potionCoinsApplied: "Potion Pièces ×{x} appliquée\u00A0!",

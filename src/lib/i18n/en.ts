@@ -342,7 +342,8 @@ export const en: TranslationKeys = {
     resultScore: "Correct answers: {correct} / {total} · {pct}%",
     serverValidatedTime: "Server-validated time · {n}s",
     timeSpent: "Time · {n}s",
-    quizContract: "Score ≥ {pct}% to unlock the chapter's missions.",
+    quizContract:
+      "{needed} correct answers out of {total} open the chapter's missions. You can try again.",
     questionN: "Question {n}",
     potionXpApplied: "XP Potion ×{x} applied!",
     potionCoinsApplied: "Coin Potion ×{x} applied!",

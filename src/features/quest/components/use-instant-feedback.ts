@@ -31,12 +31,15 @@ export type InstantFeedback = {
 export function useInstantFeedback({
   enabled,
   exerciseId,
+  isQuiz,
   sessionId,
   labels,
   checkAnswer,
 }: {
   enabled: boolean;
   exerciseId: string;
+  /** Le quiz se corrige sans sa clé : la stratégie choisit la correction qui le permet. */
+  isQuiz: boolean;
   /** La partie dans laquelle le serveur fige la réponse corrigée. */
   sessionId: string | null;
   labels: TranslationKeys["encouragement"];
@@ -45,6 +48,7 @@ export function useInstantFeedback({
     sessionId: string;
     questionId: string;
     choice: string;
+    isQuiz: boolean;
   }) => Promise<QuestionVerdict | null>;
 }): InstantFeedback {
   const { play, combo } = useSound();
@@ -61,7 +65,7 @@ export function useInstantFeedback({
       if (!enabled || !checkAnswer || !sessionId) return null;
       setChecking(true);
       try {
-        const result = await checkAnswer({ exerciseId, sessionId, questionId, choice });
+        const result = await checkAnswer({ exerciseId, sessionId, questionId, choice, isQuiz });
         if (!result) return null;
         setVerdict(result);
         if (result.isCorrect) {
@@ -82,7 +86,7 @@ export function useInstantFeedback({
         setChecking(false);
       }
     },
-    [enabled, checkAnswer, exerciseId, sessionId, labels, combo, play],
+    [enabled, checkAnswer, exerciseId, isQuiz, sessionId, labels, combo, play],
   );
 
   const clear = useCallback(() => {
