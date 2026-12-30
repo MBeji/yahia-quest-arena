@@ -711,6 +711,12 @@ describe("auditQuestionMarkup — un champ de question n'est pas du Markdown (pi
     for (const raw of cloze) expect(auditQuestionMarkup(raw, "prompt", "w")).toEqual([]);
   });
 
+  it("ne juge pas le code d'un bloc : un commentaire Python n'est pas un titre", () => {
+    const code = "```python\n# total\nx = __name__\n```";
+    expect(auditQuestionMarkup(`Lis :\n${code}`, "prompt", "w")).toEqual([]);
+    expect(auditQuestionMarkup(`# Titre\n${code}`, "prompt", "w")).toHaveLength(1);
+  });
+
   it("ne flague pas une étoile ou un dièse qui ne balise rien", () => {
     expect(auditQuestionMarkup("Calcule 3 * 4 puis 2 * 5.", "prompt", "w")).toEqual([]);
     // Un `**` seul (puissance) n'a pas de paire : le corpus n'en compte aucun, mais la

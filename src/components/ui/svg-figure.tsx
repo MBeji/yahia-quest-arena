@@ -1,6 +1,6 @@
 import { createElement, Fragment, type ElementType, type ReactNode } from "react";
 import { extractFigure, sanitizeSvg } from "@/shared/lib/figure";
-import { splitPromptBlocks } from "@/shared/lib/prompt-table";
+import { hasCodeBlock, splitPromptBlocks } from "@/shared/lib/prompt-table";
 import { isRtlText } from "@/shared/lib/utils";
 import { composeMath, newReading, type MathNode, type Reading } from "@/shared/lib/math-notation";
 import { isDisplayEquation, isolateLtrRunsHtml, splitMathRuns } from "@/shared/lib/bidi";
@@ -123,9 +123,13 @@ function mathElements(nodes: MathNode[]): ReactNode {
  */
 const renderLines = memoizeByString((text: string): ReactNode => {
   const blocks = splitPromptBlocks(text);
-  if (blocks.length <= 1 && blocks[0]?.kind !== "table") return renderRuns(text);
+  if (blocks.length <= 1 && (blocks[0]?.kind ?? "line") === "line") return renderRuns(text);
   return blocks.map((block, index) =>
-    block.kind === "table" ? (
+    block.kind === "code" ? (
+      <code key={index} className="prompt-code" dir="ltr" translate="no">
+        {block.text}
+      </code>
+    ) : block.kind === "table" ? (
       <PromptTable key={index} header={block.header} rows={block.rows} />
     ) : isDisplayEquation(block.text) ? (
       <span key={index} className="math-equation">
@@ -228,7 +232,11 @@ export function OptionContent({ raw }: { raw: string }) {
   const { text, svg } = figureOf(raw);
   return (
     <>
-      {text ? <span>{renderRuns(text)}</span> : null}
+      {text ? (
+        <span className={hasCodeBlock(text) ? "min-w-0" : undefined}>
+          {hasCodeBlock(text) ? renderLines(text) : renderRuns(text)}
+        </span>
+      ) : null}
       {svg ? (
         <SvgFigure
           markup={svg}

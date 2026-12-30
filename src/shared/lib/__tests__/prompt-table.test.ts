@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { isTableSeparator, splitPromptBlocks } from "@/shared/lib/prompt-table";
+import {
+  hasCodeBlock,
+  isTableSeparator,
+  splitPromptBlocks,
+  withoutCodeBlocks,
+} from "@/shared/lib/prompt-table";
 
 const kinds = (text: string) => splitPromptBlocks(text).map((block) => block.kind);
 
@@ -42,5 +47,30 @@ describe("splitPromptBlocks", () => {
   it("laisse en lignes un tableau mal formé, que `content:qa` signale", () => {
     const blocks = splitPromptBlocks("| a | b |\n|---|---|---|\n| 1 | 2 |");
     expect(blocks.some((b) => b.kind === "line" && isTableSeparator(b.text))).toBe(true);
+  });
+});
+
+describe("blocs de code", () => {
+  const CODE = "if n == 0:\n    return 1\n\n# fin | x |";
+  const RAW = `Que rend-elle ?\n\`\`\`python\n${CODE}\n\`\`\`\npour n = 3`;
+
+  it("garde les retraits et les lignes vides, entre deux phrases", () => {
+    expect(splitPromptBlocks(RAW)).toEqual([
+      { kind: "line", text: "Que rend-elle ?" },
+      { kind: "code", text: CODE },
+      { kind: "line", text: "pour n = 3" },
+    ]);
+    expect(withoutCodeBlocks(RAW)).not.toContain("return");
+  });
+
+  it("sépare deux blocs", () => {
+    expect(kinds("```\na\n```\nou\n```\nb\n```")).toEqual(["code", "line", "code"]);
+  });
+
+  it("laisse en texte un bloc non refermé et du code au milieu d'une phrase", () => {
+    for (const raw of ["```python\nx = 1", "la boucle `for`", "voir ```x``` ici"]) {
+      expect(hasCodeBlock(raw)).toBe(false);
+      expect(kinds(raw)).not.toContain("code");
+    }
   });
 });

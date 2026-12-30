@@ -147,7 +147,7 @@ function McqInput({
             className={`flex w-full items-center justify-between gap-3 border text-start transition-all duration-200 ${youngReader ? YOUNG.option : "rounded-xl px-4 py-3.5 text-sm"} ${optionClassName(state)}`}
           >
             <span
-              className="flex items-center gap-3"
+              className="flex min-w-0 items-center gap-3"
               dir={
                 isMathExpression(option.text) ? "ltr" : isRtlText(option.text) ? "rtl" : undefined
               }
@@ -504,7 +504,7 @@ function MultiSelect({
               }`}
             >
               <span
-                className="flex items-center gap-3"
+                className="flex min-w-0 items-center gap-3"
                 dir={
                   isMathExpression(option.text) ? "ltr" : isRtlText(option.text) ? "rtl" : undefined
                 }

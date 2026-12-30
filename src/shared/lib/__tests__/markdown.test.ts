@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderLesson, renderSummary } from "@/shared/lib/markdown";
+import { textOfHtml } from "./text-of-html";
 
 // Substitution PUREMENT mécanique : renderLesson remplace renderMarkdown et retourne
 // désormais { html, sections, figureCount }. Toutes les assertions ci-dessous — dont les
@@ -119,7 +120,7 @@ describe("renderLesson", () => {
       const result = html("L'aire S_D vaut 4, t_u(M) = M' et ∫_{1} f + ∫_{2} g.");
       expect(result).not.toContain("<em>");
       expect(html("Soit ( _{n}, _{p} ) et (_, _), puis v_-1 + v_-2.")).not.toContain("<em>");
-      const text = result.replace(/<[^>]*>/g, "");
+      const text = textOfHtml(result);
       expect(text).toContain("S_D");
       expect(text).toContain("∫_{1} f + ∫_{2} g");
     });
@@ -136,7 +137,7 @@ describe("renderLesson", () => {
     it("renders $$ math as div.lesson-math", () => {
       const result = html("$$x^2 + 1 = 0$$");
       expect(result).toMatch(/^<div class="lesson-math">.*<span class="mx-sup">.*<\/div>$/s);
-      expect(result.replace(/<[^>]*>/g, "")).toBe("x^2 + 1 = 0");
+      expect(textOfHtml(result)).toBe("x^2 + 1 = 0");
     });
   });
 
@@ -763,7 +764,7 @@ describe("renderLesson — le bloc `verifie` (étude 35)", () => {
     const out = renderLesson("::: verifie\nما قيمة √64 ؟\n---\nالجواب √64 = 8\n:::", {
       lang: "ar",
     }).html;
-    expect(out.replace(/<[^>]*>/g, "")).toContain("\u2066√64\u2069");
+    expect(textOfHtml(out)).toContain("\u2066√64\u2069");
     expect(out).toContain("<details");
   });
 

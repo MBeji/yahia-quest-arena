@@ -76,6 +76,7 @@ import {
   normalizeRecallText,
   TYPABLE_CHARSET,
 } from "../../src/shared/content/free-answer.ts";
+import { withoutCodeBlocks } from "../../src/shared/lib/prompt-table.ts";
 import { auditOptionReference } from "./qa-option-reference.ts";
 import { auditInlineEquation } from "./qa-inline-equation.ts";
 
@@ -421,10 +422,11 @@ const MARKDOWN_HEADING = /^[ \t]{0,3}#{1,6}[ \t]+\S/m;
  * champ : un énoncé qui met quatre mots en gras a un seul défaut à corriger, pas quatre.
  */
 export function auditQuestionMarkup(raw: string, field: string, where: string): Flag[] {
+  const text = withoutCodeBlocks(raw); // `# commentaire` et `__init__` sont du Python, pas du Markdown
   const hit =
-    MARKDOWN_BOLD_STAR.exec(raw) ??
-    MARKDOWN_BOLD_UNDERSCORE.exec(raw) ??
-    MARKDOWN_HEADING.exec(raw);
+    MARKDOWN_BOLD_STAR.exec(text) ??
+    MARKDOWN_BOLD_UNDERSCORE.exec(text) ??
+    MARKDOWN_HEADING.exec(text);
   if (!hit) return [];
   const one = hit[0].trim().replace(/\s+/g, " ");
   const sample = one.length > 48 ? `${one.slice(0, 45)}…` : one;

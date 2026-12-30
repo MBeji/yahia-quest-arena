@@ -6,6 +6,7 @@ import {
   textOf,
   type MathNode,
 } from "@/shared/lib/math-notation";
+import { textOfHtml } from "./text-of-html";
 
 /** Un dessin lisible de l'arbre : `{n|d}` fraction, `_[…]` indice, `^[…]` exposant, `√[…]`, `→[…]`. */
 function draw(nodes: MathNode[]): string {
@@ -113,8 +114,12 @@ describe("composeMath — le texte de l'auteur est intact", () => {
 describe("composeMathHtml", () => {
   it("n'émet que des <span class>, et garde les signes masqués", () => {
     const out = composeMathHtml("<p>x = 1/2</p>");
-    expect(out.replace(/<[^>]*>/g, "")).toBe("x = 1/2");
-    expect(out.replace(/<\/?span(?: class="[\w\- ]+")?>/g, "")).toBe("<p>x = 1/2</p>");
+    expect(textOfHtml(out)).toBe("x = 1/2");
+    const page = new DOMParser().parseFromString(out, "text/html");
+    const added = [...page.querySelectorAll("p *")];
+    expect(added.length).toBeGreaterThan(0);
+    expect(added.every((el) => el.tagName === "SPAN")).toBe(true);
+    expect(added.every((el) => el.getAttributeNames().join() === "class")).toBe(true);
     expect(out).toContain('<span class="mx-h">/</span>');
   });
 

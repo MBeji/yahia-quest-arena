@@ -300,3 +300,30 @@ describe("la notation composée dans une question", () => {
     expect(container.querySelector(".mx")).toBeNull();
   });
 });
+
+describe("bloc de code dans une question", () => {
+  const RAW = "Que rend f ?\n```python\ndef f(n):\n    return n\n```";
+
+  it("RichField garde le programme tel quel, de gauche à droite", () => {
+    const { container } = render(<RichField raw={RAW} as="p" />);
+    const code = container.querySelector("code.prompt-code");
+    expect(code?.textContent).toBe("def f(n):\n    return n");
+    expect(code?.getAttribute("dir")).toBe("ltr");
+    expect(container.textContent).not.toContain("`");
+    expect(container.querySelector("p pre, p div")).toBeNull();
+  });
+
+  it("OptionContent le rend aussi, et laisse une option ordinaire inchangée", () => {
+    const { container, rerender } = render(<OptionContent raw={"```\nx = 1\n```"} />);
+    expect(container.querySelector("code.prompt-code")?.textContent).toBe("x = 1");
+    rerender(<OptionContent raw="x = 1" />);
+    expect(container.innerHTML).not.toContain("prompt-code");
+  });
+
+  it("ne compose jamais du code : `a_1/b` y est un programme, pas une fraction", () => {
+    const raw = "Que vaut x/2 ?\n```python\nx = a_1/b + 1/2\n```";
+    const { container } = render(<RichField raw={raw} />);
+    expect(container.querySelectorAll(".mx-frac")).toHaveLength(1);
+    expect(container.querySelector("code.prompt-code")?.innerHTML).toBe("x = a_1/b + 1/2");
+  });
+});
