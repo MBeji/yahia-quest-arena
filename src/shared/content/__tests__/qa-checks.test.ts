@@ -108,6 +108,41 @@ describe("auditQuestion — structural checks", () => {
     expect(flags.some((f) => /not echoed/.test(f.msg))).toBe(true);
   });
 
+  it.each([
+    ["15,000 D", "Prix unitaire : 3 000 ÷ 200 = 15 D pour chaque article vendu."],
+    ["4 950,000 D", "Capital restant : 5 000 − 50 = 4 950 D à la fin de la période."],
+    ["1200 D", "On additionne les deux ventes : 700 + 500 = 1\u202f200 D en tout."],
+    ["12 345", "Les deux codes lus sont 12 puis 345, dans cet ordre sur la fiche."],
+  ])("reads the value of %s, however it is written", (text, explanation) => {
+    const flags = auditQuestion(
+      base({
+        options: [
+          { id: "a", text },
+          { id: "b", text: "7" },
+        ],
+        correctOption: "a",
+        explanation,
+      }),
+      "w",
+    );
+    expect(flags.filter((f) => /not echoed/.test(f.msg))).toEqual([]);
+  });
+
+  it("still warns when only part of a grouped number is echoed", () => {
+    const flags = auditQuestion(
+      base({
+        options: [
+          { id: "a", text: "4 950,000 D" },
+          { id: "b", text: "7" },
+        ],
+        correctOption: "a",
+        explanation: "Capital restant : on retire la mensualité de 4 D au capital de départ.",
+      }),
+      "w",
+    );
+    expect(flags.some((f) => /\[4 950,000\].*not echoed/.test(f.msg))).toBe(true);
+  });
+
   it("warns on a thin explanation", () => {
     expect(auditQuestion(base({ explanation: "Oui." }), "w").some((f) => /short/.test(f.msg))).toBe(
       true,
@@ -495,6 +530,26 @@ describe("auditNumericQuestion — native numeric lints (Tier B, B1)", () => {
       "w",
     );
     expect(flags).toEqual([]);
+  });
+
+  it.each([
+    [7363.2, "Facture 7 670 D moins avoir 306,800 D : il reste 7 363,200 D."],
+    [6.6, "Coût unitaire : 1 650 ÷ 250 = 6,600 D par article acheté."],
+    [-819482, "Trésorerie nette : 180 518 − 1 000 000 = −819\u00a0482 D."],
+    [1500, "On multiplie : 250 × 6 = 1\u2009500 D pour la commande."],
+  ])("accepts %d however the explanation writes it", (value, explanation) => {
+    expect(auditNumericQuestion(numeric({ answerKey: { value }, explanation }), "w")).toEqual([]);
+  });
+
+  it("does not take one group of a longer number for the value", () => {
+    const flags = auditNumericQuestion(
+      numeric({
+        answerKey: { value: 1482 },
+        explanation: "La facture s'élève à 819 482 D, taxes et transport compris.",
+      }),
+      "w",
+    );
+    expect(flags.some((f) => f.level === "warn" && /not echoed/.test(f.msg))).toBe(true);
   });
 
   it("errors on a figure-dependent prompt with no <svg>", () => {
