@@ -1418,6 +1418,32 @@ html:not(.reference) .lesson-figure__plate {
   text-align: right; /* rtl-ok: une colonne arabe s'aligne à droite, même pour une formule. */
 }
 
+/* Le bloc de code d'une question (`renderLines`) : retraits et retours à la ligne gardés tels quels,
+   toujours de gauche à droite ; une ligne trop longue défile dans son cadre. */
+.prompt-code {
+  display: block;
+  max-width: 100%;
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.8rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: pre;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left; /* rtl-ok: du code se lit de gauche à droite, même dans un énoncé arabe. */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--neon-violet) 8%, transparent);
+}
+
+.prompt-code:only-child {
+  margin: 0;
+}
+
 /* RTL subject pages (Math & Arabic): keep equations and numbers LTR.
    `.math-equation` n'est plus listée ici : sa règle ci-dessus vaut déjà dans les deux sens. */
 [dir="rtl"] .lesson-math {

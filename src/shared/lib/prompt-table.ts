@@ -1,5 +1,5 @@
 /**
- * Les tableaux dans un champ de question.
+ * Les tableaux et les blocs de code dans un champ de question.
  *
  * Un énoncé n'est pas du Markdown, mais un énoncé de sciences ou de statistiques porte souvent
  * un tableau de données, et le corpus l'écrit sous la seule forme que ses auteurs connaissent :
@@ -8,9 +8,28 @@
  * La reconnaissance est stricte — une ligne d'en-tête, SA ligne de séparation, des lignes au
  * même nombre de cellules — parce qu'une barre verticale est d'abord une valeur absolue :
  * `|x − 1| = 4` et `|2π − 6|` ne doivent jamais devenir des cellules.
+ *
+ * Un bloc de code s'écrit comme dans un cours, entre deux lignes ``` : en Python le retrait FAIT
+ * le programme, or un énoncé rendu ligne à ligne le perdait. Le code entre accents graves au
+ * milieu d'une phrase, lui, n'est toujours pas rendu.
  */
 export type PromptBlock =
-  { kind: "line"; text: string } | { kind: "table"; header: string[]; rows: string[][] };
+  | { kind: "line"; text: string }
+  | { kind: "code"; text: string }
+  | { kind: "table"; header: string[]; rows: string[][] };
+
+/** Un bloc de code REFERMÉ, ses deux lignes ``` comprises. Non refermé, il reste du texte. */
+const CODE_BLOCK = /^```[a-z]*[ \t]*\n([\s\S]*?)^```[ \t]*$/gm;
+
+/** Le champ porte-t-il un bloc de code refermé ? */
+export function hasCodeBlock(text: string): boolean {
+  return withoutCodeBlocks(text) !== text;
+}
+
+/** Le champ sans ses blocs de code : ce que les règles de texte ont à juger. */
+export function withoutCodeBlocks(text: string): string {
+  return text.replace(CODE_BLOCK, "");
+}
 
 const SEPARATOR = /^\|(?:\s*:?-+:?\s*\|)+$/;
 
@@ -29,8 +48,19 @@ export function isTableSeparator(line: string): boolean {
   return SEPARATOR.test(line.trim());
 }
 
-/** Découpe un champ en lignes non vides et en tableaux, dans l'ordre. */
+/** Découpe un champ en lignes non vides, en tableaux et en blocs de code, dans l'ordre. */
 export function splitPromptBlocks(text: string): PromptBlock[] {
+  const blocks: PromptBlock[] = [];
+  let from = 0;
+  for (const match of text.matchAll(CODE_BLOCK)) {
+    blocks.push(...splitTextBlocks(text.slice(from, match.index)));
+    blocks.push({ kind: "code", text: match[1].replace(/\n$/, "") });
+    from = match.index + match[0].length;
+  }
+  return [...blocks, ...splitTextBlocks(text.slice(from))];
+}
+
+function splitTextBlocks(text: string): PromptBlock[] {
   const lines = text.split("\n").filter((line) => line.trim() !== "");
   const blocks: PromptBlock[] = [];
   let i = 0;

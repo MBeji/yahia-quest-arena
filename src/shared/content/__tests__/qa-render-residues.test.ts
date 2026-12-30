@@ -98,6 +98,11 @@ describe("champs de question", () => {
     expect(auditFieldResidues("la boucle `While`", "w")).toHaveLength(1);
     expect(auditFieldResidues("la boucle While", "w")).toHaveLength(0);
   });
+  it("accepte un bloc de code refermé, pas un bloc laissé ouvert", () => {
+    expect(auditFieldResidues("Lis :\n```python\nx = 1\n```\nQue vaut x ?", "w")).toEqual([]);
+    expect(auditFieldResidues("Lis :\n```python\nx = 1", "w")).toHaveLength(1);
+    expect(auditFieldResidues("```\nx = 1\n```\nla variable `x`", "w")).toHaveLength(1);
+  });
   it("refuse un tableau d'énoncé que l'élève lirait en barres et en tirets", () => {
     const table = (sep: string) => auditFieldResidues(`Mesures\n| a | b |\n${sep}\n| 1 | 2 |`, "w");
     expect(table("|---|---|")).toHaveLength(0);

@@ -19,7 +19,11 @@
  *  - flèche à contresens en arabe            → pointe en arrière (« عشب → أرنب » : du lapin vers l'herbe)
  */
 import { isolateLtrRuns } from "../../src/shared/lib/bidi.ts";
-import { isTableSeparator, splitPromptBlocks } from "../../src/shared/lib/prompt-table.ts";
+import {
+  isTableSeparator,
+  splitPromptBlocks,
+  withoutCodeBlocks,
+} from "../../src/shared/lib/prompt-table.ts";
 import type { Flag } from "./qa-checks.ts";
 
 const SVG = /<svg[\s\S]*?<\/svg>/gi;
@@ -133,7 +137,10 @@ export function auditFieldResidues(text: string, where: string): Flag[] {
   const t = withoutSvg(text);
   const flags: Flag[] = [];
   const err = (msg: string) => flags.push({ level: "error", where, msg });
-  if (/`/.test(t)) err("backtick is not rendered in a question field — write the text plainly");
+  if (/`/.test(withoutCodeBlocks(t)))
+    err(
+      "backtick is not rendered in a question field — write the text plainly, or put the code in a block between two ``` lines",
+    );
   if (hasInvisible(t)) err("invisible/control character in a question field");
   if (EASTERN_DIGIT.test(t))
     err("Eastern Arabic digit — the product uses Western digits everywhere");
