@@ -3,6 +3,7 @@ import { describe, it, expect } from "vitest";
 import {
   isoWeek,
   checkpointTagFor,
+  isWeekCovered,
   classifySuites,
   evaluateCandidate,
   pickCheckpoint,
@@ -60,6 +61,17 @@ describe("checkpointTagFor", () => {
     expect(checkpointTagFor(NOW, [...existing, `${CHECKPOINT_TAG_PREFIX}2026-W30.2`])).toBe(
       `${CHECKPOINT_TAG_PREFIX}2026-W30.3`,
     );
+  });
+});
+
+describe("isWeekCovered", () => {
+  it("is true once the week has its tag, so a later nightly cuts nothing", () => {
+    expect(isWeekCovered(NOW, [`${CHECKPOINT_TAG_PREFIX}2026-W30`])).toBe(true);
+  });
+
+  it("is false when only other weeks are tagged", () => {
+    expect(isWeekCovered(NOW, [`${CHECKPOINT_TAG_PREFIX}2026-W29`])).toBe(false);
+    expect(isWeekCovered(NOW)).toBe(false);
   });
 });
 

@@ -102,6 +102,13 @@ vert sur le commit du nightly (et rejoue les suites lentes sur sa propre branche
 optionnelle rouge est **consignée dans l'annotation du tag**, jamais un veto. Règle qui reste :
 **un nightly rouge depuis plus de 48 h est un rang 0**, pas une issue qui vieillit.
 
+⚠️ **Un tag aussi peut être refusé pour un workflow** (2026-12-28, `checkpoint-tag`). GitHub
+refuse à `GITHUB_TOKEN` tout tag dont le commit porte une version de workflow absente de la pointe
+de toute **branche** (constaté sur trois semaines ; un tag qui la porte ne suffit pas), et ce jeton
+ne peut pas recevoir la permission `workflows`. Le tag se pose donc à la fin du nightly
+(`workflow_run`), avant que d'autres merges ne changent les workflows ; le cron du lundi soir n'est
+plus qu'un filet. Refus malgré tout : relancer `nightly.yml` sur `main`.
+
 ⚠️ « Trois gardes Claude » décrit la **minuterie**, plus la dépense : depuis l'étude
 « IA → déterministe » (close le 2026-07-25), un garde qui se déclenche ne réveille un agent que
 s'il y a du travail de jugement. `upgrade-guard` va plus loin — son lot nominal (patch/minor)
