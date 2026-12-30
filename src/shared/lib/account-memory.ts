@@ -1,12 +1,14 @@
 // CE QUE L'APPAREIL RETIENT D'UN COMPTE — et qu'une déconnexion VOULUE doit emporter.
 //
-// POURQUOI (stabilisation 2026-12, S1 — changement de compte sur un poste partagé). Deux mémoires
+// POURQUOI (stabilisation 2026-12, S1 — changement de compte sur un poste partagé). Trois mémoires
 // de l'appareil portent ce qu'un élève connecté vient de faire, sans être rattachées à son compte :
 //
 //   * les brouillons de quête (`nn:quest-draft:v1:<exercice>:<variante>`) — le suivant qui ouvrait
 //     la même quête retrouvait les réponses du précédent déjà cochées ;
 //   * les tests de niveau retenus (`na9ra.placement.v1`) et leurs brouillons — « ton dernier
-//     résultat » affichait la note du précédent.
+//     résultat » affichait la note du précédent ;
+//   * l'endroit où chaque cours a été laissé (`na9ra.reading.v1`) — « reprendre » aurait proposé
+//     au suivant la lecture du précédent.
 //
 // CE QUI DÉCIDE : LE GESTE, PAS LA FIN DE SESSION. Une session qui MEURT (expiration, révocation)
 // n'emporte rien — l'élève se reconnecte et retrouve sa quête où il l'avait laissée, c'est tout
@@ -32,7 +34,15 @@ export const PLACEMENT_DRAFT_PREFIX = "na9ra.placement.draft.";
 /** Le brouillon d'une quête en cours. */
 export const QUEST_DRAFT_PREFIX = "nn:quest-draft:v1:";
 
-const ACCOUNT_BOUND = [PLACEMENT_MEMORY_KEY, PLACEMENT_DRAFT_PREFIX, QUEST_DRAFT_PREFIX];
+/** La section où un cours a été laissé. */
+export const READING_POSITION_KEY = "na9ra.reading.v1";
+
+const ACCOUNT_BOUND = [
+  PLACEMENT_MEMORY_KEY,
+  PLACEMENT_DRAFT_PREFIX,
+  QUEST_DRAFT_PREFIX,
+  READING_POSITION_KEY,
+];
 
 function forgetIn(storage: Storage): void {
   for (const key of Object.keys(storage)) {

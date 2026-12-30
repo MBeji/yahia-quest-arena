@@ -91,6 +91,11 @@ const renderRuns = memoizeByString((text: string): ReactNode => {
   );
 });
 
+/** Une ligne d'interface qui cite le contenu (le titre d'une section) : sa notation se compose. */
+export function MathText({ text }: { text: string }) {
+  return <>{renderRuns(text)}</>;
+}
+
 /** Le texte avec ses fractions, indices et radicaux posés — le texte nu s'il n'en a pas. */
 function composed(text: string, reading?: Reading): ReactNode {
   const nodes = composeMath(text, reading);
