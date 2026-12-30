@@ -103,7 +103,8 @@ flowchart TD
     G2 -- "✅" --> G3{"content:audit:strict\nprogramme:check"}
     G3 -- "❌" --> B
     G3 -- "✅ vert" --> H["🔀 Merge dans le dépôt privé"]
-    H --> I["⚙️ apply-content.yml\ncontent:emit → sql/content/(matière).sql"]
+    H --> HD["🛰️ content-drift.yml\nsujets en retard"]
+    HD --> I["⚙️ apply-content.yml\ncontent:emit → sql/content/(matière).sql"]
     I --> J["🛢️ psql applique le SQL\nà la prod"]
     J --> K["📓 INSERT dans content_releases\n(git_sha, subjects, actor)"]
     K --> L["🎮 Le contenu est jouable"]
@@ -114,8 +115,8 @@ flowchart TD
 - Une IA (skill) ou un humain n'écrit **que des fichiers** — jamais de SQL à la main.
 - Les portes de qualité tournent désormais **dans la CI du dépôt privé** (c'est là que vit le
   corpus à valider), mais elles exécutent **le moteur de ce dépôt-ci**.
-- Le SQL compilé est appliqué à la prod par **un lancement explicite** d'`apply-content.yml`
-  (`workflow_dispatch`, `dry_run=true` par défaut) — le merge seul ne publie rien.
+- Le SQL compilé est appliqué à la prod par `apply-content.yml`, que la garde `content-drift.yml`
+  **lance d'elle-même après le merge**, sur les seuls sujets en retard (depuis le 2026-12-24, §7).
 - Le contenu **ne passe plus par `supabase/migrations/`** : il a son propre canal et son propre
   journal (`content_releases`).
 
@@ -383,6 +384,7 @@ sequenceDiagram
     participant PR as PR (dépôt privé)
     participant CI as Content CI (dépôt privé)
     participant EN as Moteur (dépôt public,\ncheckout n°2)
+    participant GD as content-drift.yml
     participant AP as apply-content.yml
     participant DB as Supabase prod
 
@@ -397,7 +399,8 @@ sequenceDiagram
     CI->>CI: content:check · content:qa:strict\ncontent:audit:strict · programme:check
     CI-->>PR: ✅ vert (ou liste d'erreurs à corriger)
     U->>PR: merge
-    PR->>AP: déclenche apply-content.yml
+    PR->>GD: réveillée par le merge
+    GD->>AP: lance apply-content.yml sur les sujets en retard
     AP->>AP: content:emit → sql/content/<subject>.sql
     AP->>DB: psql applique le SQL compilé
     AP->>DB: INSERT content_releases\n(git_sha, subjects, actor)
@@ -412,17 +415,22 @@ Points clés de ce cycle :
    demande explicitement (« stop and report »).
 3. **La compilation est faite par la CI**, pas à la main : `content:emit` produit un fichier SQL
    **stable par matière** (`sql/content/<subject>.sql`), pas une migration horodatée.
-4. **Le déploiement N'EST PAS automatique** : `apply-content.yml` n'a pas de déclencheur `push`, il
-   est `workflow_dispatch` seul et son `dry_run` vaut **`true`** par défaut. Après le merge, le
-   contenu est dans le dépôt mais **pas encore en base** — il faut lancer le workflow, d'abord à
-   blanc puis avec `dry_run=false` :
+4. **La publication est automatique** (depuis le 2026-12-24). `apply-content.yml` reste
+   `workflow_dispatch` seul, mais la garde `content-drift.yml` — réveillée par le merge, et chaque
+   jour à 06:40 UTC — compare `content_releases` à `main` et le lance avec `dry_run=false` sur les
+   seuls sujets en retard. Une session ne lance rien : elle constate que le run est vert et que
+   l'issue `content-drift` est close. Conséquence : tout contenu mergé part en ligne, donc **rien ne
+   se merge avant l'audit**.
+
+   Le lancement à la main ne sert que si le run a échoué, ou si plus de 20 sujets sont en retard (la
+   garde ne publie alors rien) :
 
    ```bash
    gh workflow run apply-content.yml -R MBeji/yahia-quest-content -f subjects=<sujet> -f dry_run=false
    ```
 
-   _(Corrigé le 2026-07-28 : ce point affirmait l'inverse — « déploiement automatique, pas d'étape
-   manuelle en prod ». Une campagne s'était crue publiée alors que rien n'était appliqué.)_
+   ⚠️ Un essai à blanc (`dry_run=true`, le défaut d'un lancement à la main) n'écrit rien lui-même,
+   mais à sa fin il réveille la garde, qui publie les sujets en retard.
 
    ⚠️ **`subjects` VIDE N'EST PAS UN DÉFAUT ANODIN — c'est une opération de maintenance.**
    Laisser le champ vide applique **tout le corpus** : ~45 min d'écriture CONTINUE sur la base de
@@ -829,7 +837,8 @@ flowchart TD
     end
 
     subgraph S2["Canal CONTENU (dépôt privé)"]
-        A2["Merge dans le dépôt privé,\npuis lancement explicite"] --> C2["apply-content.yml\n(workflow_dispatch, dry_run=false)"]
+        A2["Merge dans le dépôt privé"] --> B2["content-drift.yml\n(sujets en retard)"]
+        B2 --> C2["apply-content.yml\n(workflow_dispatch, dry_run=false)"]
         C2 --> D2["content:emit →\nsql/content/(matière).sql"]
         D2 --> E2["psql applique le SQL"]
         E2 --> F2["INSERT content_releases\n(git_sha, subjects, actor)"]
@@ -1000,7 +1009,7 @@ Attention : **ils ne vivent plus tous dans le même dépôt**.
 | `db-backup.yml`     | public    | sauvegardes prod                                                                                                                               |
 | `content-audit.yml` | **privé** | **re-résout** chaque question changée, ouvre une issue par anomalie **BLOCKER/MAJOR** — le filet que `content:qa:strict` ne peut pas être (§9) |
 | `video-health.yml`  | **privé** | santé des vidéos référencées par le registre `videos.json`                                                                                     |
-| `apply-content.yml` | **privé** | compile et applique le contenu en prod au merge (§11)                                                                                          |
+| `apply-content.yml` | **privé** | compile et applique le contenu en prod ; lancé par `content-drift.yml` après le merge (§7)                                                     |
 
 Aucune de ces automatisations ne pousse directement sur `main` (sauf `automerge` qui merge une PR
 déjà entièrement verte). `content-audit` en particulier est **review-only** : il ne corrige jamais

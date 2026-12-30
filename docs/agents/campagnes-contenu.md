@@ -238,17 +238,23 @@ Trois choses à en retenir, et aucune n'est propre à l'arabe :
 **Conséquence opératoire** : sur une année de concours, le lot d'écriture n'est pas terminé au
 merge — il l'est à l'audit en contexte neuf. Le prévoir dans le plan, pas après coup.
 
-## Merger ne publie pas — et un run vert ne prouve pas la publication
+## Merger publie — et un run vert ne prouve pas que tout est arrivé
 
 Le contenu a quitté le framework de migrations (étude 24 D-3) : il est **appliqué** à la prod par
-le workflow privé `apply-content.yml`, en `workflow_dispatch` **seul**. Un merge ne déclenche
-rien. Une campagne mergée, auditée et verte peut donc n'atteindre **aucun élève** — c'est arrivé
-sur 18 sujets à la fois (privé #124), et sur les 1 049 tags de misconception de C4bis, restés
-invisibles entre leur merge et leur application.
+le workflow privé `apply-content.yml`. Depuis le 2026-12-24, la garde `content-drift.yml` le lance
+d'elle-même après le merge (et chaque jour à 06:40 UTC), sur les seuls sujets en retard. La session
+ne lance rien : elle vérifie les étapes « Appliquer », « Vérifier en base » et « Journaliser », puis
+que l'issue `content-drift` est close. **Rien ne se merge avant l'audit.**
 
-**Cibler un sujet.** L'entrée `subjects` vide applique **tout le corpus** : ~45 min d'écriture
-continue en prod, contre ~2 min pour un sujet. Sûr pour les données, pas pour la charge.
-Toujours un `dry_run=true` d'abord : il affiche le plan et sort.
+Avant cette date, un merge ne déclenchait rien : une campagne mergée, auditée et verte pouvait
+n'atteindre **aucun élève** — c'est arrivé sur 18 sujets à la fois (privé #124), et sur les 1 049
+tags de misconception de C4bis. C'est encore le cas si le run échoue, ou au-delà de 20 sujets en
+retard, que la garde ne publie pas seule.
+
+**Publier à la main : cibler un sujet.** L'entrée `subjects` vide applique **tout le corpus** :
+~45 min d'écriture continue en prod, contre ~2 min pour un sujet. Sûr pour les données, pas pour la
+charge. Un `dry_run=true` affiche le plan sans rien écrire ; à sa fin il réveille toutefois la
+garde, qui publie les sujets en retard.
 
 ⚠️ **Et le run vert ne prouve pas que tout est arrivé.** L'étape de contrôle du workflow compte
 les **chapitres et les questions** ; elle ne regarde **aucune colonne serveur-seul** —

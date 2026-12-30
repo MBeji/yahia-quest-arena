@@ -71,7 +71,7 @@ flottante, `path: engine`). Ce n'est **pas** un défaut à corriger : la CI de c
 corpus contre le moteur **à jour** — figer le moteur casserait cette validation. La reproductibilité
 d'un baseline ne repose donc pas sur un moteur figé mais sur la **restauration**, qui force
 `arena@baseline` comme moteur (§7). Renforcement possible : un `engine_sha` dans `content_releases`
-pour tracer quel moteur a produit une application (pertinent quand `apply-content` sera armé).
+pour tracer quel moteur a produit une application (pertinent depuis que la publication est automatique, 2026-12-24).
 
 **✅ Les Actions du repo content sont épinglées** (PR content #14) : les 17 `uses:` sont cloués à un
 SHA, et un gate autonome `pin-check.yml` échoue si l'un redevient flottant — le pendant, côté corpus,
@@ -207,6 +207,11 @@ On combine les leviers existants, **axe par axe** — détail dans
 | **Configuration**            | Remettre les env Vercel à l'inventaire figé, **redéployer sans cache** (`VITE_*` inlinées)                  | manifeste + doc env            |
 | **Vérification**             | `/api/health` `commit` == baseline + parcours de fumée (accueil, une matière, un exercice soumis)           | sonde #569                     |
 
+⚠️ **Contenu : la publication est automatique depuis le 2026-12-24.** `content-drift.yml` republie
+`main` sur tout sujet dont la dernière application est plus ancienne. Ré-appliquer le contenu au tag
+ne tient donc que si `main` du dépôt privé est d'abord ramené au même état (PR de revert) ; la
+publication automatique se charge alors de la mise en ligne, avec le moteur `@main`.
+
 ---
 
 ## 8. Vérifier l'état, jamais le signal (rappel #554, appliqué au baseline)
@@ -226,8 +231,8 @@ mentent, presque toujours dans le sens rassurant.
 
 ## 9. Ce qui reste à outiller
 
-| Gap                                     | Effet sur le baseline                                                                                                      | Piste                                                                  |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Dumps `db-backup` en rétention **14 j** | l'axe données d'un baseline plus vieux repose sur le schéma git                                                            | archiver le dump hors GitHub à la pose (§6 étape 3)                    |
-| **Traçabilité du moteur** côté contenu  | on ignore quel moteur (arena SHA) a produit une application                                                                | `engine_sha` dans `content_releases` (quand `apply-content` sera armé) |
-| **Crash CLIENT invisible en prod**      | la sonde est serveur : elle reste verte pendant qu'un navigateur montre une page blanche (forme de la panne du 2026-07-01) | Sentry ou tout collecteur d'erreurs client                             |
+| Gap                                     | Effet sur le baseline                                                                                                      | Piste                                                                               |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Dumps `db-backup` en rétention **14 j** | l'axe données d'un baseline plus vieux repose sur le schéma git                                                            | archiver le dump hors GitHub à la pose (§6 étape 3)                                 |
+| **Traçabilité du moteur** côté contenu  | on ignore quel moteur (arena SHA) a produit une application                                                                | `engine_sha` dans `content_releases` (publication automatique depuis le 2026-12-24) |
+| **Crash CLIENT invisible en prod**      | la sonde est serveur : elle reste verte pendant qu'un navigateur montre une page blanche (forme de la panne du 2026-07-01) | Sentry ou tout collecteur d'erreurs client                                          |
