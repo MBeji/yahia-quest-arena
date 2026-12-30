@@ -98,6 +98,19 @@ export function checkpointTagFor(date, existingTags = []) {
 }
 
 /**
+ * Does the ISO week of this date already carry a checkpoint? Automatic runs follow
+ * every nightly and stop here once the week is served — without this, they would
+ * skip the tagged commit and mint `.2` on an OLDER one.
+ *
+ * @param {Date} date
+ * @param {string[]} existingTags
+ * @returns {boolean}
+ */
+export function isWeekCovered(date, existingTags = []) {
+  return checkpointTagFor(date, existingTags) !== checkpointTagFor(date, []);
+}
+
+/**
  * Map a nightly run's jobs onto the known suites.
  *
  * A suite no job name matches is reported as `unknown` rather than assumed
@@ -275,12 +288,19 @@ export function main(argv = process.argv.slice(2)) {
     process.exit(2);
   }
   const now = payload.now ? new Date(payload.now) : new Date();
+  const out = process.env.GITHUB_OUTPUT;
+  if (payload.oncePerWeek && isWeekCovered(now, payload.existingTags ?? [])) {
+    console.log("La semaine a déjà son checkpoint : rien à faire.");
+    emit(out, "found", "false");
+    emit(out, "covered", "true");
+    return { chosen: null, rejected: [], covered: true };
+  }
+
   const { chosen, rejected } = pickCheckpoint(payload.candidates ?? [], {
     now,
     taggedShas: payload.taggedShas ?? [],
   });
 
-  const out = process.env.GITHUB_OUTPUT;
   if (!chosen) {
     const why = rejected.length
       ? rejected.map((r) => `- \`${r.headSha.slice(0, 7)}\` : ${r.reason}`).join("\n")

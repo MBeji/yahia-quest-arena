@@ -23,11 +23,24 @@ name: Checkpoint hebdo
 #
 # Procedure that consumes these tags: docs/prod-rollback-runbook.md
 
+# WHY IT RUNS AS SOON AS A NIGHTLY ENDS (2026-12-30). GitHub refuses to let GITHUB_TOKEN
+# push a tag whose commit carries a workflow file version that no BRANCH tip holds ("refusing
+# to allow a GitHub App to create or update workflow … without `workflows` permission"), and
+# GITHUB_TOKEN cannot be given that permission. On 2026-12-28 the nightly started at 07:52, the
+# Monday cron was delivered at 15:09, and three merges had rewritten 21 workflows in between:
+# the push was refused (run 52322729277). Tagging right behind the nightly shrinks that window
+# from hours to minutes. The first nightly of the ISO week that yields a checkpoint cuts it;
+# later automatic runs of that week stop at the pick step (`covered`).
+
 on:
+  workflow_run:
+    workflows: ["Nightly tests"]
+    types: [completed]
+    branches: [main]
   schedule:
-    # Monday 06:00 UTC — after Monday 01:00 UTC's nightly has reported, so the
-    # freshest possible evidence is on the table.
-    - cron: "0 6 * * 1"
+    # Safety net, Monday evening: if no nightly ran at all, the missing checkpoint
+    # is still reported. A no-op when the week already has its tag.
+    - cron: "43 18 * * 1"
   workflow_dispatch:
 
 concurrency:
@@ -91,6 +104,8 @@ jobs:
           echo "Candidats examinés : $(wc -l < candidates.ndjson)"
 
       - name: Assemble the selection payload
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           git tag --list 'checkpoint/*' > existing-tags.txt || : > existing-tags.txt
@@ -108,6 +123,8 @@ jobs:
           process.stdout.write(
             JSON.stringify({
               now: new Date().toISOString(),
+              // A manual run may cut a second checkpoint in the week; an automatic one never.
+              oncePerWeek: process.env.EVENT_NAME !== "workflow_dispatch",
               candidates: lines("candidates.ndjson").map((l) => JSON.parse(l)),
               existingTags: lines("existing-tags.txt"),
               taggedShas: lines("tagged-shas.txt"),
@@ -191,7 +208,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           printf '%s\n' "$ANNOTATION" | git tag -a "$TAG" "$SHA" -F -
-          git push origin "refs/tags/$TAG"
+          if ! git push origin "refs/tags/$TAG" 2>&1 | tee push.log; then
+            if grep -q 'without `workflows` permission' push.log; then
+              echo "::error title=Checkpoint refusé par GitHub::Des workflows ont changé sur main depuis le nightly de ${SHA:0:7} : GITHUB_TOKEN ne peut pas pousser ce tag. Le prochain nightly vert le posera ; pour ne pas attendre, relancer nightly.yml sur main."
+            fi
+            exit 1
+          fi
           {
             echo "### ✅ Checkpoint \`$TAG\` → \`${SHA:0:7}\`"
             echo ""
@@ -227,7 +249,7 @@ jobs:
       # --- Or: nothing qualified. Say so loudly instead of silently skipping. ---
 
       - name: Report a week with no checkpoint
-        if: steps.pick.outputs.found != 'true'
+        if: steps.pick.outputs.found != 'true' && steps.pick.outputs.covered != 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         env:
           WHY: ${{ steps.pick.outputs.why }}
