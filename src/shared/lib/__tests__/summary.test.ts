@@ -18,7 +18,7 @@ describe("renderSummary — cartes de révision", () => {
     expect(out.match(/<li class="lesson-card">/g)).toHaveLength(2);
     expect(out).toContain('<h3 class="lesson-card__title">La formule</h3>');
     expect(out).toContain('<h3 class="lesson-card__title">Le piège</h3>');
-    expect(out).toContain("AM/AB = AN/AC");
+    expect(out.replace(/<[^>]*>/g, "")).toContain("AM/AB = AN/AC");
   });
 
   it("rend une puce SANS gras en carte sans titre — les 16 résumés non conformes (R-14)", () => {

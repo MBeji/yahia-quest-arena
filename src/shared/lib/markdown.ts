@@ -1,6 +1,7 @@
 import DOMPurify from "dompurify";
 import { isolateLtrRunsHtml } from "@/shared/lib/bidi";
 import { sanitizeSvg } from "@/shared/lib/figure";
+import { composeMathHtml } from "@/shared/lib/math-notation";
 import {
   BLOCK_LABELS,
   isDirectiveType,
@@ -676,7 +677,9 @@ function finalize(
 ): string {
   // Keep inline math (`√64`, `√(25 × 2) = 5√2`, …) a contiguous LTR run inside
   // RTL prose; `$$ … $$` display blocks are already isolated via CSS.
-  const html = isolateLtrRunsHtml(body, { rtlPage: lang === "ar" });
+  // Puis la notation se compose (fractions, indices, radicaux) : APRÈS les isolats, qui jugent le
+  // texte de l'auteur, et AVANT le sanitize, qui ne voit que des `<span class>` de plus.
+  const html = composeMathHtml(isolateLtrRunsHtml(body, { rtlPage: lang === "ar" }));
 
   const safe = DOMPurify.isSupported
     ? DOMPurify.sanitize(html, {

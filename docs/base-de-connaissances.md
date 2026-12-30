@@ -46,6 +46,7 @@
 | Ce que l'élève a gagné (étoiles, sceaux) | [`etoiles-et-sceaux.md`](./etoiles-et-sceaux.md) |
 | Lycée (sections, filières) | [`lycee-architecture.md`](./lycee-architecture.md) |
 | Types de questions | [`guide-types-questions-natifs.md`](./guide-types-questions-natifs.md), [`interactive-question-types.md`](./interactive-question-types.md) |
+| Écrire une formule (cours et questions) | [`notation-mathematique.md`](./notation-mathematique.md) |
 | Guides fonctionnels | [`guide-duels-et-ligues.md`](./guide-duels-et-ligues.md), [`guide-rappel-actif.md`](./guide-rappel-actif.md), [`guide-utilisateur.html`](./guide-utilisateur.html), [`suivi-parental-quotidien.md`](./suivi-parental-quotidien.md), [`bilan-et-programme.md`](./bilan-et-programme.md), [`garde-exercice.md`](./garde-exercice.md) |
 | Écrans, couleurs, ton des textes | [`design-surfaces.md`](./design-surfaces.md), [`content-voice-and-composition.md`](./content-voice-and-composition.md) |
 | Vocabulaire de l'interface dans les trois langues | [`glossaire-interface.md`](./stabilisation-2026-12/glossaire-interface.md) (gardé par un test) |
