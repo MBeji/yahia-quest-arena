@@ -74,7 +74,7 @@ Les signaux, dans l'ordre où ils arrivent : une issue `prod-down` (la sonde), u
 
 ### 4.3 Revenir en arrière
 
-Selon la couche : code → rollback Vercel puis revert (sans `-m 1`, le dépôt fait des squash) ; base → [`backup-restore-runbook.md`](./backup-restore-runbook.md) (le dump d'avant-migration est chiffré, la commande de déchiffrement y figure) ; contenu → republier la version précédente du sujet. Puis vérifier **à la main** ce que les sondes ne voient pas : un exercice soumis.
+Selon la couche : code → rollback Vercel puis revert (sans `-m 1`, le dépôt fait des squash) ; base → [`backup-restore-runbook.md`](./backup-restore-runbook.md) (le dump d'avant-migration est chiffré, la commande de déchiffrement y figure) ; contenu → **annuler le changement sur `main` du dépôt privé** (PR de revert) : la publication automatique met la version annulée en ligne ; ré-appliquer un ancien SHA sans ce revert est écrasé par la republication de `main`. Puis vérifier **à la main** ce que les sondes ne voient pas : un exercice soumis.
 
 ### 4.4 Post-mortem (dans les 48 h, issue ou PR du dépôt concerné)
 

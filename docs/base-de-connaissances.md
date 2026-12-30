@@ -19,7 +19,7 @@
 **Deux chaînes de livraison, à ne pas confondre.**
 
 1. **Le code (ce dépôt).** Branche → `git push` (le hook joue `npm run verify`) → `auto-pr` ouvre la PR, auto-merge armé → checks requis verts → fusion sur `main` → Vercel déploie **et** `db-migrate-prod.yml` applique les migrations. Fusionner, c'est mettre en production. Détail : [`passation.md`](./passation.md), [`ci-cd-and-branch-protection.md`](./ci-cd-and-branch-protection.md).
-2. **Le contenu (dépôt privé).** PR → `content-ci` (sept étages) → fusion automatique → **puis publication explicite** par `apply-content.yml` (`subjects` toujours renseigné). Fusionner ne publie **pas** : un lot est fini quand il est constaté en production (`CLAUDE.md` du dépôt privé, « Chaîne PR → merge → prod »).
+2. **Le contenu (dépôt privé).** PR → `content-ci` (sept étages) → fusion automatique → **publication automatique** (depuis le 2026-12-24 : `content-drift.yml` compare la production à `main` et lance `apply-content.yml` sur les seuls sujets en retard ; au-delà de 20 sujets ou après un run en échec, à la main, `subjects` renseigné). Tout ce qui est fusionné part en ligne ; un lot est fini quand il est constaté en production (`CLAUDE.md` du dépôt privé, « Chaîne PR → merge → prod »).
 
 ## 2. Où trouver quoi
 
@@ -190,7 +190,7 @@ Le texte de référence est [`mode-run.md`](./mode-run.md). Ce qu'il faut avoir 
 | `panne-client` | refus d'authentification ou soumissions perdues côté élève | `fiabilite-connexion.md` |
 | `garde-rouge`, `nightly-failure` | un workflow planifié est rouge | le run cité ; `gardes.md` |
 | `sauvegarde-perimee` (privé) | plus de 26 h sans sauvegarde réussie | `backup-restore-runbook.md` ; `exploitation-run.md`, R1e |
-| `content-drift` (privé) | du contenu fusionné n'est pas publié | publier par `apply-content.yml`, `subjects` renseigné |
+| `content-drift` (privé) | du contenu fusionné n'est pas publié ; la publication part seule | ouverte plus d'une heure : lire le run `apply-content.yml` en échec ; plus de 20 sujets, publier par lots, `subjects` renseigné |
 | `base-presque-pleine` | les bases PROD et TEST dépassent 400 Mo sur 500 | `mode-run.md` § 5 : l'espace vide d'abord, l'offre payante ensuite |
 | `status-perime`, `lot-fige`, `pat-expiry`, `auto-pr-hs` | le topo, un lot de dépendances ou la chaîne d'automatisation décroche | `STATUS.md` ; `dependency-maintenance.md` ; `passation.md` § 2 |
 

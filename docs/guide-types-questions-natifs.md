@@ -116,8 +116,9 @@ Les types natifs s'écrivent **dans les fichiers d'exercices** (`content/<sujet>
 2. Ouvrir la PR là-bas : la **Content CI** joue `content:check` puis `content:qa:strict` (lints par
    type : sanité de tolérance numérique, intégrité des ids ordering/matching, clé multi ≥ 2 — un id
    inconnu = **erreur**) en récupérant le moteur depuis ce dépôt public.
-3. Merger : `apply-content.yml` compile le SQL de la matière (`content:emit`) et l'applique en
-   prod, avec une ligne de journal dans `content_releases`.
+3. Merger : la garde `content-drift.yml` lance d'elle-même `apply-content.yml`, qui compile le SQL
+   de la matière (`content:emit`) et l'applique en prod, avec une ligne de journal dans
+   `content_releases`.
 
 > Le contenu **n'est plus livré en migrations Supabase** — voir
 > [content-generation-pipeline.md](./content-generation-pipeline.md) §11.
