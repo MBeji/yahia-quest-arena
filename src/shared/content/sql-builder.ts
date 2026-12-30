@@ -105,6 +105,40 @@ const EXERCISES_MODE_CHECK_DEF =
 
 const sqlIdList = (ids: string[]): string => ids.map(sqlString).join(", ");
 
+/**
+ * Taille visée d'un `INSERT` groupé, en caractères de SQL.
+ *
+ * `psql` envoie UNE instruction, attend la réponse, envoie la suivante : la publication payait
+ * donc un aller-retour (~160 ms du runner GitHub à la base) PAR QUESTION. Mesuré le 2026-12-30 :
+ * 28 min pour onze matières, au même coût par instruction quelle que soit leur taille. Grouper
+ * les lignes rend ce coût négligeable ; la borne garde des messages d'une taille ordinaire.
+ */
+export const UPSERT_BATCH_MAX_CHARS = 256_000;
+
+/**
+ * Les `INSERT … ON CONFLICT` d'une table, lignes groupées sous {@link UPSERT_BATCH_MAX_CHARS} —
+ * une ligne plus longue que la borne part seule. L'ordre des lignes est conservé.
+ */
+function upsertBatches(
+  insertInto: string,
+  rows: readonly string[],
+  onConflict: string[],
+): string[] {
+  const batches: string[][] = [];
+  let size = 0;
+  for (const row of rows) {
+    const current = batches.at(-1);
+    if (current && size + row.length <= UPSERT_BATCH_MAX_CHARS) {
+      current.push(row);
+      size += row.length;
+    } else {
+      batches.push([row]);
+      size = row.length;
+    }
+  }
+  return batches.flatMap((batch) => [insertInto, batch.join(",\n"), ...onConflict, ""]);
+}
+
 /** Borne de l'ensemble accepté — miroir du `.max(24)` du schéma zod (étude 20 R-2). */
 export const ACCEPTED_ANSWERS_MAX = 24;
 
@@ -325,6 +359,7 @@ export function buildMigrationSql(subject: LoadedSubject, videos: VideoRegistry 
   out.push("");
 
   // --- Chapters (upsert) ---
+  const chapterRows: string[] = [];
   for (const chapter of chapters) {
     const id = chapterId(subjectId, chapter.slug);
     // Optional manuel link: store the authored {code, pages} plus the expanded
@@ -345,27 +380,38 @@ export function buildMigrationSql(subject: LoadedSubject, videos: VideoRegistry 
     // label in the subject's language, NULL when the chapter declares none — so
     // un-declaring a domain clears it on the next apply, like the manuel link.
     const domainSql = chapter.meta.domain ? sqlString(chapter.meta.domain) : "NULL";
-    out.push(
-      "INSERT INTO public.chapters (id, subject_id, title, description, lesson_content, summary, display_order, domain, manuel_ref, videos) VALUES",
+    chapterRows.push(
       `  (${sqlString(id)}, ${sqlString(subjectId)}, ${sqlString(chapter.meta.title)}, ${sqlString(
         chapter.meta.description,
       )}, ${sqlString(chapter.lesson)}, ${sqlString(chapter.summary)}, ${chapter.meta.displayOrder}, ${domainSql}, ${manuelSql}, ${videosSql})`,
-      "ON CONFLICT (id) DO UPDATE SET",
-      "  subject_id = EXCLUDED.subject_id,",
-      "  title = EXCLUDED.title,",
-      "  description = EXCLUDED.description,",
-      "  lesson_content = EXCLUDED.lesson_content,",
-      "  summary = EXCLUDED.summary,",
-      "  display_order = EXCLUDED.display_order,",
-      "  domain = EXCLUDED.domain,",
-      "  manuel_ref = EXCLUDED.manuel_ref,",
-      "  videos = EXCLUDED.videos;",
-      "",
     );
   }
 
-  // --- Exercises (upsert) ---
-  const emitExercise = (
+  out.push(
+    ...upsertBatches(
+      "INSERT INTO public.chapters (id, subject_id, title, description, lesson_content, summary, display_order, domain, manuel_ref, videos) VALUES",
+      chapterRows,
+      [
+        "ON CONFLICT (id) DO UPDATE SET",
+        "  subject_id = EXCLUDED.subject_id,",
+        "  title = EXCLUDED.title,",
+        "  description = EXCLUDED.description,",
+        "  lesson_content = EXCLUDED.lesson_content,",
+        "  summary = EXCLUDED.summary,",
+        "  display_order = EXCLUDED.display_order,",
+        "  domain = EXCLUDED.domain,",
+        "  manuel_ref = EXCLUDED.manuel_ref,",
+        "  videos = EXCLUDED.videos;",
+      ],
+    ),
+  );
+
+  // --- Exercises, then their questions (upsert) ---
+  // Collected over the whole subject, emitted once the loop is done: every
+  // exercise exists before the first question that references it.
+  const exerciseRows: string[] = [];
+  const questionRows: string[] = [];
+  const collectExercise = (
     chId: string,
     exId: string,
     slug: string,
@@ -380,26 +426,10 @@ export function buildMigrationSql(subject: LoadedSubject, videos: VideoRegistry 
     correctionVideoSql: string,
     manuelRefSql: string,
   ) => {
-    out.push(
-      "INSERT INTO public.exercises (id, chapter_id, subject_id, title, difficulty, xp_reward, reward_coins, mode, source, display_order, correction_video, manuel_ref) VALUES",
+    exerciseRows.push(
       `  (${sqlString(exId)}, ${sqlString(chId)}, ${sqlString(subjectId)}, ${sqlString(title)}, ${difficulty}, ${xpReward}, ${rewardCoins}, ${sqlString(
         mode,
       )}, 'admin', ${displayOrder}, ${correctionVideoSql}, ${manuelRefSql})`,
-      "ON CONFLICT (id) DO UPDATE SET",
-      "  chapter_id = EXCLUDED.chapter_id,",
-      "  subject_id = EXCLUDED.subject_id,",
-      "  title = EXCLUDED.title,",
-      "  difficulty = EXCLUDED.difficulty,",
-      "  xp_reward = EXCLUDED.xp_reward,",
-      "  reward_coins = EXCLUDED.reward_coins,",
-      "  mode = EXCLUDED.mode,",
-      "  display_order = EXCLUDED.display_order,",
-      "  correction_video = EXCLUDED.correction_video,",
-      // Comme le lien manuel du chapitre : réémis à CHAQUE upsert, y compris à
-      // NULL. Retirer la reprise d'un fichier doit effacer la colonne, sinon le
-      // rapport de couverture compterait indéfiniment une reprise abandonnée.
-      "  manuel_ref = EXCLUDED.manuel_ref;",
-      "",
     );
     // Order questions from easiest to hardest (stable; untagged = medium).
     const ordered = questions
@@ -485,23 +515,10 @@ export function buildMigrationSql(subject: LoadedSubject, videos: VideoRegistry 
       // le corpus.
       const acceptedAnswers = withMorphologicalVariants(q, subject.meta.contentLanguage);
       const acceptedAnswersSql = acceptedAnswers.length ? sqlJson(acceptedAnswers) : "'[]'::jsonb";
-      out.push(
-        "INSERT INTO public.questions (id, exercise_id, prompt, options, correct_option, explanation, display_order, question_type, answer_key, distractor_tags, accepted_answers) VALUES",
+      questionRows.push(
         `  (${sqlString(qId)}, ${sqlString(exId)}, ${sqlString(q.prompt)}, ${optionsSql}, ${correctOptionSql}, ${sqlString(
           q.explanation,
         )}, ${i + 1}, ${sqlString(q.type)}, ${answerKeySql}, ${distractorTagsSql}, ${acceptedAnswersSql})`,
-        "ON CONFLICT (id) DO UPDATE SET",
-        "  exercise_id = EXCLUDED.exercise_id,",
-        "  prompt = EXCLUDED.prompt,",
-        "  options = EXCLUDED.options,",
-        "  correct_option = EXCLUDED.correct_option,",
-        "  explanation = EXCLUDED.explanation,",
-        "  display_order = EXCLUDED.display_order,",
-        "  question_type = EXCLUDED.question_type,",
-        "  answer_key = EXCLUDED.answer_key,",
-        "  distractor_tags = EXCLUDED.distractor_tags,",
-        "  accepted_answers = EXCLUDED.accepted_answers;",
-        "",
       );
     });
   };
@@ -509,7 +526,7 @@ export function buildMigrationSql(subject: LoadedSubject, videos: VideoRegistry 
   for (const chapter of chapters) {
     const chId = chapterId(subjectId, chapter.slug);
     // Mandatory comprehension quiz first (mode='quiz', display_order 0).
-    emitExercise(
+    collectExercise(
       chId,
       exerciseId(subjectId, chapter.slug, "quiz"),
       "quiz",
@@ -531,7 +548,7 @@ export function buildMigrationSql(subject: LoadedSubject, videos: VideoRegistry 
       // Dedicated correction video (étude 23 R-6): overrides the chapter fallback
       // on the failure screen. NULL when unset or the ref is unknown/non-active.
       const [correctionVideo] = resolveVideos(ex.correctionVideo ? [ex.correctionVideo] : []);
-      emitExercise(
+      collectExercise(
         chId,
         exerciseId(subjectId, chapter.slug, exercise.slug),
         exercise.slug,
@@ -560,6 +577,46 @@ export function buildMigrationSql(subject: LoadedSubject, videos: VideoRegistry 
       );
     }
   }
+
+  out.push(
+    ...upsertBatches(
+      "INSERT INTO public.exercises (id, chapter_id, subject_id, title, difficulty, xp_reward, reward_coins, mode, source, display_order, correction_video, manuel_ref) VALUES",
+      exerciseRows,
+      [
+        "ON CONFLICT (id) DO UPDATE SET",
+        "  chapter_id = EXCLUDED.chapter_id,",
+        "  subject_id = EXCLUDED.subject_id,",
+        "  title = EXCLUDED.title,",
+        "  difficulty = EXCLUDED.difficulty,",
+        "  xp_reward = EXCLUDED.xp_reward,",
+        "  reward_coins = EXCLUDED.reward_coins,",
+        "  mode = EXCLUDED.mode,",
+        "  display_order = EXCLUDED.display_order,",
+        "  correction_video = EXCLUDED.correction_video,",
+        // Comme le lien manuel du chapitre : réémis à CHAQUE upsert, y compris à
+        // NULL. Retirer la reprise d'un fichier doit effacer la colonne, sinon le
+        // rapport de couverture compterait indéfiniment une reprise abandonnée.
+        "  manuel_ref = EXCLUDED.manuel_ref;",
+      ],
+    ),
+    ...upsertBatches(
+      "INSERT INTO public.questions (id, exercise_id, prompt, options, correct_option, explanation, display_order, question_type, answer_key, distractor_tags, accepted_answers) VALUES",
+      questionRows,
+      [
+        "ON CONFLICT (id) DO UPDATE SET",
+        "  exercise_id = EXCLUDED.exercise_id,",
+        "  prompt = EXCLUDED.prompt,",
+        "  options = EXCLUDED.options,",
+        "  correct_option = EXCLUDED.correct_option,",
+        "  explanation = EXCLUDED.explanation,",
+        "  display_order = EXCLUDED.display_order,",
+        "  question_type = EXCLUDED.question_type,",
+        "  answer_key = EXCLUDED.answer_key,",
+        "  distractor_tags = EXCLUDED.distractor_tags,",
+        "  accepted_answers = EXCLUDED.accepted_answers;",
+      ],
+    ),
+  );
 
   // --- Question → competency mappings (étude 07 D-2) ---
   // Converge the junction to exactly the authored `competencies` fields: prune

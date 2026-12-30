@@ -109,7 +109,10 @@ export function auditRenderResidues(text: string, where: string): Flag[] {
       err(n, "an unpaired backtick is displayed as text — close the inline code or remove it");
     if (/^>[ \t]*\|/.test(line))
       err(n, "a table inside a quote is not rendered — put the table outside the `>`");
-    if (/^[ \t]+\|?[ \t]*:?-{3,}:?[ \t]*\|/.test(line))
+    // Les blancs qui suivent le `|` restent DANS son groupe : à nu, `[ \t]+\|?[ \t]*` se partage une
+    // suite de n blancs de n façons, et `withoutSvg` fait d'une figure une ligne de milliers de
+    // blancs — ce seul motif prenait les deux tiers de `content:qa` (2026-12-30).
+    if (/^[ \t]+(?:\|[ \t]*)?:?-{3,}:?[ \t]*\|/.test(line))
       err(n, "an indented table is not rendered — start the table at column 0");
     const directive = /^:::[ \t]+[a-z]+[ \t]+(.*)$/.exec(line);
     if (directive && /\*\*|`/.test(directive[1]))
