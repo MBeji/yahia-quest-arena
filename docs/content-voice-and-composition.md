@@ -56,13 +56,13 @@ nouvelle clé i18n le respecte ; toute dérive est un bug de PR.
 | étoile de chapitre    | **étoile** (de chapitre)         | chapter star               | **نجمة الفصل**                          | 1 à 4, l'échelle ⭐ du CONTENU (socle · pratique · boss · élite) ; jamais « niveau » ni « palier » |
 | sceau de matière      | **sceau**                        | subject seal               | **ختم المادة**                          | ⭐ à ⭐⭐⭐⭐ ; jamais « or/platine/diamant » (ligue) ni « rang » (classement)                     |
 | nouveauté             | **nouveauté ✨**                 | new ✨                     | **جديد ✨**                             | contenu arrivé APRÈS une étoile ; nomme l'écart, ne s'écrit jamais comme une perte                 |
-| chapitre maîtrisé     | **maîtrisé**                     | mastered                   | **متقَن**                               | étoile 4 — le SEUL mot de verdict (étude 34 Q-2) ; « terminé » est un synonyme d'écran             |
+| chapitre maîtrisé     | **maîtrisé**                     | mastered                   | **متقَن**                                | étoile 4 — le SEUL mot de verdict (étude 34 Q-2) ; « terminé » est un synonyme d'écran             |
 
 Compléments de langue :
 
 - **AR** : registre وضوح إداري tunisien pour l'école (السنة … أساسي/ثانوي، مناظرة، باكالوريا) ;
   prose MSA simple pour le jeu ; notation math standard (chiffres 0-9, équations LTR — règle
-  `content-engine/math-and-notation.md`). Le parent est adressé au pluriel de politesse.
+  `references/math-and-notation.md` de la compétence `content-engine`, dépôt privé). Le parent est adressé au pluriel de politesse.
 - **FR** : pas d'écriture inclusive à point médian (cible 6-19 ans) — préférer une formulation
   épicène (« Intéressé·e » → « Ça m'intéresse ✓ »).
 - **Données localisées** : les noms de PARCOURS viennent de `name_fr/name_en/name_ar` (migration

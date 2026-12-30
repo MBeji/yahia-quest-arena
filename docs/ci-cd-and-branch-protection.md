@@ -348,7 +348,8 @@ performed on Vercel is undone by the next PR that merges itself. So the recovery
 tree, the database caveat and the drill in
 [prod-rollback-runbook.md](./prod-rollback-runbook.md).
 
-- **`checkpoint-tag.yml`** — every Monday 06:00 UTC, tags the newest commit on `main` that has
+- **`checkpoint-tag.yml`** — once per ISO week, as soon as a green nightly ends (a Monday
+  18:43 UTC cron is only the safety net), tags the newest commit on `main` that has
   BOTH a green `verify` and a green nightly (E2E + pgTAP) **on that exact commit**, as
   `checkpoint/YYYY-Www`. The tip of `main` only ever proves `verify`; the suites that catch a
   dead browser or an unappliable migration run at night. No qualifying commit ⇒ **no tag** and a

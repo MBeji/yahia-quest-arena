@@ -16,8 +16,8 @@ incident.
 
 ## Checkpoints — les points de retour arrière
 
-**Chaque lundi 06:00 UTC**, `checkpoint-tag.yml` pose un tag annoté `checkpoint/AAAA-Wnn` sur le
-commit de `main` le plus récent qui réunit, **sur ce commit exact** :
+**Une fois par semaine ISO, à la fin du nightly vert**, `checkpoint-tag.yml` pose un tag annoté
+`checkpoint/AAAA-Wnn` (le cron du lundi 18:43 UTC n'est qu'un filet) sur le commit de `main` le plus récent qui réunit, **sur ce commit exact** :
 
 - `verify` vert (lint + types + tests + couverture + build + budget bundle + smoke shell) ;
 - un **nightly vert** — Playwright E2E public et pgTAP au minimum. `e2e-auth` et `perf` sont

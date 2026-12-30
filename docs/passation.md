@@ -308,7 +308,7 @@ Quatre leviers, à **combiner** — le premier arrête l'hémorragie, le second 
 | **Checkpoint** `checkpoint/AAAA-Wnn`                           | idem      | ramène à un état **prouvé** vert |
 | **Restauration base** ([runbook](./backup-restore-runbook.md)) | ~1 h      | données / schéma                 |
 
-Les checkpoints sont coupés **chaque lundi 06:00 UTC** (`checkpoint-tag.yml`) sur le commit de
+Les checkpoints sont coupés **à la fin du nightly vert, un par semaine ISO** (`checkpoint-tag.yml`) sur le commit de
 `main` le plus récent réunissant `verify` vert **et** une nightly verte (E2E + pgTAP) — jamais
 le tip du calendrier, qui ne prouve que `verify`. Aucune semaine verte ⇒ **aucun tag**, plus une
 issue `checkpoint-missing` : un point de retour qui ment coûte plus cher qu'un point de retour
