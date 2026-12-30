@@ -19,6 +19,7 @@
  *   9. Every control script is run by a workflow or declared ..... checkControlCoverage (+ harness/controls.json)
  *  10. Every `<!--count:…-->` marker equals its fact ............. checkDeclaredCounts
  *  11. Scripts `.ts` are really typechecked ...................... checkScriptsTypecheck
+ *  12. No dead link in tracked `.md` (relative, self GitHub URL) . findDeadMarkdownLinks (md-links.mjs)
  *
  * `--corpus <dir>` judges the PRIVATE corpus instead (collectCorpusProblems), called by its
  * Content CI. Driven by `ci.yml` (job `verify`) and `npm run verify`/`ci:verify`.
@@ -35,6 +36,7 @@ import {
   findCalledPermissionExcess,
   formatCalledPermissionExcess,
 } from "../ci/check-called-permissions.mjs";
+import { CORPUS_REPO, ENGINE_REPO, findDeadMarkdownLinks } from "./md-links.mjs";
 import { buildCorpusViews, buildViews } from "./sync.mjs";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -1012,6 +1014,13 @@ export function collectCorpusProblems(root) {
       );
     }
   }
+
+  // Liens morts — hors `content/`, dont les cours ne sont pas de la documentation.
+  problems.push(
+    ...findDeadMarkdownLinks(root, { repo: CORPUS_REPO, ignore: ["content/"] }).map(
+      (p) => `corpus: ${p}`,
+    ),
+  );
   return problems;
 }
 
@@ -1200,6 +1209,9 @@ function main() {
     }
   }
 
+  // 12. Aucun lien mort dans la documentation du moteur (le corpus : collectCorpusProblems).
+  if (engineMode) problems.push(...findDeadMarkdownLinks(ROOT, { repo: ENGINE_REPO }));
+
   // 5ter. Les scripts .ts sont réellement typés (étude 32, C-15).
   if (engineMode) {
     const pkgRaw = readIfExists(join(ROOT, "package.json"));
@@ -1336,7 +1348,7 @@ function main() {
     console.log(
       `[harness:check] OK — corpus ${corpusRoot} : skills conformes à la spec, aucun Unicode ` +
         "invisible suspect, CLAUDE.md dans son budget, YAML strict, Actions épinglées, " +
-        "chaque contrôle déclaré exécuté par le workflow qu'il nomme.",
+        "chaque contrôle déclaré exécuté par le workflow qu'il nomme, aucun lien mort dans les .md.",
     );
     return;
   }
@@ -1350,7 +1362,7 @@ function main() {
         "le lockfile ne s'écrit que sous npm 10, aucun push après un gate rouge, " +
         ".github YAML parses strictly, aucun workflow appelé au-delà des droits de son appelant, " +
         "chaque contrôle exécuté ou déclaré, " +
-        "generated views in sync.",
+        "generated views in sync, no dead link in .md.",
     );
     return;
   }

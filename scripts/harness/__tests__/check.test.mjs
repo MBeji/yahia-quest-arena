@@ -970,6 +970,16 @@ describe("collectCorpusProblems — les invariants appliqués au dépôt privé"
     expect(out).toContain('name "autre-nom" ≠ folder "content-x"');
   });
 
+  it("attrape un lien mort — sauf sous content/, qui n'est pas de la documentation", () => {
+    const root = corpus({
+      "docs-x/guide.md": "Voir [le plan](../PLAN.md).\n",
+      "content/x/cours.md": "Voir [rien](absent.md).\n",
+    });
+    expect(collectCorpusProblems(root)).toEqual([
+      "corpus: docs-x/guide.md:1: lien mort → ../PLAN.md",
+    ]);
+  });
+
   it("attrape un BOM dans une référence — le premier vrai défaut trouvé au corpus", () => {
     const root = corpus({
       ".claude/skills/content-x/references/programme.md": "\uFEFF# Programme officiel\n",
