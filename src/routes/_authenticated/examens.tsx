@@ -8,7 +8,17 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { LoadingState } from "@/components/ui/loading-state";
 import { PageShell } from "@/components/ui/page-shell";
 import { useI18n, useT } from "@/lib/i18n";
-import { groupExamsBySubject, listMockExams, type ExamListItem } from "@/features/exam";
+import { useExamListT } from "@/lib/i18n/exam";
+import { useMyRole } from "@/features/auth";
+import {
+  SEVERAL_SUBJECTS_GROUP_KEY,
+  examTitle,
+  groupExamsBySubject,
+  listMockExams,
+  rankedState,
+  splitExamsByParcours,
+  type ExamListItem,
+} from "@/features/exam";
 import { pageTitle } from "@/lib/i18n/head";
 
 /**
@@ -27,6 +37,10 @@ import { pageTitle } from "@/lib/i18n/head";
  * les range sous leur matière, le concours blanc multi-matières en tête. Tant
  * qu'il n'existe que ce dernier, l'écran reste la liste nue d'avant — un
  * intertitre au-dessus d'une seule carte n'aiderait personne.
+ *
+ * Depuis le 2026-12-30 le catalogue couvre plusieurs classes (9ᵉ, bac) : l'élève voit
+ * d'abord les examens de la SIENNE. Ceux des autres restent là, repliés — rien n'est
+ * retiré, et le volet s'ouvre seul si une copie y est en cours.
  */
 export const Route = createFileRoute("/_authenticated/examens")({
   head: () => ({ meta: [{ title: pageTitle((t) => t.exam.title) }] }),
@@ -35,7 +49,8 @@ export const Route = createFileRoute("/_authenticated/examens")({
 
 function ExamListPage() {
   const t = useT();
-  const { locale } = useI18n();
+  const listT = useExamListT();
+  const { currentParcoursId, isLoaded: meLoaded, isError: meFailed } = useMyRole();
   const fetchExams = useServerFn(listMockExams);
 
   const examsQuery = useQuery({
@@ -43,13 +58,13 @@ function ExamListPage() {
     queryFn: () => fetchExams({ data: {} }),
   });
 
-  if (examsQuery.isLoading) {
+  // La classe d'abord : sans l'attendre, la liste entière s'afficherait puis se replierait.
+  if (examsQuery.isLoading || !(meLoaded || meFailed)) {
     return <LoadingState label={t.exam.loading} className="min-h-[40dvh]" />;
   }
 
   const exams = examsQuery.data ?? [];
-  const groups = groupExamsBySubject(exams);
-  const grouped = groups.some((group) => group.subjectId !== null);
+  const { mine, others } = splitExamsByParcours(exams, currentParcoursId);
 
   return (
     <PageShell width="narrow" className="py-8">
@@ -60,37 +75,102 @@ function ExamListPage() {
         <p className="mt-2 text-muted-foreground">{t.exam.subtitle}</p>
       </header>
 
-      {exams.length === 0 ? (
-        <EmptyState icon={ClipboardCheck} title={t.exam.none} />
-      ) : grouped ? (
-        <div className="flex flex-col gap-8">
-          {groups.map((group) => (
-            <section key={group.key} aria-labelledby={`exam-group-${group.key}`}>
-              <h2
-                id={`exam-group-${group.key}`}
-                className="mb-3 font-display text-xl font-bold"
-                // Le nom d'une matière est dans SA langue (« العربية » sur un écran
-                // français) : `dir="auto"` le pose dans son sens, sans retourner la page.
-                dir="auto"
-              >
-                {group.subjectName ?? t.exam.groupMixed}
-              </h2>
-              <ul className="flex flex-col gap-4">
-                {group.exams.map((exam) => (
-                  <ExamCard key={exam.id} exam={exam} locale={locale} headingLevel="h3" />
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+      {mine.length > 0 ? (
+        <ExamCatalogue exams={mine} idPrefix="exam-group" jumpList />
       ) : (
-        <ul className="flex flex-col gap-4">
-          {exams.map((exam) => (
-            <ExamCard key={exam.id} exam={exam} locale={locale} headingLevel="h2" />
-          ))}
-        </ul>
+        <EmptyState
+          icon={ClipboardCheck}
+          title={others.length > 0 ? listT.noneForClass : t.exam.none}
+        />
+      )}
+
+      {others.length > 0 && (
+        <details
+          className="mt-10 border-t border-border pt-4"
+          open={others.some((exam) => rankedState(exam) === "open")}
+        >
+          <summary className="min-h-11 cursor-pointer py-2.5 font-semibold text-muted-foreground hover:text-foreground">
+            {listT.otherClasses.replace("{n}", String(others.length))}
+          </summary>
+          <div className="mt-4">
+            <ExamCatalogue exams={others} idPrefix="exam-other" />
+          </div>
+        </details>
       )}
     </PageShell>
+  );
+}
+
+/** Une liste d'examens, rangée par matière dès qu'il y en a une. */
+function ExamCatalogue({
+  exams,
+  idPrefix,
+  jumpList = false,
+}: {
+  exams: ExamListItem[];
+  idPrefix: string;
+  /** Un lien par matière en tête : vingt sujets de maths ne doivent pas cacher la physique. */
+  jumpList?: boolean;
+}) {
+  const t = useT();
+  const listT = useExamListT();
+  const { locale } = useI18n();
+  const groups = groupExamsBySubject(exams);
+
+  if (
+    !groups.some((group) => group.subjectId !== null || group.key === SEVERAL_SUBJECTS_GROUP_KEY)
+  ) {
+    return (
+      <ul className="flex flex-col gap-4">
+        {exams.map((exam) => (
+          <ExamCard key={exam.id} exam={exam} locale={locale} headingLevel="h2" />
+        ))}
+      </ul>
+    );
+  }
+
+  const nameOf = (group: (typeof groups)[number]) =>
+    group.subjectName ??
+    (group.key === SEVERAL_SUBJECTS_GROUP_KEY ? listT.groupSeveral : t.exam.groupMixed);
+
+  return (
+    <div className="flex flex-col gap-8">
+      {jumpList && groups.length > 1 && (
+        <nav aria-label={listT.jumpToSubject}>
+          <ul className="flex flex-wrap gap-2">
+            {groups.map((group) => (
+              <li key={group.key}>
+                <a
+                  href={`#${idPrefix}-${group.key}`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface-2 px-4 text-sm font-semibold hover:border-primary/60"
+                >
+                  <bdi>{nameOf(group)}</bdi>
+                  <span className="tabular-nums text-muted-foreground">{group.exams.length}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {groups.map((group) => (
+        <section key={group.key} aria-labelledby={`${idPrefix}-${group.key}`}>
+          <h2
+            id={`${idPrefix}-${group.key}`}
+            className="mb-3 scroll-mt-24 font-display text-xl font-bold"
+            // Le nom d'une matière est dans SA langue (« العربية » sur un écran
+            // français) : `dir="auto"` le pose dans son sens, sans retourner la page.
+            dir="auto"
+          >
+            {nameOf(group)}
+          </h2>
+          <ul className="flex flex-col gap-4">
+            {group.exams.map((exam) => (
+              <ExamCard key={exam.id} exam={exam} locale={locale} headingLevel="h3" />
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -106,8 +186,7 @@ function ExamCard({
 }) {
   const t = useT();
 
-  const title =
-    (locale === "ar" ? exam.titleAr : locale === "en" ? exam.titleEn : null) || exam.titleFr;
+  const title = examTitle(exam, locale);
 
   const ranked = exam.mySessions.find((s) => s.kind === "ranked");
   const rankedOpen = ranked && ranked.finishedAt === null;

@@ -55,5 +55,7 @@ export function useMyRole() {
     isAdmin: profile?.role === "admin",
     /** True once the query has resolved (success), regardless of whether a row exists. */
     isLoaded: query.isSuccess,
+    /** True when the read failed: a screen waiting on `isLoaded` alone would wait forever. */
+    isError: query.isError,
   };
 }

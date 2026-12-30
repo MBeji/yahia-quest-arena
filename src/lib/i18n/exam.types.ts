@@ -15,3 +15,20 @@ export type ExamErrorTranslations = {
   notFinished: string;
   deadlinePassed: string;
 };
+
+/**
+ * Le rangement des examens par classe et la carte du Hall (bac). Ici et pas dans
+ * `TranslationKeys.exam` pour la même raison que les refus : `i18n-ar` est au plafond.
+ */
+export type ExamListTranslations = {
+  /** Groupe d'épreuves de bac qui couvrent plusieurs matières (physique + chimie). */
+  groupSeveral: string;
+  noneForClass: string;
+  otherClasses: string;
+  jumpToSubject: string;
+  hallTitle: string;
+  hallProgress: string;
+  hallNext: string;
+  hallAllDone: string;
+  hallSeeAll: string;
+};

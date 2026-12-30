@@ -1,4 +1,4 @@
-import type { ExamErrorTranslations } from "../exam.types";
+import type { ExamErrorTranslations, ExamListTranslations } from "../exam.types";
 
 export const frExamErrors: ExamErrorTranslations = {
   notFound: "Cet examen n'est pas disponible.",
@@ -8,4 +8,16 @@ export const frExamErrors: ExamErrorTranslations = {
   finished: "Cette copie est déjà rendue.",
   notFinished: "Le corrigé s'ouvre une fois la copie rendue.",
   deadlinePassed: "Le temps est écoulé — ta copie a été rendue en l'état.",
+};
+
+export const frExamList: ExamListTranslations = {
+  groupSeveral: "Épreuves à plusieurs matières",
+  noneForClass: "Pas encore d'examen blanc pour ta classe.",
+  otherClasses: "Examens des autres classes ({n})",
+  jumpToSubject: "Aller à une matière",
+  hallTitle: "Examens blancs du bac",
+  hallProgress: "Copies rendues\u00A0: {done} sur {n}",
+  hallNext: "À passer maintenant",
+  hallAllDone: "Tu les as tous passés. Tu peux les refaire en entraînement.",
+  hallSeeAll: "Voir tous les examens",
 };
