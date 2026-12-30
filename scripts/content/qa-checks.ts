@@ -138,6 +138,29 @@ export function numbersIn(s: string): string[] {
   return folded.match(/\d+(?:[.,]\d+)?/g) ?? [];
 }
 
+/** A number as written, thousands grouped by any kind of space (« 26 630,50 »). */
+const WRITTEN_NUMBER = /\d{1,3}(?:[ \u00a0\u2009\u202f]\d{3})+(?!\d)(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g;
+
+/** The numbers of a string, each with its text and the value a reader gives it. */
+function writtenNumbers(s: string): { text: string; value: number }[] {
+  const folded = s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+  return (folded.match(WRITTEN_NUMBER) ?? []).map((text) => ({
+    text,
+    value: Number(text.replace(/[ \u00a0\u2009\u202f]/g, "").replace(",", ".")),
+  }));
+}
+
+/**
+ * Tells whether a number is found in the explanation. By VALUE first: « 7 363,200 » echoes 7363.2,
+ * and « 6,600 » echoes 6.6 — comparing texts alone flagged hundreds of sound explanations. By digit
+ * groups otherwise, for an answer that lists numbers side by side (« 12 345 » read as two).
+ */
+function echoedNumbers(explanation: string): (n: { text: string; value: number }) => boolean {
+  const values = new Set(writtenNumbers(explanation).map((n) => n.value));
+  const groups = new Set(numbersIn(explanation));
+  return (n) => values.has(n.value) || numbersIn(n.text).every((g) => groups.has(g));
+}
+
 export const hasArabic = (s: string) => /[؀-ۿ]/.test(s);
 
 // "find the error / odd one out" prompts: there the correct answer legitimately
@@ -575,9 +598,9 @@ export function auditQuestion(q: QAQuestion, where: string): Flag[] {
   // answers (no Arabic words — avoids morphology false positives).
   const correct = q.options.find((o) => o.id === q.correctOption);
   if (correct && !hasArabic(correct.text) && norm(correct.text).length <= 24) {
-    const answerNums = numbersIn(correct.text);
-    const explNums = new Set(numbersIn(q.explanation));
-    const missing = answerNums.filter((n) => !explNums.has(n));
+    const answerNums = writtenNumbers(correct.text);
+    const isEchoed = echoedNumbers(q.explanation);
+    const missing = answerNums.filter((n) => !isEchoed(n)).map((n) => n.text);
     if (answerNums.length > 0 && missing.length > 0) {
       flags.push({
         level: "warn",
@@ -883,10 +906,9 @@ export function auditNumericQuestion(q: QANumericQuestion, where: string): Flag[
     }
   }
 
-  // Canonical value echoed in the explanation (dot or comma decimal accepted).
-  const dot = String(Math.abs(value));
-  const explNums = new Set(numbersIn(q.explanation));
-  if (!explNums.has(dot) && !explNums.has(dot.replace(".", ","))) {
+  // Canonical value echoed in the explanation (sign left out: « − » is not part of the number).
+  const canonical = Math.abs(value);
+  if (!echoedNumbers(q.explanation)({ text: String(canonical), value: canonical })) {
     flags.push({
       level: "warn",
       where,
