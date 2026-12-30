@@ -16,6 +16,7 @@ import { sanitizeSvg } from "@/shared/lib/figure";
 import { isRtlText } from "@/shared/lib/utils";
 import { readingProgressPct } from "@/shared/lib/learning-pulse";
 import { useLearningPulse } from "@/hooks/use-learning-pulse";
+import { MathText } from "@/components/ui/svg-figure";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useT } from "@/lib/i18n";
 import { trackProductEvent } from "@/shared/lib/product-events";
@@ -26,6 +27,7 @@ import { HelpTip } from "@/components/guide/help-tip";
 import { KeepRow } from "@/components/public/keep-row";
 import { LOCKED_CHAPTER_STEPS } from "@/shared/lib/guide";
 import { exerciseRouteFor } from "../exercise-route";
+import { LessonProgress } from "./lesson-progress";
 import { ManuelPagesSection } from "./manuel-pages-section";
 import { ChapterVideosSection } from "./chapter-videos-section";
 import type { CompiledVideo } from "./video-embed";
@@ -382,12 +384,25 @@ export function LessonReader({
                   }`}
                 >
                   <span className="shrink-0 tabular-nums">{i + 1}.</span>
-                  <span className="truncate">{section.title}</span>
+                  <span className="truncate">
+                    <MathText text={section.title} />
+                  </span>
                 </a>
               </li>
             ))}
           </ol>
         </nav>
+      )}
+      {showToc && (
+        <LessonProgress
+          key={chapterId}
+          chapterId={chapterId}
+          sections={sections}
+          contentRef={contentRef}
+          isRtl={isRtl}
+          lang={lang}
+          aboveTabBar={isAuthenticated}
+        />
       )}
 
       {rendered ? (

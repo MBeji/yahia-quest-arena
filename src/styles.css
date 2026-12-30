@@ -833,7 +833,9 @@ html.reference *:focus-visible {
   color: var(--neon-violet);
   border-bottom: 1px solid color-mix(in oklab, var(--neon-violet) 30%, transparent);
   padding-bottom: 0.5rem;
-  /* L'en-tête collant est compté par `scroll-padding-top` (html, plus haut). */
+  /* L'en-tête collant est compté par `scroll-padding-top` (html, plus haut). La barre de lecture
+     (`lesson-progress.tsx`), posée sous lui, prend 46 px de plus. */
+  scroll-margin-top: 3rem;
 }
 .lesson-content .lesson-h3 {
   font-size: 1.15rem;

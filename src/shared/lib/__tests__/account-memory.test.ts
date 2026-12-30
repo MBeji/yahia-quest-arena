@@ -73,5 +73,12 @@ describe("forgetAccountMemories — une déconnexion voulue rend le poste", () =
     expect(Object.keys(window.localStorage)).toEqual([`${QUEST_DRAFT_PREFIX}ex-9:normal`]);
     forgetAccountMemories();
     expect(quest.loadDraft("ex-9", "normal")).toBeNull();
+    // L'endroit où un cours a été laissé.
+    const reading = await import("@/features/quest/reading-position");
+    const sections = [{ id: "section-1", title: "Suite" }];
+    reading.saveReadingPosition("chap-1", sections[0]!);
+    expect(reading.readReadingPosition("chap-1", sections)).toEqual(sections[0]);
+    forgetAccountMemories();
+    expect(reading.readReadingPosition("chap-1", sections)).toBeNull();
   });
 });
