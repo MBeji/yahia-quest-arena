@@ -12,8 +12,11 @@
  * donc l'ordre des groupes par ses `displayOrder`, sans second réglage côté écran.
  */
 
+import { isBacParcours } from "./bac-parcours";
+
 /** Ce que le rangement lit d'un examen — la forme de liste le porte déjà. */
 export interface GroupableExam {
+  parcoursId: string;
   subjectId: string | null;
   subjectName: string | null;
 }
@@ -28,13 +31,19 @@ export interface ExamGroup<T extends GroupableExam> {
 }
 
 export const MIXED_EXAM_GROUP_KEY = "mixed";
+/**
+ * Au bac, une épreuve peut couvrir deux matières (physique + chimie) sans être un
+ * « concours blanc — toutes les matières » : elle a son groupe, et son propre titre.
+ */
+export const SEVERAL_SUBJECTS_GROUP_KEY = "several";
 
 export function groupExamsBySubject<T extends GroupableExam>(exams: readonly T[]): ExamGroup<T>[] {
   const mixed: T[] = [];
+  const several: T[] = [];
   const bySubject = new Map<string, ExamGroup<T>>();
   for (const exam of exams) {
     if (exam.subjectId === null) {
-      mixed.push(exam);
+      (isBacParcours(exam.parcoursId) ? several : mixed).push(exam);
       continue;
     }
     const group = bySubject.get(exam.subjectId);
@@ -56,6 +65,49 @@ export function groupExamsBySubject<T extends GroupableExam>(exams: readonly T[]
   if (mixed.length > 0) {
     groups.push({ key: MIXED_EXAM_GROUP_KEY, subjectId: null, subjectName: null, exams: mixed });
   }
+  if (several.length > 0) {
+    groups.push({
+      key: SEVERAL_SUBJECTS_GROUP_KEY,
+      subjectId: null,
+      subjectName: null,
+      exams: several,
+    });
+  }
   groups.push(...bySubject.values());
   return groups;
+}
+
+/**
+ * Les examens de la classe de l'élève d'un côté, ceux des autres classes de l'autre.
+ * Sans classe connue (parent, professeur, compte neuf), rien n'est « ailleurs ».
+ */
+export function splitExamsByParcours<T extends GroupableExam>(
+  exams: readonly T[],
+  parcoursId: string | null,
+): { mine: T[]; others: T[] } {
+  if (parcoursId === null) return { mine: [...exams], others: [] };
+  return {
+    mine: exams.filter((exam) => exam.parcoursId === parcoursId),
+    others: exams.filter((exam) => exam.parcoursId !== parcoursId),
+  };
+}
+
+interface SittableExam {
+  mySessions: readonly { kind: "ranked" | "practice"; finishedAt: string | null }[];
+}
+
+/** La copie classée de l'élève : pas commencée, ouverte, ou rendue. */
+export function rankedState(exam: SittableExam): "todo" | "open" | "done" {
+  const ranked = exam.mySessions.find((session) => session.kind === "ranked");
+  if (!ranked) return "todo";
+  return ranked.finishedAt === null ? "open" : "done";
+}
+
+/** L'examen à proposer : la copie ouverte d'abord (son chrono tourne), sinon le premier à passer. */
+export function nextExamToSit<T extends SittableExam>(exams: readonly T[]): T | null {
+  return (
+    exams.find((exam) => rankedState(exam) === "open") ??
+    exams.find((exam) => rankedState(exam) === "todo") ??
+    null
+  );
 }

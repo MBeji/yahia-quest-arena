@@ -1,6 +1,13 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { MIXED_EXAM_GROUP_KEY, groupExamsBySubject } from "../exam-groups";
+import { isBacParcours } from "../bac-parcours";
+import {
+  MIXED_EXAM_GROUP_KEY,
+  SEVERAL_SUBJECTS_GROUP_KEY,
+  groupExamsBySubject,
+  nextExamToSit,
+  splitExamsByParcours,
+} from "../exam-groups";
 
 /**
  * Le rangement du catalogue. Ce qu'il ne doit jamais faire : réordonner. L'ordre
@@ -10,6 +17,7 @@ import { MIXED_EXAM_GROUP_KEY, groupExamsBySubject } from "../exam-groups";
 
 const exam = (id: string, subjectId: string | null, subjectName: string | null = subjectId) => ({
   id,
+  parcoursId: "concours-9eme",
   subjectId,
   subjectName,
 });
@@ -60,5 +68,62 @@ describe("groupExamsBySubject", () => {
     const copy = structuredClone(input);
     groupExamsBySubject(input);
     expect(input).toEqual(copy);
+  });
+});
+
+describe("examens du bac", () => {
+  it("n'appelle pas « concours blanc » une épreuve de bac à deux matières", () => {
+    const groups = groupExamsBySubject([
+      { ...exam("physique-chimie", null), parcoursId: "concours-bac-math" },
+      exam("blanc-9e", null),
+    ]);
+    expect(groups.map((g) => [g.key, g.exams[0]?.id])).toEqual([
+      [MIXED_EXAM_GROUP_KEY, "blanc-9e"],
+      [SEVERAL_SUBJECTS_GROUP_KEY, "physique-chimie"],
+    ]);
+  });
+
+  it("reconnaît une section de bac, et rien d'autre", () => {
+    expect(isBacParcours("concours-bac")).toBe(true);
+    expect(isBacParcours("concours-bac-sciences-exp")).toBe(true);
+    for (const id of ["concours-9eme", "ecole-3eme-sec-math", "", null, undefined]) {
+      expect(isBacParcours(id)).toBe(false);
+    }
+  });
+});
+
+describe("splitExamsByParcours", () => {
+  const bac = { ...exam("bac", "m"), parcoursId: "concours-bac-math" };
+  const neuvieme = exam("9e", "fr");
+
+  it("sépare la classe de l'élève des autres, sans rien perdre", () => {
+    const { mine, others } = splitExamsByParcours([neuvieme, bac], "concours-bac-math");
+    expect(mine).toEqual([bac]);
+    expect(others).toEqual([neuvieme]);
+  });
+
+  it("montre tout à qui n'a pas de classe", () => {
+    expect(splitExamsByParcours([neuvieme, bac], null)).toEqual({
+      mine: [neuvieme, bac],
+      others: [],
+    });
+  });
+});
+
+describe("nextExamToSit", () => {
+  const sit = (id: string, finishedAt?: string | null) => ({
+    id,
+    mySessions: finishedAt === undefined ? [] : [{ kind: "ranked" as const, finishedAt }],
+  });
+
+  it("propose la copie ouverte avant tout, puis le premier examen jamais passé", () => {
+    expect(nextExamToSit([sit("a"), sit("b", null)])?.id).toBe("b");
+    expect(nextExamToSit([sit("a", "2026-12-01"), sit("b")])?.id).toBe("b");
+    expect(nextExamToSit([sit("a", "2026-12-01")])).toBeNull();
+  });
+
+  it("ne prend pas un entraînement pour une copie classée", () => {
+    const practised = { id: "a", mySessions: [{ kind: "practice" as const, finishedAt: null }] };
+    expect(nextExamToSit([practised])?.id).toBe("a");
   });
 });

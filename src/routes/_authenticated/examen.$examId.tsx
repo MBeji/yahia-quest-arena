@@ -123,7 +123,9 @@ function ExamRunner({ examId, kind }: { examId: string; kind: "ranked" | "practi
     if (!payload || seededRef.current) return;
     seededRef.current = true;
     setAnswers(payload.session.answers ?? {});
-  }, [payload]);
+    // La copie vient de s'ouvrir : la liste et l'accueil doivent dire « Reprendre ».
+    void queryClient.invalidateQueries({ queryKey: ["mock-exams"] });
+  }, [payload, queryClient]);
 
   // --- Sauvegarde au fil de l'eau (R-8) -----------------------------------
   const pendingRef = useRef<Record<string, string>>({});
@@ -175,6 +177,7 @@ function ExamRunner({ examId, kind }: { examId: string; kind: "ranked" | "practi
     onError: (error) => toast.error(examErrorLabel(error, examErrors, t.errors)),
     onSuccess: async (res) => {
       setResult(res);
+      void queryClient.invalidateQueries({ queryKey: ["mock-exams"] });
       // Le corrigé et le rang n'existent qu'après le rendu (R-3/R-6). Un échec
       // ici ne doit pas effacer la note, qui est acquise.
       const [rev, pct] = await Promise.all([

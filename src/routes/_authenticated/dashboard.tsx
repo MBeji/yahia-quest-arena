@@ -47,8 +47,8 @@ import { EnablePushCard } from "@/features/notifications";
 import { SubjectPathCard } from "@/features/dashboard/components/subject-path-card";
 import { MotivationalQuote } from "@/features/dashboard/components/motivational-quote";
 import { DashboardGoalsSkeleton } from "@/features/dashboard/components/dashboard-goals-skeleton";
+import { isBacParcours } from "@/features/exam/bac-parcours";
 import { DashboardFocus } from "@/features/dashboard/components/dashboard-focus";
-import { BackToSchoolBanner } from "@/features/dashboard/components/back-to-school-banner";
 import { GuideIntroCard } from "@/components/guide/guide-intro-card";
 import { DashboardSkeleton } from "@/features/dashboard/components/dashboard-skeleton";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -107,6 +107,18 @@ const DashboardGoals = lazy(() =>
 const PlacementHallCard = lazy(() =>
   import("@/features/placement/components/placement-hall-card").then((m) => ({
     default: m.PlacementHallCard,
+  })),
+);
+// Deux mois sur douze (fenêtre de rentrée) : ses octets ne descendent qu'à ce moment-là.
+const BackToSchoolBanner = lazy(() =>
+  import("@/features/dashboard/components/back-to-school-banner").then((m) => ({
+    default: m.BackToSchoolBanner,
+  })),
+);
+// Commande du 2026-12-30 — les examens blancs du bac. Chargée pour une section de bac seulement.
+const MockExamsHallCard = lazy(() =>
+  import("@/features/exam/components/mock-exams-hall-card").then((m) => ({
+    default: m.MockExamsHallCard,
   })),
 );
 // Commande du 2026-11-22 — « Programme du jour ». Lazy comme ses voisines : la carte tire son
@@ -410,12 +422,14 @@ function Dashboard() {
             dans la fenêtre du 1ᵉʳ septembre au 31 octobre, et seulement si le choix de classe
             précède cette rentrée. Aucune promotion automatique n'existe (D-6). */}
         {data.promotionSuggestion && (
-          <BackToSchoolBanner
-            suggestion={data.promotionSuggestion}
-            currentClassName={
-              data.currentParcoursName ? parcoursName(data.currentParcoursName, locale) : ""
-            }
-          />
+          <Suspense fallback={null}>
+            <BackToSchoolBanner
+              suggestion={data.promotionSuggestion}
+              currentClassName={
+                data.currentParcoursName ? parcoursName(data.currentParcoursName, locale) : ""
+              }
+            />
+          </Suspense>
         )}
 
         {/* ZONE 1 — « Aujourd'hui » (levier 04). Les trois zones ne changent NI l'ordre
@@ -440,6 +454,14 @@ function Dashboard() {
           dailyGoal={ring?.goal ?? 100}
           streak={profile.current_streak}
         />
+
+        {/* Les examens blancs d'un élève de bac, sous « Continuer » : ils n'étaient joignables
+            que par l'Arène. Les autres classes gardent leur accueil tel quel. */}
+        {profile.current_parcours_id && isBacParcours(profile.current_parcours_id) && (
+          <Suspense fallback={null}>
+            <MockExamsHallCard parcoursId={profile.current_parcours_id} />
+          </Suspense>
+        )}
 
         {/* Guide intégré : à la première visite, ce que fait cet écran en trois
             lignes. Dans la page, jamais en surimpression ; fermé une fois pour toutes.
