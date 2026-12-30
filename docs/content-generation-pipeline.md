@@ -435,6 +435,11 @@ Points clés de ce cycle :
      à 18:39 UTC, en pleine utilisation, a fait tomber le tableau de bord des élèves sur
      « Failed to load dashboard » ; l'annulation du run a suffi à tout rétablir, sans perte.
 
+   **Durée** — depuis le 2026-12-30, le SQL émis groupe les lignes (`UPSERT_BATCH_MAX_CHARS`,
+   `sql-builder.ts`). Avant, `psql` payait un aller-retour (~160 ms) par question : 28 min pour onze
+   matières. Le même lot prend 33 s sur une base locale à la même latence. Les durées ci-dessus datent
+   d'avant ; le travail demandé à la base, lui, n'a pas changé : il est plus court et plus dense.
+
    Donc : **cibler `subjects`** dès qu'on sait quoi publier — c'est le geste courant, celui d'une
    fin de campagne. Le corpus complet se réserve à une réconciliation, **hors des heures
    d'usage**, et en sachant qu'on ouvre une fenêtre de dégradation. L'annulation reste toujours

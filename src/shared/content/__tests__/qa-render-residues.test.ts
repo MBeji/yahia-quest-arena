@@ -31,7 +31,17 @@ describe("auditRenderResidues — ce que le renderer ne sait pas lire", () => {
   });
   it("refuse un tableau en citation ou indenté", () => {
     expect(msgs("> | a | b |").join()).toContain("table inside a quote");
-    expect(msgs("   | --- | --- |").join()).toContain("indented table");
+    for (const line of ["   | --- | --- |", "\t|:---:|", "  --- | ---", " |  ---|"])
+      expect(msgs(line).join(), line).toContain("indented table");
+    for (const line of ["| --- | --- |", "   ---", "   | -- |"])
+      expect(msgs(line), line).toEqual([]);
+  });
+  it("lit une figure de 200 000 caractères sans temps quadratique", () => {
+    // Remplacée par des blancs, elle devient une ligne vide de cette longueur : l'ancien motif du
+    // tableau indenté y passait ~20 s, le motif linéaire quelques millisecondes.
+    const start = performance.now();
+    expect(msgs(`<svg>${"x".repeat(200_000)}</svg>`)).toEqual([]);
+    expect(performance.now() - start).toBeLessThan(2_000);
   });
   it("refuse du gras ou du code dans le titre d'une directive", () => {
     expect(msgs("::: figure La **carte** entière").join()).toContain("directive title");
