@@ -1,6 +1,6 @@
 # Base de connaissances — la porte d'entrée du projet
 
-> **Consolidée le 2026-12-11** sur commande du propriétaire (« une base de connaissances pour le projet qui va servir comme référence pour la suite »), à la mise en pause du chantier de stabilisation. Complétée le même jour sur remarque du propriétaire : le dossier marketing (§ 2.6) et les documents restés sans renvoi (§ 9, contrôle de complétude). **Re-datée le 2026-12-12** après la vague 5 du chantier (§ 3, § 4, § 6, § 7, § 8), puis à sa clôture le même jour — le sondage de justesse est clos et publié : `main` à #1474 au moteur, à privé#1054 au dépôt de contenu. **Re-constatée le 2026-12-19** après une semaine d'arrêt du chantier (§ 3, § 6, § 7 point 5, § 8) : `main` à #1481 au moteur, à privé#1091 au dépôt de contenu. **Complétée le 2026-12-19** au premier rang de la vague 2 de justesse (§ 3, § 6, § 7 point 10, § 8) : privé#1095, publié. **Complétée le 2026-12-12** sur commande du propriétaire : le suivi des campagnes de contenu sur les 13 niveaux et ce qui reste à faire (§ 6.1), toute priorité de contenu supprimée.
+> **Consolidée le 2026-12-11** sur commande du propriétaire (« une base de connaissances pour le projet qui va servir comme référence pour la suite »), à la mise en pause du chantier de stabilisation. Complétée le même jour sur remarque du propriétaire : le dossier marketing (§ 2.6) et les documents restés sans renvoi (§ 9, contrôle de complétude). **Re-datée le 2026-12-12** après la vague 5 du chantier (§ 3, § 4, § 6, § 7, § 8), puis à sa clôture le même jour — le sondage de justesse est clos et publié : `main` à #1474 au moteur, à privé#1054 au dépôt de contenu. **Re-constatée le 2026-12-19** après une semaine d'arrêt du chantier (§ 3, § 6, § 7 point 5, § 8) : `main` à #1481 au moteur, à privé#1091 au dépôt de contenu. **Complétée le 2026-12-19** au premier rang de la vague 2 de justesse (§ 3, § 6, § 7 point 10, § 8) : privé#1095, publié. **Complétée le 2026-12-12** sur commande du propriétaire : le suivi des campagnes de contenu sur les 13 niveaux et ce qui reste à faire (§ 6.1), toute priorité de contenu supprimée. **Re-datée le 2026-12-30** (§ 3 et § 8 d'un bloc ; publication automatique du contenu).
 >
 > **Ce fichier ne remplace aucun autre.** [`AGENTS.md`](../AGENTS.md) reste la règle (il gagne en cas de désaccord) et [`STATUS.md`](../STATUS.md) reste l'état vivant et la feuille de route. Celui-ci est la **carte** : en une lecture, ce qu'est le projet, où se trouve chaque savoir, où en est le projet à la date ci-dessus, ce que le chantier de stabilisation a appris, et **la liste unique de ce qui attend le propriétaire**. Tout chiffre y est **daté** : il se re-constate avant d'être cru (`STATUS.md` §6.0, règle 3). Rien n'y est recopié qui a déjà un fichier : une ligne dit l'essentiel et renvoie.
 
@@ -28,7 +28,7 @@
 | Question | Document |
 | --- | --- |
 | Quelle est la règle ? Que veut dire « fini » ? | [`AGENTS.md`](../AGENTS.md) (conventions, Definition of Done, interdits). Pour le corpus : [`CLAUDE.md`](https://github.com/MBeji/yahia-quest-content/blob/main/CLAUDE.md) du dépôt privé |
-| Où en est-on ? Que reste-t-il, dans quel ordre ? | [`STATUS.md`](../STATUS.md) : § 1 phase, § 3 fonctionnalités, § 4 études, § 6 feuille de route, § 9 journal |
+| Où en est-on ? Que reste-t-il, dans quel ordre ? | [`STATUS.md`](../STATUS.md) : § 1 phase, § 3 fonctionnalités, § 4 études, § 6 feuille de route, § 9 journal (ses entrées anciennes : [`archive/`](./archive/README.md)) |
 | Pourquoi a-t-on décidé cela ? | [`journal-decisions.md`](./journal-decisions.md) (daté, on n'y réécrit rien) ; `STATUS.md` § 2 |
 | Qu'a-t-on appris à nos dépens ? | `STATUS.md` § 8 (leçons de méthode) ; [`pieges-du-code.md`](./agents/pieges-du-code.md) ; [`gardes.md`](./agents/gardes.md) |
 | Qu'attend-on du propriétaire ? | **§ 7 de ce fichier** (liste unique), tenue avec `STATUS.md` § 6.2 |
@@ -46,7 +46,7 @@
 | Ce que l'élève a gagné (étoiles, sceaux) | [`etoiles-et-sceaux.md`](./etoiles-et-sceaux.md) |
 | Lycée (sections, filières) | [`lycee-architecture.md`](./lycee-architecture.md) |
 | Types de questions | [`guide-types-questions-natifs.md`](./guide-types-questions-natifs.md), [`interactive-question-types.md`](./interactive-question-types.md) |
-| Guides fonctionnels | [`guide-duels-et-ligues.md`](./guide-duels-et-ligues.md), [`guide-rappel-actif.md`](./guide-rappel-actif.md), [`suivi-parental-quotidien.md`](./suivi-parental-quotidien.md), [`bilan-et-programme.md`](./bilan-et-programme.md), [`garde-exercice.md`](./garde-exercice.md) |
+| Guides fonctionnels | [`guide-duels-et-ligues.md`](./guide-duels-et-ligues.md), [`guide-rappel-actif.md`](./guide-rappel-actif.md), [`guide-utilisateur.html`](./guide-utilisateur.html), [`suivi-parental-quotidien.md`](./suivi-parental-quotidien.md), [`bilan-et-programme.md`](./bilan-et-programme.md), [`garde-exercice.md`](./garde-exercice.md) |
 | Écrans, couleurs, ton des textes | [`design-surfaces.md`](./design-surfaces.md), [`content-voice-and-composition.md`](./content-voice-and-composition.md) |
 | Vocabulaire de l'interface dans les trois langues | [`glossaire-interface.md`](./stabilisation-2026-12/glossaire-interface.md) (gardé par un test) |
 | Sécurité du rendu, journalisation, variables | [`xss-rendering-policy.md`](./xss-rendering-policy.md), [`logging-standard.md`](./logging-standard.md), [`environment-variables.md`](./environment-variables.md) |
@@ -55,7 +55,8 @@
 | Dette de code encore ouverte | [`dette-technique.md`](./dette-technique.md) ; pour la performance : [`performance-audit.md`](./performance-audit.md) |
 | Tests de bout en bout | [`e2e/README.md`](../e2e/README.md) |
 | Où un agent est dépensé, où le code décide seul | [`etude-ia-vs-deterministe.md`](./agents/etude-ia-vs-deterministe.md) (étude close, six lots livrés) |
-| Compétences techniques des agents | [`.claude/skills/`](../.claude/skills/) : `verify`, `code-review`, `report-triage`, `regression-guard`, `upgrade-guard` (miroir généré dans `.agents/skills/`) |
+| Compétences techniques des agents | [`.claude/skills/`](../.claude/skills/) : `verify`, `code-review`, `report-triage`, `regression-guard`, `upgrade-guard`, `status-resonde` (miroir généré dans `.agents/skills/`) |
+| Le harnais : droits, contrôles, modèles | [`policy.json`](../harness/policy.json), [`controls.json`](../harness/controls.json), [`models.json`](../harness/models.json) (sources ; `harness:sync` en dérive les vues) |
 
 ### 2.3 Exploitation
 
@@ -79,6 +80,7 @@
 | Les 43 compétences pédagogiques | [`.claude/skills/`](https://github.com/MBeji/yahia-quest-content/tree/main/.claude/skills) du dépôt privé : `campagne` (la procédure), 14 `content-*` (dont [`content-ingest`](https://github.com/MBeji/yahia-quest-content/blob/main/.claude/skills/content-ingest/SKILL.md) : règles de fidélité ; `content-audit` ; `content-engine` : socle commun), `curriculum-architect`, 27 `prof-*` (un professeur par matière et par cycle). Elles se chargent quand la session est ouverte dans le dépôt privé |
 | Suivi du contenu : niveau × matière × anciens examens, et ce qui reste | [`FableEtudes/PILOTAGE.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/PILOTAGE.md) (privé) — le seul fichier de suivi des campagnes : les 13 niveaux, sans priorité ni file d'attente (décision du 2026-12-12) ; synthèse : § 6.1 ci-dessous |
 | Règles de fidélité aux manuels, sources admises | [`CLAUDE.md`](https://github.com/MBeji/yahia-quest-content/blob/main/CLAUDE.md) du dépôt privé (« Corpus officiel »), compétence [`content-ingest`](https://github.com/MBeji/yahia-quest-content/blob/main/.claude/skills/content-ingest/SKILL.md) |
+| Ce que les audits de contenu ont appris (page unique) | [`lecons-des-audits.md`](https://github.com/MBeji/yahia-quest-content/blob/main/.claude/skills/content-engine/references/lecons-des-audits.md) (privé) |
 | Études et conception | [`FableEtudes/README.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/README.md) (privé, index des études ; livrées : `EtudeRealisé/` ; gabarit : `_TEMPLATE.md`) ; instantané public : `STATUS.md` § 4 |
 | Prendre une étude et l'exécuter, réserver ses fichiers | [`FableEtudes/CONTRIBUER.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/CONTRIBUER.md) (privé) |
 | Journaux de campagne par couple, annexe de méthode | [`FableEtudes/campagnes/`](https://github.com/MBeji/yahia-quest-content/tree/main/FableEtudes/campagnes) (privé, un dossier par campagne — les anciens `_campagne-*` y sont rangés depuis le 2026-12-12 ; index : `PILOTAGE.md` § 5) ; [`FableEtudes/METHODE-GENERATION-CONTENU.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/METHODE-GENERATION-CONTENU.md) (annexe : la procédure est la compétence `campagne`) |
@@ -100,7 +102,7 @@ Dossier [`stabilisation-2026-12/`](./stabilisation-2026-12/). Chaque rapport por
 | Exploitation | [`exploitation-run.md`](./stabilisation-2026-12/exploitation-run.md) |
 | Corpus, incident de données | dépôt privé, [`FableEtudes/stabilisation-2026-12/`](https://github.com/MBeji/yahia-quest-content/tree/main/FableEtudes/stabilisation-2026-12) |
 
-Les audits datés plus anciens (`audit-global-2026-09-12.md`, `audit-securite-2026-11-12.md`, `audit-navigation-2026-11-21.md`, `audit-premiere-visite-2026-11-12.md`, [`archive/`](./archive/README.md)) sont de l'historique, jamais un reste-à-faire. De même, au privé, [`FableEtudes/REVUE-2026-07-dix-features.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/REVUE-2026-07-dix-features.md) (revue d'avant la gratuité de phase).
+Les audits datés plus anciens (`audit-global-2026-09-12.md`, `audit-securite-2026-11-12.md`, `audit-navigation-2026-11-21.md`, `audit-premiere-visite-2026-11-12.md`, [`audit-harnais-2026-12-13.md`](./agents/audit-harnais-2026-12-13.md), [`archive/`](./archive/README.md)) sont de l'historique, jamais un reste-à-faire. De même, au privé, [`FableEtudes/REVUE-2026-07-dix-features.md`](https://github.com/MBeji/yahia-quest-content/blob/main/FableEtudes/REVUE-2026-07-dix-features.md) (revue d'avant la gratuité de phase).
 
 ### 2.6 Faire connaître la plateforme (marketing)
 
@@ -115,22 +117,23 @@ Dossier [`na9ra-marketing/`](https://github.com/MBeji/yahia-quest-content/tree/m
 
 À savoir avant d'y toucher : ses trois compétences vivent dans `na9ra-marketing/.claude/skills/` et ne se chargent que si la session est **ouverte dans ce dossier**, sur le poste du propriétaire (navigateur connecté à la Page) — une session cloud ne peut pas la conduire. Deux garde-fous tiennent tout : rien ne paraît au nom de la Page sans un brouillon validé par le propriétaire, et aucune dépense sans un montant donné par lui. Ce qu'une campagne apprend de durable se consigne dans la compétence concernée, pas ailleurs.
 
-## 3. État de référence au 2026-12-12
+## 3. État de référence au 2026-12-30
 
 | Fait | Valeur | Constaté par |
 | --- | --- | --- |
-| `main` du moteur | #1481 (`7dc567c`) le 2026-12-19 : vite 8.2.6, contre un avis de sécurité critique qui rougissait `audit:deps` sur toute PR | `git` |
-| `main` du dépôt de contenu | privé#1095 (`406c15f`) le 2026-12-19, publié le jour même ; `content-drift` privé#1096 refermée | `git`, API GitHub |
-| Catalogue en production | 36 parcours, dont 32 disponibles et 4 annoncés, aucun payant (relevé du 2026-12-19) ; le 2026-12-27 : 165 matières · 2 121 chapitres · 14 052 exercices · 87 952 questions (137, 1 549, 9 100 et 56 036 le 2026-12-19) | lectures SQL de la prod, 2026-12-19 et 2026-12-27 |
-| Comptes | 131 profils ; 110 tentatives d'exercice en 30 jours, venues de moins de dix élèves | même lecture |
-| Base | 301 Mo sur 500 (plafond de l'offre gratuite) le 2026-12-29, PROD et TEST additionnées, après un nettoyage de 51 Mo ([`mode-run.md`](./mode-run.md) § 5) ; la hausse de décembre vient du contenu neuf ; 256 migrations appliquées, les mêmes que `main` | même lecture |
-| Erreurs d'exécution en prod | aucune sur la période lue | erreurs d'exécution Vercel, 2026-12-19 |
-| Push | dernière passe du cron le 2026-12-18 à 18:31 UTC : réponse 200, audience 35, 1 envoi ; nightly vert chaque nuit du 2026-12-13 au 2026-12-19, #1468 refermée le 2026-12-12 | `cron_heartbeats`, runs du nightly |
-| Sauvegarde de la base | 24 runs `db-backup` verts du 2026-12-12 au 2026-12-19, jamais plus de 15 h 20 entre deux ; aucune issue `sauvegarde-perimee` depuis le 2026-12-10 | runs `db-backup` du dépôt privé |
-| PR ouvertes | aucune au moteur ; au dépôt privé, deux PR de campagnes de contenu (privé#1080, privé#1088 en brouillon) | API GitHub |
-| Issues ouvertes au moteur | #1479 (trois arbitrages de la couche IA, audit du 2026-12-13) ; #1387, #660 (montées majeures) ; #1002, #937 (décisions, § 7) ; #1087, #962 (relevés vivants) | API GitHub |
-| Issues ouvertes au privé | privé#1084 (`garde-en-panne` : l'audit de contenu tombe sur un jeton révoqué, § 7 point 5) ; 13 constats `content-audit` (privé#989 à privé#1001) ; privé#979 (reliquats de vocalisation) | API GitHub |
-| Sondage de justesse | clos : 98 lots sur 98, 9 935 questions re-résolues ; six réponses fausses, toutes corrigées et publiées (§ 6) ; vague 2 : trois matières du primaire auditées en entier le 2026-12-19, une clé fausse corrigée et publiée | rapport privé, `content_releases`, lecture SQL de la prod |
+| `main` du moteur | #1532 (`6f713b5`), servi en production (`/api/health` : base et auth `ok`) | `git`, `/api/health` |
+| `main` du dépôt de contenu | privé#1554 (`67f612b`) ; dernière publication à 14:22 UTC, aucune issue `content-drift` ouverte | `git`, `content_releases`, API GitHub |
+| Catalogue en production | 36 parcours (32 disponibles, 4 annoncés, aucun payant) ; 165 matières · 2 121 chapitres · 14 052 exercices · 87 952 questions | lecture SQL de la prod |
+| Comptes | 134 profils ; 63 tentatives d'exercice en 30 jours, venues de 10 comptes | même lecture |
+| Base | 308 Mio sur 500 (PROD et TEST additionnées, la mesure de `db-size-watch`) ; 258 migrations appliquées, autant que `main` en porte | lecture SQL des deux bases |
+| Erreurs d'exécution en prod | sur 7 jours, seule la sonde de santé : 5 délais de lecture de la base et 1 de l'authentification, du 26 au 29 | erreurs d'exécution Vercel |
+| Push | dernière passe du cron le 2026-12-29 à 18:31 UTC : réponse 200, audience 34, 1 envoi | `cron_heartbeats` |
+| Nightly | vert les 29 et 30 ; rouge les 27 et 28 | runs `nightly.yml` |
+| Sauvegarde de la base | 39 runs du 23 au 30 : 37 verts, 2 échecs, jamais plus de 10 h 24 entre deux réussites ; aucune `sauvegarde-perimee` ouverte depuis le 2026-12-10 | runs et issues du dépôt privé |
+| PR ouvertes | au moteur #1525 (brouillon, Node 26) ; au privé privé#1555 — hors la PR de cette mise à jour | API GitHub |
+| Issues ouvertes au moteur | #1512 (`garde-rouge` : checkpoint hebdo) ; #1518, #1517, #1515, #1514, #1387, #660 (montées majeures) ; #1479, #1002, #937 (décisions, § 7) ; #1087, #962 (relevés vivants) | API GitHub |
+| Issues ouvertes au privé | privé#1542 et privé#1539 (audit de contenu en panne : plafond de tours dépassé le 28) ; privé#1001 (couverture d'anglais de 1ʳᵉ secondaire) ; privé#979 (reliquats de vocalisation) | API GitHub |
+| Sondage de justesse (relevé du 2026-12-19, non rejoué) | clos : 98 lots sur 98, 9 935 questions re-résolues ; six réponses fausses, toutes corrigées et publiées (§ 6) ; vague 2 : voir § 6 | rapport privé, `content_releases` |
 
 ## 4. Le chantier de stabilisation (2026-12-02 → 2026-12-12)
 
@@ -322,14 +325,14 @@ Les points 16 à 19 sont détaillés dans [`langue-interface.md`](./stabilisatio
 
 Ce qui reste **en contenu** (chapitres, fiches, anciens examens) n'est pas ici mais au § 6.1 : il n'a pas d'ordre.
 
-État au 2026-12-19, sans rien ouvrir de neuf. Ce que seul le temps montrait est constaté : le nightly est vert chaque nuit depuis le 2026-12-13 (#1468 refermée le 2026-12-12), les sauvegardes n'ont jamais laissé plus de 15 h 20 d'écart, aucune issue `sauvegarde-perimee` ne s'est ouverte.
+État au 2026-12-30, sans rien ouvrir de neuf. Les points 4 et 5 sont repris de leurs rapports, sans nouvelle mesure à l'écran.
 
-1. **Vague 2 de justesse** : les audits complets, dans l'ordre révisé du § 6 (l'usage mesuré d'abord) ; rang 1 fait le 2026-12-19, rang 2 (maths de 9ᵉ) fait le même jour en deux sessions, sauf le chapitre 20, qui est le prochain pas ; hors-programme rangé le 2026-12-22 (§ 7, point 10) ; une seule session coûteuse à la fois (§ 7, point 9).
-2. **Les constats `content-audit` ouverts au dépôt privé** (privé#989 à privé#1001) et privé#979.
+1. **Vague 2 de justesse** : les audits complets, dans l'ordre du § 6 (l'usage mesuré d'abord) ; le prochain pas est le chapitre 20 des maths de 9ᵉ, puis la passe de langue en sciences de 9ᵉ ; une seule session coûteuse à la fois (§ 7, point 9).
+2. **L'audit de contenu et ses constats au dépôt privé** : remettre la garde en marche (privé#1539, privé#1542), puis privé#1001 et privé#979.
 3. **Exploitation** : une alerte de fraîcheur de la sauvegarde qui ne dépende pas des Actions du dépôt privé (`STATUS.md` § 8, L-16) ; la même redondance sur `pat-expiry-watch` ; le dump d'avant-migration vers le dépôt privé ; une relance bornée du démarrage de la base dans `db-tests.yml` (`exploitation-run.md`, Reprise 2, 4 et 6).
 4. **Parcours et affichage** : texte coupé sur trois écrans connectés (carte des duels, titre du chapitre voisin dans le cours, noms des articles de la boutique) et bulle d'aide flottante à 360 px (`parcours-affichage.md` § 9) ; donner du contenu en base TEST aux 17 parcours vus « page seulement » ; palier connecté réel de la matrice d'authentification.
 5. **Langue** : les restes mineurs de `langue-interface.md` § 6.8 (repli français du mode Rappel, un mot en dur dans un message de liaison de compte, deux doutes de traduction en arabe).
-6. **Performance** : INP de la quête connectée (`performance.md` § 9 et § 10) ; tout ajout au chunk `index` doit être compensé ailleurs (242,97 Ko pour 244 depuis #1481, qui a repris un Ko à `vendor-react` pour absorber rolldown 1.2.19 ; la somme des deux plafonds reste 456).
+6. **Performance** : INP de la quête connectée (`performance.md` § 9 et § 10) ; tout ajout au chunk `index` doit être compensé ailleurs (243,36 Ko pour 244 le 2026-12-30, `dashboard-` 36,86 pour 37, `build:check` ; la somme des plafonds `index` et `vendor-react` reste 456).
 7. **Lisibilité du corpus** : captures à 360 px par matière ; `overflow:check` et `manuel:check` à faire jouer par la CI (`corpus-lisibilite.md`, privé).
 
 ## 9. Tenir cette base à jour
