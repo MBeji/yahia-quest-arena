@@ -1378,6 +1378,187 @@ html:not(.reference) .lesson-figure__plate {
   -webkit-overflow-scrolling: touch;
 }
 
+/* =====================================================
+  Notation composée (`src/shared/lib/math-notation.ts`)
+  ---------------------------------------------------
+  Fractions, indices, exposants, radicaux et vecteurs, dans les cours comme dans les questions.
+  Le texte de l'auteur est intact dans la page : `.mx-h` masque à l'œil les signes que le dessin
+  remplace (`/`, `_`, `^`, parenthèses d'un numérateur), un lecteur d'écran et une copie les
+  gardent. Tout est en `em` et en `currentColor` : même dessin en clair, en sombre, en gras.
+   ===================================================== */
+.mx {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+.mx-glue {
+  white-space: nowrap;
+}
+.mx--wide {
+  white-space: normal;
+}
+/* Voir `Reading` : derrière une lettre latine, le bloc compte comme du latin, pas comme un neutre. */
+.mx--l {
+  unicode-bidi: embed;
+}
+.mx-h {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mx-frac,
+.mx-ss,
+.mx-lim,
+.mx-root,
+.mx-vec {
+  position: relative;
+  display: inline-block;
+  direction: ltr;
+  text-indent: 0;
+}
+.mx-frac {
+  margin-inline: 0.12em;
+  font-size: 0.88em;
+  line-height: 1.3;
+  text-align: center;
+  vertical-align: middle;
+}
+.mx-frac__n,
+.mx-frac__d {
+  display: block;
+  padding-inline: 0.2em;
+}
+.mx-frac__n {
+  border-bottom: 0.075em solid currentColor;
+  padding-bottom: 0.08em;
+}
+.mx-frac__d {
+  padding-top: 0.08em;
+}
+/* Seule sur sa ligne, une formule a la place de la taille du texte. */
+.lesson-math .mx-frac,
+.math-equation .mx-frac {
+  font-size: 1em;
+}
+.mx-tall {
+  display: inline-block;
+  transform: scaleY(1.9);
+}
+.mx-sub,
+.mx-sup {
+  position: relative;
+  font-size: 0.74em;
+  line-height: 0;
+}
+.mx-sub {
+  top: 0.32em;
+}
+.mx-sup {
+  top: -0.5em;
+}
+/* `f′_g` : l'indice se range sous le prime. */
+.mx-sub--tuck {
+  margin-inline-start: -0.32em;
+}
+.mx-ss {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  font-size: 0.7em;
+  line-height: 1.15;
+  vertical-align: middle;
+}
+.mx-lim {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+.mx-lim__u {
+  position: relative;
+  display: block;
+  /* Sous le mot, sans déplacer sa ligne de base. */
+  height: 0.75em;
+  margin-bottom: -0.75em;
+  font-size: 0.66em;
+  white-space: nowrap;
+}
+.mx-root {
+  padding-inline-start: 0.62em;
+  margin-inline-start: 0.06em;
+  line-height: 1.3;
+}
+.mx-root__sign {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.66em;
+  overflow: hidden;
+  color: transparent;
+}
+/* Le signe se dessine à la hauteur de ce qu'il couvre : un glyphe, lui, a une taille. */
+.mx-root::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.66em;
+  background: currentColor;
+  clip-path: polygon(
+    0 58%,
+    26% 50%,
+    50% 84%,
+    88% 0,
+    100% 0,
+    100% 0.075em,
+    94% 0.075em,
+    55% 100%,
+    46% 100%,
+    20% 59%,
+    3% 64%
+  );
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.mx-root__body {
+  display: inline-block;
+  border-top: 0.075em solid currentColor;
+  padding: 0.06em 0.1em 0;
+}
+.mx-vec {
+  line-height: 1;
+}
+.mx-vec::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.02em;
+  top: -0.33em;
+  height: 0.3em;
+  background: currentColor;
+  clip-path: polygon(
+    0 42%,
+    calc(100% - 0.12em) 42%,
+    calc(100% - 0.26em) 8%,
+    calc(100% - 0.2em) 0,
+    100% 50%,
+    calc(100% - 0.2em) 100%,
+    calc(100% - 0.26em) 92%,
+    calc(100% - 0.12em) 58%,
+    0 58%
+  );
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+/* Une lettre seule est plus étroite que la flèche (`i⃗`, `j⃗`) : elle déborde, au-dessus du point. */
+.mx-vec--1::after {
+  inset-inline: -0.1em;
+  top: -0.4em;
+}
+
 /* Le tableau de données d'un énoncé (`PromptTable`) : il défile dans son cadre sur un téléphone,
    et reprend un corps de texte lisible là où l'énoncé est un titre. Chaque cellule prend le sens
    de sa première lettre ; l'ordre des colonnes, lui, suit la langue de l'énoncé. */

@@ -2,6 +2,7 @@ import { createElement, Fragment, type ElementType, type ReactNode } from "react
 import { extractFigure, sanitizeSvg } from "@/shared/lib/figure";
 import { hasCodeBlock, splitPromptBlocks } from "@/shared/lib/prompt-table";
 import { isRtlText } from "@/shared/lib/utils";
+import { composeMath, newReading, type MathNode, type Reading } from "@/shared/lib/math-notation";
 import { isDisplayEquation, isolateLtrRunsHtml, splitMathRuns } from "@/shared/lib/bidi";
 
 /**
@@ -76,17 +77,37 @@ const sanitizedSvgOf = memoizeByString((svg) => isolateLtrRunsHtml(sanitizeSvg(s
  */
 const renderRuns = memoizeByString((text: string): ReactNode => {
   const runs = splitMathRuns(text);
-  if (runs.length === 1 && !runs[0].math) return text;
+  const reading = newReading();
+  if (runs.length === 1 && !runs[0].math) return composed(text, reading);
   return runs.map((run, index) =>
     run.math ? (
       <span key={index} className={run.nowrap ? "math-run math-run-tight" : "math-run"}>
-        {run.text}
+        {/* Un isolat (`.math-run`) : son sens de lecture n'en sort pas. */}
+        {composed(run.text)}
       </span>
     ) : (
-      <Fragment key={index}>{run.text}</Fragment>
+      <Fragment key={index}>{composed(run.text, reading)}</Fragment>
     ),
   );
 });
+
+/** Le texte avec ses fractions, indices et radicaux posés — le texte nu s'il n'en a pas. */
+function composed(text: string, reading?: Reading): ReactNode {
+  const nodes = composeMath(text, reading);
+  return nodes ? mathElements(nodes) : text;
+}
+
+function mathElements(nodes: MathNode[]): ReactNode {
+  return nodes.map((node, index) =>
+    typeof node === "string" ? (
+      <Fragment key={index}>{node}</Fragment>
+    ) : (
+      <span key={index} className={node.cls}>
+        {mathElements(node.kids)}
+      </span>
+    ),
+  );
+}
 
 /**
  * Rend un champ ligne à ligne. Une ligne qui n'est QUE de la notation devient
@@ -112,7 +133,7 @@ const renderLines = memoizeByString((text: string): ReactNode => {
       <PromptTable key={index} header={block.header} rows={block.rows} />
     ) : isDisplayEquation(block.text) ? (
       <span key={index} className="math-equation">
-        {block.text.trim()}
+        {composed(block.text.trim())}
       </span>
     ) : (
       <span key={index} className="block">

@@ -25,6 +25,10 @@ Applies to any rendering path that may transform text into HTML.
   which make a figure zoomable from the keyboard) — no `style`, no `href`, no `on*`. A directive
   with an unknown type degrades to a neutral block and an unclosed one is implicitly closed: a
   content mistake can cost style, never safety.
+  - **Composed notation** (2026-12-30): `composeMathHtml` runs after escaping and before the sanitize.
+    It only wraps text nodes in `<span class="mx-…">` with fixed class names, re-escapes what it
+    unescaped, and never touches a tag, an attribute or a `<code>`; the allowlist is unchanged.
+    Questions use the same tree through plain React elements, with no HTML string at all.
   - **The folded answer of a `::: verifie`** (étude 35) is a NATIVE `<details>`/`<summary>` pair:
     no script, no React state, no attribute added to the allowlist. `open` is deliberately NOT in
     `ALLOWED_ATTR` — content cannot decide that an answer starts revealed, and the printing path

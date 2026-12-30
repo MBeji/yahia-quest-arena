@@ -275,6 +275,32 @@ describe("RichField — tableau de données dans un énoncé", () => {
   });
 });
 
+describe("la notation composée dans une question", () => {
+  it("pose fractions et indices sans changer le texte de l'énoncé ni d'une option", () => {
+    const raw = "On note u_C la tension. Que vaut u_C/E ?\nτ = L/(R + r)";
+    const prompt = render(<RichField raw={raw} as="h2" />).container;
+    expect(prompt.querySelectorAll(".mx-frac")).toHaveLength(2);
+    expect(prompt.querySelector(".mx-sub")?.textContent).toBe("_C");
+    expect(prompt.textContent).toBe(raw.replace("\n", ""));
+
+    const option = render(<OptionContent raw="√3/2" />).container;
+    expect(option.querySelector(".mx-frac .mx-root")).not.toBeNull();
+    expect(option.textContent).toBe("√3/2");
+  });
+
+  it("le latin d'un bloc isolé ne retourne pas l'arithmétique arabe qui le suit", () => {
+    const { container } = render(<RichField raw="لدينا جا(x) = 3/5 + 1/5 في المثلث" />);
+    const blocks = [...container.querySelectorAll(".mx")];
+    expect(blocks).toHaveLength(2);
+    expect(blocks.some((b) => b.classList.contains("mx--l"))).toBe(false);
+  });
+
+  it("une option sans notation garde le DOM d'hier", () => {
+    const { container } = render(<OptionContent raw="Le roi" />);
+    expect(container.querySelector(".mx")).toBeNull();
+  });
+});
+
 describe("bloc de code dans une question", () => {
   const RAW = "Que rend f ?\n```python\ndef f(n):\n    return n\n```";
 
@@ -292,5 +318,12 @@ describe("bloc de code dans une question", () => {
     expect(container.querySelector("code.prompt-code")?.textContent).toBe("x = 1");
     rerender(<OptionContent raw="x = 1" />);
     expect(container.innerHTML).not.toContain("prompt-code");
+  });
+
+  it("ne compose jamais du code : `a_1/b` y est un programme, pas une fraction", () => {
+    const raw = "Que vaut x/2 ?\n```python\nx = a_1/b + 1/2\n```";
+    const { container } = render(<RichField raw={raw} />);
+    expect(container.querySelectorAll(".mx-frac")).toHaveLength(1);
+    expect(container.querySelector("code.prompt-code")?.innerHTML).toBe("x = a_1/b + 1/2");
   });
 });
