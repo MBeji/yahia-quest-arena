@@ -226,8 +226,8 @@ gh workflow run db-migrate-prod.yml -f mode=list   # lecture seule
 
 ## Les checkpoints — à quoi ils servent, comment les lire
 
-Chaque lundi 06:00 UTC, `checkpoint-tag.yml` pose un tag annoté **`checkpoint/AAAA-Wnn`** sur le
-commit de `main` le plus récent qui réunit **`verify` vert ET un nightly vert** (Playwright E2E +
+Une fois par semaine ISO, à la fin du nightly vert (le cron du lundi 18:43 UTC n'est qu'un filet),
+`checkpoint-tag.yml` pose un tag annoté **`checkpoint/AAAA-Wnn`** sur le commit de `main` le plus récent qui réunit **`verify` vert ET un nightly vert** (Playwright E2E +
 pgTAP) **sur ce commit exact**.
 
 Pourquoi pas simplement le tip du lundi : le tip ne prouve que `verify` (lint, types, unit,

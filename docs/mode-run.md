@@ -59,7 +59,7 @@ Ce qui tourne seul (heures UTC). Une garde rouge ouvre ou nourrit une issue ; **
 |  | tests de bout en bout + envoi push **réel** prouvé | `nightly.yml`, 01:00 |
 |  | montées patch/mineures (mardi, vendredi), balayage de non-régression (lundi, jeudi) | `upgrade-guard.yml`, `regression-guard.yml` |
 | **Chaque jour** | PAT d'automatisation proche de l'expiration ; `STATUS.md` décroché de `main` ; contenu en base ≠ `main` ; les deux bases au-delà de 400 Mo | `pat-expiry-watch`, `status-freshness-watch`, `content-drift` (privé), `db-size-watch` → issue `base-presque-pleine` |
-| **Chaque semaine** | tag de point de reprise (lundi) ; CodeQL ; relevés d'engagement et du pilote IA ; audit de contenu (mercredi, samedi) ; santé des vidéos | `checkpoint-tag`, `codeql`, `engagement-report`, `ai-pilot-report`, `content-audit`, `video-health` |
+| **Chaque semaine** | tag de point de reprise (après le premier nightly vert de la semaine) ; CodeQL ; relevés d'engagement et du pilote IA ; audit de contenu (mercredi, samedi) ; santé des vidéos | `checkpoint-tag`, `codeql`, `engagement-report`, `ai-pilot-report`, `content-audit`, `video-health` |
 | **Chaque mois** (session) | relevé run : disponibilité du mois (issues `prod-down`), erreurs runtime Vercel (`get_runtime_errors` du projet `prj_wxeRqEsB2l8tZdcb3WkTlG0p9nYV`), advisors Supabase, taille de la base, échéances du § 6 | session planifiée ou manuelle ; ses constats vont à `STATUS.md` §6.4 |
 
 ## 4. Incident : détecter → geler → revenir en arrière → post-mortem

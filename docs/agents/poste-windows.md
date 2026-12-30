@@ -279,7 +279,7 @@ sans rapport apparent :
 
 1. **`npm test` rouge** avec une erreur de parsing rolldown pointant dans `node_modules` : la
    transformation SSR de Vite injecte l'interop CJS **devant le shebang** d'un module CRLF, puis
-   n'arrive plus à relire sa propre sortie (`.claude/hooks/precommit-checks.mjs`). `verify` étant
+   n'arrive plus à relire sa propre sortie (`.claude/hooks/precommit-checks.mjs`, aujourd'hui `scripts/harness/precommit-checks.mjs`). `verify` étant
    le hook de pré-push, tout le gate local était rouge — la situation qui pousse au `--no-verify`
    que le DoD §2 interdit.
 2. **`harness:check` « drifted »** sur les 5 miroirs `.agents/skills/*/SKILL.md` : la source

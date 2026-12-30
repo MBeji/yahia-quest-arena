@@ -241,8 +241,9 @@ ouvert à sa couverture.
 
 Elle servait auparavant un PDF que nous hébergions nous-mêmes (bucket privé `manuel-eleve`,
 server fn à URL signée, connexion requise). Tout cela est retiré : demander un compte pour un
-document public à la source ne se justifiait pas. Le bucket et sa migration restent en base, à
-démonter dans un second temps (DoD §7) ; plus aucun code ne les lit.
+document public à la source ne se justifiait pas. Son accès en lecture est coupé (migration
+`20260822140000`) ; vider puis supprimer le bucket lui-même passe par la Storage API, et plus aucun
+code ne le lit.
 
 La galerie de pages, elle, garde son sens et son verrou : ce sont des images que **nous**
 hébergeons, chapitre par chapitre.
