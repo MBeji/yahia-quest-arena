@@ -919,6 +919,11 @@ flowchart TD
 > 92 énoncés du programme scolaire montraient leurs barres et leurs tirets. La reconnaissance est
 > stricte pour ne jamais découper une valeur absolue (`|x − 1| = 4`) ; un tableau mal formé reste
 > du texte, et `content:qa` le refuse (`auditFieldResidues`). Pas de tableau dans une option.
+>
+> **Seconde exception, depuis le 2026-12-30 : le bloc de code.** Du code entre une ligne ` ```python `
+> (ou ` ``` ` seul) et une ligne ` ``` ` garde ses retraits et ses lignes, en `prompt`, `explanation`
+> et option : en Python, le retrait FAIT le programme. Le code entre accents graves au milieu d'une
+> phrase n'est toujours pas rendu, et un bloc non refermé non plus : `content:qa` les refuse.
 
 > **Piège n°7, en clair — une formule, une ligne.** Signalé en capture le 2026-08-24 sur
 > `math/04-equations-inequations` : l'énoncé
