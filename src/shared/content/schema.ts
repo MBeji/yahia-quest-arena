@@ -1101,9 +1101,15 @@ export interface LoadedSubject {
 
 const kebabSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** `"<sujet>/<chapitre>/<exercice>"` — le chemin dont dérive l'UUIDv5 de l'exercice. */
+/**
+ * `"<sujet>/<chapitre>/<exercice>"` — le chemin dont dérive l'UUIDv5 de l'exercice.
+ *
+ * Le nom de l'exercice, et lui seul, admet des majuscules : le chargement des sujets les
+ * accepte, et un fichier publié ne se renomme jamais (nouvel UUID, progression perdue).
+ * Les refuser ici rendait incomposable un exercice déjà en ligne. La casse compte.
+ */
 export const MOCK_EXAM_EXERCISE_REF =
-  /^([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+  /^([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)$/;
 
 const trilingualSchema = z
   .object({
@@ -1124,7 +1130,7 @@ export const mockExamPaperSchema = z
       .string()
       .regex(
         MOCK_EXAM_EXERCISE_REF,
-        "exercise must be '<subject>/<chapter-slug>/<exercise-slug>' (kebab-case segments)",
+        "exercise must be '<subject>/<chapter-slug>/<exercise-slug>' (hyphenated segments, uppercase only in the exercise)",
       ),
     label: trilingualSchema,
     points: z.number().int().positive().max(1000),
