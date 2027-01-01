@@ -102,6 +102,15 @@ describe("mock-exam registry — schema", () => {
     }
   });
 
+  it("accepte une majuscule dans le nom de l'exercice, et nulle part ailleurs", () => {
+    const parse = (exercise: string) =>
+      mockExamEntrySchema.safeParse(entry({ papers: [{ exercise, label, points: 10 }] })).success;
+    expect(parse("french/10-annales/08-mesure-au-pH-metre")).toBe(true);
+    expect(parse("french/10-Annales/08-mesure-au-pH-metre")).toBe(false);
+    expect(parse("French/10-annales/08-mesure-au-pH-metre")).toBe(false);
+    expect(parse("french/10-annales/08-mesure_au_pH")).toBe(false);
+  });
+
   it("tient les bornes de durée du CHECK de la base (15 à 300 minutes)", () => {
     expect(mockExamEntrySchema.safeParse(entry({ durationMinutes: 14 })).success).toBe(false);
     expect(mockExamEntrySchema.safeParse(entry({ durationMinutes: 301 })).success).toBe(false);
@@ -179,6 +188,24 @@ describe("mock-exam registry — contrôle croisé avec le corpus", () => {
     ]);
   });
 
+  it("respecte la casse du nom d'exercice — une autre casse désigne un autre exercice", () => {
+    const withPh: MockExamCorpusSubject[] = [
+      {
+        meta: { id: "french" },
+        chapters: [{ slug: "10-annales", exercises: [{ slug: "08-mesure-au-pH-metre" }] }],
+      },
+    ];
+    const paper = (exercise: string) => ({
+      "blanc-1": entry({ papers: [{ exercise, label, points: 70 }] }),
+    });
+    expect(findMockExamIssues(paper("french/10-annales/08-mesure-au-pH-metre"), withPh)).toEqual(
+      [],
+    );
+    expect(
+      findMockExamIssues(paper("french/10-annales/08-mesure-au-ph-metre"), withPh)[0],
+    ).toContain("no exercise '08-mesure-au-ph-metre'");
+  });
+
   it("nomme le chapitre absent", () => {
     const registry = {
       "francais-9eme-1": entry({
@@ -235,6 +262,15 @@ describe("buildMockExamRegistrySql", () => {
   it("désigne chaque épreuve par l'UUIDv5 que le sujet a écrit en base", () => {
     expect(sql).toContain(exerciseId("exam-reg-a", "01-chapitre", "04-comprehension"));
     expect(sql).toContain(exerciseId("exam-reg-b", "01-chapitre", "01-calcul"));
+  });
+
+  it("garde la casse du nom d'exercice dans l'UUIDv5, comme le sujet compilé", () => {
+    const exam = entry({
+      papers: [{ exercise: "french/10-annales/08-mesure-au-pH-metre", label, points: 70 }],
+    });
+    const compiled = buildMockExamRegistrySql({ "blanc-1": exam });
+    expect(compiled).toContain(exerciseId("french", "10-annales", "08-mesure-au-pH-metre"));
+    expect(compiled).not.toContain(exerciseId("french", "10-annales", "08-mesure-au-ph-metre"));
   });
 
   it("n'écrit une épreuve que si son exercice est en base (JOIN, jamais une FK qui casse)", () => {
