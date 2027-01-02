@@ -72,7 +72,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 26
 
       # La logique (couches, séries, défi de Vercel « non concluant ») vit dans un script testé :
       # scripts/ci/uptime-probe.mjs et son test. Code 1 = au moins une couche en panne.

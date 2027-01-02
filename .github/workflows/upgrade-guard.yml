@@ -135,7 +135,7 @@ jobs:
         if: steps.cadence.outputs.run == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version: 26
           cache: npm
 
       - name: Install dependencies (validate the current lockfile)
@@ -160,9 +160,9 @@ jobs:
       # lockfile. The script itself refuses to run under npm 11 and aborts if the
       # `overrides` block (the global esbuild security pin) moved — the two lockfile traps
       # are now enforced, not merely written in the skill.
-      # `node-version: 24` above ships npm 11.x, and apply-patch-minor.mjs REFUSES to write the
+      # `node-version: 26` above ships npm 11.x, and apply-patch-minor.mjs REFUSES to write the
       # lockfile under it (npm 11 rewrites cross-platform native bindings). The lockfile writer
-      # therefore gets its own npm; everything else stays on the repo's Node 24.
+      # therefore gets its own npm; everything else stays on the repo's Node 26.
       #
       # ⚠️ Mesuré le 2026-09-22 : depuis que ce workflow est passé à Node 24 (#975, 2026-09-04),
       # les TROIS runs qui ont atteint l'étape suivante ont échoué ici — 09-15, 09-18, 09-22.

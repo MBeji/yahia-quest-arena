@@ -183,7 +183,7 @@
   `typescript@5.9.3` imbriqué dont `tsconfck` a besoin ; npm 10 mourait en `EUSAGE`), **corrigé
   sur `main` le 2026-08-10 par le revert #718**, qui cite la même erreur — la cause profonde
   était que le bump undici embarquait un miniflare 5 alpha. Reste vrai, et sans gravité : dev+CI
-  tournent en **Node 24** (`.nvmrc`), la fonction SSR en prod en **`nodejs22.x`**
+  tournent en **Node 26** (`.nvmrc`), la fonction SSR en prod en **`nodejs22.x`**
   (`build-vercel.mjs`) — deux chiffres qui cohabitent légitimement.
 
 - **Élagage push ligne à ligne** — soldé le 2026-08-10 : les endpoints morts sont
